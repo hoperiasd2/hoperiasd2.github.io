@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "courses": [
     {
       "id": "C01",
@@ -14,7 +14,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L02",
@@ -22,7 +23,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L03",
@@ -30,7 +32,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L04",
@@ -38,7 +41,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L05",
@@ -46,7 +50,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L06",
@@ -54,7 +59,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L07",
@@ -62,7 +68,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L08",
@@ -70,7 +77,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L09",
@@ -78,7 +86,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L10",
@@ -86,7 +95,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L11",
@@ -94,7 +104,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L12",
@@ -102,7 +113,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L13",
@@ -110,7 +122,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L14",
@@ -118,7 +131,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L15",
@@ -126,7 +140,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L16",
@@ -134,7 +149,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L17",
@@ -142,7 +158,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L18",
@@ -150,7 +167,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L19",
@@ -158,7 +176,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L20",
@@ -166,7 +185,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L21",
@@ -174,7 +194,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L22",
@@ -182,7 +203,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L23",
@@ -190,7 +212,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L24",
@@ -198,7 +221,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L25",
@@ -206,7 +230,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L26",
@@ -214,7 +239,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L27",
@@ -222,7 +248,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L28",
@@ -230,7 +257,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L29",
@@ -238,7 +266,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C01-L30",
@@ -246,7 +275,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
@@ -263,7 +293,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L02",
@@ -271,7 +302,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L03",
@@ -279,7 +311,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L04",
@@ -287,7 +320,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L05",
@@ -295,7 +329,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L06",
@@ -303,7 +338,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L07",
@@ -311,7 +347,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L08",
@@ -319,7 +356,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L09",
@@ -327,7 +365,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L10",
@@ -335,7 +374,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L11",
@@ -343,7 +383,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L12",
@@ -351,7 +392,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L13",
@@ -359,7 +401,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L14",
@@ -367,7 +410,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L15",
@@ -375,7 +419,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L16",
@@ -383,7 +428,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L17",
@@ -391,7 +437,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L18",
@@ -399,7 +446,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L19",
@@ -407,7 +455,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L20",
@@ -415,7 +464,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L21",
@@ -423,7 +473,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L22",
@@ -431,7 +482,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L23",
@@ -439,7 +491,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L24",
@@ -447,7 +500,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L25",
@@ -455,7 +509,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L26",
@@ -463,7 +518,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L27",
@@ -471,7 +527,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L28",
@@ -479,7 +536,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L29",
@@ -487,7 +545,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C02-L30",
@@ -495,7 +554,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
@@ -512,7 +572,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L02",
@@ -520,7 +581,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L03",
@@ -528,7 +590,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L04",
@@ -536,7 +599,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L05",
@@ -544,7 +608,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L06",
@@ -552,7 +617,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L07",
@@ -560,7 +626,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L08",
@@ -568,7 +635,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L09",
@@ -576,7 +644,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L10",
@@ -584,7 +653,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L11",
@@ -592,7 +662,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L12",
@@ -600,7 +671,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L13",
@@ -608,7 +680,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L14",
@@ -616,7 +689,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L15",
@@ -624,7 +698,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L16",
@@ -632,7 +707,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L17",
@@ -640,7 +716,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L18",
@@ -648,7 +725,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L19",
@@ -656,7 +734,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L20",
@@ -664,7 +743,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L21",
@@ -672,7 +752,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L22",
@@ -680,7 +761,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L23",
@@ -688,7 +770,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L24",
@@ -696,7 +779,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L25",
@@ -704,7 +788,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L26",
@@ -712,7 +797,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L27",
@@ -720,7 +806,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L28",
@@ -728,7 +815,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L29",
@@ -736,7 +824,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C03-L30",
@@ -744,7 +833,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
@@ -761,7 +851,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L02",
@@ -769,7 +860,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L03",
@@ -777,7 +869,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L04",
@@ -785,7 +878,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L05",
@@ -793,7 +887,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L06",
@@ -801,7 +896,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L07",
@@ -809,7 +905,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L08",
@@ -817,7 +914,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L09",
@@ -825,7 +923,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L10",
@@ -833,7 +932,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L11",
@@ -841,7 +941,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L12",
@@ -849,7 +950,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L13",
@@ -857,7 +959,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L14",
@@ -865,7 +968,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L15",
@@ -873,7 +977,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L16",
@@ -881,7 +986,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L17",
@@ -889,7 +995,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L18",
@@ -897,7 +1004,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L19",
@@ -905,7 +1013,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L20",
@@ -913,7 +1022,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L21",
@@ -921,7 +1031,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L22",
@@ -929,7 +1040,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L23",
@@ -937,7 +1049,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L24",
@@ -945,7 +1058,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L25",
@@ -953,7 +1067,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L26",
@@ -961,7 +1076,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L27",
@@ -969,7 +1085,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L28",
@@ -977,7 +1094,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L29",
@@ -985,7 +1103,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C04-L30",
@@ -993,7 +1112,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
@@ -1010,7 +1130,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L02",
@@ -1018,7 +1139,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L03",
@@ -1026,7 +1148,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L04",
@@ -1034,7 +1157,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L05",
@@ -1042,7 +1166,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L06",
@@ -1050,7 +1175,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L07",
@@ -1058,7 +1184,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L08",
@@ -1066,7 +1193,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L09",
@@ -1074,7 +1202,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L10",
@@ -1082,7 +1211,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L11",
@@ -1090,7 +1220,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L12",
@@ -1098,7 +1229,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L13",
@@ -1106,7 +1238,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L14",
@@ -1114,7 +1247,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L15",
@@ -1122,7 +1256,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L16",
@@ -1130,7 +1265,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L17",
@@ -1138,7 +1274,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L18",
@@ -1146,7 +1283,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L19",
@@ -1154,7 +1292,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L20",
@@ -1162,7 +1301,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L21",
@@ -1170,7 +1310,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L22",
@@ -1178,7 +1319,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L23",
@@ -1186,7 +1328,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L24",
@@ -1194,7 +1337,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L25",
@@ -1202,7 +1346,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L26",
@@ -1210,7 +1355,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L27",
@@ -1218,7 +1364,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L28",
@@ -1226,7 +1373,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L29",
@@ -1234,7 +1382,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L30",
@@ -1242,7 +1391,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
@@ -1259,7 +1409,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L02",
@@ -1267,7 +1418,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L03",
@@ -1275,7 +1427,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L04",
@@ -1283,7 +1436,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L05",
@@ -1291,7 +1445,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L06",
@@ -1299,7 +1454,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L07",
@@ -1307,7 +1463,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L08",
@@ -1315,7 +1472,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L09",
@@ -1323,7 +1481,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L10",
@@ -1331,7 +1490,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L11",
@@ -1339,7 +1499,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L12",
@@ -1347,7 +1508,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L13",
@@ -1355,7 +1517,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L14",
@@ -1363,7 +1526,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L15",
@@ -1371,7 +1535,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L16",
@@ -1379,7 +1544,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L17",
@@ -1387,7 +1553,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L18",
@@ -1395,7 +1562,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L19",
@@ -1403,7 +1571,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L20",
@@ -1411,7 +1580,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L21",
@@ -1419,7 +1589,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L22",
@@ -1427,7 +1598,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L23",
@@ -1435,7 +1607,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L24",
@@ -1443,7 +1616,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L25",
@@ -1451,7 +1625,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L26",
@@ -1459,7 +1634,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L27",
@@ -1467,7 +1643,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L28",
@@ -1475,7 +1652,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L29",
@@ -1483,7 +1661,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C06-L30",
@@ -1491,7 +1670,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
@@ -1508,7 +1688,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L02",
@@ -1516,7 +1697,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L03",
@@ -1524,7 +1706,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L04",
@@ -1532,7 +1715,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L05",
@@ -1540,7 +1724,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L06",
@@ -1548,7 +1733,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L07",
@@ -1556,7 +1742,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L08",
@@ -1564,7 +1751,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L09",
@@ -1572,7 +1760,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L10",
@@ -1580,7 +1769,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L11",
@@ -1588,7 +1778,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L12",
@@ -1596,7 +1787,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L13",
@@ -1604,7 +1796,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L14",
@@ -1612,7 +1805,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L15",
@@ -1620,7 +1814,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L16",
@@ -1628,7 +1823,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L17",
@@ -1636,7 +1832,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L18",
@@ -1644,7 +1841,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L19",
@@ -1652,7 +1850,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L20",
@@ -1660,7 +1859,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L21",
@@ -1668,7 +1868,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L22",
@@ -1676,7 +1877,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L23",
@@ -1684,7 +1886,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L24",
@@ -1692,7 +1895,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L25",
@@ -1700,7 +1904,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L26",
@@ -1708,7 +1913,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L27",
@@ -1716,7 +1922,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L28",
@@ -1724,7 +1931,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L29",
@@ -1732,7 +1940,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C07-L30",
@@ -1740,7 +1949,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
@@ -1757,7 +1967,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L02",
@@ -1765,7 +1976,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L03",
@@ -1773,7 +1985,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L04",
@@ -1781,7 +1994,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L05",
@@ -1789,7 +2003,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L06",
@@ -1797,7 +2012,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L07",
@@ -1805,7 +2021,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L08",
@@ -1813,7 +2030,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L09",
@@ -1821,7 +2039,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L10",
@@ -1829,7 +2048,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L11",
@@ -1837,7 +2057,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L12",
@@ -1845,7 +2066,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L13",
@@ -1853,7 +2075,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L14",
@@ -1861,7 +2084,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L15",
@@ -1869,7 +2093,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L16",
@@ -1877,7 +2102,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L17",
@@ -1885,7 +2111,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L18",
@@ -1893,7 +2120,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L19",
@@ -1901,7 +2129,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L20",
@@ -1909,7 +2138,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L21",
@@ -1917,7 +2147,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L22",
@@ -1925,7 +2156,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L23",
@@ -1933,7 +2165,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L24",
@@ -1941,7 +2174,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L25",
@@ -1949,7 +2183,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L26",
@@ -1957,7 +2192,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L27",
@@ -1965,7 +2201,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L28",
@@ -1973,7 +2210,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L29",
@@ -1981,7 +2219,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C08-L30",
@@ -1989,7 +2228,8 @@
           "source": null,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },

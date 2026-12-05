@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>관리자 — 강의 구조</title>
+<title>index-repair — 강의 구조</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#16191d;--mut:#5b636b;--line:#d9dde2;--soft:#f3f5f7;--acc:#003c71;--chg:#fff3bf;--errbg:#fde8e8;--err:#b3261e;--ok:#1a7f52}
 @media (prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e7eaee;--mut:#9aa3ad;--line:#2b3138;--soft:#1b1f24;--acc:#8fc3f5;--chg:#3a3410;--errbg:#3a1d1d;--err:#ff8a80;--ok:#5dd3a0}}
@@ -28,6 +28,9 @@ th{font-size:.8rem;color:var(--mut);font-weight:600;background:var(--soft);paddi
 td.n,td.id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--mut);white-space:nowrap}
 td.s,th.s{text-align:center;width:3.4rem;white-space:nowrap;font-size:.84rem;color:var(--mut)}
 .s-final{color:var(--ok)!important}.s-edited{color:#9a6700!important}
+td.cf{text-align:center;width:3.2rem}td.cf input{width:1.1rem;height:1.1rem;cursor:pointer}
+td.fl{text-align:center;width:3.2rem;font-size:.82rem;color:var(--mut)}td.fl.on{color:var(--ok);font-weight:600}
+.cbtn{margin-left:.4rem}
 td.ops{white-space:nowrap;text-align:right;width:6rem}
 .new{color:var(--acc);font-weight:600}
 input.f{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:3px;padding:.2rem .35rem;width:100%}
@@ -53,9 +56,9 @@ footer{max-width:1020px;margin:2rem auto 6rem;padding:0 18px;font-size:.84rem}
 @media print{nav,#q,#bar,#panel,.ops,button{display:none!important}h2{break-after:avoid}tr{break-inside:avoid}input.f{border:0}}
 </style></head><body>
 <header>
-<h1>관리자 — 강의 구조 편집</h1>
+<h1>index-repair</h1>
 <p class="sum" id="sum"></p>
-<p class="legend">제목·교재 칸을 표처럼 바로 고친다(Enter·↑↓ 로 이동). 노란 칸은 바뀐 곳, 붉은 줄은 규칙 위반이다. 자료 상태 — 없음 · 초안(생성함) · 수정(교수님이 올림) · 확정 — 은 시스템이 관리하는 칸이라 여기서 바꾸지 않는다.</p>
+<p class="legend">제목·교재 칸을 표처럼 바로 고친다(Enter·↑↓ 로 이동). <b>확정</b>에 체크한 강만 공개 index 에 나온다. 노란 칸은 바뀐 곳, 붉은 줄은 규칙 위반이다. PDF·HTML 은 파일이 실제로 있는지 보여 줄 뿐 여기서 바꾸지 않는다.</p>
 <nav id="nav"></nav>
 <input id="q" type="search" placeholder="제목·ID 로 찾기 (예: 시냅스, C06)" aria-label="찾기">
 <noscript><p>이 페이지는 스크립트가 있어야 편집할 수 있다.</p></noscript>
@@ -68,15 +71,14 @@ footer{max-width:1020px;margin:2rem auto 6rem;padding:0 18px;font-size:.84rem}
   <button id="b-csv">CSV 로 내려받기</button>
   <button id="b-reset">전체 되돌리기</button>
 </div>
-<footer>이 페이지는 data/structure.json 에서 자동으로 만들어진다. 원본 해시 <code>__DIGEST__</code>. 수정한 내용은 이 브라우저에만 임시로 저장되며, 변경 패치를 대화에 붙여 넣어야 저장소에 반영된다.</footer>
+<footer>이 페이지는 저장소에 올라가지 않는다(공개되지 않음). data/structure.json 에서 만들어진다. 원본 해시 <code>__DIGEST__</code>. 고친 내용은 이 브라우저에만 임시로 저장되며, 이 대화에서 말하거나 변경 패치를 붙여 넣어야 index 에 반영된다.</footer>
 <script id="data" type="application/json">__PAYLOAD__</script>
 <script>
 (function(){
 'use strict';
 var PAY=JSON.parse(document.getElementById('data').textContent);
 var SRC=PAY.data, DIGEST=PAY.digest, KEY='structure-edit-'+DIGEST;
-var MARK={none:'–',draft:'초안',edited:'수정',final:'확정'};
-var SLOTS=[['slides','슬라이드'],['notes','정리'],['lecture','강의록']];
+var FILES=PAY.files||{};
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function pad(n){return (n<10?'0':'')+n;}
@@ -124,13 +126,14 @@ function diff(){
       if(!l.id)return;inW[l.id]=1;var ol=ORIG[l.id],ch={};
       if(tr(l.title)!==ol.title){ch.title=tr(l.title);changes.push(l.id+' 제목: '+ol.title+' → '+tr(l.title));}
       if(!sameSrc(l.source,ol.source)){ch.source=normSrc(l.source);changes.push(l.id+' 교재: '+srcText(ol.source)+' → '+srcText(normSrc(l.source)));}
+      if(!!l.confirmed!==!!ol.confirmed){ch.confirmed=!!l.confirmed;changes.push(l.id+' '+(l.confirmed?'확정(index 에 나온다)':'확정 해제(index 에서 빠진다)'));}
       if(Object.keys(ch).length){L[l.id]=ch;}
     });
     if(Object.keys(L).length){P.lessons=L;has=true;}
     var rem=o.lessons.filter(function(l){return !inW[l.id];}).map(function(l){return l.id;});
     if(rem.length){P.remove=rem;has=true;rem.forEach(function(id){changes.push(id+' 삭제: '+ORIG[id].title);});}
     var add=[];
-    c.lessons.forEach(function(l){if(l.tmp){add.push({tmp:l.tmp,title:tr(l.title),source:normSrc(l.source)});changes.push(c.id+' 추가: '+(tr(l.title)||'(제목 없음)'));}});
+    c.lessons.forEach(function(l){if(l.tmp){add.push({tmp:l.tmp,title:tr(l.title),source:normSrc(l.source),confirmed:!!l.confirmed});changes.push(c.id+' 추가: '+(tr(l.title)||'(제목 없음)'));}});
     if(add.length){P.add=add;has=true;}
     var ok=o.lessons.map(function(l){return l.id;});
     var nk=c.lessons.map(function(l){return l.id||('tmp:'+l.tmp);});
@@ -148,8 +151,8 @@ function diff(){
 /* 화면 */
 var main=document.getElementById('main'),nav=document.getElementById('nav'),panel=document.getElementById('panel');
 function rowHtml(c,ci,l,ri,free){
-  var s=l.source||{book:'',chapter:''},n=c.lessons.length;
-  var cells=SLOTS.map(function(sl){var v=l.tmp?'none':l[sl[0]];return '<td class="s s-'+v+'">'+MARK[v]+'</td>';}).join('');
+  var s=l.source||{book:'',chapter:''},n=c.lessons.length,fl=(l.id&&FILES[l.id])||{};
+  var files='<td class="fl'+(fl.pdf?' on':'')+'">'+(fl.pdf?'PDF':'–')+'</td><td class="fl'+(fl.html?' on':'')+'">'+(fl.html?'HTML':'–')+'</td>';
   var ops='<button data-act="up" data-ci="'+ci+'" data-ri="'+ri+'"'+(ri===0?' disabled':'')+' title="위로">↑</button> '+
     '<button data-act="down" data-ci="'+ci+'" data-ri="'+ri+'"'+(ri===n-1?' disabled':'')+' title="아래로">↓</button>'+
     (free?' <button data-act="del" data-ci="'+ci+'" data-ri="'+ri+'" title="삭제">✕</button>':'');
@@ -158,7 +161,8 @@ function rowHtml(c,ci,l,ri,free){
     '<td><input class="f t" data-ci="'+ci+'" data-ri="'+ri+'" data-f="title" value="'+esc(l.title)+'"></td>'+
     '<td><input class="f bk" data-ci="'+ci+'" data-ri="'+ri+'" data-f="book" value="'+esc(s.book)+'" placeholder="교재"></td>'+
     '<td><input class="f ch" data-ci="'+ci+'" data-ri="'+ri+'" data-f="chapter" value="'+esc(s.chapter)+'" placeholder="장"></td>'+
-    cells+'<td class="ops">'+ops+'</td></tr>';
+    '<td class="cf"><input type="checkbox" class="cb" data-ci="'+ci+'" data-ri="'+ri+'" data-f="confirmed"'+(l.confirmed?' checked':'')+' title="확정하면 index 에 나온다"></td>'+
+    files+'<td class="ops">'+ops+'</td></tr>';
 }
 function renderMain(){
   var h=[],nv=[];
@@ -168,10 +172,9 @@ function renderMain(){
     var s='<section id="'+c.id+'"><h2><code>'+c.id+'</code> '+
       '<input class="f ct" data-ci="'+ci+'" data-f="ctitle" value="'+esc(c.title||'')+'" placeholder="과목 이름 (미정)"> '+
       '<input class="f cn" data-ci="'+ci+'" data-f="cnote" value="'+esc(c.note||'')+'" placeholder="부제"></h2>'+
-      '<p class="meta" id="meta-'+ci+'"></p>';
+      '<p class="meta"><span id="meta-'+ci+'"></span> <button class="cbtn" data-act="cfall" data-ci="'+ci+'">이 과목 전체 확정</button><button class="cbtn" data-act="cfnone" data-ci="'+ci+'">전체 해제</button></p>';
     if(c.lessons.length||free){
-      s+='<div class="wrap"><table><thead><tr><th>순서</th><th>ID</th><th>제목</th><th>교재</th><th>장</th>'+
-        SLOTS.map(function(x){return '<th class="s">'+x[1]+'</th>';}).join('')+'<th></th></tr></thead><tbody>'+
+      s+='<div class="wrap"><table><thead><tr><th>순서</th><th>ID</th><th>제목</th><th>교재</th><th>장</th><th class="s">확정</th><th class="s">PDF</th><th class="s">HTML</th><th></th></tr></thead><tbody>'+
         c.lessons.map(function(l,ri){return rowHtml(c,ci,l,ri,free);}).join('')+'</tbody></table></div>';
     }
     if(free)s+='<p><button data-act="add" data-ci="'+ci+'">+ 강 추가</button></p>';
@@ -194,17 +197,21 @@ function refresh(){
   main.querySelectorAll('tr[data-ri]').forEach(function(t){t.classList.remove('err');t.removeAttribute('title');});
   errs.forEach(function(e){if(e.r===null)return;var t=main.querySelector('tr[data-ci="'+e.c+'"][data-ri="'+e.r+'"]');if(t){t.classList.add('err');t.title=e.msg;}});
   main.querySelectorAll('input.f').forEach(function(i){i.classList.toggle('changed',isChanged(i));});
+  main.querySelectorAll('input.cb').forEach(function(i){var c=W.courses[+i.dataset.ci],l=c.lessons[+i.dataset.ri];i.parentNode.style.background=(!l.tmp&&!!l.confirmed!==!!ORIG[l.id].confirmed)||(l.tmp&&l.confirmed)?'var(--chg)':'';});
   W.courses.forEach(function(c,ci){
     var nm=tr(c.title);if(nm)named++;total+=c.lessons.length;
     var a=document.getElementById('nav-'+ci);a.textContent=c.id+' '+(nm||'미정');a.className=nm?'':'off';
     var rule=c.lesson_count===null?'강 수 자유':c.lesson_count+'강 고정';
-    var cnt=SLOTS.map(function(x){return x[1]+' '+c.lessons.filter(function(l){return !l.tmp&&l[x[0]]!=='none';}).length+'/'+c.lessons.length;}).join(' · ');
+    var cf=c.lessons.filter(function(l){return l.confirmed;}).length;
+    var fp=c.lessons.filter(function(l){return l.id&&FILES[l.id]&&FILES[l.id].pdf;}).length,fh=c.lessons.filter(function(l){return l.id&&FILES[l.id]&&FILES[l.id].html;}).length;
+    var cnt='확정 '+cf+'/'+c.lessons.length+' · PDF '+fp+' · HTML '+fh;
     var m=document.getElementById('meta-'+ci);
     var ce=errs.filter(function(e){return e.c===ci&&e.r===null;}).map(function(e){return e.msg;});
     m.className='meta'+(ce.length?' bad':'');
     m.textContent=nm?(c.lessons.length+'강 · '+rule+' · '+cnt+(ce.length?' — '+ce.join(' / '):'')):(ce.length?ce.join(' / '):'과목 이름을 적으면 확정된다');
   });
-  document.getElementById('sum').textContent='과목 '+named+'/'+W.courses.length+' 확정 · 강 '+total+'개';
+  var cfAll=0;W.courses.forEach(function(c){cfAll+=c.lessons.filter(function(l){return l.confirmed;}).length;});
+  document.getElementById('sum').textContent='과목 '+named+'/'+W.courses.length+' 이름 확정 · 강 '+total+'개 · index 에 나오는 강(확정) '+cfAll+'개';
   var st=document.getElementById('st');
   st.textContent='변경 '+d.changes.length+'건 · 오류 '+errs.length+'건';
   st.className='st '+(errs.length?'bad':(d.changes.length?'ok':''));
@@ -217,7 +224,7 @@ function renderPanel(d,errs){
   if(errs.length)h+='<h3>오류 — 고치기 전에는 패치를 만들 수 없다</h3><ul class="errs">'+errs.map(function(e){return '<li>'+esc(e.msg)+'</li>';}).join('')+'</ul>';
   h+='<h3>변경 내역 ('+d.changes.length+'건)</h3>';
   h+=d.changes.length?'<ul>'+d.changes.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="how">바뀐 곳이 없다.</p>';
-  h+='<h3>변경 패치</h3><p class="how">이 내용을 복사해 대화에 붙여 넣고 “반영해”라고 하면, 검증한 뒤 반영하고 커밋한다.</p>'+
+  h+='<h3>변경 패치</h3><p class="how">이 내용을 복사해 대화에 붙여 넣고 “반영해”라고 하면, 검증한 뒤 index 에 반영하고 커밋한다. 말로 전해도 된다.</p>'+
     '<textarea id="ta" readonly>'+esc(ok?JSON.stringify(d.patch,null,1):'')+'</textarea>'+
     '<p><button class="pri" id="b-copy"'+(ok?'':' disabled')+'>패치 복사</button> <span id="cp" class="how"></span></p>';
   panel.innerHTML=h;
@@ -234,10 +241,10 @@ function copyPatch(){
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(ta.value).then(function(){done('복사했다.');},fb);else fb();
 }
 function csv(){
-  var rows=[['과목ID','과목','순서','강ID','제목','교재','장','슬라이드','정리','강의록']];
-  W.courses.forEach(function(c){c.lessons.forEach(function(l,i){var s=l.source||{};
-    rows.push([c.id,tr(c.title),i+1,l.id||'(새 강)',tr(l.title),tr(s.book),tr(s.chapter),MARK[l.tmp?'none':l.slides],MARK[l.tmp?'none':l.notes],MARK[l.tmp?'none':l.lecture]]);});});
-  var t='﻿'+rows.map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');
+  var rows=[['과목ID','과목','순서','강ID','제목','교재','장','확정','PDF','HTML']];
+  W.courses.forEach(function(c){c.lessons.forEach(function(l,i){var s=l.source||{},f=(l.id&&FILES[l.id])||{};
+    rows.push([c.id,tr(c.title),i+1,l.id||'(새 강)',tr(l.title),tr(s.book),tr(s.chapter),l.confirmed?'확정':'',f.pdf?'있음':'',f.html?'있음':'']);});});
+  var t='\ufeff'+rows.map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='강의구조.csv';document.body.appendChild(a);a.click();a.remove();
 }
 var resetArmed=false;
@@ -251,6 +258,7 @@ function focusRow(ci,ri,f){var i=main.querySelector('input[data-ci="'+ci+'"][dat
 main.addEventListener('input',function(e){
   var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
   var c=W.courses[+t.dataset.ci];
+  if(f==='confirmed'){c.lessons[+t.dataset.ri].confirmed=!!t.checked;refresh();return;}
   if(f==='ctitle')c.title=t.value;
   else if(f==='cnote')c.note=t.value;
   else{var l=c.lessons[+t.dataset.ri];if(f==='title')l.title=t.value;else{l.source=l.source||{book:'',chapter:''};l.source[f]=t.value;}}
@@ -267,8 +275,9 @@ main.addEventListener('click',function(e){
   var act=b.dataset.act,ci=+b.dataset.ci,c=W.courses[ci],ri=+b.dataset.ri;
   if(act==='up'||act==='down'){var j=act==='up'?ri-1:ri+1;if(j<0||j>=c.lessons.length)return;
     var x=c.lessons[ri];c.lessons[ri]=c.lessons[j];c.lessons[j]=x;renderMain();refresh();focusRow(ci,j,'title');}
+  else if(act==='cfall'||act==='cfnone'){c.lessons.forEach(function(l){l.confirmed=(act==='cfall');});renderMain();refresh();}
   else if(act==='del'){c.lessons.splice(ri,1);renderMain();refresh();}
-  else if(act==='add'){seq++;c.lessons.push({id:null,tmp:'n'+seq,title:'',source:null,slides:'none',notes:'none',lecture:'none'});renderMain();refresh();focusRow(ci,c.lessons.length-1,'title');}
+  else if(act==='add'){seq++;c.lessons.push({id:null,tmp:'n'+seq,title:'',source:null,confirmed:false,slides:'none',notes:'none',lecture:'none'});renderMain();refresh();focusRow(ci,c.lessons.length-1,'title');}
 });
 document.getElementById('q').addEventListener('input',function(e){
   var v=e.target.value.trim().toLowerCase();

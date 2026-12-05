@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """강의 구조 원본 data/structure.json 을 검증·조회·수정한다.
 
-이 파일이 사이트의 유일한 원본이다. 과목, 강, 순서, 제목, 자료 상태가
-모두 여기에 있고, 사이트의 모든 페이지는 이 파일에서만 나온다.
+이 파일이 사이트의 유일한 원본이다. 공개 index.html 은 여기서만 만들어지고,
+수정용 index-repair.html 도 여기서 만들어진다. 저장할 때마다 둘 다 다시 만든다.
+
+공개 index 에는 **확정(confirmed)한 강만** 나온다. 확정하지 않은 강과 초안은
+화면에 나오지 않는다. 강마다 PDF 1개·HTML 1개 링크가 붙는데, 링크가 있는지는
+파일이 실제로 있는지로 정한다(lessons/<강ID>/lesson.pdf, lessons/<강ID>/index.html).
 
 규칙을 어기는 수정은 저장하지 않는다.
   - 과목 10개(C01~C10). 제목이 null 인 과목은 아직 정하지 않은 과목이며 강이 없다.
@@ -17,15 +21,12 @@
   python3 tools/structure.py rename C03-L07 "새 제목"      (강 또는 과목)
   python3 tools/structure.py move C03-L08 --before C03-L02   (같은 과목 안에서)
   python3 tools/structure.py source C03-L07 "교재명" "장"    (--clear 로 비움)
-  python3 tools/structure.py status C03-L07 slides draft     (slides|notes|lecture)
+  python3 tools/structure.py confirm C03-L07 on|off          (과목 ID 를 주면 과목 전체)
   python3 tools/structure.py add C09 "새 강 제목" [--after C09-L02]
   python3 tools/structure.py remove C09-L03
   python3 tools/structure.py count C09 30|free               (강 수 규칙)
-  python3 tools/structure.py apply patch.json                (편집 페이지가 만든 패치 반영)
-  python3 tools/structure.py html                            (확인·편집 페이지 다시 만들기)
-
-저장할 때마다 관리자 페이지(admin/<슬러그>/index.html)가 원본에서 다시 만들어진다.
-원본과 어긋날 수 없다.
+  python3 tools/structure.py apply patch.json                (수정 페이지가 만든 패치 반영)
+  python3 tools/structure.py build                           (index, index-repair 다시 만들기)
 """
 import argparse
 import hashlib
@@ -37,13 +38,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "structure.json"
-# 관리자 페이지의 위치. 어디에서도 링크하지 않으며 검색 노출을 막는다.
-# 접근은 주소를 아는 것으로만 이루어지고, 저장소가 공개이므로 이 주소는 보안이
-# 아니라 눈에 띄지 않게 하는 장치일 뿐이다. 실제 보호는 이 페이지에 쓰기 경로가
-# 없다는 점에서 나온다: 고친 내용은 패치를 대화에 붙여 넣어야 저장소에 들어간다.
-ADMIN_SLUG = "ce51ea2f67fdb19a"
-VIEW = ROOT / "admin" / ADMIN_SLUG / "index.html"
-
+INDEX = ROOT / "index.html"          # 공개 대문. 확정된 강만 나온다.
+REPAIR = ROOT / "index-repair.html"  # 수정용 페이지. 저장소에 올리지 않는다(.gitignore).
+LESSON_DIR = ROOT / "lessons"        # 강마다 lessons/<강ID>/lesson.pdf, index.html
 COURSES = 10
 SLOTS = ("slides", "notes", "lecture")
 STATUS = ("none", "draft", "edited", "final")
@@ -107,6 +104,8 @@ def validate(d):
                 and src["book"].strip() and src["chapter"].strip()
             ):
                 errs.append(f"{lid}: source 는 null 이거나 비어 있지 않은 book·chapter 여야 한다")
+            if not isinstance(l.get("confirmed"), bool):
+                errs.append(f"{lid}: confirmed 는 true/false 여야 한다")
             for s in SLOTS:
                 if l.get(s) not in STATUS:
                     errs.append(f"{lid}: {s} 상태가 {STATUS} 중 하나가 아니다({l.get(s)})")
@@ -121,8 +120,7 @@ def save(d):
             print("  - " + e, file=sys.stderr)
         sys.exit(1)
     DATA.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    VIEW.parent.mkdir(parents=True, exist_ok=True)
-    VIEW.write_text(render_html(d), encoding="utf-8")
+    write_pages(d)
 
 
 def find(d, ident):
@@ -146,12 +144,101 @@ def digest_of(d):
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
 
 
-def render_html(d):
-    """원본에서 확인·편집 페이지를 만든다. 데이터는 페이지 안에 들어 있다."""
+def lesson_files(lid):
+    """강의 PDF·HTML 이 실제로 있는지. 링크는 파일이 있을 때만 건다."""
+    return {"pdf": (LESSON_DIR / lid / "lesson.pdf").is_file(),
+            "html": (LESSON_DIR / lid / "index.html").is_file()}
+
+
+def render_repair(d):
+    """수정용 index-repair.html. 데이터와 파일 유무가 페이지 안에 들어 있다."""
     digest = digest_of(d)
-    payload = json.dumps({"digest": digest, "data": d}, ensure_ascii=False).replace("</", "<\\/")
+    files = {l["id"]: lesson_files(l["id"]) for c in d["courses"] for l in c["lessons"]}
+    payload = json.dumps({"digest": digest, "data": d, "files": files},
+                         ensure_ascii=False).replace("</", "<\\/")
     return (TEMPLATE.read_text(encoding="utf-8")
             .replace("__PAYLOAD__", payload).replace("__DIGEST__", digest))
+
+
+def _e(s):
+    return H.escape(str(s), quote=True)
+
+
+def render_index(d):
+    """공개 대문. C01~C10 탭과 확정된 강만 담는다. 확정하지 않은 것은 흔적도 없다."""
+    tabs, panels = [], []
+    for c in d["courses"]:
+        cid, title = c["id"], c["title"]
+        named = title is not None
+        ls = [(i, l) for i, l in enumerate(c["lessons"], 1) if l["confirmed"]]
+        label = f'{cid} {_e(title)}' if named else cid
+        tabs.append(f'<button role="tab" class="tab{"" if named and ls else " off"}" '
+                    f'data-t="{cid}" id="tab-{cid}" aria-controls="p-{cid}">{label}</button>')
+        if not named or not ls:
+            body = '<p class="soon">준비 중</p>'
+        else:
+            rows = []
+            for i, l in ls:
+                f = lesson_files(l["id"])
+                pdf = (f'<a href="lessons/{l["id"]}/lesson.pdf" download>PDF</a>'
+                       if f["pdf"] else '<span class="na">–</span>')
+                htm = (f'<a href="lessons/{l["id"]}/index.html">HTML</a>'
+                       if f["html"] else '<span class="na">–</span>')
+                rows.append(f'<tr><td class="n">{i:02d}</td><td class="t">{_e(l["title"])}</td>'
+                            f'<td class="f">{pdf}</td><td class="f">{htm}</td></tr>')
+            body = ('<table><thead><tr><th>강</th><th>제목</th><th>PDF</th><th>HTML</th></tr></thead>'
+                    f'<tbody>{"".join(rows)}</tbody></table>')
+        note = f'<span class="note">{_e(c["note"])}</span>' if c.get("note") else ""
+        head = f'<h2>{_e(title)} {note}</h2>' if named else f'<h2 class="muted">{cid}</h2>'
+        panels.append(f'<section role="tabpanel" id="p-{cid}" data-t="{cid}">{head}{body}</section>')
+    return f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의생명과학 교육과정</title>
+<style>
+:root{{color-scheme:light dark;--bg:#fff;--ink:#16191d;--mut:#5b636b;--line:#d9dde2;--soft:#f3f5f7;--acc:#003c71}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#14171b;--ink:#e7eaee;--mut:#9aa3ad;--line:#2b3138;--soft:#1b1f24;--acc:#8fc3f5}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif}}
+header,main{{max-width:900px;margin:0 auto;padding:0 20px}}
+header{{padding-top:28px}}
+h1{{font-size:1.4rem;margin:0 0 1rem}}
+.tabs{{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:1px solid var(--line);padding-bottom:.7rem}}
+.tab{{font:inherit;font-size:.9rem;padding:.3rem .75rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}}
+.tab:hover{{background:var(--soft)}}.tab.off{{color:var(--mut);border-style:dashed}}
+.tab[aria-selected=true]{{background:var(--acc);border-color:var(--acc);color:var(--bg)}}
+section{{padding:1.2rem 0 3rem}}section[hidden]{{display:none}}
+h2{{font-size:1.15rem;margin:0 0 .8rem}}.note,.muted,.soon,.na{{color:var(--mut)}}.note{{font-weight:400;font-size:.9rem;margin-left:.4rem}}
+table{{border-collapse:collapse;width:100%}}
+th,td{{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}}
+th{{font-size:.82rem;color:var(--mut);font-weight:600;background:var(--soft)}}
+td.n{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;color:var(--mut);width:3rem}}
+td.f,th:nth-child(n+3){{width:4.6rem;text-align:center}}
+a{{color:var(--acc)}}
+@media (max-width:560px){{th,td{{padding:.4rem .3rem}}}}
+</style></head><body>
+<header><h1>의생명과학 교육과정</h1>
+<div class="tabs" role="tablist">{"".join(tabs)}</div></header>
+<main>{"".join(panels)}</main>
+<script>
+(function(){{
+var tabs=[].slice.call(document.querySelectorAll('.tab')),ps=[].slice.call(document.querySelectorAll('section'));
+function show(id){{tabs.forEach(function(t){{t.setAttribute('aria-selected',String(t.dataset.t===id));}});
+ ps.forEach(function(p){{p.hidden=p.dataset.t!==id;}});try{{history.replaceState(null,'','#'+id);}}catch(e){{}}}}
+tabs.forEach(function(t){{t.addEventListener('click',function(){{show(t.dataset.t);}});}});
+var h=(location.hash||'').slice(1);
+var first=(tabs.filter(function(t){{return !t.classList.contains('off');}})[0]||tabs[0]).dataset.t;
+show(document.getElementById('tab-'+h)?h:first);
+}})();
+</script>
+<noscript><style>section[hidden]{{display:block!important}}</style></noscript>
+</body></html>
+"""
+
+
+def write_pages(d):
+    INDEX.write_text(render_index(d), encoding="utf-8")
+    REPAIR.write_text(render_repair(d), encoding="utf-8")
 
 
 def apply_patch(d, patch, force=False):
@@ -181,6 +268,9 @@ def apply_patch(d, patch, force=False):
             if "source" in ch:
                 by_id[lid]["source"] = ch["source"]
                 log.append(f"{lid} 교재 → {ch['source']}")
+            if "confirmed" in ch:
+                by_id[lid]["confirmed"] = bool(ch["confirmed"])
+                log.append(f"{lid} {'확정' if ch['confirmed'] else '확정 해제'}")
         gone = set(P.get("remove", []))
         for lid in gone:
             if lid not in by_id:
@@ -201,6 +291,7 @@ def apply_patch(d, patch, force=False):
                 if n > 99:
                     sys.exit("강 번호가 99를 넘는다")
                 lesson = {"id": f"{cid}-L{n:02d}", "title": a["title"], "source": a.get("source"),
+                          "confirmed": bool(a.get("confirmed", False)),
                           "slides": "none", "notes": "none", "lecture": "none"}
                 c["next_no"] = n + 1
                 new_list.append(lesson); used.add(key)
@@ -236,7 +327,7 @@ def show(d, only=None, plain=False):
             head += "   [" + " | ".join(f"{SLOT_KO[s]} {cnt[s]}/{len(ls)}" for s in SLOTS) + "]"
         print(head)
         for i, l in enumerate(ls, 1):
-            line = f"  {i:02d} {l['id'][-3:]}  {l['title']}"
+            line = f"  {i:02d} {l['id'][-3:]} {'✓' if l.get('confirmed') else ' '} {l['title']}"
             if not plain:
                 if l.get("source"):
                     line += f"   교재: {l['source']['book']} {l['source']['chapter']}"
@@ -259,7 +350,8 @@ def main():
     p = sub.add_parser("add"); p.add_argument("course"); p.add_argument("title"); p.add_argument("--after")
     p = sub.add_parser("remove"); p.add_argument("id")
     p = sub.add_parser("count"); p.add_argument("course"); p.add_argument("value")
-    sub.add_parser("html")
+    sub.add_parser("build")
+    p = sub.add_parser("confirm"); p.add_argument("id"); p.add_argument("value", choices=("on", "off"))
     p = sub.add_parser("apply"); p.add_argument("file"); p.add_argument("--force", action="store_true")
     a = ap.parse_args()
 
@@ -311,7 +403,7 @@ def main():
         if n > 99:
             sys.exit("강 번호가 99를 넘는다")
         new = {"id": f"{c['id']}-L{n:02d}", "title": a.title, "source": None,
-               "slides": "none", "notes": "none", "lecture": "none"}
+               "confirmed": False, "slides": "none", "notes": "none", "lecture": "none"}
         c["next_no"] = n + 1
         if a.after:
             c2, l2, j = find(d, a.after)
@@ -345,9 +437,16 @@ def main():
         print(f"반영 {len(log)}건:")
         for x in log:
             print("  - " + x)
-    elif a.cmd == "html":
-        VIEW.parent.mkdir(parents=True, exist_ok=True)
-        VIEW.write_text(render_html(d), encoding="utf-8"); print(f"작성: {VIEW.relative_to(ROOT)}")
+    elif a.cmd == "confirm":
+        c, l, _ = find(d, a.id)
+        on = a.value == "on"
+        targets = c["lessons"] if l is None else [l]
+        for x in targets:
+            x["confirmed"] = on
+        save(d)
+        print(f"{a.id}: {len(targets)}개 강 {'확정(index 에 나온다)' if on else '확정 해제(index 에서 빠진다)'}")
+    elif a.cmd == "build":
+        write_pages(d); print(f"작성: {INDEX.name}, {REPAIR.name}")
     elif a.cmd == "status":
         c, l, _ = find(d, a.id)
         if l is None:

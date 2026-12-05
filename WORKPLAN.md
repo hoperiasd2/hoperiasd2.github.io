@@ -68,18 +68,23 @@ W09-L01 과 W09-L03 은 뼈대만 있던 자리에 새로 들어온 원고이므
 바꾸지 않으며 지운 강의 ID 도 다시 쓰지 않는다(next_no). 규칙을 어기는 수정은
 저장되지 않는다.
 
-**관리자 페이지**: `admin/<슬러그>/index.html` (슬러그는 tools/structure.py 의
-ADMIN_SLUG). 어디에서도 링크하지 않고 noindex, robots.txt 로 /admin/ 을 막았다.
-주소는 대화에서만 알려 준다. 저장소가 공개라 이 주소는 보안이 아니라 눈에 띄지
-않게 하는 장치다. 실제 보호는 이 페이지에 **쓰기 경로가 없다**는 점이다. 표에서
-제목·교재를 고치고, 순서를 바꾸고, 자유 과목은 강을 더하거나 지운다. 수정 즉시
-검증과 변경 내역이 갱신되고, 확인이 끝나면 "변경 패치"를 대화에 붙여 넣어야
-저장소에 반영된다(`python3 tools/structure.py apply 패치.json`). 패치가 만들어진
-뒤 원본이 바뀌었으면 지문(base)이 달라 거부된다. 저장할 때마다 이 페이지가 원본에서
-다시 만들어진다.
+**공개 index** (`index.html`): C01~C10 탭에 **확정(confirmed)한 강만** 나오고, 강마다
+옆에 PDF 1개·HTML 1개 링크가 붙는다. 링크는 파일이 실제로 있을 때만 걸린다
+(`lessons/<강ID>/lesson.pdf`, `lessons/<강ID>/index.html`). 확정하지 않은 강과 초안은
+화면에 흔적이 없다. 확정이 하나도 없는 과목은 "준비 중"으로 나온다.
+
+**수정 페이지** (`index-repair.html`): 표에서 제목·교재·순서를 고치고 **확정** 체크로
+공개 여부를 정한다. 저장소에 올리지 않는다(.gitignore) — 초안 전체가 들어 있기
+때문이다. 고친 내용은 **이 대화에서 말하거나 변경 패치를 붙여 넣어야만** index 에
+반영된다(`python3 tools/structure.py apply 패치.json`). 그 외 반영 경로는 없다.
+저장할 때마다 index.html 과 index-repair.html 이 원본에서 다시 만들어진다.
+
+**알려 둘 한계**: 이 저장소는 공개이고 `.nojekyll` 이 있어 모든 파일이 서빙된다.
+따라서 `data/structure.json`(초안 포함)은 주소를 알면 읽힌다. 공개 화면에 나오는 것은
+확정한 강뿐이지만, 초안을 완전히 숨기려면 비공개 저장소가 필요하다.
 
 도구: `tools/structure.py` (validate / show / rename / move / source / status /
-add / remove / count / apply / html).
+confirm / add / remove / count / apply / build).
 
 과목: C01 일반생물학, C02 세포생물학, C03 생화학1(탄수·지질·질소 대사),
 C04 생화학2(유전·영양소·임상생화학), C05 융합 기초생물학과 생화학(다전공용

@@ -1,27 +1,42 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
+<html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>의생명과학 교육과정</title>
 <style>
-  :root{color-scheme:light dark;--bg:#fff;--ink:#16191d;--muted:#5b636b;--line:#d9dde2}
-  @media (prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e7eaee;--muted:#9aa3ad;--line:#2b3138}}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Malgun Gothic",sans-serif}
-  main{max-width:640px;margin:0 auto;padding:18vh 20px 40px}
-  h1{font-size:1.5rem;margin:0 0 .5rem}
-  p{color:var(--muted);margin:.4rem 0}
-  a{color:inherit}
-  hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
-</style>
-</head>
-<body>
-<main>
-  <h1>의생명과학 교육과정</h1>
-  <p>사이트를 새로 만드는 중입니다.</p>
-  <hr>
-  <p><a href="curriculum/index.html">전체 수업 목록</a></p>
-  <p><a href="archive/site-v1/index.html">이전 대문(보관본)</a></p>
-</main>
-</body>
-</html>
+:root{color-scheme:light dark;--bg:#fff;--ink:#16191d;--mut:#5b636b;--line:#d9dde2;--soft:#f3f5f7;--acc:#003c71}
+@media (prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e7eaee;--mut:#9aa3ad;--line:#2b3138;--soft:#1b1f24;--acc:#8fc3f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+header,main{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+h1{font-size:1.4rem;margin:0 0 1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:1px solid var(--line);padding-bottom:.7rem}
+.tab{font:inherit;font-size:.9rem;padding:.3rem .75rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tab:hover{background:var(--soft)}.tab.off{color:var(--mut);border-style:dashed}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+section{padding:1.2rem 0 3rem}section[hidden]{display:none}
+h2{font-size:1.15rem;margin:0 0 .8rem}.note,.muted,.soon,.na{color:var(--mut)}.note{font-weight:400;font-size:.9rem;margin-left:.4rem}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.82rem;color:var(--mut);font-weight:600;background:var(--soft)}
+td.n{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;color:var(--mut);width:3rem}
+td.f,th:nth-child(n+3){width:4.6rem;text-align:center}
+a{color:var(--acc)}
+@media (max-width:560px){th,td{padding:.4rem .3rem}}
+</style></head><body>
+<header><h1>의생명과학 교육과정</h1>
+<div class="tabs" role="tablist"><button role="tab" class="tab off" data-t="C01" id="tab-C01" aria-controls="p-C01">C01 일반생물학</button><button role="tab" class="tab off" data-t="C02" id="tab-C02" aria-controls="p-C02">C02 세포생물학</button><button role="tab" class="tab off" data-t="C03" id="tab-C03" aria-controls="p-C03">C03 생화학1</button><button role="tab" class="tab off" data-t="C04" id="tab-C04" aria-controls="p-C04">C04 생화학2</button><button role="tab" class="tab off" data-t="C05" id="tab-C05" aria-controls="p-C05">C05 융합 기초생물학과 생화학</button><button role="tab" class="tab off" data-t="C06" id="tab-C06" aria-controls="p-C06">C06 신경생물학의 기초</button><button role="tab" class="tab off" data-t="C07" id="tab-C07" aria-controls="p-C07">C07 신경생물학의 심화</button><button role="tab" class="tab off" data-t="C08" id="tab-C08" aria-controls="p-C08">C08 첨단융합생명과학</button><button role="tab" class="tab off" data-t="C09" id="tab-C09" aria-controls="p-C09">C09 융합생명캠프</button><button role="tab" class="tab off" data-t="C10" id="tab-C10" aria-controls="p-C10">C10</button></div></header>
+<main><section role="tabpanel" id="p-C01" data-t="C01"><h2>일반생물학 </h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C02" data-t="C02"><h2>세포생물학 </h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C03" data-t="C03"><h2>생화학1 <span class="note">탄수대사, 지질대사, 질소대사</span></h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C04" data-t="C04"><h2>생화학2 <span class="note">유전, 영양소, 임상생화학</span></h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C05" data-t="C05"><h2>융합 기초생물학과 생화학 <span class="note">다전공용 압축형</span></h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C06" data-t="C06"><h2>신경생물학의 기초 </h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C07" data-t="C07"><h2>신경생물학의 심화 </h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C08" data-t="C08"><h2>첨단융합생명과학 </h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C09" data-t="C09"><h2>융합생명캠프 <span class="note">실험기법기초</span></h2><p class="soon">준비 중</p></section><section role="tabpanel" id="p-C10" data-t="C10"><h2 class="muted">C10</h2><p class="soon">준비 중</p></section></main>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tab')),ps=[].slice.call(document.querySelectorAll('section'));
+function show(id){tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.t===id));});
+ ps.forEach(function(p){p.hidden=p.dataset.t!==id;});try{history.replaceState(null,'','#'+id);}catch(e){}}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.t);});});
+var h=(location.hash||'').slice(1);
+var first=(tabs.filter(function(t){return !t.classList.contains('off');})[0]||tabs[0]).dataset.t;
+show(document.getElementById('tab-'+h)?h:first);
+})();
+</script>
+<noscript><style>section[hidden]{display:block!important}</style></noscript>
+</body></html>
