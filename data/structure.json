@@ -812,8 +812,8 @@
       "id": "C04",
       "title": "생화학2",
       "note": "유전학과 계통생화학",
-      "lesson_count": 8,
-      "next_no": 9,
+      "lesson_count": 20,
+      "next_no": 21,
       "lessons": [
         {
           "id": "C04-L01",
@@ -896,6 +896,114 @@
         {
           "id": "C04-L08",
           "title": "멀티오믹스와 컴퓨터를 이용한 생명정보학 실습",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L09",
+          "title": "심혈관계의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L10",
+          "title": "소화기계의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L11",
+          "title": "간·담도·췌장의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L12",
+          "title": "갑상선의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L13",
+          "title": "기타 내분비의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L14",
+          "title": "중개대사 조절",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L15",
+          "title": "미세영양소",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L16",
+          "title": "신경계의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L17",
+          "title": "노화의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L18",
+          "title": "성장의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L19",
+          "title": "종양의 생화학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C04-L20",
+          "title": "면역의 생화학",
           "source": null,
           "confirmed": false,
           "slides": "none",
