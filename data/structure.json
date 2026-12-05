@@ -988,9 +988,9 @@
     {
       "id": "C05",
       "title": "융합 기초생물학과 생화학",
-      "note": "다전공용 압축형. 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
-      "lesson_count": 10,
-      "next_no": 11,
+      "note": "다전공용 압축형. 1~10강: 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 11~16강: 병렬 강의(전공별 선택). 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
+      "lesson_count": 16,
+      "next_no": 17,
       "lessons": [
         {
           "id": "C05-L01",
@@ -1076,6 +1076,60 @@
         {
           "id": "C05-L10",
           "title": "대사 통합과 조절: 섭식과 공복의 대사 통합 / 인슐린·글루카곤의 조절",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C05-L11",
+          "title": "분자생물학과 wet lab 연구기초",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C05-L12",
+          "title": "세포의학 기초: 세포소기관 · 줄기세포 · 암",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C05-L13",
+          "title": "유전학 기초: 기초유전학 · 오믹스 · 유전공학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C05-L14",
+          "title": "면역학 기초: 미생물과 바이러스 · 면역기초 · 면역공학",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C05-L15",
+          "title": "신경과학 기초: 퇴행성질환 · 발생질환 · 인지와 지능 · 행동실험과 전기생리",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C05-L16",
+          "title": "관련 연구 사례",
           "source": null,
           "confirmed": false,
           "slides": "none",
