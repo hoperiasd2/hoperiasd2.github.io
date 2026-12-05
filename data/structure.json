@@ -989,8 +989,8 @@
       "id": "C05",
       "title": "융합 기초생물학과 생화학",
       "note": "다전공용 압축형. 1~10강: 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 11~16강: 병렬 강의(전공별 선택). 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
-      "lesson_count": 18,
-      "next_no": 22,
+      "lesson_count": 20,
+      "next_no": 24,
       "lessons": [
         {
           "id": "C05-L01",
@@ -1021,7 +1021,7 @@
         },
         {
           "id": "C05-L21",
-          "title": "유전자 발현 조절과 오믹스 의학: 유전자 발현 조절(전사 인자·후성유전·RNA 조절) / 오믹스 의학(전사체·단백질체·정밀의료)",
+          "title": "유전자 발현 조절: 전사 인자와 전사 조절 / 후성유전(DNA 메틸화·히스톤 변형) / 전사 후 RNA 조절(miRNA·RNA 가공)",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -1039,7 +1039,7 @@
         },
         {
           "id": "C05-L05",
-          "title": "세포의 기능: 세포 신호전달 / 세포주기와 암",
+          "title": "세포의 기능: 세포 신호전달",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1081,6 +1081,24 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none"
+        },
+        {
+          "id": "C05-L22",
+          "title": "대사질환: 당뇨 / 이상지질혈증 / 비만",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C05-L23",
+          "title": "세포주기와 세포사멸, 암: 세포주기와 검문점 / 세포사멸(apoptosis) / 암의 발생",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
         },
         {
           "id": "C05-L11",
