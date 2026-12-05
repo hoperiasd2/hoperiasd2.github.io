@@ -1,0 +1,33 @@
+/* 강의록 공용 스타일. tools/build_notes.py 가 만드는 모든 강이 이 파일을 쓴다. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#1a1d21;--mut:#5b636b;--line:#d9dde2;--soft:#f4f6f8;--acc:#003c71}
+@media (prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e6e9ed;--mut:#9aa3ad;--line:#2d343b;--soft:#1b1f24;--acc:#8fc3f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.top{max-width:44rem;margin:0 auto;padding:1.1rem 20px 0;font-size:.85rem;color:var(--mut);display:flex;gap:.45rem;flex-wrap:wrap}
+.top a{color:var(--mut);text-decoration:none}.top a:hover{text-decoration:underline}
+main{max-width:44rem;margin:0 auto;padding:1.2rem 20px 2rem}
+.eyebrow{font:600 .8rem/1 ui-monospace,Menlo,Consolas,monospace;color:var(--acc);margin:1.4rem 0 .6rem;letter-spacing:.04em}
+h1{font-size:1.75rem;line-height:1.35;margin:0 0 1.6rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;line-height:1.4;margin:2.6rem 0 .8rem;padding-top:.9rem;border-top:1px solid var(--line)}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem}
+p{margin:.9rem 0}
+ul,ol{padding-left:1.4rem;margin:.9rem 0}li{margin:.35rem 0}
+strong{font-weight:700}
+code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:.05em .3em;border-radius:3px}
+.obj{background:var(--soft);border-left:3px solid var(--acc);padding:.2rem 1.2rem .5rem;margin:0 0 .5rem;border-radius:0 6px 6px 0}
+.obj h2{margin:.9rem 0 .3rem;padding:0;border:0;font-size:.95rem;color:var(--mut)}
+.obj ul{margin:.2rem 0 .3rem}
+table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.93rem;line-height:1.6;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+.quiz details{border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem;margin:.6rem 0}
+.quiz summary{cursor:pointer;font-weight:600}
+.quiz details[open] summary{margin-bottom:.4rem}
+.quiz details p{margin:.4rem 0 .2rem;color:var(--mut)}
+.pn{max-width:44rem;margin:0 auto;padding:1rem 20px 4rem;display:flex;gap:1rem;justify-content:space-between;border-top:1px solid var(--line)}
+.pn a,.pn .dim{flex:1;display:block;padding:.7rem .9rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.5}
+.pn a:hover{background:var(--soft)}.pn .dim{color:var(--mut);border-style:dashed}
+.pn .k{display:block;font-size:.75rem;color:var(--mut)}.pn .t{display:block}
+.pn a:last-child,.pn .dim:last-child{text-align:right}.pn .na{flex:1}
+@media (max-width:560px){body{font-size:16px}h1{font-size:1.45rem}.pn{flex-direction:column}.pn a:last-child,.pn .dim:last-child{text-align:left}}
+@media print{.top,.pn{display:none}.quiz details{break-inside:avoid}.quiz details>*{display:block}body{font-size:11pt;line-height:1.7}h2{break-after:avoid}}

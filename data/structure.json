@@ -230,12 +230,12 @@
       "id": "C02",
       "title": "세포생물학",
       "note": null,
-      "lesson_count": 30,
-      "next_no": 31,
+      "lesson_count": 28,
+      "next_no": 29,
       "lessons": [
         {
           "id": "C02-L01",
-          "title": "세포 연구 방법: 현미경과 세포 분획",
+          "title": "Introduction to Cells and Cell Research",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -244,7 +244,7 @@
         },
         {
           "id": "C02-L02",
-          "title": "세포의 화학적 구성",
+          "title": "Molecules and Membranes",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -253,7 +253,7 @@
         },
         {
           "id": "C02-L03",
-          "title": "세포막의 구조와 동역학",
+          "title": "Fundamentals of Molecular Biology",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -262,7 +262,7 @@
         },
         {
           "id": "C02-L04",
-          "title": "막 수송: 수송체와 채널",
+          "title": "Genes and Genome",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -271,7 +271,7 @@
         },
         {
           "id": "C02-L05",
-          "title": "막전위와 흥분성 세포의 기초",
+          "title": "The Nucleus",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -280,7 +280,7 @@
         },
         {
           "id": "C02-L06",
-          "title": "핵의 구조와 핵공 수송",
+          "title": "Genomes, Proteomics, and Systems Biology",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -289,7 +289,7 @@
         },
         {
           "id": "C02-L07",
-          "title": "염색질과 염색체",
+          "title": "Genome Editing and Functional Genomics: CRISPR-Cas9",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -298,7 +298,7 @@
         },
         {
           "id": "C02-L08",
-          "title": "DNA 복제와 복구",
+          "title": "Single-Cell and Spatial Omics: The Human Cell Atlas",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -307,7 +307,7 @@
         },
         {
           "id": "C02-L09",
-          "title": "전사와 RNA 가공",
+          "title": "Replication, Maintenance, and Rearrangement of Genomic DNA",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -316,7 +316,7 @@
         },
         {
           "id": "C02-L10",
-          "title": "번역과 단백질 합성",
+          "title": "RNA Synthesis",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -325,7 +325,7 @@
         },
         {
           "id": "C02-L11",
-          "title": "유전자 발현 조절",
+          "title": "RNA Processing",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -334,7 +334,7 @@
         },
         {
           "id": "C02-L12",
-          "title": "단백질 접힘과 분해",
+          "title": "Protein Synthesis",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -343,7 +343,7 @@
         },
         {
           "id": "C02-L13",
-          "title": "소포체와 단백질 분비 경로",
+          "title": "Protein Processing, Sorting, and Transport",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -352,7 +352,7 @@
         },
         {
           "id": "C02-L14",
-          "title": "골지체와 소포 수송",
+          "title": "Regulation of Gene Expression: Chromatin, Epigenome, and the 3D Genome",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -361,7 +361,7 @@
         },
         {
           "id": "C02-L15",
-          "title": "리소좀과 세포 내 분해",
+          "title": "Bioenergetics and Cell Metabolism",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -370,7 +370,7 @@
         },
         {
           "id": "C02-L16",
-          "title": "엔도시토시스와 엑소시토시스",
+          "title": "Mitochondria and Peroxisomes",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -379,7 +379,7 @@
         },
         {
           "id": "C02-L17",
-          "title": "미토콘드리아와 에너지 변환",
+          "title": "The Plasma Membrane",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -388,7 +388,7 @@
         },
         {
           "id": "C02-L18",
-          "title": "퍼옥시좀과 지질 대사 소기관",
+          "title": "Cytoskeleton I: Actin and Myosin",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -397,7 +397,7 @@
         },
         {
           "id": "C02-L19",
-          "title": "세포골격 I: 미세섬유",
+          "title": "Cytoskeleton II: Microtubules and Intermediate Filaments",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -406,7 +406,7 @@
         },
         {
           "id": "C02-L20",
-          "title": "세포골격 II: 미세소관과 중간섬유",
+          "title": "ECM and Cell-Cell Interactions",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -415,93 +415,75 @@
         },
         {
           "id": "C02-L21",
-          "title": "모터 단백질과 세포 내 수송",
+          "title": "Membrane Contact Sites and Organelle Communication",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C02-L22",
-          "title": "세포 운동과 근육 수축",
+          "title": "Biomolecular Condensates and Membraneless Organelles",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C02-L23",
-          "title": "세포외기질과 세포 접착",
+          "title": "Cell Signaling I: Signaling Molecules and Receptors",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C02-L24",
-          "title": "세포 연접과 조직 형성",
+          "title": "Cell Signaling II: Intracellular Signal Transduction",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C02-L25",
-          "title": "세포 신호전달 I: 수용체와 2차 전령",
+          "title": "The Eukaryotic Cell Cycle",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C02-L26",
-          "title": "세포 신호전달 II: 신호 경로의 통합",
+          "title": "Cell Renewal: Stem Cells and Tissue Maintenance",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C02-L27",
-          "title": "세포주기와 그 조절",
+          "title": "Cell Death: Apoptosis and Regulated Cell Death",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C02-L28",
-          "title": "세포사멸과 오토파지",
+          "title": "Cancer",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C02-L29",
-          "title": "줄기세포와 분화",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C02-L30",
-          "title": "암의 세포생물학",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         }
       ]
     },
