@@ -13,7 +13,8 @@
   - 과목마다 lesson_count 가 있다. 30 이면 강이 정확히 30개여야 하고,
     null 이면 강 수가 자유다(실습 과목처럼 여건에 맞춰 짜는 과목).
   - ID 는 한 번 정하면 바꾸지 않는다. 지운 강의 ID 도 다시 쓰지 않는다(next_no).
-    제목과 순서만 바뀐다.
+    제목과 순서만 바뀐다. 강에 연결된 파일이 아직 없는 과목은 renumber 로
+    ID 를 순서에 다시 맞출 수 있다(파일이 있으면 거부).
 
 사용:
   python3 tools/structure.py validate
@@ -25,6 +26,7 @@
   python3 tools/structure.py add C09 "새 강 제목" [--after C09-L02]
   python3 tools/structure.py remove C09-L03
   python3 tools/structure.py count C09 30|free               (강 수 규칙)
+  python3 tools/structure.py renumber C01                    (ID 를 순서대로 L01.. 로 다시 매김)
   python3 tools/structure.py apply patch.json                (수정 페이지가 만든 패치 반영)
   python3 tools/structure.py build                           (index, index-repair 다시 만들기)
 """
@@ -349,6 +351,7 @@ def main():
     p = sub.add_parser("status"); p.add_argument("id"); p.add_argument("slot", choices=SLOTS); p.add_argument("value", choices=STATUS)
     p = sub.add_parser("add"); p.add_argument("course"); p.add_argument("title"); p.add_argument("--after")
     p = sub.add_parser("remove"); p.add_argument("id")
+    p = sub.add_parser("renumber"); p.add_argument("id"); p.add_argument("--force", action="store_true")
     p = sub.add_parser("count"); p.add_argument("course"); p.add_argument("value")
     sub.add_parser("build")
     p = sub.add_parser("confirm"); p.add_argument("id"); p.add_argument("value", choices=("on", "off"))
@@ -419,6 +422,17 @@ def main():
             sys.exit("강만 지울 수 있다")
         c["lessons"].pop(i)
         save(d); print(f"삭제: {a.id} {l['title']} (이 ID 는 다시 쓰지 않는다)")
+    elif a.cmd == "renumber":
+        c, l, _ = find(d, a.id)
+        if l is not None:
+            sys.exit("과목 ID 를 적는다")
+        used = [x["id"] for x in c["lessons"] if (LESSON_DIR / x["id"]).exists()]
+        if used and not a.force:
+            sys.exit(f"파일이 있는 강이 있어 번호를 바꿀 수 없다: {used}. 파일을 옮긴 뒤 --force")
+        for i, x in enumerate(c["lessons"], 1):
+            x["id"] = f"{c['id']}-L{i:02d}"
+        c["next_no"] = len(c["lessons"]) + 1
+        save(d); print(f"{c['id']}: {len(c['lessons'])}개 강의 ID 를 순서대로 다시 매겼다")
     elif a.cmd == "count":
         c, l, _ = find(d, a.course)
         if l is not None:
