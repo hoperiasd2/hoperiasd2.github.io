@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-app
 header,main{max-width:1020px;margin:0 auto;padding:0 18px}
 header{padding-top:20px}
 h1{font-size:1.3rem;margin:0 0 .3rem}
-h2{font-size:1.05rem;margin:2rem 0 .1rem;padding-top:.6rem;border-top:2px solid var(--ink);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+h2{font-size:1.05rem;margin:1rem 0 .1rem;padding-top:.2rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:var(--acc)}
 .sum,.legend,.meta,footer{color:var(--mut)}
 .sum{margin:.2rem 0}.legend{font-size:.86rem;margin:.2rem 0 .6rem}
@@ -19,6 +19,8 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:var
 nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0;position:sticky;top:0;background:var(--bg);padding:.5rem 0;z-index:3;border-bottom:1px solid var(--line)}
 nav a{padding:.12rem .55rem;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem}
 nav a.off{color:var(--mut);border-style:dashed}nav a:hover{background:var(--soft)}
+nav a.act{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+section{display:none}section.on,body.searching section.hit{display:block}
 #q{width:100%;padding:.45rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;margin:.2rem 0 .3rem}
 main{padding-bottom:7rem}
 .wrap{overflow-x:auto}
@@ -38,7 +40,7 @@ input.f:hover{border-color:var(--line)}
 input.f:focus{outline:2px solid var(--acc);background:var(--bg)}
 input.f.changed{background:var(--chg)}
 input.ct{width:16rem;font-weight:700;font-size:1.05rem}input.cn{width:15rem;color:var(--mut)}
-input.t{min-width:16rem}input.bk{min-width:8rem}input.ch{min-width:5rem}
+input.t{min-width:30rem}input.bk{min-width:6rem;width:9rem}input.ch{min-width:4rem;width:5.5rem}table{min-width:1000px}
 tr.err td{background:var(--errbg)}
 button{font:inherit;font-size:.84rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:.15rem .5rem;cursor:pointer}
 button:hover:not(:disabled){background:var(--soft)}button:disabled{opacity:.35;cursor:default}
@@ -58,7 +60,7 @@ footer{max-width:1020px;margin:2rem auto 6rem;padding:0 18px;font-size:.84rem}
 <header>
 <h1>index-repair</h1>
 <p class="sum" id="sum"></p>
-<p class="legend">제목·교재 칸을 표처럼 바로 고친다(Enter·↑↓ 로 이동). <b>확정</b>에 체크한 강만 공개 index 에 나온다. 노란 칸은 바뀐 곳, 붉은 줄은 규칙 위반이다. PDF·HTML 은 파일이 실제로 있는지 보여 줄 뿐 여기서 바꾸지 않는다.</p>
+<p class="legend">위쪽 C01~C10 탭을 눌러 과목을 바꾼다. 제목·교재 칸을 표처럼 바로 고친다(Enter·↑↓ 로 이동). <b>확정</b>에 체크한 강만 공개 index 에 나온다. 노란 칸은 바뀐 곳, 붉은 줄은 규칙 위반이다. PDF·HTML 은 파일이 실제로 있는지 보여 줄 뿐 여기서 바꾸지 않는다.</p>
 <nav id="nav"></nav>
 <input id="q" type="search" placeholder="제목·ID 로 찾기 (예: 시냅스, C06)" aria-label="찾기">
 <noscript><p>이 페이지는 스크립트가 있어야 편집할 수 있다.</p></noscript>
@@ -150,6 +152,13 @@ function diff(){
 
 /* 화면 */
 var main=document.getElementById('main'),nav=document.getElementById('nav'),panel=document.getElementById('panel');
+var TAB=0;try{TAB=Math.min(Math.max(+sessionStorage.getItem('tab')||0,0),9);}catch(e){}
+function showTab(ci){
+  TAB=ci;try{sessionStorage.setItem('tab',ci);}catch(e){}
+  main.querySelectorAll('section').forEach(function(sec,i){sec.classList.toggle('on',i===ci);});
+  nav.querySelectorAll('a').forEach(function(a,i){a.classList.toggle('act',i===ci);});
+}
+nav.addEventListener('click',function(e){var a=e.target.closest('a[data-ci]');if(!a)return;e.preventDefault();showTab(+a.dataset.ci);window.scrollTo(0,0);});
 function rowHtml(c,ci,l,ri,free){
   var s=l.source||{book:'',chapter:''},n=c.lessons.length,fl=(l.id&&FILES[l.id])||{};
   var files='<td class="fl'+(fl.pdf?' on':'')+'">'+(fl.pdf?'PDF':'–')+'</td><td class="fl'+(fl.html?' on':'')+'">'+(fl.html?'HTML':'–')+'</td>';
@@ -168,7 +177,7 @@ function renderMain(){
   var h=[],nv=[];
   W.courses.forEach(function(c,ci){
     var free=c.lesson_count===null;
-    nv.push('<a href="#'+c.id+'" id="nav-'+ci+'"></a>');
+    nv.push('<a href="#'+c.id+'" id="nav-'+ci+'" data-ci="'+ci+'"></a>');
     var s='<section id="'+c.id+'"><h2><code>'+c.id+'</code> '+
       '<input class="f ct" data-ci="'+ci+'" data-f="ctitle" value="'+esc(c.title||'')+'" placeholder="과목 이름 (미정)"> '+
       '<input class="f cn" data-ci="'+ci+'" data-f="cnote" value="'+esc(c.note||'')+'" placeholder="부제"></h2>'+
@@ -180,7 +189,7 @@ function renderMain(){
     if(free)s+='<p><button data-act="add" data-ci="'+ci+'">+ 강 추가</button></p>';
     s+='</section>';h.push(s);
   });
-  main.innerHTML=h.join('');nav.innerHTML=nv.join('');
+  main.innerHTML=h.join('');nav.innerHTML=nv.join('');showTab(TAB);
 }
 function isChanged(inp){
   var ci=+inp.dataset.ci,c=W.courses[ci],f=inp.dataset.f,o=SRC.courses[ci];
@@ -200,7 +209,7 @@ function refresh(){
   main.querySelectorAll('input.cb').forEach(function(i){var c=W.courses[+i.dataset.ci],l=c.lessons[+i.dataset.ri];i.parentNode.style.background=(!l.tmp&&!!l.confirmed!==!!ORIG[l.id].confirmed)||(l.tmp&&l.confirmed)?'var(--chg)':'';});
   W.courses.forEach(function(c,ci){
     var nm=tr(c.title);if(nm)named++;total+=c.lessons.length;
-    var a=document.getElementById('nav-'+ci);a.textContent=c.id+' '+(nm||'미정');a.className=nm?'':'off';
+    var a=document.getElementById('nav-'+ci);a.textContent=c.id+' '+(nm||'미정');a.classList.toggle('off',!nm);
     var rule=c.lesson_count===null?'강 수 자유':c.lesson_count+'강 고정';
     var cf=c.lessons.filter(function(l){return l.confirmed;}).length;
     var fp=c.lessons.filter(function(l){return l.id&&FILES[l.id]&&FILES[l.id].pdf;}).length,fh=c.lessons.filter(function(l){return l.id&&FILES[l.id]&&FILES[l.id].html;}).length;
@@ -281,9 +290,14 @@ main.addEventListener('click',function(e){
 });
 document.getElementById('q').addEventListener('input',function(e){
   var v=e.target.value.trim().toLowerCase();
-  main.querySelectorAll('tbody tr').forEach(function(t){
-    var s=t.querySelector('.id').textContent+' '+Array.prototype.map.call(t.querySelectorAll('input'),function(i){return i.value;}).join(' ');
-    t.style.display=(!v||s.toLowerCase().indexOf(v)>=0)?'':'none';
+  document.body.classList.toggle('searching',!!v);
+  main.querySelectorAll('section').forEach(function(sec){
+    var any=false;
+    sec.querySelectorAll('tbody tr').forEach(function(t){
+      var s=t.querySelector('.id').textContent+' '+Array.prototype.map.call(t.querySelectorAll('input'),function(i){return i.value;}).join(' ');
+      var ok=(!v||s.toLowerCase().indexOf(v)>=0);t.style.display=ok?'':'none';if(ok)any=true;
+    });
+    sec.classList.toggle('hit',any);
   });
 });
 document.getElementById('b-panel').addEventListener('click',togglePanel);
