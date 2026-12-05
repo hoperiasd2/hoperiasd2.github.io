@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>관리자 — 강의 구조</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#16191d;--mut:#5b636b;--line:#d9dde2;--soft:#f3f5f7;--acc:#003c71;--chg:#fff3bf;--errbg:#fde8e8;--err:#b3261e;--ok:#1a7f52}
+@media (prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e7eaee;--mut:#9aa3ad;--line:#2b3138;--soft:#1b1f24;--acc:#8fc3f5;--chg:#3a3410;--errbg:#3a1d1d;--err:#ff8a80;--ok:#5dd3a0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+header,main{max-width:1020px;margin:0 auto;padding:0 18px}
+header{padding-top:20px}
+h1{font-size:1.3rem;margin:0 0 .3rem}
+h2{font-size:1.05rem;margin:2rem 0 .1rem;padding-top:.6rem;border-top:2px solid var(--ink);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:var(--acc)}
+.sum,.legend,.meta,footer{color:var(--mut)}
+.sum{margin:.2rem 0}.legend{font-size:.86rem;margin:.2rem 0 .6rem}
+.meta{margin:.1rem 0 .5rem;font-size:.88rem}.meta.bad{color:var(--err)}
+nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0;position:sticky;top:0;background:var(--bg);padding:.5rem 0;z-index:3;border-bottom:1px solid var(--line)}
+nav a{padding:.12rem .55rem;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem}
+nav a.off{color:var(--mut);border-style:dashed}nav a:hover{background:var(--soft)}
+#q{width:100%;padding:.45rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;margin:.2rem 0 .3rem}
+main{padding-bottom:7rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:.18rem .4rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.8rem;color:var(--mut);font-weight:600;background:var(--soft);padding:.3rem .4rem}
+td.n,td.id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--mut);white-space:nowrap}
+td.s,th.s{text-align:center;width:3.4rem;white-space:nowrap;font-size:.84rem;color:var(--mut)}
+.s-final{color:var(--ok)!important}.s-edited{color:#9a6700!important}
+td.ops{white-space:nowrap;text-align:right;width:6rem}
+.new{color:var(--acc);font-weight:600}
+input.f{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:3px;padding:.2rem .35rem;width:100%}
+input.f:hover{border-color:var(--line)}
+input.f:focus{outline:2px solid var(--acc);background:var(--bg)}
+input.f.changed{background:var(--chg)}
+input.ct{width:16rem;font-weight:700;font-size:1.05rem}input.cn{width:15rem;color:var(--mut)}
+input.t{min-width:16rem}input.bk{min-width:8rem}input.ch{min-width:5rem}
+tr.err td{background:var(--errbg)}
+button{font:inherit;font-size:.84rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:.15rem .5rem;cursor:pointer}
+button:hover:not(:disabled){background:var(--soft)}button:disabled{opacity:.35;cursor:default}
+button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ops button{padding:.05rem .4rem}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:.55rem 18px;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;z-index:5}
+#bar .st{font-weight:600}#bar .st.bad{color:var(--err)}#bar .st.ok{color:var(--ok)}
+#bar .sp{flex:1}
+#panel{position:fixed;left:0;right:0;bottom:3.1rem;max-height:62vh;overflow:auto;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.12);padding:.8rem 18px 1rem;z-index:4}
+#panel h3{font-size:.95rem;margin:.6rem 0 .2rem}#panel ul{margin:.2rem 0;padding-left:1.2rem;font-size:.9rem}
+#panel .errs li{color:var(--err)}
+#panel textarea{width:100%;min-height:9rem;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.5rem}
+#panel .how{font-size:.88rem;color:var(--mut);margin:.2rem 0 .4rem}
+footer{max-width:1020px;margin:2rem auto 6rem;padding:0 18px;font-size:.84rem}
+@media print{nav,#q,#bar,#panel,.ops,button{display:none!important}h2{break-after:avoid}tr{break-inside:avoid}input.f{border:0}}
+</style></head><body>
+<header>
+<h1>관리자 — 강의 구조 편집</h1>
+<p class="sum" id="sum"></p>
+<p class="legend">제목·교재 칸을 표처럼 바로 고친다(Enter·↑↓ 로 이동). 노란 칸은 바뀐 곳, 붉은 줄은 규칙 위반이다. 자료 상태 — 없음 · 초안(생성함) · 수정(교수님이 올림) · 확정 — 은 시스템이 관리하는 칸이라 여기서 바꾸지 않는다.</p>
+<nav id="nav"></nav>
+<input id="q" type="search" placeholder="제목·ID 로 찾기 (예: 시냅스, C06)" aria-label="찾기">
+<noscript><p>이 페이지는 스크립트가 있어야 편집할 수 있다.</p></noscript>
+</header>
+<main id="main"></main>
+<div id="panel" hidden></div>
+<div id="bar">
+  <span class="st" id="st"></span><span class="sp"></span>
+  <button id="b-panel">변경 내역 ▲</button>
+  <button id="b-csv">CSV 로 내려받기</button>
+  <button id="b-reset">전체 되돌리기</button>
+</div>
+<footer>이 페이지는 data/structure.json 에서 자동으로 만들어진다. 원본 해시 <code>__DIGEST__</code>. 수정한 내용은 이 브라우저에만 임시로 저장되며, 변경 패치를 대화에 붙여 넣어야 저장소에 반영된다.</footer>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+(function(){
+'use strict';
+var PAY=JSON.parse(document.getElementById('data').textContent);
+var SRC=PAY.data, DIGEST=PAY.digest, KEY='structure-edit-'+DIGEST;
+var MARK={none:'–',draft:'초안',edited:'수정',final:'확정'};
+var SLOTS=[['slides','슬라이드'],['notes','정리'],['lecture','강의록']];
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n){return (n<10?'0':'')+n;}
+function tr(s){return String(s==null?'':s).trim();}
+var ORIG={};SRC.courses.forEach(function(c){c.lessons.forEach(function(l){ORIG[l.id]=l;});});
+var W=null;
+try{var raw=localStorage.getItem(KEY);if(raw)W=JSON.parse(raw);}catch(e){}
+if(!W)W=clone(SRC);
+var seq=0;W.courses.forEach(function(c){c.lessons.forEach(function(l){if(l.tmp){var n=parseInt(l.tmp.slice(1),10);if(n>seq)seq=n;}});});
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(W));}catch(e){}}
+
+/* 규칙 검사 — tools/structure.py 의 validate 와 같다 */
+function validate(){
+  var errs=[];
+  W.courses.forEach(function(c,ci){
+    var named=!!tr(c.title);
+    if(!named){if(c.lessons.length)errs.push({c:ci,r:null,msg:c.id+': 과목 이름 없이 강이 있다'});return;}
+    var lc=c.lesson_count;
+    if(lc!==null&&c.lessons.length!==lc)errs.push({c:ci,r:null,msg:c.id+' '+tr(c.title)+': 강은 정확히 '+lc+'개여야 한다(현재 '+c.lessons.length+'개)'});
+    var seen={};
+    c.lessons.forEach(function(l,ri){
+      var t=tr(l.title),nm=l.id||'새 강';
+      if(!t)errs.push({c:ci,r:ri,msg:nm+': 제목이 비어 있다'});
+      else if(seen[t]!==undefined){var o=c.lessons[seen[t]];errs.push({c:ci,r:ri,msg:nm+': 제목이 '+(o.id||'새 강')+' 와 같다('+t+')'});}
+      else seen[t]=ri;
+      var b=tr(l.source&&l.source.book),h=tr(l.source&&l.source.chapter);
+      if(!!b!==!!h)errs.push({c:ci,r:ri,msg:nm+': 교재와 장은 함께 적어야 한다'});
+    });
+  });
+  return errs;
+}
+function normSrc(s){var b=tr(s&&s.book),h=tr(s&&s.chapter);return (b&&h)?{book:b,chapter:h}:null;}
+function srcText(s){return s?s.book+' '+s.chapter:'(없음)';}
+function sameSrc(a,b){a=normSrc(a);b=normSrc(b);return JSON.stringify(a)===JSON.stringify(b);}
+
+/* 변경 내역과 패치 */
+function diff(){
+  var changes=[],patch={base:DIGEST,courses:{}};
+  W.courses.forEach(function(c,ci){
+    var o=SRC.courses[ci],P={},has=false;
+    if(tr(c.title)!==tr(o.title)){P.title=tr(c.title)||null;has=true;changes.push(c.id+' 과목 이름: '+(o.title||'(미정)')+' → '+(tr(c.title)||'(미정)'));}
+    if(tr(c.note)!==tr(o.note)){P.note=tr(c.note)||null;has=true;changes.push(c.id+' 부제: '+(o.note||'(없음)')+' → '+(tr(c.note)||'(없음)'));}
+    var L={},inW={};
+    c.lessons.forEach(function(l){
+      if(!l.id)return;inW[l.id]=1;var ol=ORIG[l.id],ch={};
+      if(tr(l.title)!==ol.title){ch.title=tr(l.title);changes.push(l.id+' 제목: '+ol.title+' → '+tr(l.title));}
+      if(!sameSrc(l.source,ol.source)){ch.source=normSrc(l.source);changes.push(l.id+' 교재: '+srcText(ol.source)+' → '+srcText(normSrc(l.source)));}
+      if(Object.keys(ch).length){L[l.id]=ch;}
+    });
+    if(Object.keys(L).length){P.lessons=L;has=true;}
+    var rem=o.lessons.filter(function(l){return !inW[l.id];}).map(function(l){return l.id;});
+    if(rem.length){P.remove=rem;has=true;rem.forEach(function(id){changes.push(id+' 삭제: '+ORIG[id].title);});}
+    var add=[];
+    c.lessons.forEach(function(l){if(l.tmp){add.push({tmp:l.tmp,title:tr(l.title),source:normSrc(l.source)});changes.push(c.id+' 추가: '+(tr(l.title)||'(제목 없음)'));}});
+    if(add.length){P.add=add;has=true;}
+    var ok=o.lessons.map(function(l){return l.id;});
+    var nk=c.lessons.map(function(l){return l.id||('tmp:'+l.tmp);});
+    if(JSON.stringify(ok)!==JSON.stringify(nk)){
+      P.order=nk;has=true;
+      var ko=ok.filter(function(id){return inW[id];}),kn=nk.filter(function(k){return k.indexOf('tmp:')!==0;}),mv=0;
+      for(var i=0;i<ko.length;i++)if(ko[i]!==kn[i])mv++;
+      if(mv)changes.push(c.id+' 순서 변경: 위치가 달라진 강 '+mv+'개');
+    }
+    if(has)patch.courses[c.id]=P;
+  });
+  return {changes:changes,patch:patch};
+}
+
+/* 화면 */
+var main=document.getElementById('main'),nav=document.getElementById('nav'),panel=document.getElementById('panel');
+function rowHtml(c,ci,l,ri,free){
+  var s=l.source||{book:'',chapter:''},n=c.lessons.length;
+  var cells=SLOTS.map(function(sl){var v=l.tmp?'none':l[sl[0]];return '<td class="s s-'+v+'">'+MARK[v]+'</td>';}).join('');
+  var ops='<button data-act="up" data-ci="'+ci+'" data-ri="'+ri+'"'+(ri===0?' disabled':'')+' title="위로">↑</button> '+
+    '<button data-act="down" data-ci="'+ci+'" data-ri="'+ri+'"'+(ri===n-1?' disabled':'')+' title="아래로">↓</button>'+
+    (free?' <button data-act="del" data-ci="'+ci+'" data-ri="'+ri+'" title="삭제">✕</button>':'');
+  return '<tr data-ci="'+ci+'" data-ri="'+ri+'"><td class="n">'+pad(ri+1)+'</td>'+
+    '<td class="id">'+(l.id?esc(l.id):'<span class="new">새 강</span>')+'</td>'+
+    '<td><input class="f t" data-ci="'+ci+'" data-ri="'+ri+'" data-f="title" value="'+esc(l.title)+'"></td>'+
+    '<td><input class="f bk" data-ci="'+ci+'" data-ri="'+ri+'" data-f="book" value="'+esc(s.book)+'" placeholder="교재"></td>'+
+    '<td><input class="f ch" data-ci="'+ci+'" data-ri="'+ri+'" data-f="chapter" value="'+esc(s.chapter)+'" placeholder="장"></td>'+
+    cells+'<td class="ops">'+ops+'</td></tr>';
+}
+function renderMain(){
+  var h=[],nv=[];
+  W.courses.forEach(function(c,ci){
+    var free=c.lesson_count===null;
+    nv.push('<a href="#'+c.id+'" id="nav-'+ci+'"></a>');
+    var s='<section id="'+c.id+'"><h2><code>'+c.id+'</code> '+
+      '<input class="f ct" data-ci="'+ci+'" data-f="ctitle" value="'+esc(c.title||'')+'" placeholder="과목 이름 (미정)"> '+
+      '<input class="f cn" data-ci="'+ci+'" data-f="cnote" value="'+esc(c.note||'')+'" placeholder="부제"></h2>'+
+      '<p class="meta" id="meta-'+ci+'"></p>';
+    if(c.lessons.length||free){
+      s+='<div class="wrap"><table><thead><tr><th>순서</th><th>ID</th><th>제목</th><th>교재</th><th>장</th>'+
+        SLOTS.map(function(x){return '<th class="s">'+x[1]+'</th>';}).join('')+'<th></th></tr></thead><tbody>'+
+        c.lessons.map(function(l,ri){return rowHtml(c,ci,l,ri,free);}).join('')+'</tbody></table></div>';
+    }
+    if(free)s+='<p><button data-act="add" data-ci="'+ci+'">+ 강 추가</button></p>';
+    s+='</section>';h.push(s);
+  });
+  main.innerHTML=h.join('');nav.innerHTML=nv.join('');
+}
+function isChanged(inp){
+  var ci=+inp.dataset.ci,c=W.courses[ci],f=inp.dataset.f,o=SRC.courses[ci];
+  if(f==='ctitle')return tr(c.title)!==tr(o.title);
+  if(f==='cnote')return tr(c.note)!==tr(o.note);
+  var l=c.lessons[+inp.dataset.ri];if(l.tmp)return true;var ol=ORIG[l.id];
+  if(f==='title')return tr(l.title)!==ol.title;
+  var os=ol.source||{book:'',chapter:''},ls=l.source||{book:'',chapter:''};
+  return tr(ls[f])!==tr(os[f]);
+}
+function refresh(){
+  persist();
+  var errs=validate(),d=diff(),total=0,named=0;
+  main.querySelectorAll('tr[data-ri]').forEach(function(t){t.classList.remove('err');t.removeAttribute('title');});
+  errs.forEach(function(e){if(e.r===null)return;var t=main.querySelector('tr[data-ci="'+e.c+'"][data-ri="'+e.r+'"]');if(t){t.classList.add('err');t.title=e.msg;}});
+  main.querySelectorAll('input.f').forEach(function(i){i.classList.toggle('changed',isChanged(i));});
+  W.courses.forEach(function(c,ci){
+    var nm=tr(c.title);if(nm)named++;total+=c.lessons.length;
+    var a=document.getElementById('nav-'+ci);a.textContent=c.id+' '+(nm||'미정');a.className=nm?'':'off';
+    var rule=c.lesson_count===null?'강 수 자유':c.lesson_count+'강 고정';
+    var cnt=SLOTS.map(function(x){return x[1]+' '+c.lessons.filter(function(l){return !l.tmp&&l[x[0]]!=='none';}).length+'/'+c.lessons.length;}).join(' · ');
+    var m=document.getElementById('meta-'+ci);
+    var ce=errs.filter(function(e){return e.c===ci&&e.r===null;}).map(function(e){return e.msg;});
+    m.className='meta'+(ce.length?' bad':'');
+    m.textContent=nm?(c.lessons.length+'강 · '+rule+' · '+cnt+(ce.length?' — '+ce.join(' / '):'')):(ce.length?ce.join(' / '):'과목 이름을 적으면 확정된다');
+  });
+  document.getElementById('sum').textContent='과목 '+named+'/'+W.courses.length+' 확정 · 강 '+total+'개';
+  var st=document.getElementById('st');
+  st.textContent='변경 '+d.changes.length+'건 · 오류 '+errs.length+'건';
+  st.className='st '+(errs.length?'bad':(d.changes.length?'ok':''));
+  if(!panel.hidden)renderPanel(d,errs);
+  window.__state={errs:errs,changes:d.changes,patch:d.patch};
+}
+function renderPanel(d,errs){
+  var ok=!errs.length&&d.changes.length>0;
+  var h='';
+  if(errs.length)h+='<h3>오류 — 고치기 전에는 패치를 만들 수 없다</h3><ul class="errs">'+errs.map(function(e){return '<li>'+esc(e.msg)+'</li>';}).join('')+'</ul>';
+  h+='<h3>변경 내역 ('+d.changes.length+'건)</h3>';
+  h+=d.changes.length?'<ul>'+d.changes.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="how">바뀐 곳이 없다.</p>';
+  h+='<h3>변경 패치</h3><p class="how">이 내용을 복사해 대화에 붙여 넣고 “반영해”라고 하면, 검증한 뒤 반영하고 커밋한다.</p>'+
+    '<textarea id="ta" readonly>'+esc(ok?JSON.stringify(d.patch,null,1):'')+'</textarea>'+
+    '<p><button class="pri" id="b-copy"'+(ok?'':' disabled')+'>패치 복사</button> <span id="cp" class="how"></span></p>';
+  panel.innerHTML=h;
+}
+function togglePanel(){
+  panel.hidden=!panel.hidden;
+  document.getElementById('b-panel').textContent=panel.hidden?'변경 내역 ▲':'변경 내역 ▼';
+  if(!panel.hidden)renderPanel(diff(),validate());
+}
+function copyPatch(){
+  var ta=document.getElementById('ta'),cp=document.getElementById('cp');
+  function done(m){cp.textContent=m;}
+  function fb(){ta.focus();ta.select();try{document.execCommand('copy')?done('복사했다.'):done('위 내용을 직접 선택해 복사하세요.');}catch(e){done('위 내용을 직접 선택해 복사하세요.');}}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(ta.value).then(function(){done('복사했다.');},fb);else fb();
+}
+function csv(){
+  var rows=[['과목ID','과목','순서','강ID','제목','교재','장','슬라이드','정리','강의록']];
+  W.courses.forEach(function(c){c.lessons.forEach(function(l,i){var s=l.source||{};
+    rows.push([c.id,tr(c.title),i+1,l.id||'(새 강)',tr(l.title),tr(s.book),tr(s.chapter),MARK[l.tmp?'none':l.slides],MARK[l.tmp?'none':l.notes],MARK[l.tmp?'none':l.lecture]]);});});
+  var t='﻿'+rows.map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='강의구조.csv';document.body.appendChild(a);a.click();a.remove();
+}
+var resetArmed=false;
+function reset(){
+  var b=document.getElementById('b-reset');
+  if(!resetArmed){resetArmed=true;b.textContent='정말 되돌리기?';setTimeout(function(){resetArmed=false;b.textContent='전체 되돌리기';},3000);return;}
+  resetArmed=false;b.textContent='전체 되돌리기';W=clone(SRC);try{localStorage.removeItem(KEY);}catch(e){}renderMain();refresh();
+}
+function focusRow(ci,ri,f){var i=main.querySelector('input[data-ci="'+ci+'"][data-ri="'+ri+'"][data-f="'+f+'"]');if(i){i.focus();i.select();}}
+
+main.addEventListener('input',function(e){
+  var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
+  var c=W.courses[+t.dataset.ci];
+  if(f==='ctitle')c.title=t.value;
+  else if(f==='cnote')c.note=t.value;
+  else{var l=c.lessons[+t.dataset.ri];if(f==='title')l.title=t.value;else{l.source=l.source||{book:'',chapter:''};l.source[f]=t.value;}}
+  refresh();
+});
+main.addEventListener('keydown',function(e){
+  var t=e.target;if(!t.dataset||t.dataset.ri===undefined)return;
+  var ci=+t.dataset.ci,ri=+t.dataset.ri,f=t.dataset.f;
+  if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();focusRow(ci,ri+1,f);}
+  else if(e.key==='ArrowUp'){e.preventDefault();focusRow(ci,ri-1,f);}
+});
+main.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');if(!b)return;
+  var act=b.dataset.act,ci=+b.dataset.ci,c=W.courses[ci],ri=+b.dataset.ri;
+  if(act==='up'||act==='down'){var j=act==='up'?ri-1:ri+1;if(j<0||j>=c.lessons.length)return;
+    var x=c.lessons[ri];c.lessons[ri]=c.lessons[j];c.lessons[j]=x;renderMain();refresh();focusRow(ci,j,'title');}
+  else if(act==='del'){c.lessons.splice(ri,1);renderMain();refresh();}
+  else if(act==='add'){seq++;c.lessons.push({id:null,tmp:'n'+seq,title:'',source:null,slides:'none',notes:'none',lecture:'none'});renderMain();refresh();focusRow(ci,c.lessons.length-1,'title');}
+});
+document.getElementById('q').addEventListener('input',function(e){
+  var v=e.target.value.trim().toLowerCase();
+  main.querySelectorAll('tbody tr').forEach(function(t){
+    var s=t.querySelector('.id').textContent+' '+Array.prototype.map.call(t.querySelectorAll('input'),function(i){return i.value;}).join(' ');
+    t.style.display=(!v||s.toLowerCase().indexOf(v)>=0)?'':'none';
+  });
+});
+document.getElementById('b-panel').addEventListener('click',togglePanel);
+document.getElementById('b-csv').addEventListener('click',csv);
+document.getElementById('b-reset').addEventListener('click',reset);
+panel.addEventListener('click',function(e){if(e.target.id==='b-copy')copyPatch();});
+renderMain();refresh();
+})();
+</script>
+</body></html>

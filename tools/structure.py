@@ -21,9 +21,11 @@
   python3 tools/structure.py add C09 "새 강 제목" [--after C09-L02]
   python3 tools/structure.py remove C09-L03
   python3 tools/structure.py count C09 30|free               (강 수 규칙)
-  python3 tools/structure.py html                            (확인용 페이지 다시 만들기)
+  python3 tools/structure.py apply patch.json                (편집 페이지가 만든 패치 반영)
+  python3 tools/structure.py html                            (확인·편집 페이지 다시 만들기)
 
-저장할 때마다 structure.html 이 원본에서 다시 만들어진다. 원본과 어긋날 수 없다.
+저장할 때마다 관리자 페이지(admin/<슬러그>/index.html)가 원본에서 다시 만들어진다.
+원본과 어긋날 수 없다.
 """
 import argparse
 import hashlib
@@ -35,7 +37,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "structure.json"
-VIEW = ROOT / "structure.html"
+# 관리자 페이지의 위치. 어디에서도 링크하지 않으며 검색 노출을 막는다.
+# 접근은 주소를 아는 것으로만 이루어지고, 저장소가 공개이므로 이 주소는 보안이
+# 아니라 눈에 띄지 않게 하는 장치일 뿐이다. 실제 보호는 이 페이지에 쓰기 경로가
+# 없다는 점에서 나온다: 고친 내용은 패치를 대화에 붙여 넣어야 저장소에 들어간다.
+ADMIN_SLUG = "ce51ea2f67fdb19a"
+VIEW = ROOT / "admin" / ADMIN_SLUG / "index.html"
 
 COURSES = 10
 SLOTS = ("slides", "notes", "lecture")
@@ -97,8 +104,9 @@ def validate(d):
             if src is not None and not (
                 isinstance(src, dict) and isinstance(src.get("book"), str)
                 and isinstance(src.get("chapter"), str)
+                and src["book"].strip() and src["chapter"].strip()
             ):
-                errs.append(f"{lid}: source 는 null 이거나 book·chapter 문자열이어야 한다")
+                errs.append(f"{lid}: source 는 null 이거나 비어 있지 않은 book·chapter 여야 한다")
             for s in SLOTS:
                 if l.get(s) not in STATUS:
                     errs.append(f"{lid}: {s} 상태가 {STATUS} 중 하나가 아니다({l.get(s)})")
@@ -113,6 +121,7 @@ def save(d):
             print("  - " + e, file=sys.stderr)
         sys.exit(1)
     DATA.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    VIEW.parent.mkdir(parents=True, exist_ok=True)
     VIEW.write_text(render_html(d), encoding="utf-8")
 
 
@@ -128,100 +137,84 @@ def find(d, ident):
     sys.exit(f"{ident}: 그런 ID 가 없다")
 
 
-def _esc(s):
-    return H.escape(str(s), quote=True)
+TEMPLATE = ROOT / "tools" / "structure_editor.html"
+
+
+def digest_of(d):
+    """원본의 짧은 지문. 페이지·패치가 어느 판에서 나왔는지 맞춰 볼 때 쓴다."""
+    raw = json.dumps(d, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
 
 
 def render_html(d):
-    """원본에서 확인용 페이지를 만든다. 서버 렌더링이라 스크립트 없이도 보인다."""
-    raw = json.dumps(d, ensure_ascii=False, sort_keys=True)
-    digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
-    cs = d["courses"]
-    fixed = sum(1 for c in cs if c["title"])
-    total = sum(len(c["lessons"]) for c in cs)
-    nav, body = [], []
-    for c in cs:
-        cid = c["id"]
-        ls = c["lessons"]
-        if c["title"] is None:
-            nav.append(f'<a href="#{cid}" class="off">{cid} 미정</a>')
-            body.append(f'<section id="{cid}"><h2><code>{cid}</code> <span class="muted">(미정)</span></h2></section>')
-            continue
-        nav.append(f'<a href="#{cid}">{cid} {_esc(c["title"])}</a>')
-        note = f'<span class="note">{_esc(c["note"])}</span>' if c.get("note") else ""
-        rule = "강 수 자유" if c.get("lesson_count") is None else f'{c["lesson_count"]}강 고정'
-        cnt = {s: sum(1 for l in ls if l[s] != "none") for s in SLOTS}
-        stat = " · ".join(f"{SLOT_KO[s]} {cnt[s]}/{len(ls)}" for s in SLOTS)
-        head = (f'<h2><code>{cid}</code> {_esc(c["title"])} {note}</h2>'
-                f'<p class="meta">{len(ls)}강 · {rule} · {stat}</p>')
-        if not ls:
-            body.append(f'<section id="{cid}">{head}<p class="empty">목차 미정 — 교수님이 구성한다.</p></section>')
-            continue
-        rows = []
-        for i, l in enumerate(ls, 1):
-            src = f'{_esc(l["source"]["book"])} {_esc(l["source"]["chapter"])}' if l.get("source") else ""
-            cells = "".join(
-                f'<td class="s s-{l[s]}" title="{SLOT_KO[s]}: {STATUS_KO[l[s]]}">{MARK[l[s]]}</td>' for s in SLOTS)
-            rows.append(f'<tr><td class="n">{i:02d}</td><td class="id">{_esc(l["id"])}</td>'
-                        f'<td class="t">{_esc(l["title"])}</td><td class="src">{src}</td>{cells}</tr>')
-        body.append(
-            f'<section id="{cid}">{head}<div class="wrap"><table><thead><tr>'
-            f'<th>순서</th><th>ID</th><th>제목</th><th>교재 기준</th>'
-            + "".join(f'<th class="s">{SLOT_KO[s]}</th>' for s in SLOTS)
-            + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
-    return f"""<!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>강의 구조 확인</title>
-<style>
-:root{{color-scheme:light dark;--bg:#fff;--ink:#16191d;--mut:#5b636b;--line:#d9dde2;--soft:#f3f5f7;--acc:#003c71}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#14171b;--ink:#e7eaee;--mut:#9aa3ad;--line:#2b3138;--soft:#1b1f24;--acc:#8fc3f5}}}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif}}
-header,main{{max-width:980px;margin:0 auto;padding:0 18px}}
-header{{padding-top:22px}}
-h1{{font-size:1.35rem;margin:0 0 .3rem}}
-h2{{font-size:1.1rem;margin:2rem 0 .1rem;padding-top:.6rem;border-top:2px solid var(--ink)}}
-code{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:var(--acc)}}
-.muted,.meta,.note,.sum,.legend,footer{{color:var(--mut)}}
-.note{{font-weight:400;font-size:.9rem}}
-.meta{{margin:.1rem 0 .6rem;font-size:.9rem}}
-.sum{{margin:.2rem 0}}
-.legend{{font-size:.88rem;margin:.3rem 0 .8rem}}
-nav{{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0;position:sticky;top:0;background:var(--bg);padding:.5rem 0;z-index:2;border-bottom:1px solid var(--line)}}
-nav a{{padding:.15rem .55rem;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem}}
-nav a.off{{color:var(--mut);border-style:dashed}}
-nav a:hover{{background:var(--soft)}}
-#q{{width:100%;padding:.45rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;margin:.2rem 0 .4rem}}
-.wrap{{overflow-x:auto}}
-table{{border-collapse:collapse;width:100%}}
-th,td{{padding:.3rem .55rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
-th{{font-size:.82rem;color:var(--mut);font-weight:600;background:var(--soft)}}
-td.n,td.id{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--mut);white-space:nowrap}}
-td.src{{color:var(--mut);font-size:.88rem}}
-td.s,th.s{{text-align:center;width:4.4rem;white-space:nowrap;font-size:.86rem}}
-.s-final{{color:#1a7f52}}.s-edited{{color:#9a6700}}.s-draft{{color:#5b636b}}.s-none{{color:var(--line)}}
-.empty{{color:var(--mut);padding:.6rem 0}}
-tr.hide{{display:none}}
-footer{{max-width:980px;margin:2.5rem auto 3rem;padding:0 18px;font-size:.85rem}}
-@media print{{nav,#q{{display:none}}h2{{break-after:avoid}}tr{{break-inside:avoid}}}}
-</style></head><body>
-<header>
-<h1>강의 구조 확인</h1>
-<p class="sum">과목 {fixed}/{COURSES} 확정 · 강 {total}개</p>
-<p class="legend">자료 상태: – 없음 · 초안(생성함) · 수정(교수님이 고쳐 올림) · 확정. 고칠 곳은 ID 로 말하면 된다(예: <code>C03-L07</code>).</p>
-<nav>{"".join(nav)}</nav>
-<input id="q" type="search" placeholder="제목·ID 로 찾기 (예: 시냅스, C06)" aria-label="찾기">
-</header>
-<main>{"".join(body)}</main>
-<footer>이 페이지는 data/structure.json 에서 자동으로 만들어진다. 원본 해시 <code>{digest}</code></footer>
-<script>
-(function(){{var q=document.getElementById('q');if(!q)return;
-q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase();
-document.querySelectorAll('tbody tr').forEach(function(r){{r.classList.toggle('hide',!!v&&r.textContent.toLowerCase().indexOf(v)<0);}});}});}})();
-</script>
-</body></html>
-"""
+    """원본에서 확인·편집 페이지를 만든다. 데이터는 페이지 안에 들어 있다."""
+    digest = digest_of(d)
+    payload = json.dumps({"digest": digest, "data": d}, ensure_ascii=False).replace("</", "<\\/")
+    return (TEMPLATE.read_text(encoding="utf-8")
+            .replace("__PAYLOAD__", payload).replace("__DIGEST__", digest))
+
+
+def apply_patch(d, patch, force=False):
+    """페이지가 만든 변경 패치를 원본에 반영한다. 검증은 save() 가 한다."""
+    cur = digest_of(d)
+    if patch.get("base") != cur and not force:
+        sys.exit(f"패치가 만들어진 뒤 원본이 바뀌었다(패치 {patch.get('base')}, 현재 {cur}). "
+                 "페이지를 새로 열어 다시 만들거나 --force 로 반영한다.")
+    log = []
+    for cid, P in patch.get("courses", {}).items():
+        c, l, _ = find(d, cid)
+        if l is not None:
+            sys.exit(f"{cid}: 과목 ID 가 아니다")
+        if "title" in P:
+            log.append(f"{cid} 과목 이름: {c['title']} → {P['title']}")
+            c["title"] = P["title"]
+        if "note" in P:
+            c["note"] = P["note"]
+            log.append(f"{cid} 부제 → {P['note']}")
+        by_id = {x["id"]: x for x in c["lessons"]}
+        for lid, ch in P.get("lessons", {}).items():
+            if lid not in by_id:
+                sys.exit(f"{lid}: 없는 강이다")
+            if "title" in ch:
+                log.append(f"{lid} 제목: {by_id[lid]['title']} → {ch['title']}")
+                by_id[lid]["title"] = ch["title"]
+            if "source" in ch:
+                by_id[lid]["source"] = ch["source"]
+                log.append(f"{lid} 교재 → {ch['source']}")
+        gone = set(P.get("remove", []))
+        for lid in gone:
+            if lid not in by_id:
+                sys.exit(f"{lid}: 없는 강이라 지울 수 없다")
+            log.append(f"{lid} 삭제: {by_id[lid]['title']}")
+        adds = {a["tmp"]: a for a in P.get("add", [])}
+        order = P.get("order")
+        if order is None:
+            order = [x["id"] for x in c["lessons"] if x["id"] not in gone] + ["tmp:" + k for k in adds]
+        rest = {k: v for k, v in by_id.items() if k not in gone}
+        new_list, used = [], set()
+        for key in order:
+            if key.startswith("tmp:"):
+                a = adds.get(key[4:])
+                if a is None:
+                    sys.exit(f"{cid}: order 의 {key} 가 add 에 없다")
+                n = c["next_no"]
+                if n > 99:
+                    sys.exit("강 번호가 99를 넘는다")
+                lesson = {"id": f"{cid}-L{n:02d}", "title": a["title"], "source": a.get("source"),
+                          "slides": "none", "notes": "none", "lecture": "none"}
+                c["next_no"] = n + 1
+                new_list.append(lesson); used.add(key)
+                log.append(f"{lesson['id']} 추가: {a['title']}")
+            else:
+                if key not in rest or key in used:
+                    sys.exit(f"{cid}: order 의 {key} 가 없거나 두 번 나온다")
+                new_list.append(rest[key]); used.add(key)
+        if set(rest) - used or len(adds) != sum(1 for k in used if k.startswith("tmp:")):
+            sys.exit(f"{cid}: order 가 남은 강을 모두 담지 않았다")
+        if [x["id"] for x in new_list] != [x["id"] for x in c["lessons"]]:
+            log.append(f"{cid} 순서 반영")
+        c["lessons"] = new_list
+    return log
 
 
 def show(d, only=None, plain=False):
@@ -267,6 +260,7 @@ def main():
     p = sub.add_parser("remove"); p.add_argument("id")
     p = sub.add_parser("count"); p.add_argument("course"); p.add_argument("value")
     sub.add_parser("html")
+    p = sub.add_parser("apply"); p.add_argument("file"); p.add_argument("--force", action="store_true")
     a = ap.parse_args()
 
     d = load()
@@ -344,8 +338,16 @@ def main():
         else:
             sys.exit("30 같은 숫자나 free 를 쓴다")
         save(d); print(f"{c['id']}: 강 수 규칙 = {c['lesson_count'] if c['lesson_count'] is not None else '자유'}")
+    elif a.cmd == "apply":
+        raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
+        log = apply_patch(d, json.loads(raw), a.force)
+        save(d)
+        print(f"반영 {len(log)}건:")
+        for x in log:
+            print("  - " + x)
     elif a.cmd == "html":
-        VIEW.write_text(render_html(d), encoding="utf-8"); print(f"작성: {VIEW.name}")
+        VIEW.parent.mkdir(parents=True, exist_ok=True)
+        VIEW.write_text(render_html(d), encoding="utf-8"); print(f"작성: {VIEW.relative_to(ROOT)}")
     elif a.cmd == "status":
         c, l, _ = find(d, a.id)
         if l is None:

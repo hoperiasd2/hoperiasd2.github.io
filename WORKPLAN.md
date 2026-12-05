@@ -64,11 +64,22 @@ W09-L01 과 W09-L03 은 뼈대만 있던 자리에 새로 들어온 원고이므
   대화에서 구조를 확인하고 고치는 정밀한 구조여야 한다.
 
 **원본**: `data/structure.json` 이 유일한 원본이다. 사이트의 모든 페이지는 여기서만
-나온다. `tools/structure.py` 로 검증·조회·수정한다(validate / show / rename /
-move / source / status). 규칙을 어기는 수정은 저장되지 않는다. ID 는 한 번 정하면
-바꾸지 않고 제목과 순서만 바뀐다(지운 강의 ID 도 다시 쓰지 않는다). 과목마다 lesson_count
-(30 고정 또는 null=자유)가 있다. 저장할 때마다 확인용 페이지 `structure.html` 이 원본에서
+나온다. 과목마다 lesson_count(30 고정 또는 null=자유)가 있고, ID 는 한 번 정하면
+바꾸지 않으며 지운 강의 ID 도 다시 쓰지 않는다(next_no). 규칙을 어기는 수정은
+저장되지 않는다.
+
+**관리자 페이지**: `admin/<슬러그>/index.html` (슬러그는 tools/structure.py 의
+ADMIN_SLUG). 어디에서도 링크하지 않고 noindex, robots.txt 로 /admin/ 을 막았다.
+주소는 대화에서만 알려 준다. 저장소가 공개라 이 주소는 보안이 아니라 눈에 띄지
+않게 하는 장치다. 실제 보호는 이 페이지에 **쓰기 경로가 없다**는 점이다. 표에서
+제목·교재를 고치고, 순서를 바꾸고, 자유 과목은 강을 더하거나 지운다. 수정 즉시
+검증과 변경 내역이 갱신되고, 확인이 끝나면 "변경 패치"를 대화에 붙여 넣어야
+저장소에 반영된다(`python3 tools/structure.py apply 패치.json`). 패치가 만들어진
+뒤 원본이 바뀌었으면 지문(base)이 달라 거부된다. 저장할 때마다 이 페이지가 원본에서
 다시 만들어진다.
+
+도구: `tools/structure.py` (validate / show / rename / move / source / status /
+add / remove / count / apply / html).
 
 과목: C01 일반생물학, C02 세포생물학, C03 생화학1(탄수·지질·질소 대사),
 C04 생화학2(유전·영양소·임상생화학), C05 융합 기초생물학과 생화학(다전공용
