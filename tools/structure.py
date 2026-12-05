@@ -181,6 +181,8 @@ def render_index(d):
         else:
             rows = []
             for i, l in ls:
+                if l.get("part"):
+                    rows.append(f'<tr class="part"><th colspan="4">{_e(l["part"])}</th></tr>')
                 f = lesson_files(l["id"])
                 pdf = (f'<a href="lessons/{l["id"]}/lesson.pdf" download>PDF</a>'
                        if f["pdf"] else '<span class="na">–</span>')
@@ -214,6 +216,7 @@ h2{{font-size:1.15rem;margin:0 0 .8rem}}.note,.muted,.soon,.na{{color:var(--mut)
 table{{border-collapse:collapse;width:100%}}
 th,td{{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}}
 th{{font-size:.82rem;color:var(--mut);font-weight:600;background:var(--soft)}}
+tr.part th{{background:var(--acc);color:var(--bg);font-size:.88rem;padding:.4rem .6rem}}
 td.n{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;color:var(--mut);width:3rem}}
 td.f,th:nth-child(n+3){{width:4.6rem;text-align:center}}
 a{{color:var(--acc)}}

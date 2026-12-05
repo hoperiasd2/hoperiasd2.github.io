@@ -999,7 +999,8 @@
           "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "part": "Part A · 기초 강의 (1~12강)"
         },
         {
           "id": "C05-L02",
@@ -1107,7 +1108,8 @@
           "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "part": "Part B · 병렬 모듈 — 특강 대비 분야별 기초 (13~20강)"
         },
         {
           "id": "C05-L12",

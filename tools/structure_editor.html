@@ -184,7 +184,7 @@ function renderMain(){
       '<p class="meta"><span id="meta-'+ci+'"></span> <button class="cbtn" data-act="cfall" data-ci="'+ci+'">이 과목 전체 확정</button><button class="cbtn" data-act="cfnone" data-ci="'+ci+'">전체 해제</button></p>';
     if(c.lessons.length||free){
       s+='<div class="wrap"><table><thead><tr><th>순서</th><th>ID</th><th>제목</th><th>교재</th><th>장</th><th class="s">확정</th><th class="s">PDF</th><th class="s">HTML</th><th></th></tr></thead><tbody>'+
-        c.lessons.map(function(l,ri){return rowHtml(c,ci,l,ri,free);}).join('')+'</tbody></table></div>';
+        c.lessons.map(function(l,ri){return (l.part?'<tr><td colspan="9" style="background:#003c71;color:#fff;font-weight:600;padding:.4rem .6rem">'+esc(l.part)+'</td></tr>':'')+rowHtml(c,ci,l,ri,free);}).join('')+'</tbody></table></div>';
     }
     if(free)s+='<p><button data-act="add" data-ci="'+ci+'">+ 강 추가</button></p>';
     s+='</section>';h.push(s);
