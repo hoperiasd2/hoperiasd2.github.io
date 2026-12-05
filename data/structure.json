@@ -490,7 +490,7 @@
     {
       "id": "C03",
       "title": "생화학1",
-      "note": "탄수대사, 지질대사, 질소대사",
+      "note": "대사와 영양소",
       "lesson_count": 26,
       "next_no": 27,
       "lessons": [
@@ -811,7 +811,7 @@
     {
       "id": "C04",
       "title": "생화학2",
-      "note": "유전, 영양소, 임상생화학",
+      "note": "유전학과 계통생화학",
       "lesson_count": 8,
       "next_no": 9,
       "lessons": [
