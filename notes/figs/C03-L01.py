@@ -349,4 +349,42 @@ for (x, y), (n, c, rows) in zip(pos, order):
         b.arrow(x + 18, y + 55 + i * 32 - 5, x + 30, y + 55 + i * 32 - 5, c, 1.8, 7)
         b.text(x + 38, y + 55 + i * 32, r, 13.5, "k", "start", 500)
 save("fig-hemoglobinopathy", b)
+
+# 13 대형 도표: 20가지 아미노산 전체 ------------------------------------------------------------------------------
+b = Board("13", 900, 960)
+b.title("The 20 standard amino acids", "name · symbols · side chain · class · remarks (side-chain pKa where relevant)")
+cols = [(30, "Amino acid"), (190, "3 / 1"), (270, "Side chain (R)"), (520, "Class"), (650, "Remarks")]
+for x, t in cols:
+    b.text(x, 108, t, 15, "k", "start", 700)
+b.line(24, 118, 876, 118, "k", 2.4)
+AA = [("Glycine", "Gly G", "–H", "nonpolar", "k", "achiral; flexible; collagen"),
+      ("Alanine", "Ala A", "–CH₃", "nonpolar", "k", "helix former"),
+      ("Valine", "Val V", "–CH(CH₃)₂", "nonpolar", "k", "essential; branched-chain"),
+      ("Leucine", "Leu L", "–CH₂–CH(CH₃)₂", "nonpolar", "k", "essential; branched-chain"),
+      ("Isoleucine", "Ile I", "–CH(CH₃)–CH₂–CH₃", "nonpolar", "k", "essential; branched-chain"),
+      ("Methionine", "Met M", "–CH₂–CH₂–S–CH₃", "nonpolar", "k", "essential; start residue"),
+      ("Proline", "Pro P", "cyclic: Cα–N ring", "nonpolar", "k", "breaks helix; imino acid"),
+      ("Phenylalanine", "Phe F", "–CH₂–C₆H₅", "aromatic", "k", "essential; precursor of Tyr"),
+      ("Tryptophan", "Trp W", "–CH₂–indole", "aromatic", "k", "essential; A280"),
+      ("Tyrosine", "Tyr Y", "–CH₂–C₆H₄–OH", "aromatic, polar", "b", "pKa ≈ 10.1; phosphorylated"),
+      ("Serine", "Ser S", "–CH₂–OH", "polar", "b", "phosphorylated; O-glycosylation"),
+      ("Threonine", "Thr T", "–CH(OH)–CH₃", "polar", "b", "essential; phosphorylated"),
+      ("Cysteine", "Cys C", "–CH₂–SH", "polar", "b", "pKa ≈ 8.2; forms S–S"),
+      ("Asparagine", "Asn N", "–CH₂–CO–NH₂", "polar", "b", "N-glycosylation site"),
+      ("Glutamine", "Gln Q", "–CH₂–CH₂–CO–NH₂", "polar", "b", "major N carrier in blood"),
+      ("Aspartate", "Asp D", "–CH₂–COO⁻", "acidic", "r", "pKa ≈ 3.7"),
+      ("Glutamate", "Glu E", "–CH₂–CH₂–COO⁻", "acidic", "r", "pKa ≈ 4.3"),
+      ("Lysine", "Lys K", "–(CH₂)₄–NH₃⁺", "basic", "g", "essential; pKa ≈ 10.5"),
+      ("Arginine", "Arg R", "–(CH₂)₃–NH–C(=NH₂⁺)–NH₂", "basic", "g", "pKa ≈ 12.5; guanidinium"),
+      ("Histidine", "His H", "–CH₂–imidazole", "basic", "g", "pKa ≈ 6.0; buffers near pH 7")]
+for i, (n, sy, r, cl, c, nt) in enumerate(AA):
+    y = 148 + i * 39
+    if i % 2 == 0:
+        b.rect(24, y - 24, 852, 36, c, 0, 0, c, 0.07)
+    b.text(30, y, n, 16, c, "start", 700); b.text(190, y, sy, 16, "k", "start", 600)
+    b.text(270, y, r, 15, "k", "start", 500); b.text(520, y, cl, 15, c, "start", 600)
+    b.text(650, y, nt, 13.5, "k", "start", 500)
+b.line(24, 148 + 19 * 39 + 14, 876, 148 + 19 * 39 + 14, "k", 2)
+b.text(30, 926, "Essential: Phe, Val, Thr, Trp, Ile, Met, His, Leu, Lys (Arg conditionally).  Nonpolar → buried; charged and polar → surface.", 13.5, "b", "start", 600)
+save("fig-aa-table", b)
 print("그림 생성:", len(list(OUT.glob("*.svg"))))
