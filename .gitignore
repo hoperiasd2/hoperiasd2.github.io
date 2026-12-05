@@ -1,2 +1,4 @@
 # 수정용 페이지는 공개하지 않는다. 초안 전체가 들어 있다.
 index-repair.html
+private/
+__pycache__/

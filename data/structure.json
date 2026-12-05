@@ -235,7 +235,7 @@
       "lessons": [
         {
           "id": "C02-L01",
-          "title": "Introduction to Cells and Cell Research",
+          "title": "세포와 세포 연구에 대한 서론",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -244,7 +244,7 @@
         },
         {
           "id": "C02-L02",
-          "title": "Molecules and Membranes",
+          "title": "세포 구조와 기능의 물리적 원리",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -253,7 +253,7 @@
         },
         {
           "id": "C02-L03",
-          "title": "Fundamentals of Molecular Biology",
+          "title": "분자생물학의 기초 (1)",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -262,7 +262,7 @@
         },
         {
           "id": "C02-L04",
-          "title": "Genes and Genome",
+          "title": "분자생물학의 기초 (2)",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -271,7 +271,7 @@
         },
         {
           "id": "C02-L05",
-          "title": "The Nucleus",
+          "title": "유전자와 유전체",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -280,7 +280,7 @@
         },
         {
           "id": "C02-L06",
-          "title": "Genomes, Proteomics, and Systems Biology",
+          "title": "핵과 염색체 구조",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -289,7 +289,7 @@
         },
         {
           "id": "C02-L07",
-          "title": "Genome Editing and Functional Genomics: CRISPR-Cas9",
+          "title": "DNA의 복제",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -298,7 +298,7 @@
         },
         {
           "id": "C02-L08",
-          "title": "Single-Cell and Spatial Omics: The Human Cell Atlas",
+          "title": "DNA 수선 및 재배열",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -307,7 +307,7 @@
         },
         {
           "id": "C02-L09",
-          "title": "Replication, Maintenance, and Rearrangement of Genomic DNA",
+          "title": "RNA 전사",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -316,7 +316,7 @@
         },
         {
           "id": "C02-L10",
-          "title": "RNA Synthesis",
+          "title": "RNA 합성 후 가공",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -325,7 +325,7 @@
         },
         {
           "id": "C02-L11",
-          "title": "RNA Processing",
+          "title": "전사 조절",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -334,7 +334,7 @@
         },
         {
           "id": "C02-L12",
-          "title": "Protein Synthesis",
+          "title": "후성유전학",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -343,7 +343,7 @@
         },
         {
           "id": "C02-L13",
-          "title": "Protein Processing, Sorting, and Transport",
+          "title": "단백질의 번역, 가공",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -352,7 +352,7 @@
         },
         {
           "id": "C02-L14",
-          "title": "Regulation of Gene Expression: Chromatin, Epigenome, and the 3D Genome",
+          "title": "단백질 가공과 선별 관련 세포소기관",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -361,7 +361,7 @@
         },
         {
           "id": "C02-L15",
-          "title": "Bioenergetics and Cell Metabolism",
+          "title": "유전체, 전사체, 단백체",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -370,7 +370,7 @@
         },
         {
           "id": "C02-L16",
-          "title": "Mitochondria and Peroxisomes",
+          "title": "시스템 생물학과 분자의학",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -379,7 +379,7 @@
         },
         {
           "id": "C02-L17",
-          "title": "The Plasma Membrane",
+          "title": "대사학의 기초",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -388,7 +388,7 @@
         },
         {
           "id": "C02-L18",
-          "title": "Cytoskeleton I: Actin and Myosin",
+          "title": "미토콘드리아와 대사소기관",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -397,7 +397,7 @@
         },
         {
           "id": "C02-L19",
-          "title": "Cytoskeleton II: Microtubules and Intermediate Filaments",
+          "title": "세포골격과 세포운동",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -406,7 +406,7 @@
         },
         {
           "id": "C02-L20",
-          "title": "ECM and Cell-Cell Interactions",
+          "title": "원형질막, 세포벽, 세포외기질",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -415,7 +415,7 @@
         },
         {
           "id": "C02-L21",
-          "title": "Membrane Contact Sites and Organelle Communication",
+          "title": "세포의 신호전달분자",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -424,7 +424,7 @@
         },
         {
           "id": "C02-L22",
-          "title": "Biomolecular Condensates and Membraneless Organelles",
+          "title": "세포의 신호전달경로",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -433,7 +433,7 @@
         },
         {
           "id": "C02-L23",
-          "title": "Cell Signaling I: Signaling Molecules and Receptors",
+          "title": "세포주기의 단계",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -442,7 +442,7 @@
         },
         {
           "id": "C02-L24",
-          "title": "Cell Signaling II: Intracellular Signal Transduction",
+          "title": "세포주기의 조절인자",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -451,7 +451,7 @@
         },
         {
           "id": "C02-L25",
-          "title": "The Eukaryotic Cell Cycle",
+          "title": "세포재생",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -460,7 +460,7 @@
         },
         {
           "id": "C02-L26",
-          "title": "Cell Renewal: Stem Cells and Tissue Maintenance",
+          "title": "세포사멸",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -469,7 +469,7 @@
         },
         {
           "id": "C02-L27",
-          "title": "Cell Death: Apoptosis and Regulated Cell Death",
+          "title": "암과 유전자",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -478,7 +478,7 @@
         },
         {
           "id": "C02-L28",
-          "title": "Cancer",
+          "title": "암 치료의 분자적 접근",
           "source": null,
           "confirmed": false,
           "slides": "none",

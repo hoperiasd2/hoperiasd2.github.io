@@ -8,11 +8,13 @@
 원본 형식
   @obj                  학습목표. '- ' 목록. 첫 '## ' 에서 끝난다.
   ## 절 제목            본문. Markdown: 문단, 목록, 표, **용어**, *기울임*, `코드`
+  @fig 파일명 | 캡션     그림. lessons/<강ID>/assets/<파일명>.svg 를 그 자리에 넣는다.
   @quiz                 확인 문제. 'Q: 질문' 다음 줄에 'A: 답' 을 쓴다.
 
 사용
   python3 tools/build_notes.py            notes/ 의 전부
   python3 tools/build_notes.py C01-L03    한 강
+  python3 tools/build_notes.py C01-L01 --standalone out.html   CSS·그림을 안에 넣은 단독 파일
 """
 import html as H
 import json
@@ -99,7 +101,7 @@ def check(lid, obj, body, quiz):
     return errs, len(text)
 
 
-def build(lid, d, where):
+def build(lid, d, where, standalone=None):
     src = (NOTES / f"{lid}.md").read_text(encoding="utf-8")
     c, i = where[lid]
     lesson = c["lessons"][i]
@@ -107,7 +109,23 @@ def build(lid, d, where):
     errs, n = check(lid, obj, body, quiz)
     if errs:
         return errs, n
+    figs = []
+    def grab(m):
+        figs.append((m.group(1).strip(), m.group(2).strip()))
+        return f"\n\nFIGSLOT{len(figs)-1}X\n\n"
+    body = re.sub(r"^@fig\s+(\S+)\s*\|\s*(.+)$", grab, body, flags=re.M)
     md = markdown.markdown(body, extensions=["tables", "sane_lists"])
+    for k, (name, cap) in enumerate(figs):
+        f = OUT / lid / "assets" / f"{name}.svg"
+        if not f.is_file():
+            return [f"그림 파일 없음: {f.name}"], n
+        if standalone:
+            img = f.read_text(encoding="utf-8")
+        else:
+            img = f'<img src="assets/{name}.svg" alt="{H.escape(cap)}" loading="lazy">'
+        fig = (f'<figure class="board">{img}<figcaption><b>그림 {k+1}.</b> '
+               f'{inline(cap)}</figcaption></figure>')
+        md = md.replace(f"<p>FIGSLOT{k}X</p>", fig)
     def nav(j, label):
         if not 0 <= j < len(c["lessons"]):
             return f'<span class="na"></span>'
@@ -137,6 +155,13 @@ def build(lid, d, where):
 <nav class="pn">{nav(i-1, '<span class="k">이전</span>')}{nav(i+1, '<span class="k">다음</span>')}</nav>
 </body></html>
 """
+    if standalone:
+        css = (OUT / "notes.css").read_text(encoding="utf-8")
+        page = page.replace('<link rel="stylesheet" href="../notes.css">', f"<style>{css}</style>")
+        page = re.sub(r'<header class="top">.*?</header>', "", page, flags=re.S)
+        page = re.sub(r'<nav class="pn">.*?</nav>', "", page, flags=re.S)
+        Path(standalone).write_text(page, encoding="utf-8")
+        return [], n
     out = OUT / lid
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
@@ -145,12 +170,18 @@ def build(lid, d, where):
 
 def main():
     d, where = load_structure()
-    ids = sys.argv[1:] or sorted(p.stem for p in NOTES.glob("*.md"))
+    args = sys.argv[1:]
+    standalone = None
+    if "--standalone" in args:
+        k = args.index("--standalone")
+        standalone = args[k + 1]
+        del args[k:k + 2]
+    ids = args or sorted(p.stem for p in NOTES.glob("*.md"))
     bad = 0
     for lid in ids:
         if lid not in where:
             print(f"{lid}: 구조에 없는 강이다"); bad += 1; continue
-        errs, n = build(lid, d, where)
+        errs, n = build(lid, d, where, standalone)
         if errs:
             bad += 1
             print(f"실패 {lid} ({n:,}자)")

@@ -29,5 +29,10 @@ th{background:var(--soft);font-weight:600;white-space:nowrap}
 .pn a:hover{background:var(--soft)}.pn .dim{color:var(--mut);border-style:dashed}
 .pn .k{display:block;font-size:.75rem;color:var(--mut)}.pn .t{display:block}
 .pn a:last-child,.pn .dim:last-child{text-align:right}.pn .na{flex:1}
+.board{margin:1.8rem 0;padding:0;width:min(60rem,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.board svg,.board img{display:block;width:100%;height:auto;border-radius:10px}
+.board figcaption{font-size:.88rem;line-height:1.6;color:var(--mut);margin:.5rem .2rem 0}
+.board figcaption b{color:var(--ink)}
+@media (max-width:760px){.board{width:100%;left:0;transform:none;overflow-x:auto}.board svg,.board img{min-width:680px}.board figcaption{position:sticky;left:0}}
 @media (max-width:560px){body{font-size:16px}h1{font-size:1.45rem}.pn{flex-direction:column}.pn a:last-child,.pn .dim:last-child{text-align:left}}
-@media print{.top,.pn{display:none}.quiz details{break-inside:avoid}.quiz details>*{display:block}body{font-size:11pt;line-height:1.7}h2{break-after:avoid}}
+@media print{.board{break-inside:avoid}.top,.pn{display:none}.quiz details{break-inside:avoid}.quiz details>*{display:block}body{font-size:11pt;line-height:1.7}h2{break-after:avoid}}
