@@ -5,8 +5,8 @@
       "id": "C01",
       "title": "일반생물학",
       "note": null,
-      "lesson_count": 26,
-      "next_no": 27,
+      "lesson_count": 24,
+      "next_no": 25,
       "lessons": [
         {
           "id": "C01-L01",
@@ -172,7 +172,7 @@
         },
         {
           "id": "C01-L19",
-          "title": "신경세포, 활동전위와 시냅스, 신호전달",
+          "title": "신경세포와 신호전달",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -181,7 +181,7 @@
         },
         {
           "id": "C01-L20",
-          "title": "중추신경계",
+          "title": "감각계와 근골격계",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -190,7 +190,7 @@
         },
         {
           "id": "C01-L21",
-          "title": "감각계, 근골격계와 운동",
+          "title": "내분비와 항상성",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -199,7 +199,7 @@
         },
         {
           "id": "C01-L22",
-          "title": "고위 정신, 동물의 행동",
+          "title": "중추신경계(뇌)와 동물의 행동",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -208,7 +208,7 @@
         },
         {
           "id": "C01-L23",
-          "title": "내분비계",
+          "title": "생식계",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -217,25 +217,7 @@
         },
         {
           "id": "C01-L24",
-          "title": "항상성: 체온, 삼투와 전해질의 균형",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C01-L25",
-          "title": "생식",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C01-L26",
-          "title": "발생",
+          "title": "동물의 발생",
           "source": null,
           "confirmed": false,
           "slides": "none",
