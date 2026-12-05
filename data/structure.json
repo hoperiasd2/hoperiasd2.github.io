@@ -990,7 +990,7 @@
       "title": "융합 기초생물학과 생화학",
       "note": "다전공용 압축형. 1~10강: 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 11~16강: 병렬 강의(전공별 선택). 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
       "lesson_count": 20,
-      "next_no": 21,
+      "next_no": 22,
       "lessons": [
         {
           "id": "C05-L01",
@@ -1020,6 +1020,15 @@
           "lecture": "none"
         },
         {
+          "id": "C05-L21",
+          "title": "유전자 발현 조절과 오믹스 의학: 유전자 발현 조절(전사 인자·후성유전·RNA 조절) / 오믹스 의학(전사체·단백질체·정밀의료)",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
           "id": "C05-L04",
           "title": "단백질 합성과 선별: 단백질의 번역 / 가공과 선별 관련 세포소기관",
           "source": null,
@@ -1039,16 +1048,7 @@
         },
         {
           "id": "C05-L06",
-          "title": "생체에너지와 효소: 생체에너지와 ATP / 효소의 촉매 원리와 동역학",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C05-L07",
-          "title": "탄수화물 에너지 대사: 해당과정 / TCA 회로와 산화적 인산화",
+          "title": "생체에너지와 탄수화물 에너지 대사: 생체에너지·ATP와 효소의 촉매 원리 / 해당과정 / TCA 회로와 산화적 인산화",
           "source": null,
           "confirmed": false,
           "slides": "none",
