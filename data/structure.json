@@ -1048,13 +1048,13 @@
     {
       "id": "C05",
       "title": "융합 기초생물학과 생화학",
-      "note": "다전공용 압축형. 세포생물학 5강 + 생화학 5강. 나머지 회차는 초청강의로 운영하며 이 사이트에서 만들지 않는다.",
+      "note": "다전공용 압축형. 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
       "lesson_count": 10,
       "next_no": 11,
       "lessons": [
         {
           "id": "C05-L01",
-          "title": "세포생물학 (1) — 주제 미정",
+          "title": "세포 연구와 세포 구조의 원리: 세포 연구 서론 / 세포 구조와 기능의 물리적 원리",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1063,7 +1063,7 @@
         },
         {
           "id": "C05-L02",
-          "title": "세포생물학 (2) — 주제 미정",
+          "title": "유전 정보의 구조: 분자생물학의 기초 / 유전자와 유전체",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1072,7 +1072,7 @@
         },
         {
           "id": "C05-L03",
-          "title": "세포생물학 (3) — 주제 미정",
+          "title": "유전 정보의 흐름: DNA의 복제·수선 / RNA 전사와 가공",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1081,7 +1081,7 @@
         },
         {
           "id": "C05-L04",
-          "title": "세포생물학 (4) — 주제 미정",
+          "title": "단백질 합성과 선별: 단백질의 번역 / 가공과 선별 관련 세포소기관",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1090,7 +1090,7 @@
         },
         {
           "id": "C05-L05",
-          "title": "세포생물학 (5) — 주제 미정",
+          "title": "세포의 기능: 세포 신호전달 / 세포주기와 암",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1099,7 +1099,7 @@
         },
         {
           "id": "C05-L06",
-          "title": "생화학 (1) — 주제 미정",
+          "title": "생체에너지와 효소: 생체에너지와 ATP / 효소의 촉매 원리와 동역학",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1108,7 +1108,7 @@
         },
         {
           "id": "C05-L07",
-          "title": "생화학 (2) — 주제 미정",
+          "title": "탄수화물 에너지 대사: 해당과정 / TCA 회로와 산화적 인산화",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1117,7 +1117,7 @@
         },
         {
           "id": "C05-L08",
-          "title": "생화학 (3) — 주제 미정",
+          "title": "지질 대사: 지방산의 합성과 산화 / 콜레스테롤과 lipoprotein",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1126,7 +1126,7 @@
         },
         {
           "id": "C05-L09",
-          "title": "생화학 (4) — 주제 미정",
+          "title": "아미노산 대사: 질소 처리와 요소회로 / 탄소 골격 분해와 선천성 대사질환",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1135,7 +1135,7 @@
         },
         {
           "id": "C05-L10",
-          "title": "생화학 (5) — 주제 미정",
+          "title": "대사 통합과 조절: 섭식과 공복의 대사 통합 / 인슐린·글루카곤의 조절",
           "source": null,
           "confirmed": false,
           "slides": "none",
