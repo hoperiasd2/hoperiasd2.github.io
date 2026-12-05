@@ -784,10 +784,10 @@
         },
         {
           "id": "C03-L25",
-          "title": "비타민",
+          "title": "영양: 개요와 다량영양소 · 비타민",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "28장"
+            "chapter": "27–28장"
           },
           "confirmed": false,
           "slides": "none",
@@ -812,8 +812,8 @@
       "id": "C04",
       "title": "생화학2",
       "note": "유전학과 계통생화학",
-      "lesson_count": 20,
-      "next_no": 21,
+      "lesson_count": 18,
+      "next_no": 19,
       "lessons": [
         {
           "id": "C04-L01",
@@ -829,10 +829,10 @@
         },
         {
           "id": "C04-L02",
-          "title": "RNA의 구조와 합성 및 가공",
+          "title": "유전체의학과 유전공학, 사람의 질병",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "31장"
+            "chapter": "34장"
           },
           "confirmed": false,
           "slides": "none",
@@ -841,10 +841,10 @@
         },
         {
           "id": "C04-L03",
-          "title": "단백질 합성",
+          "title": "RNA 전사와 가공",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "32장"
+            "chapter": "31장"
           },
           "confirmed": false,
           "slides": "none",
@@ -865,10 +865,10 @@
         },
         {
           "id": "C04-L05",
-          "title": "유전공학과 사람의 질병",
+          "title": "단백질 번역과 가공",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "34장"
+            "chapter": "32장"
           },
           "confirmed": false,
           "slides": "none",
@@ -877,7 +877,7 @@
         },
         {
           "id": "C04-L06",
-          "title": "단백질 가공과 신경질환",
+          "title": "단백질 가공이상과 신경질환",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -886,7 +886,7 @@
         },
         {
           "id": "C04-L07",
-          "title": "DNA 이상과 종양학",
+          "title": "유전체 및 오믹스 기반 진단 치료",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -895,7 +895,7 @@
         },
         {
           "id": "C04-L08",
-          "title": "멀티오믹스와 컴퓨터를 이용한 생명정보학 실습",
+          "title": "심혈관계의 생화학과 지질대사",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -904,15 +904,6 @@
         },
         {
           "id": "C04-L09",
-          "title": "심혈관계의 생화학",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C04-L10",
           "title": "소화기계의 생화학",
           "source": null,
           "confirmed": false,
@@ -921,8 +912,17 @@
           "lecture": "none"
         },
         {
+          "id": "C04-L10",
+          "title": "근육, 지방조직과 중개대사",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
           "id": "C04-L11",
-          "title": "간·담도·췌장의 생화학",
+          "title": "갑상선과 내분비 생화학",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -931,7 +931,7 @@
         },
         {
           "id": "C04-L12",
-          "title": "갑상선의 생화학",
+          "title": "노화의 생화학원리",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -940,7 +940,7 @@
         },
         {
           "id": "C04-L13",
-          "title": "기타 내분비의 생화학",
+          "title": "신경계 생화학 (1) 퇴행성신경질환",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -949,7 +949,7 @@
         },
         {
           "id": "C04-L14",
-          "title": "중개대사 조절",
+          "title": "신경계 생화학 (2) 줄기세포와 재생의학",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -958,7 +958,7 @@
         },
         {
           "id": "C04-L15",
-          "title": "미세영양소",
+          "title": "종양학 기초 : 생화학, 유전학, 면역학",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -967,7 +967,7 @@
         },
         {
           "id": "C04-L16",
-          "title": "신경계의 생화학",
+          "title": "선천성 대사 유전 질환",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -976,7 +976,7 @@
         },
         {
           "id": "C04-L17",
-          "title": "노화의 생화학",
+          "title": "혈액 생화학과 진단의학",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -985,25 +985,7 @@
         },
         {
           "id": "C04-L18",
-          "title": "성장의 생화학",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C04-L19",
-          "title": "종양의 생화학",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C04-L20",
-          "title": "면역의 생화학",
+          "title": "기타 계통생화학",
           "source": null,
           "confirmed": false,
           "slides": "none",
