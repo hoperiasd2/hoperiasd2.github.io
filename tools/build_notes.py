@@ -9,6 +9,7 @@
   @obj                  학습목표. '- ' 목록. 첫 '## ' 에서 끝난다.
   ## 절 제목            본문. Markdown: 문단, 목록, 표, **용어**, *기울임*, `코드`
   @fig 파일명 | 캡션     그림. lessons/<강ID>/assets/<파일명>.svg 를 그 자리에 넣는다.
+  @img 파일 | 캡션 | 출처   사용자가 준 그림을 편집 없이 넣는다. lessons/<강ID>/assets/ 의 파일. 출처는 생략 가능.
   @quiz                 확인 문제. 'Q: 질문' 다음 줄에 'A: 답' 을 쓴다.
 
 사용
@@ -114,7 +115,27 @@ def build(lid, d, where, standalone=None):
         figs.append((m.group(1).strip(), m.group(2).strip()))
         return f"\n\nFIGSLOT{len(figs)-1}X\n\n"
     body = re.sub(r"^@fig\s+(\S+)\s*\|\s*(.+)$", grab, body, flags=re.M)
+    imgs = []
+    def grab_img(m):
+        parts = [x.strip() for x in m.group(1).split("|")]
+        imgs.append((parts[0], parts[1] if len(parts) > 1 else "", parts[2] if len(parts) > 2 else ""))
+        return f"\n\nIMGSLOT{len(imgs)-1}X\n\n"
+    body = re.sub(r"^@img\s+(.+)$", grab_img, body, flags=re.M)
     md = markdown.markdown(body, extensions=["tables", "sane_lists"])
+    import base64, mimetypes
+    for k, (name, cap, src) in enumerate(imgs):
+        f = OUT / lid / "assets" / name
+        if not f.is_file():
+            return [f"그림 파일 없음: {name}"], n
+        if standalone:
+            mt = mimetypes.guess_type(name)[0] or "image/png"
+            url = f"data:{mt};base64," + base64.b64encode(f.read_bytes()).decode()
+        else:
+            url = f"assets/{H.escape(name)}"
+        source = f' <span class="src">출처: {H.escape(src)}</span>' if src else ""
+        fig = (f'<figure class="board photo"><img src="{url}" alt="{H.escape(cap)}" loading="lazy">'
+               f'<figcaption>{inline(cap)}{source}</figcaption></figure>')
+        md = md.replace(f"<p>IMGSLOT{k}X</p>", fig)
     for k, (name, cap) in enumerate(figs):
         f = OUT / lid / "assets" / f"{name}.svg"
         if not f.is_file():

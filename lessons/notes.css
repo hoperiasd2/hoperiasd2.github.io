@@ -33,6 +33,8 @@ th{background:var(--soft);font-weight:600;white-space:nowrap}
 .board svg,.board img{display:block;width:100%;height:auto;border-radius:10px}
 .board figcaption{font-size:.88rem;line-height:1.6;color:var(--mut);margin:.5rem .2rem 0}
 .board figcaption b{color:var(--ink)}
+.board.photo img{background:#fff;border:1px solid var(--line)}
+.board .src{display:block;font-size:.8rem;color:var(--mut)}
 @media (max-width:760px){.board{width:100%;left:0;transform:none;overflow-x:auto}.board svg,.board img{min-width:680px}.board figcaption{position:sticky;left:0}}
 @media (max-width:560px){body{font-size:16px}h1{font-size:1.45rem}.pn{flex-direction:column}.pn a:last-child,.pn .dim:last-child{text-align:left}}
 @media print{.board{break-inside:avoid}.top,.pn{display:none}.quiz details{break-inside:avoid}.quiz details>*{display:block}body{font-size:11pt;line-height:1.7}h2{break-after:avoid}}
