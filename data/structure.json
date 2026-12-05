@@ -1699,14 +1699,17 @@
     {
       "id": "C08",
       "title": "첨단융합생명과학",
-      "note": null,
-      "lesson_count": 30,
-      "next_no": 31,
+      "note": "논문강독 50편 (고학년·석사 수준). 각 주제는 대표 원 논문(PMID)을 기준으로 함. 미확정.",
+      "lesson_count": 50,
+      "next_no": 51,
       "lessons": [
         {
           "id": "C08-L01",
-          "title": "첨단융합생명과학의 분야 지도",
-          "source": null,
+          "title": "CRISPR-Cas9: 프로그램 가능한 이중가닥 RNA 유도 DNA 절단효소",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Jinek et al., Science 2012 (PMID 22745249)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1714,8 +1717,11 @@
         },
         {
           "id": "C08-L02",
-          "title": "차세대 염기서열 분석과 유전체학",
-          "source": null,
+          "title": "염기편집(Base editing): 이중가닥 절단 없는 표적 염기 교정",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Komor et al., Nature 2016 (PMID 27096365)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1723,8 +1729,11 @@
         },
         {
           "id": "C08-L03",
-          "title": "단일세포 오믹스",
-          "source": null,
+          "title": "프라임 편집(Prime editing): 검색-교체식 유전체 편집",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Anzalone et al., Nature 2019 (PMID 31634902)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1732,8 +1741,11 @@
         },
         {
           "id": "C08-L04",
-          "title": "공간 전사체와 조직 지도",
-          "source": null,
+          "title": "RNA 간섭: 이중가닥 RNA에 의한 유전자 침묵",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Fire et al., Nature 1998 (PMID 9486653)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1741,8 +1753,11 @@
         },
         {
           "id": "C08-L05",
-          "title": "단백체와 질량분석",
-          "source": null,
+          "title": "lin-4와 최초의 miRNA 발견",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Lee et al., Cell 1993 (PMID 8252621)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1750,8 +1765,11 @@
         },
         {
           "id": "C08-L06",
-          "title": "대사체학",
-          "source": null,
+          "title": "완전한 인간 유전체(T2T-CHM13) 서열",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Nurk et al., Science 2022 (PMID 35357919)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1759,8 +1777,11 @@
         },
         {
           "id": "C08-L07",
-          "title": "다중 오믹스 통합과 시스템생물학",
-          "source": null,
+          "title": "네안데르탈인 유전체 초안과 고유전체학",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Green et al., Science 2010 (PMID 20448178)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1768,8 +1789,11 @@
         },
         {
           "id": "C08-L08",
-          "title": "생물정보학 기초: 서열과 데이터베이스",
-          "source": null,
+          "title": "Hi-C: 유전체의 3차원 접힘 원리",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Lieberman-Aiden et al., Science 2009 (PMID 19815776)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1777,8 +1801,11 @@
         },
         {
           "id": "C08-L09",
-          "title": "기계학습과 생명과학 데이터",
-          "source": null,
+          "title": "다유전자 위험점수(Polygenic risk score)와 질환 위험 예측",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Khera et al., Nat Genet 2018 (PMID 30104762)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1786,8 +1813,11 @@
         },
         {
           "id": "C08-L10",
-          "title": "단백질 구조 예측과 설계",
-          "source": null,
+          "title": "겸상적혈구병·β-지중해빈혈의 CRISPR-Cas9 임상 치료",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Frangoul et al., N Engl J Med 2021 (PMID 33283989)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1795,8 +1825,11 @@
         },
         {
           "id": "C08-L11",
-          "title": "CRISPR와 유전체 편집",
-          "source": null,
+          "title": "유도만능줄기세포(iPSC): 네 가지 인자에 의한 재프로그래밍",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Takahashi & Yamanaka, Cell 2006 (PMID 16904174)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1804,8 +1837,11 @@
         },
         {
           "id": "C08-L12",
-          "title": "염기 편집과 프라임 편집",
-          "source": null,
+          "title": "단일 Lgr5 줄기세포가 만드는 장 오가노이드",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Sato et al., Nature 2009 (PMID 19329995)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1813,8 +1849,11 @@
         },
         {
           "id": "C08-L13",
-          "title": "유전자 치료와 전달체",
-          "source": null,
+          "title": "대뇌 오가노이드와 소두증 모델",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Lancaster et al., Nature 2013 (PMID 23995685)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1822,8 +1861,11 @@
         },
         {
           "id": "C08-L14",
-          "title": "mRNA 기술과 RNA 치료제",
-          "source": null,
+          "title": "P granule: 액체-액체 상분리로 구획화되는 세포질",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Brangwynne et al., Science 2009 (PMID 19460965)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1831,8 +1873,11 @@
         },
         {
           "id": "C08-L15",
-          "title": "항체 의약품과 세포 치료",
-          "source": null,
+          "title": "효모 자가포식(autophagy)의 관찰과 유도 조건",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Takeshige et al., J Cell Biol 1992 (PMID 1400575)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1840,8 +1885,11 @@
         },
         {
           "id": "C08-L16",
-          "title": "CAR-T와 면역항암",
-          "source": null,
+          "title": "페롭토시스(Ferroptosis): 철 의존적 비세포사멸성 세포사",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Dixon et al., Cell 2012 (PMID 22632970)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1849,8 +1897,11 @@
         },
         {
           "id": "C08-L17",
-          "title": "줄기세포와 재생의학",
-          "source": null,
+          "title": "산소 감지: VHL에 의한 HIF의 산소 의존적 분해",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Maxwell et al., Nature 1999 (PMID 10353251)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1858,8 +1909,11 @@
         },
         {
           "id": "C08-L18",
-          "title": "오가노이드와 장기칩",
-          "source": null,
+          "title": "p16Ink4a 양성 노화세포 제거와 노화 질환 지연",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Baker et al., Nature 2011 (PMID 22048312)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1867,8 +1921,11 @@
         },
         {
           "id": "C08-L19",
-          "title": "3D 바이오프린팅과 조직공학",
-          "source": null,
+          "title": "부분 재프로그래밍(OSKM)에 의한 생체 내 노화 표지 완화",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Ocampo et al., Cell 2016 (PMID 27984723)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1876,8 +1933,11 @@
         },
         {
           "id": "C08-L20",
-          "title": "합성생물학",
-          "source": null,
+          "title": "텔로미어 말단전이효소(텔로머라아제)의 발견",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Greider & Blackburn, Cell 1985 (PMID 3907856)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1885,8 +1945,11 @@
         },
         {
           "id": "C08-L21",
-          "title": "정밀의학과 동반진단",
-          "source": null,
+          "title": "초파리 체절 형성 돌연변이 선별과 발생 유전학",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Nüsslein-Volhard & Wieschaus, Nature 1980 (PMID 6776413)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1894,8 +1957,11 @@
         },
         {
           "id": "C08-L22",
-          "title": "액체 생검",
-          "source": null,
+          "title": "내후각피질의 격자세포(grid cell) 공간지도",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Hafting et al., Nature 2005 (PMID 15965463)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1903,8 +1969,11 @@
         },
         {
           "id": "C08-L23",
-          "title": "웨어러블과 디지털 바이오마커",
-          "source": null,
+          "title": "채널로돕신-2: 밀리초 단위 광유전학적 신경 제어",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Boyden et al., Nat Neurosci 2005 (PMID 16116447)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1912,8 +1981,11 @@
         },
         {
           "id": "C08-L24",
-          "title": "의료 영상과 인공지능",
-          "source": null,
+          "title": "Neuropixels: 고밀도 실리콘 프로브 신경활동 기록",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Jun et al., Nature 2017 (PMID 29120427)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1921,8 +1993,11 @@
         },
         {
           "id": "C08-L25",
-          "title": "바이오센서와 마이크로유체",
-          "source": null,
+          "title": "Piezo1/2: 기계적 활성화 양이온 채널",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Coste et al., Science 2010 (PMID 20813920)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1930,8 +2005,11 @@
         },
         {
           "id": "C08-L26",
-          "title": "신경공학: 전극과 신경조절",
-          "source": null,
+          "title": "암의 특징(Hallmarks of Cancer): 새로운 차원",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Hanahan, Cancer Discov 2022 (PMID 35022204)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1939,8 +2017,11 @@
         },
         {
           "id": "C08-L27",
-          "title": "뇌 지도와 커넥톰",
-          "source": null,
+          "title": "도파민 뉴런의 보상 예측 오차 신호",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Schultz et al., Science 1997 (PMID 9054347)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1948,8 +2029,11 @@
         },
         {
           "id": "C08-L28",
-          "title": "노화생물학과 장수 연구",
-          "source": null,
+          "title": "기억 흔적(engram) 세포의 광유전학적 활성화와 공포기억 인출",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Liu et al., Nature 2012 (PMID 22441246)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1957,8 +2041,11 @@
         },
         {
           "id": "C08-L29",
-          "title": "장내 미생물과 숙주",
-          "source": null,
+          "title": "미세아교세포(microglia)의 보체 의존적 시냅스 가지치기",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Schafer et al., Neuron 2012 (PMID 22632727)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1966,8 +2053,251 @@
         },
         {
           "id": "C08-L30",
-          "title": "연구윤리·규제와 중개연구",
-          "source": null,
+          "title": "글림파틱(glymphatic) 경로: 뇌 노폐물 청소 시스템",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Iliff et al., Sci Transl Med 2012 (PMID 22896675)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L31",
+          "title": "음성 신경보철: 뇌-컴퓨터 인터페이스로 말 복원",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Willett et al., Nature 2023 (PMID 37612500)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L32",
+          "title": "SNARE 복합체: 시냅스 소포 표적화와 융합",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Söllner et al., Nature 1993 (PMID 8455717)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L33",
+          "title": "초파리 중추신경계 커넥톰",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Scheffer et al., eLife 2020 (PMID 32880371)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L34",
+          "title": "레카네맙(lecanemab): 초기 알츠하이머병 항아밀로이드 치료",
+          "source": {
+            "book": "원 논문",
+            "chapter": "van Dyck et al., N Engl J Med 2023 (PMID 36449413)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L35",
+          "title": "CTLA-4 차단에 의한 항종양 면역 증강",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Leach et al., Science 1996 (PMID 8596936)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L36",
+          "title": "TRACERx: 비소세포폐암의 진화 추적",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Jamal-Hanjani et al., N Engl J Med 2017 (PMID 28445112)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L37",
+          "title": "Tlr4 변이와 LPS 선천면역 감지",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Poltorak et al., Science 1998 (PMID 9851930)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L38",
+          "title": "CAR-T 세포 치료: 만성 림프구성 백혈병",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Porter et al., N Engl J Med 2011 (PMID 21830940)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L39",
+          "title": "뉴클레오사이드 변형 RNA와 TLR 회피(mRNA 백신의 기반)",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Karikó et al., Immunity 2005 (PMID 16111635)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L40",
+          "title": "cGAS: 세포질 DNA 감지와 STING 경로",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Sun et al., Science 2013 (PMID 23258413)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L41",
+          "title": "인플라마좀: 카스파제-1 활성화 분자 플랫폼",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Martinon et al., Mol Cell 2002 (PMID 12191486)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L42",
+          "title": "Foxp3와 조절 T세포(Treg) 분화",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Hori et al., Science 2003 (PMID 12522256)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L43",
+          "title": "비만 관련 장내 미생물군의 에너지 수확 능력",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Turnbaugh et al., Nature 2006 (PMID 17183312)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L44",
+          "title": "장내 미생물군과 PD-1 면역항암제 반응",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Routy et al., Science 2018 (PMID 29097494)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L45",
+          "title": "AlphaFold: 고정확도 단백질 구조 예측",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Jumper et al., Nature 2021 (PMID 34265844)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L46",
+          "title": "ProteinMPNN: 딥러닝 기반 단백질 서열 설계",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Dauparas et al., Science 2022 (PMID 36108050)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L47",
+          "title": "ESM: 언어모델 기반 원자 수준 구조 예측",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Lin et al., Science 2023 (PMID 36927031)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L48",
+          "title": "SARS-CoV-2 스파이크의 cryo-EM 구조",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Wrapp et al., Science 2020 (PMID 32075877)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L49",
+          "title": "최소 박테리아 유전체의 설계와 합성",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Hutchison et al., Science 2016 (PMID 27013737)"
+          },
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C08-L50",
+          "title": "프리온(prion): 단백질성 감염 입자",
+          "source": {
+            "book": "원 논문",
+            "chapter": "Prusiner, Science 1982 (PMID 6801762)"
+          },
           "slides": "none",
           "notes": "none",
           "lecture": "none",
