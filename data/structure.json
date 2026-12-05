@@ -822,7 +822,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "30장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -834,7 +834,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "34장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -846,7 +846,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "31장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -858,7 +858,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "33장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -870,7 +870,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "32장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -879,7 +879,7 @@
           "id": "C04-L06",
           "title": "단백질 가공이상과 신경질환",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -888,7 +888,7 @@
           "id": "C04-L07",
           "title": "유전체 및 오믹스 기반 진단 치료",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -897,7 +897,7 @@
           "id": "C04-L08",
           "title": "심혈관계의 생화학과 지질대사",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -906,7 +906,7 @@
           "id": "C04-L09",
           "title": "소화기계의 생화학",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -915,7 +915,7 @@
           "id": "C04-L10",
           "title": "근육, 지방조직과 중개대사",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -924,7 +924,7 @@
           "id": "C04-L11",
           "title": "갑상선과 내분비 생화학",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -933,7 +933,7 @@
           "id": "C04-L12",
           "title": "노화의 생화학원리",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -942,7 +942,7 @@
           "id": "C04-L13",
           "title": "신경계 생화학 (1) 퇴행성신경질환",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -951,7 +951,7 @@
           "id": "C04-L14",
           "title": "신경계 생화학 (2) 줄기세포와 재생의학",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -960,7 +960,7 @@
           "id": "C04-L15",
           "title": "종양학 기초 : 생화학, 유전학, 면역학",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -969,7 +969,7 @@
           "id": "C04-L16",
           "title": "선천성 대사 유전 질환",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -978,7 +978,7 @@
           "id": "C04-L17",
           "title": "혈액 생화학과 진단의학",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
