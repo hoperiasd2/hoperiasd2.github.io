@@ -1979,9 +1979,250 @@
     },
     {
       "id": "C09",
-      "title": null,
-      "note": null,
-      "lessons": []
+      "title": "융합생명캠프",
+      "note": "실험기법기초",
+      "lessons": [
+        {
+          "id": "C09-L01",
+          "title": "실험실 안전과 윤리",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L02",
+          "title": "실험 노트 작성과 데이터 기록",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L03",
+          "title": "시약 조제: 농도, 단위, 용액 만들기",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L04",
+          "title": "pH 측정과 완충액 제조",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L05",
+          "title": "정밀 피펫팅과 계량",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L06",
+          "title": "무균 조작의 원리",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L07",
+          "title": "광학현미경 관찰",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L08",
+          "title": "형광현미경과 염색",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L09",
+          "title": "세포 배양의 기초",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L10",
+          "title": "세포 계수와 생존율 측정",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L11",
+          "title": "세균 배양과 형질전환",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L12",
+          "title": "원심분리와 세포 분획",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L13",
+          "title": "흡광도 측정과 분광광도법",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L14",
+          "title": "단백질 정량: Bradford와 BCA",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L15",
+          "title": "DNA 추출과 정량",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L16",
+          "title": "RNA 추출과 품질 확인",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L17",
+          "title": "아가로스 겔 전기영동",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L18",
+          "title": "PCR의 원리와 반응 설계",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L19",
+          "title": "정량 PCR과 데이터 해석",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L20",
+          "title": "제한효소와 클로닝",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L21",
+          "title": "Sanger 시퀀싱과 서열 분석",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L22",
+          "title": "SDS-PAGE",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L23",
+          "title": "Western blot",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L24",
+          "title": "ELISA",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L25",
+          "title": "면역형광 염색",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L26",
+          "title": "유세포분석의 기초",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L27",
+          "title": "효소 활성 측정",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L28",
+          "title": "CRISPR 실험의 기초",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L29",
+          "title": "통계와 결과 해석, 그래프 작성",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C09-L30",
+          "title": "연구 설계와 발표",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        }
+      ]
     },
     {
       "id": "C10",
