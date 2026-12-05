@@ -989,8 +989,8 @@
       "id": "C05",
       "title": "융합 기초생물학과 생화학",
       "note": "다전공용 압축형. 1~10강: 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 11~16강: 병렬 강의(전공별 선택). 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
-      "lesson_count": 16,
-      "next_no": 17,
+      "lesson_count": 20,
+      "next_no": 21,
       "lessons": [
         {
           "id": "C05-L01",
@@ -1129,12 +1129,48 @@
         },
         {
           "id": "C05-L16",
-          "title": "관련 연구 사례",
+          "title": "관련 연구 사례 ①: 유전체 편집 · 합성생물학",
           "source": null,
           "confirmed": false,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
+        },
+        {
+          "id": "C05-L17",
+          "title": "관련 연구 사례 ②: 줄기세포 · 오가노이드 · 재생의학",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C05-L18",
+          "title": "관련 연구 사례 ③: 신경과학 · 뇌-컴퓨터 인터페이스",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C05-L19",
+          "title": "관련 연구 사례 ④: 면역항암 · 세포치료 · mRNA 백신",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C05-L20",
+          "title": "관련 연구 사례 ⑤: AI 단백질 구조 · 멀티오믹스 · 노화",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
         }
       ]
     },
