@@ -1048,279 +1048,99 @@
     {
       "id": "C05",
       "title": "융합 기초생물학과 생화학",
-      "note": "다전공용 압축형",
-      "lesson_count": 30,
-      "next_no": 31,
+      "note": "다전공용 압축형. 세포생물학 5강 + 생화학 5강. 나머지 회차는 초청강의로 운영하며 이 사이트에서 만들지 않는다.",
+      "lesson_count": 10,
+      "next_no": 11,
       "lessons": [
         {
           "id": "C05-L01",
-          "title": "생명과 세포: 세포 구조의 개관",
+          "title": "세포생물학 (1) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L02",
-          "title": "생체분자: 물, 탄수화물, 지질",
+          "title": "세포생물학 (2) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L03",
-          "title": "아미노산과 단백질 구조",
+          "title": "세포생물학 (3) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L04",
-          "title": "효소와 촉매",
+          "title": "세포생물학 (4) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L05",
-          "title": "핵산과 유전정보의 흐름",
+          "title": "세포생물학 (5) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L06",
-          "title": "DNA 복제와 변이",
+          "title": "생화학 (1) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L07",
-          "title": "전사와 번역",
+          "title": "생화학 (2) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L08",
-          "title": "유전자 발현 조절",
+          "title": "생화학 (3) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L09",
-          "title": "유전과 가계도",
+          "title": "생화학 (4) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C05-L10",
-          "title": "재조합 DNA 기술과 유전체 분석",
+          "title": "생화학 (5) — 주제 미정",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L11",
-          "title": "막과 수송",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L12",
-          "title": "세포 신호전달",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L13",
-          "title": "세포주기와 암",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L14",
-          "title": "생체에너지와 ATP",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L15",
-          "title": "해당과정과 TCA 회로",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L16",
-          "title": "산화적 인산화",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L17",
-          "title": "지질 대사",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L18",
-          "title": "아미노산 대사와 요소회로",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L19",
-          "title": "대사 조절과 호르몬",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L20",
-          "title": "영양소와 비타민",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L21",
-          "title": "세포골격과 세포 운동",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L22",
-          "title": "신경세포와 활동전위",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L23",
-          "title": "시냅스와 신경전달",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L24",
-          "title": "감각과 신경계의 구성",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L25",
-          "title": "면역의 기초",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L26",
-          "title": "순환·호흡·신장 생리의 개관",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L27",
-          "title": "생체 신호와 측정",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L28",
-          "title": "의공학과 생화학의 접점: 진단·영상·치료",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L29",
-          "title": "오믹스와 데이터 해석의 기초",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L30",
-          "title": "융합 연구 사례와 연구 설계",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         }
       ]
     },
