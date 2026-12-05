@@ -5,8 +5,8 @@
       "id": "C01",
       "title": "일반생물학",
       "note": null,
-      "lesson_count": 26,
-      "next_no": 31,
+      "lesson_count": 30,
+      "next_no": 36,
       "lessons": [
         {
           "id": "C01-L01",
@@ -91,16 +91,7 @@
         },
         {
           "id": "C01-L11",
-          "title": "식물체와 식물의 영양, 수송",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L12",
-          "title": "식물의 생장과 발달, 꽃식물의 생식",
+          "title": "식물의 영양과 수송, 생장과 발달, 꽃식물의 생식",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -154,7 +145,7 @@
         },
         {
           "id": "C01-L17",
-          "title": "호흡과 순환",
+          "title": "호흡계와 기체 교환",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -162,13 +153,49 @@
           "confirmed": false
         },
         {
+          "id": "C01-L31",
+          "title": "순환계: 심장, 혈관, 혈액",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
           "id": "C01-L18",
-          "title": "뉴런, 감각기관과 신경계",
+          "title": "뉴런과 활동전위",
           "source": null,
           "slides": "none",
           "notes": "none",
           "lecture": "none",
           "confirmed": false
+        },
+        {
+          "id": "C01-L32",
+          "title": "시냅스와 신경전달",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C01-L33",
+          "title": "신경계의 구성과 뇌",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C01-L34",
+          "title": "감각기관과 감각 수용",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
         },
         {
           "id": "C01-L19",
@@ -189,6 +216,24 @@
           "confirmed": false
         },
         {
+          "id": "C01-L35",
+          "title": "삼투조절과 배설계",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C01-L23",
+          "title": "물과 전해질의 균형",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
           "id": "C01-L21",
           "title": "동물의 생식",
           "source": null,
@@ -200,15 +245,6 @@
         {
           "id": "C01-L22",
           "title": "동물의 발생",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L23",
-          "title": "물과 전해질의 균형",
           "source": null,
           "slides": "none",
           "notes": "none",
