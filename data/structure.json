@@ -989,7 +989,7 @@
       "id": "C05",
       "title": "융합 기초생물학과 생화학",
       "note": "다전공용 압축형. 1~10강: 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 11~16강: 병렬 강의(전공별 선택). 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
-      "lesson_count": 21,
+      "lesson_count": 20,
       "next_no": 25,
       "lessons": [
         {
@@ -1102,23 +1102,14 @@
           "confirmed": false
         },
         {
-          "id": "C05-L11",
-          "title": "줄기세포와 재생의학 기초: 발생과 세포 분화 / 배아·성체 줄기세포와 iPSC / 조직 재생과 오가노이드",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "part": "Part B · 병렬 모듈 — 특강 대비 분야별 기초 (13~21강)"
-        },
-        {
           "id": "C05-L12",
           "title": "암 기초: 암의 특징(hallmarks)과 종양 발생 / 종양 유전자와 종양억제 유전자 / 전이와 종양 미세환경",
           "source": null,
           "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none"
+          "lecture": "none",
+          "part": "Part B · 병렬 모듈 — 특강 대비 분야별 기초 (13~20강)"
         },
         {
           "id": "C05-L13",
@@ -1158,7 +1149,7 @@
         },
         {
           "id": "C05-L17",
-          "title": "신경과학·신경재생 ②(질환 모델과 치료): 신경 손상·퇴행과 재생 / 줄기세포와 세포치료 / 바이러스(AAV) 주입과 생체 내 신경질환 모델링 / 실제 진단(EEG·영상)",
+          "title": "신경과학·신경재생 ②(질환 모델과 치료): 신경 손상·퇴행과 재생 / 줄기세포(배아·성체·iPSC)와 오가노이드·세포치료 / 바이러스(AAV) 주입과 생체 내 신경질환 모델링 / 실제 진단(EEG·영상)",
           "source": null,
           "slides": "none",
           "notes": "none",
