@@ -5,8 +5,8 @@
       "id": "C01",
       "title": "일반생물학",
       "note": null,
-      "lesson_count": 28,
-      "next_no": 29,
+      "lesson_count": 22,
+      "next_no": 23,
       "lessons": [
         {
           "id": "C01-L01",
@@ -91,7 +91,7 @@
         },
         {
           "id": "C01-L10",
-          "title": "생명유전공학",
+          "title": "생명유전공학과 생물정보학",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -100,15 +100,6 @@
         },
         {
           "id": "C01-L11",
-          "title": "생물정보학",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L12",
           "title": "진화의 과정과 종분화, 계통의 재구성, 유전체의 진화, 지구상 생명의 역사",
           "source": null,
           "slides": "none",
@@ -117,8 +108,17 @@
           "confirmed": false
         },
         {
+          "id": "C01-L12",
+          "title": "생태학과 지구: 시공간의 생태계, 집단, 종간 상호작용과 생태 군집, 지구 생태계",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
           "id": "C01-L13",
-          "title": "원핵생물, 바이러스, 균류와 식물의 다양성, 식물의 구조와 기능",
+          "title": "원핵생물, 바이러스, 균류",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -127,7 +127,7 @@
         },
         {
           "id": "C01-L14",
-          "title": "생태학과 지구: 시공간의 생태계, 집단, 종간 상호작용과 생태 군집, 지구 생태계",
+          "title": "면역학: 동물의 방어체계",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -172,7 +172,7 @@
         },
         {
           "id": "C01-L19",
-          "title": "신경세포와 활동전위",
+          "title": "신경세포, 활동전위와 시냅스, 신호전달",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -181,15 +181,6 @@
         },
         {
           "id": "C01-L20",
-          "title": "시냅스와 신호전달",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C01-L21",
           "title": "중추신경계",
           "source": null,
           "confirmed": false,
@@ -198,26 +189,8 @@
           "lecture": "none"
         },
         {
-          "id": "C01-L22",
-          "title": "감각계",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L23",
-          "title": "근골격계와 운동",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L24",
-          "title": "정신과 행동",
+          "id": "C01-L21",
+          "title": "감각계, 근골격계와 운동",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -225,35 +198,8 @@
           "lecture": "none"
         },
         {
-          "id": "C01-L25",
-          "title": "내분비계",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L26",
-          "title": "항상성: 체온, 삼투와 전해질의 균형",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L27",
-          "title": "생식",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L28",
-          "title": "발생",
+          "id": "C01-L22",
+          "title": "고위 정신, 동물의 행동",
           "source": null,
           "slides": "none",
           "notes": "none",
