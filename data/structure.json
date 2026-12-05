@@ -5,12 +5,12 @@
       "id": "C01",
       "title": "일반생물학",
       "note": null,
-      "lesson_count": 28,
-      "next_no": 29,
+      "lesson_count": 29,
+      "next_no": 30,
       "lessons": [
         {
           "id": "C01-L01",
-          "title": "생명의 원리, 생명의 화학과 물의 중요성, 고분자",
+          "title": "생명의 원리, 생명의 화학과 물의 중요성",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -19,7 +19,7 @@
         },
         {
           "id": "C01-L02",
-          "title": "세포 구조와 막",
+          "title": "고분자: 탄수화물, 지질, 단백질, 핵산",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -28,7 +28,7 @@
         },
         {
           "id": "C01-L03",
-          "title": "세포 신호와 반응",
+          "title": "세포 구조, 막, 신호와 반응",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -37,7 +37,7 @@
         },
         {
           "id": "C01-L04",
-          "title": "세포의 물질대사: 생물 분자의 합성과 분해",
+          "title": "세포의 물질대사: 생물 분자의 분해",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -46,7 +46,7 @@
         },
         {
           "id": "C01-L05",
-          "title": "세포주기와 세포분열",
+          "title": "세포의 물질대사: 생물 분자의 합성",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -55,7 +55,7 @@
         },
         {
           "id": "C01-L06",
-          "title": "유전, 유전자와 염색체",
+          "title": "세포주기와 세포분열",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -64,7 +64,7 @@
         },
         {
           "id": "C01-L07",
-          "title": "DNA와 유전에서의 그 기능, DNA에서 단백질로: 유전자 발현",
+          "title": "유전, 유전자와 염색체",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -73,7 +73,7 @@
         },
         {
           "id": "C01-L08",
-          "title": "유전자 발현의 조절과 유전체",
+          "title": "DNA와 유전에서의 그 기능, DNA에서 단백질로: 유전자 발현",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -82,7 +82,7 @@
         },
         {
           "id": "C01-L09",
-          "title": "진화의 과정과 종분화",
+          "title": "유전자 발현의 조절과 유전체",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -91,7 +91,7 @@
         },
         {
           "id": "C01-L10",
-          "title": "계통의 재구성, 유전체의 진화, 지구상 생명의 역사",
+          "title": "생명유전공학",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -100,7 +100,7 @@
         },
         {
           "id": "C01-L11",
-          "title": "원핵생물, 바이러스와 진핵생물의 기원, 균류의 진화와 다양성",
+          "title": "생물정보학",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -109,7 +109,7 @@
         },
         {
           "id": "C01-L12",
-          "title": "식물의 진화와 다양성, 영양과 수송, 생장과 발달, 꽃식물의 생식",
+          "title": "진화의 과정과 종분화, 계통의 재구성, 유전체의 진화, 지구상 생명의 역사",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -118,7 +118,7 @@
         },
         {
           "id": "C01-L13",
-          "title": "시공간의 생태계, 집단, 종간 상호작용과 생태 군집",
+          "title": "원핵생물, 바이러스, 균류와 식물의 다양성, 식물의 구조와 기능",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -127,7 +127,7 @@
         },
         {
           "id": "C01-L14",
-          "title": "지구 생태계",
+          "title": "시공간의 생태계, 집단, 종간 상호작용과 생태 군집, 지구 생태계",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -259,6 +259,15 @@
           "notes": "none",
           "lecture": "none",
           "confirmed": false
+        },
+        {
+          "id": "C01-L29",
+          "title": "생태학과 지구",
+          "source": null,
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
         }
       ]
     },
