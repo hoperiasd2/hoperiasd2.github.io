@@ -5,12 +5,12 @@
       "id": "C01",
       "title": "일반생물학",
       "note": null,
-      "lesson_count": 30,
+      "lesson_count": 26,
       "next_no": 31,
       "lessons": [
         {
           "id": "C01-L01",
-          "title": "생명의 원리, 생명의 화학과 물의 중요성",
+          "title": "생명의 원리, 생명의 화학과 물의 중요성, 고분자",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -19,15 +19,6 @@
         },
         {
           "id": "C01-L02",
-          "title": "고분자: 탄수화물, 지질, 단백질, 핵산",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L03",
           "title": "세포 구조, 막, 신호와 반응",
           "source": null,
           "slides": "none",
@@ -36,7 +27,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L04",
+          "id": "C01-L03",
           "title": "세포의 물질대사: 생물 분자의 합성과 분해",
           "source": null,
           "slides": "none",
@@ -45,8 +36,17 @@
           "confirmed": false
         },
         {
+          "id": "C01-L04",
+          "title": "세포주기와 세포분열, 유전, 유전자와 염색체",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
           "id": "C01-L05",
-          "title": "세포주기와 세포분열",
+          "title": "DNA와 유전에서의 그 기능, DNA에서 단백질로: 유전자 발현",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -55,7 +55,7 @@
         },
         {
           "id": "C01-L06",
-          "title": "유전, 유전자 그리고 염색체",
+          "title": "유전자 발현의 조절, 유전체",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -64,33 +64,6 @@
         },
         {
           "id": "C01-L07",
-          "title": "DNA와 유전에서의 그 기능",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L08",
-          "title": "DNA에서 단백질로: 유전자 발현",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L09",
-          "title": "유전자 발현의 조절과 유전체",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L10",
           "title": "진화의 과정과 종분화",
           "source": null,
           "slides": "none",
@@ -99,7 +72,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L11",
+          "id": "C01-L08",
           "title": "계통의 재구성, 유전체의 진화, 지구상 생명의 역사",
           "source": null,
           "slides": "none",
@@ -108,7 +81,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L12",
+          "id": "C01-L09",
           "title": "원핵생물, 바이러스와 진핵생물의 기원",
           "source": null,
           "slides": "none",
@@ -117,8 +90,8 @@
           "confirmed": false
         },
         {
-          "id": "C01-L13",
-          "title": "식물과 균류의 진화와 다양성",
+          "id": "C01-L10",
+          "title": "식물, 균류, 동물의 진화와 다양성",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -126,16 +99,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L14",
-          "title": "동물의 기원과 다양성",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C01-L15",
+          "id": "C01-L11",
           "title": "식물체와 식물의 영양, 수송",
           "source": null,
           "slides": "none",
@@ -144,7 +108,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L16",
+          "id": "C01-L12",
           "title": "식물의 생장과 발달, 꽃식물의 생식",
           "source": null,
           "slides": "none",
@@ -153,7 +117,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L17",
+          "id": "C01-L13",
           "title": "에너지와 물질의 변화: 동물의 영양",
           "source": null,
           "slides": "none",
@@ -162,7 +126,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L18",
+          "id": "C01-L14",
           "title": "온도와 항상성, 환경 속의 동물",
           "source": null,
           "slides": "none",
@@ -171,7 +135,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L19",
+          "id": "C01-L15",
           "title": "시공간의 생태계와 집단",
           "source": null,
           "slides": "none",
@@ -180,7 +144,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L20",
+          "id": "C01-L16",
           "title": "종간 상호작용과 생태 군집",
           "source": null,
           "slides": "none",
@@ -189,7 +153,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L21",
+          "id": "C01-L17",
           "title": "호흡과 순환",
           "source": null,
           "slides": "none",
@@ -198,7 +162,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L22",
+          "id": "C01-L18",
           "title": "뉴런, 감각기관과 신경계",
           "source": null,
           "slides": "none",
@@ -207,7 +171,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L23",
+          "id": "C01-L19",
           "title": "내분비계와 신경계에 의한 조절",
           "source": null,
           "slides": "none",
@@ -216,7 +180,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L24",
+          "id": "C01-L20",
           "title": "근육과 운동",
           "source": null,
           "slides": "none",
@@ -225,7 +189,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L25",
+          "id": "C01-L21",
           "title": "동물의 생식",
           "source": null,
           "slides": "none",
@@ -234,7 +198,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L26",
+          "id": "C01-L22",
           "title": "동물의 발생",
           "source": null,
           "slides": "none",
@@ -243,7 +207,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L27",
+          "id": "C01-L23",
           "title": "물과 전해질의 균형",
           "source": null,
           "slides": "none",
@@ -252,7 +216,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L28",
+          "id": "C01-L24",
           "title": "동물의 행동",
           "source": null,
           "slides": "none",
@@ -261,7 +225,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L29",
+          "id": "C01-L25",
           "title": "면역학: 동물의 방어체계",
           "source": null,
           "slides": "none",
@@ -270,7 +234,7 @@
           "confirmed": false
         },
         {
-          "id": "C01-L30",
+          "id": "C01-L26",
           "title": "지구 생태계",
           "source": null,
           "slides": "none",
