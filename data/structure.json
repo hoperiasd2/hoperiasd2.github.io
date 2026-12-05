@@ -81,15 +81,6 @@
           "confirmed": false
         },
         {
-          "id": "C01-L09",
-          "title": "원핵생물, 바이러스와 진핵생물의 기원",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
           "id": "C01-L10",
           "title": "식물, 균류, 동물의 진화와 다양성",
           "source": null,
@@ -110,6 +101,15 @@
         {
           "id": "C01-L12",
           "title": "식물의 생장과 발달, 꽃식물의 생식",
+          "source": null,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none",
+          "confirmed": false
+        },
+        {
+          "id": "C01-L26",
+          "title": "지구 생태계",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -225,8 +225,8 @@
           "confirmed": false
         },
         {
-          "id": "C01-L25",
-          "title": "면역학: 동물의 방어체계",
+          "id": "C01-L09",
+          "title": "원핵생물, 바이러스와 진핵생물의 기원",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -234,8 +234,8 @@
           "confirmed": false
         },
         {
-          "id": "C01-L26",
-          "title": "지구 생태계",
+          "id": "C01-L25",
+          "title": "면역학: 동물의 방어체계",
           "source": null,
           "slides": "none",
           "notes": "none",
