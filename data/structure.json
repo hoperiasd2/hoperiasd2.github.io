@@ -5,8 +5,8 @@
       "id": "C01",
       "title": "일반생물학",
       "note": null,
-      "lesson_count": 29,
-      "next_no": 30,
+      "lesson_count": 28,
+      "next_no": 29,
       "lessons": [
         {
           "id": "C01-L01",
@@ -127,7 +127,7 @@
         },
         {
           "id": "C01-L14",
-          "title": "시공간의 생태계, 집단, 종간 상호작용과 생태 군집, 지구 생태계",
+          "title": "생태학과 지구: 시공간의 생태계, 집단, 종간 상호작용과 생태 군집, 지구 생태계",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -259,15 +259,6 @@
           "notes": "none",
           "lecture": "none",
           "confirmed": false
-        },
-        {
-          "id": "C01-L29",
-          "title": "생태학과 지구",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
         }
       ]
     },
