@@ -501,7 +501,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "1–3장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -513,7 +513,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "4–6장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -525,7 +525,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "7장, 14장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -537,7 +537,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "8장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -549,7 +549,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "9장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -561,7 +561,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "10–11장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -573,7 +573,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "12장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -585,7 +585,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "13장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -597,7 +597,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "15장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -609,7 +609,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "16장 (1)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -621,7 +621,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "16장 (2)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -633,7 +633,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "17장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -645,7 +645,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "18장 (1)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -657,7 +657,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "18장 (2)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -669,7 +669,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "19장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -681,7 +681,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "20장 (1)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -693,7 +693,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "20장 (2)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -705,7 +705,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "20장 (3)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -717,7 +717,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "21장 (1)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -729,7 +729,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "21장 (2)"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -741,7 +741,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "22장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -753,7 +753,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "23–24장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -765,7 +765,7 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "25장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -777,31 +777,31 @@
             "book": "Lippincott Illustrated Reviews: Biochemistry",
             "chapter": "26장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
         },
         {
           "id": "C03-L25",
-          "title": "영양: 개요와 다량영양소 · 비타민",
+          "title": "영양: 개요와 다량영양소",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "27–28장"
+            "chapter": "27장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
         },
         {
           "id": "C03-L26",
-          "title": "무기질",
+          "title": "비타민과 무기질",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "29장"
+            "chapter": "28–29장"
           },
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -812,7 +812,7 @@
       "id": "C04",
       "title": "생화학2",
       "note": "유전학과 계통생화학",
-      "lesson_count": 18,
+      "lesson_count": 17,
       "next_no": 19,
       "lessons": [
         {
@@ -977,15 +977,6 @@
         {
           "id": "C04-L17",
           "title": "혈액 생화학과 진단의학",
-          "source": null,
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C04-L18",
-          "title": "기타 계통생화학",
           "source": null,
           "confirmed": false,
           "slides": "none",
