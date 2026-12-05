@@ -491,15 +491,15 @@
       "id": "C03",
       "title": "생화학1",
       "note": "대사와 영양소",
-      "lesson_count": 20,
-      "next_no": 21,
+      "lesson_count": 26,
+      "next_no": 27,
       "lessons": [
         {
           "id": "C03-L01",
-          "title": "아미노산과 pH · 단백질의 구조",
+          "title": "아미노산과 pH · 단백질의 구조 · 공모양 단백질",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "1–2장"
+            "chapter": "1–3장"
           },
           "confirmed": false,
           "slides": "none",
@@ -508,10 +508,10 @@
         },
         {
           "id": "C03-L02",
-          "title": "공모양 단백질 · 섬유모양 단백질",
+          "title": "섬유모양 단백질 · 효소 · 생체에너지론과 산화인산화",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "3–4장"
+            "chapter": "4–6장"
           },
           "confirmed": false,
           "slides": "none",
@@ -520,18 +520,6 @@
         },
         {
           "id": "C03-L03",
-          "title": "효소 · 생체에너지론과 산화인산화",
-          "source": {
-            "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "5–6장"
-          },
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C03-L04",
           "title": "탄수화물의 개요 · 대사의 개요와 당분해",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -543,11 +531,23 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L05",
-          "title": "트라이카복실산 회로와 파이루브산 탈수소효소 복합체 · 포도당신생성",
+          "id": "C03-L04",
+          "title": "트라이카복실산 회로와 파이루브산 탈수소효소 복합체",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "9–10장"
+            "chapter": "9장"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L05",
+          "title": "포도당신생성",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "10장"
           },
           "confirmed": false,
           "slides": "none",
@@ -568,10 +568,10 @@
         },
         {
           "id": "C03-L07",
-          "title": "단당 및 이당의 대사 · 인산오탄당 경로와 NADPH · 아미노당글리칸, 단백글리칸, 당단백질",
+          "title": "단당 및 이당의 대사 · 인산오탄당 경로와 NADPH",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "12–14장"
+            "chapter": "12–13장"
           },
           "confirmed": false,
           "slides": "none",
@@ -580,10 +580,10 @@
         },
         {
           "id": "C03-L08",
-          "title": "음식지질의 대사 · 지방산, 트라이아실글리세롤, 케톤체의 대사",
+          "title": "아미노당글리칸, 단백글리칸, 당단백질",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "15–16장"
+            "chapter": "14장"
           },
           "confirmed": false,
           "slides": "none",
@@ -592,6 +592,42 @@
         },
         {
           "id": "C03-L09",
+          "title": "음식지질의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "15장"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L10",
+          "title": "지방산의 합성과 산화",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "16장 (1)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L11",
+          "title": "트라이아실글리세롤과 케톤체의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "16장 (2)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L12",
           "title": "인지질, 당스핑고지질, 아이코사노이드의 대사",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -603,43 +639,79 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L10",
-          "title": "콜레스테롤, 지단백질, 스테로이드의 대사",
-          "source": {
-            "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "18장"
-          },
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C03-L11",
-          "title": "아미노산: 질소의 처리",
-          "source": {
-            "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "19장"
-          },
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
-          "id": "C03-L12",
-          "title": "아미노산의 분해와 합성",
-          "source": {
-            "book": "Lippincott Illustrated Reviews: Biochemistry",
-            "chapter": "20장"
-          },
-          "confirmed": false,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none"
-        },
-        {
           "id": "C03-L13",
+          "title": "콜레스테롤과 스테로이드의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "18장 (1)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L14",
+          "title": "지단백질의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "18장 (2)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L15",
+          "title": "아미노산: 질소의 제거",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "19장 (1)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L16",
+          "title": "아미노산: 요소회로와 암모니아 처리",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "19장 (2)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L17",
+          "title": "아미노산의 분해",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "20장 (1)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L18",
+          "title": "아미노산의 합성",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "20장 (2)"
+          },
+          "confirmed": false,
+          "slides": "none",
+          "notes": "none",
+          "lecture": "none"
+        },
+        {
+          "id": "C03-L19",
           "title": "아미노산: 특수물질로의 전환",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -651,7 +723,7 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L14",
+          "id": "C03-L20",
           "title": "뉴클레오타이드 대사",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -663,7 +735,7 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L15",
+          "id": "C03-L21",
           "title": "인슐린과 글루카곤의 대사 효과",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -675,7 +747,7 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L16",
+          "id": "C03-L22",
           "title": "급식-공복 주기",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -687,7 +759,7 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L17",
+          "id": "C03-L23",
           "title": "당뇨병 · 비만",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -699,7 +771,7 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L18",
+          "id": "C03-L24",
           "title": "영양: 개요와 다량영양소",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -711,7 +783,7 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L19",
+          "id": "C03-L25",
           "title": "미량영양소: 비타민",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
@@ -723,7 +795,7 @@
           "lecture": "none"
         },
         {
-          "id": "C03-L20",
+          "id": "C03-L26",
           "title": "미량영양소: 무기질",
           "source": {
             "book": "Lippincott Illustrated Reviews: Biochemistry",
