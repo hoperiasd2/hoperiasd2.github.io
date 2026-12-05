@@ -491,278 +491,320 @@
       "id": "C03",
       "title": "생화학1",
       "note": "탄수대사, 지질대사, 질소대사",
-      "lesson_count": 30,
-      "next_no": 31,
+      "lesson_count": 26,
+      "next_no": 27,
       "lessons": [
         {
           "id": "C03-L01",
-          "title": "생체에너지와 ATP",
-          "source": null,
+          "title": "아미노산과 pH, 단백질의 구조, 공모양 단백질",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "1–3장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L02",
-          "title": "산화환원과 전자 운반체",
-          "source": null,
+          "title": "섬유모양 단백질, 효소",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "4–5장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L03",
-          "title": "효소의 촉매 원리와 동역학",
-          "source": null,
+          "title": "생체에너지론과 산화인산화",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "6장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L04",
-          "title": "탄수화물의 구조와 소화",
-          "source": null,
+          "title": "탄수화물의 개요",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "7장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L05",
-          "title": "해당과정",
-          "source": null,
+          "title": "대사의 개요와 당분해",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "8장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L06",
-          "title": "해당과정의 조절과 젖산",
-          "source": null,
+          "title": "트라이카복실산 회로와 파이루브산 탈수소효소 복합체",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "9장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L07",
-          "title": "피루브산 탈수소효소와 TCA 회로",
-          "source": null,
+          "title": "포도당신생성",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "10장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L08",
-          "title": "전자전달계와 산화적 인산화",
-          "source": null,
+          "title": "당원 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "11장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L09",
-          "title": "포도당신생합성",
-          "source": null,
+          "title": "단당 및 이당의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "12장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L10",
-          "title": "글리코젠 합성과 분해",
-          "source": null,
+          "title": "인산오탄당 경로와 NADPH",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "13장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L11",
-          "title": "과당·갈락토스 대사",
-          "source": null,
+          "title": "아미노당글리칸, 단백글리칸, 당단백질",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "14장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L12",
-          "title": "오탄당인산경로와 NADPH",
-          "source": null,
+          "title": "음식지질의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "15장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L13",
-          "title": "식이지질의 소화와 흡수",
-          "source": null,
+          "title": "지방산, 트라이아실글리세롤, 케톤체의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "16장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L14",
-          "title": "지방산 합성",
-          "source": null,
+          "title": "인지질, 당스핑고지질, 아이코사노이드의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "17장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L15",
-          "title": "지방산 산화",
-          "source": null,
+          "title": "콜레스테롤, 지단백질, 스테로이드의 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "18장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L16",
-          "title": "지방 동원과 triacylglycerol 대사",
-          "source": null,
+          "title": "아미노산: 질소의 처리",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "19장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L17",
-          "title": "케톤체 생성과 이용",
-          "source": null,
+          "title": "아미노산의 분해와 합성",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "20장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L18",
-          "title": "인지질과 스핑고지질 대사",
-          "source": null,
+          "title": "아미노산: 특수물질로의 전환",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "21장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L19",
-          "title": "콜레스테롤과 담즙산",
-          "source": null,
+          "title": "뉴클레오타이드 대사",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "22장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L20",
-          "title": "Lipoprotein 대사와 이상지질혈증",
-          "source": null,
+          "title": "인슐린과 글루카곤의 대사 효과",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "23장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L21",
-          "title": "Eicosanoid와 지질 신호",
-          "source": null,
+          "title": "급식-공복 주기",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "24장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L22",
-          "title": "아미노산 pool과 질소 처리",
-          "source": null,
+          "title": "당뇨병",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "25장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L23",
-          "title": "요소회로",
-          "source": null,
+          "title": "비만",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "26장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L24",
-          "title": "요소회로 이상과 고암모니아혈증",
-          "source": null,
+          "title": "영양",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "27장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L25",
-          "title": "아미노산 탄소 골격의 분해",
-          "source": null,
+          "title": "미량영양소: 비타민",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "28장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C03-L26",
-          "title": "아미노산 유래 특수 산물과 heme 합성",
-          "source": null,
+          "title": "미량영양소: 무기질",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "29장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C03-L27",
-          "title": "선천성 아미노산 대사질환",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C03-L28",
-          "title": "Nucleotide 대사",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C03-L29",
-          "title": "섭식과 공복의 대사 통합",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C03-L30",
-          "title": "인슐린·글루카곤과 대사 조절",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         }
       ]
     },
@@ -770,278 +812,95 @@
       "id": "C04",
       "title": "생화학2",
       "note": "유전, 영양소, 임상생화학",
-      "lesson_count": 30,
-      "next_no": 31,
+      "lesson_count": 8,
+      "next_no": 9,
       "lessons": [
         {
           "id": "C04-L01",
-          "title": "DNA의 구조와 염색질 포장",
-          "source": null,
+          "title": "DNA의 구조와 복제 및 복구",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "30장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C04-L02",
-          "title": "DNA 복제의 기전과 효소",
-          "source": null,
+          "title": "RNA의 구조와 합성 및 가공",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "31장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C04-L03",
-          "title": "DNA 손상과 복구 경로",
-          "source": null,
+          "title": "단백질 합성",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "32장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C04-L04",
-          "title": "복구 결함 질환과 유전체 불안정성",
-          "source": null,
+          "title": "유전자 발현의 조절",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "33장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C04-L05",
-          "title": "RNA 합성과 전사의 기전",
-          "source": null,
+          "title": "유전공학과 사람의 질병",
+          "source": {
+            "book": "Lippincott Illustrated Reviews: Biochemistry",
+            "chapter": "34장"
+          },
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C04-L06",
-          "title": "전사 후 가공",
+          "title": "단백질 가공과 신경질환",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C04-L07",
-          "title": "유전암호와 번역",
+          "title": "DNA 이상과 종양학",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         },
         {
           "id": "C04-L08",
-          "title": "유전자 발현 조절의 원리",
+          "title": "멀티오믹스와 컴퓨터를 이용한 생명정보학 실습",
           "source": null,
+          "confirmed": false,
           "slides": "none",
           "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L09",
-          "title": "재조합 DNA와 분자 진단",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L10",
-          "title": "유전 질환의 분자 기전",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L11",
-          "title": "에너지 영양소와 에너지 균형",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L12",
-          "title": "탄수화물 영양",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L13",
-          "title": "지질 영양과 필수지방산",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L14",
-          "title": "단백질 영양과 질소 평형",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L15",
-          "title": "지용성 비타민",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L16",
-          "title": "수용성 비타민 I: B군",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L17",
-          "title": "수용성 비타민 II: 비타민 C, 엽산, B12",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L18",
-          "title": "무기질과 미량원소",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L19",
-          "title": "영양실조와 영양 불균형",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L20",
-          "title": "영양 평가와 식이 요법의 원리",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L21",
-          "title": "혈액 화학과 효소 진단",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L22",
-          "title": "간기능 검사와 황달",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L23",
-          "title": "신기능과 전해질·산염기 검사",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L24",
-          "title": "당 대사 이상과 당뇨병의 검사",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L25",
-          "title": "지질 이상과 심혈관 위험",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L26",
-          "title": "심근 손상 표지자",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L27",
-          "title": "호르몬 검사의 해석",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L28",
-          "title": "종양 표지자",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L29",
-          "title": "선천성 대사질환 선별",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C04-L30",
-          "title": "임상 검사 결과의 해석 원칙",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
+          "lecture": "none"
         }
       ]
     },
