@@ -989,7 +989,7 @@
       "id": "C05",
       "title": "융합 기초생물학과 생화학",
       "note": "다전공용 압축형. 1~10강: 세포생물학 5강(C02에서 선별) + 생화학 5강(C03에서 선별), 각 강 소주제 2개. 11~16강: 병렬 강의(전공별 선택). 나머지 회차는 초청강의이며 이 사이트에서 만들지 않는다.",
-      "lesson_count": 20,
+      "lesson_count": 18,
       "next_no": 22,
       "lessons": [
         {
@@ -1084,7 +1084,7 @@
         },
         {
           "id": "C05-L11",
-          "title": "분자생물학과 wet lab 연구기초: 핵산 추출과 PCR·qPCR / 클로닝과 발현 벡터 / 단백질 분석(Western blot·ELISA) / 세포배양과 형질도입",
+          "title": "줄기세포와 재생의학 기초: 발생과 세포 분화 / 배아·성체 줄기세포와 iPSC / 조직 재생과 오가노이드",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1093,7 +1093,7 @@
         },
         {
           "id": "C05-L12",
-          "title": "영상과 구조생물학: 형광·공초점·초해상도 현미경 / cryo-EM과 cryo-ET / X선 결정학과 NMR",
+          "title": "암 기초: 암의 특징(hallmarks)과 종양 발생 / 종양 유전자와 종양억제 유전자 / 전이와 종양 미세환경",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1102,7 +1102,7 @@
         },
         {
           "id": "C05-L13",
-          "title": "세포의학 ①(세포소기관): 소기관 접촉과 자가포식 / 상분리와 응집체(condensate) / 세포사(세포자멸사·페롭토시스)",
+          "title": "유전학 기초: 멘델 유전과 질환 유전학 / 유전체 변이(SNP·CNV)와 GWAS / 후성유전과 유전자 발현의 세포 특이성",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1111,7 +1111,7 @@
         },
         {
           "id": "C05-L14",
-          "title": "세포의학 ②(줄기세포): 배아·성체 줄기세포와 iPSC / 오가노이드와 재생의학 / 노화세포와 재프로그래밍",
+          "title": "유전공학 기초: 재조합 DNA와 클로닝 / PCR·시퀀싱 / CRISPR와 유전자치료의 원리",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1120,7 +1120,7 @@
         },
         {
           "id": "C05-L15",
-          "title": "세포의학 ③(암): 암의 특징(hallmarks)과 종양 진화 / 산소 감지·대사 재프로그래밍 / 표적치료와 액체생검",
+          "title": "면역학 기초: 선천면역과 적응면역 / 항체·T세포 수용체와 항원 인식 / 면역관문과 면역치료의 원리",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1129,7 +1129,7 @@
         },
         {
           "id": "C05-L16",
-          "title": "유전학 기초: 기초유전학과 질환 유전학(GWAS·다유전자 위험점수) / 후성유전과 3차원 유전체 / 오믹스(NGS·단일세포·멀티오믹스)",
+          "title": "신경과학 기초: 뉴런과 활동전위 / 시냅스 전달과 신경전달물질 / 신경회로와 뇌 기능(기억·인지)",
           "source": null,
           "confirmed": false,
           "slides": "none",
@@ -1138,7 +1138,7 @@
         },
         {
           "id": "C05-L17",
-          "title": "유전공학과 유전자치료: CRISPR-Cas9 / 염기편집·프라임편집 / 전달체(AAV·LNP)와 mRNA / 유전자치료 임상과 윤리",
+          "title": "신경재생의학과 생체센서공학 기초: 신경 손상과 재생의 원리 / 전기생리와 신경 신호 계측 / 바이오센서의 원리(전극·광학·FET)",
           "source": null,
           "slides": "none",
           "notes": "none",
@@ -1147,25 +1147,7 @@
         },
         {
           "id": "C05-L18",
-          "title": "면역학 기초: 미생물과 바이러스 / 선천면역(TLR·cGAS·인플라마좀) / 적응면역과 조절 T세포 / 면역공학(CAR-T·백신·면역관문)",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L19",
-          "title": "신경과학 기초: 퇴행성질환(알츠하이머·프리온) / 발생질환과 미세아교세포 / 인지와 지능(기억·보상·공간지도) / 행동실험과 전기생리",
-          "source": null,
-          "slides": "none",
-          "notes": "none",
-          "lecture": "none",
-          "confirmed": false
-        },
-        {
-          "id": "C05-L20",
-          "title": "대사·노화·미생물군: mTOR·AMPK와 영양 신호 / 노화 기전과 수명 연장 / 장내 미생물군과 질환 / 연구 설계와 논문 읽기",
+          "title": "신약개발과 중개의학 기초: 표적 발굴과 약물 작용 원리 / 전임상·임상시험 단계 / 바이오마커와 정밀의료",
           "source": null,
           "slides": "none",
           "notes": "none",
