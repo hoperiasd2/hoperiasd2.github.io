@@ -157,6 +157,12 @@ def build(lid, d, where, standalone=None):
     objs = "".join(f"<li>{inline(x)}</li>" for x in obj)
     qs = "".join(
         f'<details><summary>{inline(q)}</summary><p>{inline(a)}</p></details>' for q, a in quiz)
+    sl = sorted((OUT / lid / "slides").glob("*.jpg")) if (OUT / lid / "slides").is_dir() else []
+    gal = ""
+    if sl:
+        imgs_html = "".join(f'<img src="slides/{x.name}" alt="슬라이드 {k}" loading="lazy">' for k, x in enumerate(sl, 1))
+        gal = (f'<section class="slides"><h2>슬라이드 ({len(sl)}장)</h2>'
+               f'<p><a href="{lid}-slides.pdf">PDF로 보기</a></p><div class="sg">{imgs_html}</div></section>')
     page = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -172,6 +178,7 @@ def build(lid, d, where, standalone=None):
 {md}
 </article>
 <section class="quiz"><h2>확인 문제</h2>{qs}</section>
+{gal}
 </main>
 <nav class="pn">{nav(i-1, '<span class="k">이전</span>')}{nav(i+1, '<span class="k">다음</span>')}</nav>
 </body></html>
