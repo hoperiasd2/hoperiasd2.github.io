@@ -996,7 +996,7 @@
           "id": "C05-L01",
           "title": "세포 연구와 세포 구조의 원리: 세포 연구 서론 / 세포 구조와 기능의 물리적 원리",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1006,7 +1006,7 @@
           "id": "C05-L02",
           "title": "유전 정보의 구조: 분자생물학의 기초 / 유전자와 유전체",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1015,7 +1015,7 @@
           "id": "C05-L03",
           "title": "유전 정보의 흐름: DNA의 복제·수선 / RNA 전사와 가공",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1027,13 +1027,13 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C05-L04",
           "title": "단백질 합성과 선별: 단백질의 번역 / 가공과 선별 관련 세포소기관",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1042,7 +1042,7 @@
           "id": "C05-L05",
           "title": "세포의 기능: 세포 신호전달",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1051,7 +1051,7 @@
           "id": "C05-L06",
           "title": "생체에너지와 탄수화물 에너지 대사: 생체에너지·ATP와 효소의 촉매 원리 / 해당과정 / TCA 회로와 산화적 인산화",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1060,7 +1060,7 @@
           "id": "C05-L08",
           "title": "지질 대사: 지방산의 합성과 산화 / 콜레스테롤과 lipoprotein",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1069,7 +1069,7 @@
           "id": "C05-L09",
           "title": "아미노산 대사: 질소 처리와 요소회로 / 탄소 골격 분해와 선천성 대사질환",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1078,7 +1078,7 @@
           "id": "C05-L10",
           "title": "대사 통합과 조절: 섭식과 공복의 대사 통합 / 인슐린·글루카곤의 조절",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1090,7 +1090,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C05-L23",
@@ -1099,13 +1099,13 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C05-L12",
           "title": "암 기초: 암의 특징(hallmarks)과 종양 발생 / 종양 유전자와 종양억제 유전자 / 전이와 종양 미세환경",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none",
@@ -1115,7 +1115,7 @@
           "id": "C05-L13",
           "title": "유전학 기초: 멘델 유전과 질환 유전학 / 유전체 변이(SNP·CNV)와 GWAS / 후성유전과 유전자 발현의 세포 특이성",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1124,7 +1124,7 @@
           "id": "C05-L14",
           "title": "유전공학 기초: 재조합 DNA와 클로닝 / PCR·시퀀싱 / CRISPR와 유전자치료의 원리",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1133,7 +1133,7 @@
           "id": "C05-L15",
           "title": "면역학 기초와 현안: 선천·적응면역 기초 / 팬데믹과 신종 바이러스(SARS-CoV-2·변이·mRNA 백신) / 면역치료(면역관문·CAR-T) / 감염병 대응과 항생제 내성",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1142,7 +1142,7 @@
           "id": "C05-L16",
           "title": "신경과학·신경재생 ①(신경회로의 측정과 조작): 뉴런·시냅스와 신경회로 / 전기생리(patch-clamp)와 EEG / 광유전학·FRET·칼슘 이미징",
           "source": null,
-          "confirmed": false,
+          "confirmed": true,
           "slides": "none",
           "notes": "none",
           "lecture": "none"
@@ -1154,7 +1154,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C05-L24",
@@ -1162,7 +1162,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false,
+          "confirmed": true,
           "title": "생체센서공학: 미세 생체입자 탐지(세포소기관·바이러스·엑소좀) / 바이오센서의 화학·물리 원리(전기화학·광학·SPR·FET) / 구조생물학적 분석(cryo-EM·질량분석) / 약물·분석물 탐지"
         },
         {
@@ -1172,7 +1172,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         }
       ]
     },
