@@ -1751,7 +1751,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C08-L02",
@@ -1763,7 +1763,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C08-L03",
@@ -1775,7 +1775,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C08-L04",
@@ -1787,7 +1787,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C08-L05",
@@ -1799,7 +1799,7 @@
           "slides": "none",
           "notes": "none",
           "lecture": "none",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "C08-L06",
