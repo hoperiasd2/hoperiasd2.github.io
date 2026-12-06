@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L40 · cGAS: 세포질 DNA 감지 효소</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제40강 &nbsp;C08-L40</span>
+  </div>
+  <h1>cGAS: 세포질 DNA 감지 효소</h1>
+  <p class="subtitle">세포질의 DNA를 감지하여 고리형 이뉴클레오타이드 신호를 만드는 효소를 동정한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Sun L, Wu J, Du F, Chen X, Chen ZJ.</span>
+      <span class="ttl">Cyclic GMP-AMP synthase is a cytosolic DNA sensor that activates the type I interferon pathway.</span>
+      <em>Science</em>. 2013 Feb 15;339(6121):786–791.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/23258413/" target="_blank" rel="noopener">23258413</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.1232458" target="_blank" rel="noopener">10.1126/science.1232458</a></span><span class="tag">온라인 선공개 2012-12-20</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3863629/" target="_blank" rel="noopener">PMC3863629</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>세포질 DNA가 왜 위험 신호로 작동하는지 설명한다.</li>
+    <li>생화학적 분획과 재구성으로 미지의 효소를 동정하는 전략을 서술한다.</li>
+    <li>이차 전령을 매개로 하는 신호 전달의 이점을 설명한다.</li>
+    <li>감지 체계의 발견이 자가면역 질환 이해로 이어지는 경로를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    포유류 세포의 세포질에 DNA가 존재하는 것은 위험 신호이다. 정상적으로 DNA는 핵과 미토콘드리아 안에 있어야 한다. 세포질에 DNA가 나타난다는 것은 바이러스나 세균이 들어왔거나, 세포 자신의 DNA가 잘못된 곳에 있다는 뜻이다. 이 신호는 제1형 인터페론 생산을 비롯한 숙주 면역 반응을 유발한다.
+  </p>
+  <p>
+    STING은 소포체 막에 있는 단백질로, 세포질 DNA 감지 경로의 전달자로 알려져 있었다. STING이 활성화되면 전사인자 IRF3가 활성화되고 인터페론-β가 유도된다. 또한 STING은 세균이 만드는 고리형 이뉴클레오타이드인 c-di-GMP와 c-di-AMP에 직접 결합하여 반응한다는 점도 알려져 있었다.
+  </p>
+  <p>
+    그러나 세포질 DNA를 실제로 감지하여 STING에 신호를 전달하는 상류 인자는 밝혀지지 않은 상태였다. DNA 의존성 RNA 중합효소 III가 AT 풍부 DNA를 전사하여 RIG-I 경로를 자극하는 기작이 보고되었으나, 대부분의 DNA 서열은 이 경로를 활성화하지 않는다. 여러 후보 단백질이 제안되었고 논쟁이 계속되었다.
+  </p>
+  <p>
+    같은 연구실에서 발표된 동반 논문은 포유류 세포질 추출물이 DNA가 있을 때(RNA가 있을 때는 아님) ATP와 GTP로부터 고리형 GMP-AMP(cGAMP)를 합성한다는 점을 보였다. 이 cGAMP가 STING에 결합하여 활성화하고 IRF3 활성화와 인터페론-β 유도로 이어진다. 그렇다면 cGAMP를 만드는 효소가 무엇인가가 남은 질문이 된다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">이차 전령이라는 설계</div>
+    <p>
+      감지 분자가 직접 하류 단백질에 결합하는 대신, 작은 분자를 만들어 신호를 전달하는 방식이 이차 전령 체계이다. cAMP와 칼슘이 고전적인 예이다. 이 설계에는 두 가지 이점이 있다. 효소 하나가 분자를 여러 개 만들 수 있으므로 신호가 증폭된다. 그리고 작은 분자는 확산하므로 감지 장소와 반응 장소가 떨어져 있어도 된다. cGAMP가 세포 간 틈새이음을 통해 이웃 세포로 전달된다는 점이 이후에 밝혀졌다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>효소의 정체</strong>: cGAMP를 만드는 효소는 무엇인가.</li>
+    <li><strong>충분성</strong>: 그 효소만으로 인터페론 경로를 활성화할 수 있는가.</li>
+    <li><strong>의존성</strong>: 그 활성화는 STING에 의존하는가.</li>
+    <li><strong>촉매</strong>: 효소 활성이 신호 전달에 필요한가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>생화학적 정제</strong>: cGAMP 합성 활성을 지표로 삼아 세포 추출물을 분획하고, 활성이 농축되는 분획을 추적하였다.</li>
+    <li><strong>동정</strong>: 활성 분획의 단백질을 질량분석으로 동정하여 후보를 좁혔다. 미지의 기능을 가진 뉴클레오타이딜전이효소 계열 단백질이 후보로 나왔다.</li>
+    <li><strong>과발현 검정</strong>: 후보 단백질을 세포에 과발현시키고 IRF3 활성화와 인터페론-β 유도를 측정하였다.</li>
+    <li><strong>STING 의존성</strong>: STING을 발현하지 않는 HEK293T 세포와 STING을 보충한 조건을 비교하여 의존성을 확인하였다.</li>
+    <li><strong>촉매 요구성</strong>: 촉매 활성을 잃은 변이체를 만들어 신호 전달 능력을 비교하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="cGAS-STING 경로 모식도">
+      <text class="svg-t" x="40" y="24">cGAS-STING 경로</text>
+
+      <rect x="36" y="44" width="110" height="52" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="50" y="66" fill="#8a3a2e">세포질 DNA</text>
+      <text class="svg-s" x="50" y="84" fill="#8a3a2e">바이러스·세균·자기</text>
+
+      <rect x="176" y="44" width="110" height="52" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="202" y="66" fill="#1d4e6f">cGAS</text>
+      <text class="svg-s" x="190" y="84" fill="#1d4e6f">DNA에 결합·활성화</text>
+
+      <rect x="316" y="44" width="124" height="52" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="354" y="66" fill="#8a5a1a">cGAMP</text>
+      <text class="svg-s" x="330" y="84" fill="#8a5a1a">ATP + GTP에서 합성</text>
+
+      <rect x="470" y="44" width="110" height="52" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="500" y="66" fill="#1d4e6f">STING</text>
+      <text class="svg-s" x="482" y="84" fill="#1d4e6f">소포체 막 단백질</text>
+
+      <rect x="610" y="44" width="114" height="52" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="644" y="66" fill="#3a6b4a">IRF3</text>
+      <text class="svg-s" x="622" y="84" fill="#3a6b4a">인터페론-β 유도</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="146" y1="70" x2="162" y2="70"/><polygon points="170,70 158,64 158,76"/>
+        <line x1="286" y1="70" x2="302" y2="70"/><polygon points="310,70 298,64 298,76"/>
+        <line x1="440" y1="70" x2="456" y2="70"/><polygon points="464,70 452,64 452,76"/>
+        <line x1="580" y1="70" x2="596" y2="70"/><polygon points="604,70 592,64 592,76"/>
+      </g>
+      <text class="svg-s" x="36" y="134">감지(cGAS)와 반응(STING)이 분리되어 있고, 그 사이를 작은 분자 하나가 잇는다.</text>
+      <text class="svg-s" x="36" y="158">효소 하나가 cGAMP를 여러 개 만들 수 있으므로 신호가 증폭된다.</text>
+      <text class="svg-s" x="36" y="182">cGAMP는 확산하므로 감지 장소와 반응 장소가 떨어져 있어도 된다.</text>
+      <text class="svg-s" x="36" y="212">세균의 c-di-GMP·c-di-AMP도 STING에 결합한다. 숙주가 같은 수용체를 자기 신호에도 쓰는 구조이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> cGAS-STING 경로. 이차 전령을 매개로 감지와 반응이 연결된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">cGAS의 동정과 검정</span></div>
+    <dl>
+      <dt>출발점</dt>
+      <dd>동반 논문에서 세포질 DNA가 cGAMP 생산을 통해 인터페론을 유도하며, cGAMP가 STING에 결합하여 이를 활성화한다는 점이 확립되었다. 남은 질문은 cGAMP를 만드는 효소였다.</dd>
+      <dt>정제</dt>
+      <dd>cGAMP 합성 활성을 지표로 생화학적 정제를 수행하여 고리형 GMP-AMP 합성효소(cGAS)를 동정하였다.</dd>
+      <dt>과발현</dt>
+      <dd>cGAS를 과발현시키면 전사인자 IRF3가 활성화되고 인터페론-β가 유도되었다. 이 유도는 STING에 의존하였다.</dd>
+      <dt>STING 의존성 검정</dt>
+      <dd>STING을 발현하지 않는 HEK293T 세포에서 cGAS를 과발현시키는 조건을 이용하여 STING 요구성을 확인하였다.</dd>
+      <dt>결론</dt>
+      <dd>cGAS는 이차 전령 cGAMP를 생산함으로써 인터페론을 유도하는 세포질 DNA 감지 분자이다.</dd>
+      <dt>해석</dt>
+      <dd>활성을 지표로 분획을 추적하여 분자를 찾는 고전적 생화학 전략이다. 후보 유전자를 추정할 수 없을 때 쓸 수 있으며, 활성이 정제 과정에서 유지된다는 전제가 필요하다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="활성 추적 정제 전략 모식도">
+      <text class="svg-t" x="40" y="24">활성을 지표로 한 생화학적 정제</text>
+      <g font-size="9">
+      <rect x="36" y="46" width="130" height="56" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="48" y="68">① 세포질 추출물</text>
+      <text class="svg-s" x="48" y="86">cGAMP 합성 활성 있음</text>
+
+      <rect x="196" y="46" width="130" height="56" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="208" y="68" fill="#1d4e6f">② 분획</text>
+      <text class="svg-s" x="208" y="86" fill="#1d4e6f">활성이 있는 분획 추적</text>
+
+      <rect x="356" y="46" width="130" height="56" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="368" y="68" fill="#8a5a1a">③ 질량분석</text>
+      <text class="svg-s" x="368" y="86" fill="#8a5a1a">후보 단백질 목록</text>
+
+      <rect x="516" y="46" width="208" height="56" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="528" y="68" fill="#3a6b4a">④ 재구성과 검정</text>
+      <text class="svg-s" x="528" y="86" fill="#3a6b4a">과발현으로 경로 활성화 확인</text>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="166" y1="74" x2="182" y2="74"/><polygon points="190,74 178,68 178,80"/>
+        <line x1="326" y1="74" x2="342" y2="74"/><polygon points="350,74 338,68 338,80"/>
+        <line x1="486" y1="74" x2="502" y2="74"/><polygon points="510,74 498,68 498,80"/>
+      </g>
+      <text class="svg-s" x="36" y="144">유전자 서열이 아니라 생화학적 활성에서 출발한다. 찾으려는 단백질의 정체를 전혀 몰라도 쓸 수 있다.</text>
+      <text class="svg-s" x="36" y="168">전제는 정제 과정에서 활성이 유지되어야 한다는 것이다. 여러 성분이 함께 필요한 경우 이 방법은 실패한다.</text>
+      <text class="svg-s" x="36" y="196">제37강의 위치 클로닝과 대비된다. 한쪽은 표현형에서, 다른 한쪽은 시험관 내 활성에서 출발한다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 활성 추적 정제. 생화학적 활성을 나침반으로 삼는 전략이다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="세포질 DNA의 출처와 결과">
+      <text class="svg-t" x="40" y="24">세포질에 DNA가 나타나는 경우</text>
+      <rect x="40" y="40" width="210" height="110" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="62" fill="#1d4e6f">외래 DNA</text>
+      <text class="svg-s" x="54" y="86" fill="#1d4e6f">DNA 바이러스</text>
+      <text class="svg-s" x="54" y="106" fill="#1d4e6f">세포 내 세균</text>
+      <text class="svg-s" x="54" y="126" fill="#1d4e6f">역전사된 레트로바이러스</text>
+
+      <rect x="266" y="40" width="210" height="110" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="280" y="62" fill="#8a5a1a">자기 DNA의 누출</text>
+      <text class="svg-s" x="280" y="86" fill="#8a5a1a">손상된 핵</text>
+      <text class="svg-s" x="280" y="106" fill="#8a5a1a">미토콘드리아 DNA</text>
+      <text class="svg-s" x="280" y="126" fill="#8a5a1a">염색체 불안정성의 산물</text>
+
+      <rect x="492" y="40" width="232" height="110" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="506" y="62" fill="#8a3a2e">같은 경로, 다른 결과</text>
+      <text class="svg-s" x="506" y="86" fill="#8a3a2e">감염 방어</text>
+      <text class="svg-s" x="506" y="106" fill="#8a3a2e">자가면역 (DNase 결손 등)</text>
+      <text class="svg-s" x="506" y="126" fill="#8a3a2e">노화·항종양 면역</text>
+      <text class="svg-s" x="40" y="186">감지 체계는 DNA의 출처를 구별하지 않는다. '잘못된 자리에 있는가'만 판정한다. 이 단순함이 자가면역의 근거가 된다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 세포질 DNA의 출처. 경로는 하나지만 결과는 상황에 따라 달라진다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>동정</th><td>cGAMP 합성 활성을 지표로 한 생화학적 정제로 고리형 GMP-AMP 합성효소(cGAS)를 동정하였다.</td></tr>
+      <tr><th>기능</th><td>cGAS 과발현은 전사인자 IRF3를 활성화하고 인터페론-β를 유도하였다.</td></tr>
+      <tr><th>의존성</th><td>이 유도는 STING에 의존하였다.</td></tr>
+      <tr><th>결론</th><td>cGAS는 이차 전령 cGAMP를 생산하여 인터페론을 유도하는 세포질 DNA 감지 분자이다.</td></tr>
+      <tr><th>맥락</th><td>동반 논문에서 cGAMP가 포유류 최초의 고리형 이뉴클레오타이드 이차 전령으로 확립되었다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    cGAS의 동정으로 세포질 DNA 감지 경로의 상류가 확정되었고, 오래 이어진 논쟁이 정리되었다. 이후 cGAS의 결정 구조가 풀리면서 이 효소가 2′-5′ 올리고아데닐산 합성효소와 같은 뉴클레오타이딜전이효소 계열에 속하며 B형 이중가닥 DNA를 인식하는 아연 결합 구조를 가진다는 점이 밝혀졌다. 서열이 아니라 DNA의 골격 구조를 인식하므로 어떤 DNA든 감지할 수 있다. 이 단순함이 생리적·병리적 함의를 모두 낳는다. DNase 결손으로 자기 DNA가 세포질에 쌓이면 이 경로가 만성적으로 활성화되어 인터페론병증과 자가면역을 일으킨다. 에카르디-구티에르 증후군이 대표적인 예이다. 제36강에서 본 염색체 불안정성의 산물인 미세핵도 cGAS를 활성화하며, 이는 항종양 면역과 전이 모두에 관여한다. 치료 측면에서는 STING 작용제를 종양 내에 투여하여 항종양 면역을 유도하려는 시도가 이어지고 있다. 거꾸로 자가면역 질환에서는 이 경로의 억제제가 개발되고 있다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>주로 과발현과 체외 재구성에 기반한 결과이다. 생리적 발현 수준에서의 필요성은 유전자 결손 생쥐를 이용한 후속 연구로 확인되었다.</li>
+    <li>cGAS가 DNA에 직접 결합하는 구조적 근거는 이 논문에서 제시되지 않았다. 결정 구조 연구가 뒤따랐다.</li>
+    <li>DNA의 길이, 서열, 구조에 따른 감지 효율의 차이가 체계적으로 검정되지 않았다.</li>
+    <li>세포주 수준의 결과이며, 세포 종류에 따른 cGAS 발현과 기여의 차이는 다루어지지 않았다.</li>
+    <li>자기 DNA와 외래 DNA를 구별하지 않는다면 평소에 왜 자가면역이 일어나지 않는지는 설명되지 않았다. 세포질 DNase에 의한 제거가 이후에 설명으로 제시되었다.</li>
+    <li>cGAMP가 세포 사이를 이동할 수 있다는 점은 이 논문의 범위 밖이다.</li>
+    <li>STING 하류의 신호 전달 상세는 다루어지지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>세포질에 DNA가 있는 것이 왜 위험 신호가 되는지 설명하라.
+      <span class="sub">검토 사항: DNA가 정상적으로 존재해야 할 구획.</span></li>
+    <li>활성을 지표로 분획을 추적하는 생화학적 정제의 전제 조건을 제시하고, 이 방법이 실패하는 상황을 예로 들어 설명하라.</li>
+    <li>이차 전령을 매개로 하는 신호 전달의 이점을 두 가지 이상 제시하라.
+      <span class="sub">검토 사항: 증폭, 확산, 구획 간 전달.</span></li>
+    <li>cGAS가 DNA의 서열이 아니라 골격 구조를 인식한다는 점이 생리적 기능과 병리적 결과에 각각 어떤 함의를 갖는가.
+      <span class="sub">검토 사항: 보편적 감지의 대가.</span></li>
+    <li>자기 DNA가 세포질에 나타나도 평소에는 자가면역이 일어나지 않는다. 어떤 기작을 가정할 수 있는가.</li>
+    <li>STING 작용제를 항암 치료에 쓰려는 시도와 이 경로의 억제제를 자가면역 치료에 쓰려는 시도가 동시에 진행되고 있다. 같은 경로를 반대 방향으로 조절하는 전략의 위험을 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>cGAS</dt><dd>고리형 GMP-AMP 합성효소. 세포질 DNA를 감지하여 cGAMP를 만든다.</dd></div>
+    <div><dt>cGAMP</dt><dd>고리형 GMP-AMP. ATP와 GTP에서 합성되는 이차 전령.</dd></div>
+    <div><dt>STING</dt><dd>소포체 막 단백질. cGAMP와 세균 고리형 이뉴클레오타이드에 결합하여 활성화된다.</dd></div>
+    <div><dt>IRF3</dt><dd>인터페론 조절 인자 3. 활성화되면 제1형 인터페론 유전자를 전사한다.</dd></div>
+    <div><dt>제1형 인터페론</dt><dd>인터페론-α와 -β. 항바이러스 상태를 유도하는 사이토카인.</dd></div>
+    <div><dt>이차 전령</dt><dd>수용체 활성화에 따라 생성되어 세포 내에서 신호를 전달하는 작은 분자.</dd></div>
+    <div><dt>뉴클레오타이딜전이효소</dt><dd>뉴클레오타이드를 주형 없이 전이하는 효소 계열.</dd></div>
+    <div><dt>고리형 이뉴클레오타이드</dt><dd>두 뉴클레오타이드가 고리를 이룬 분자. 세균의 c-di-GMP가 대표적이다.</dd></div>
+    <div><dt>인터페론병증</dt><dd>제1형 인터페론의 만성적 과잉으로 생기는 질환군.</dd></div>
+    <div><dt>미세핵</dt><dd>분열 오류로 주핵 밖에 생긴 작은 핵. 막이 파열되면 DNA가 세포질에 노출된다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Wu J, et al. Cyclic GMP-AMP is an endogenous second messenger in innate immune signaling by cytosolic DNA. <em>Science</em> 2013. <span class="pm">PMID 23258412</span>
+      <span class="note">cGAMP를 이차 전령으로 확립한 동반 논문.</span></li>
+    <li>Civril F, et al. Structural mechanism of cytosolic DNA sensing by cGAS. <em>Nature</em> 2013. <span class="pm">PMID 23722159</span>
+      <span class="note">cGAS의 DNA 인식 구조.</span></li>
+    <li>Ishikawa H, Barber GN. STING is an endoplasmic reticulum adaptor that facilitates innate immune signalling. <em>Nature</em> 2008. <span class="pm">PMID 18724357</span>
+      <span class="note">STING의 동정.</span></li>
+    <li>Mackenzie KJ, et al. cGAS surveillance of micronuclei links genome instability to innate immunity. <em>Nature</em> 2017. <span class="pm">PMID 28738408</span>
+      <span class="note">염색체 불안정성과 선천면역의 연결.</span></li>
+    <li>Poltorak A, et al. Defective LPS signaling in C3H/HeJ and C57BL/10ScCr mice. <em>Science</em> 1998. <span class="pm">PMID 9851930</span>
+      <span class="note">제37강. 선천면역 감지의 또 다른 축.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제40강 (C08-L40)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

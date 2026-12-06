@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L47 · 언어 모형에 의한 진화 규모 구조 예측</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제47강 &nbsp;C08-L47</span>
+  </div>
+  <h1>언어 모형에 의한 진화 규모 구조 예측</h1>
+  <p class="subtitle">다중서열정렬 없이 단일 서열에서 구조를 추론하고, 6억 개 메타유전체 단백질을 접는다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Lin Z, Akin H, Rao R, Hie B, Zhu Z, Lu W, Smetanin N, et al.</span>
+      <span class="ttl">Evolutionary-scale prediction of atomic-level protein structure with a language model.</span>
+      <em>Science</em>. 2023 Mar 17;379(6637):1123–1130.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/36927031/" target="_blank" rel="noopener">36927031</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.ade2574" target="_blank" rel="noopener">10.1126/science.ade2574</a></span><span class="tag">온라인 선공개 2023-03-16</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>단백질 서열을 언어로 다루는 모형의 학습 목표와 그 근거를 설명한다.</li>
+    <li>다중서열정렬에 의존하는 방법과 의존하지 않는 방법의 장단점을 비교한다.</li>
+    <li>모형 규모의 확대가 능력의 출현으로 이어진다는 주장의 증거를 서술한다.</li>
+    <li>대규모 예측 자료의 가치와 그 신뢰도 평가 방법을 논한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    인공지능은 진화의 규모에서 단백질 구조에 대한 통찰을 열 가능성을 가진다. 기존 방법으로 구조 예측을 2억 개 등록 단백질까지 확장하는 것이 최근에야 가능해졌다. 그러나 대규모 유전자 서열분석으로 드러난 수십억 개 단백질 서열의 구조를 규명하려면 접힘 속도에서 돌파가 필요하다.
+  </p>
+  <p>
+    단백질 과에서는 서열의 양상으로부터 구조와 기능을 추론할 수 있다. 제45강의 방법은 다중서열정렬을 구성하여 그 양상을 명시적으로 활용한다. 함께 변하는 잔기 쌍이 공간적으로 가깝다는 추론이 핵심이다. 그러나 정렬을 구성하는 데는 대규모 서열 데이터베이스 검색이 필요하고, 이것이 계산 비용의 큰 부분을 차지한다.
+  </p>
+  <p>
+    생물학적 구조와 기능이 단백질 서열의 양상에 반영된다는 생각은 진화 규모 언어 모형이라는 새로운 연구 흐름을 자극하였다. 텍스트의 통계를 맞추기 위한 언어 모형이 Shannon의 엔트로피 모형에서 시작하여 현대의 대규모 주의 집중 기반 구조로 발전한 것과 같은 경로이다.
+  </p>
+  <p>
+    단백질 서열에서 가려진 아미노산을 채우는 과제가 이런 학습의 목표로 설정된다. 어떤 자리에 어떤 아미노산이 올 수 있는지를 맞히려면 그 자리의 구조적·기능적 제약을 알아야 한다는 논리이다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">정렬에 의존하는 비용</div>
+    <p>
+      다중서열정렬은 강력하지만 비용이 따른다. 상동 서열을 찾아야 하므로 데이터베이스 검색 시간이 들고, 상동 서열이 적은 단백질에서는 정보가 부족하다. 메타유전체 서열은 상동체가 알려지지 않은 경우가 많다. 언어 모형은 학습 단계에서 수백만 개 서열의 양상을 흡수한 뒤, 추론 단계에서는 단일 서열만 받는다. 비용을 학습 쪽으로 옮긴 설계이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>출현</strong>: 서열만으로 학습한 언어 모형이 구조 정보를 획득하는가.</li>
+    <li><strong>규모</strong>: 모형을 키우면 그 정보가 더 정확해지는가.</li>
+    <li><strong>속도</strong>: 정렬을 쓰지 않으면 얼마나 빨라지는가.</li>
+    <li><strong>규모 적용</strong>: 그 속도로 무엇을 할 수 있는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>언어 모형 학습</strong>: 단백질 서열에서 가려진 아미노산을 예측하는 과제로 모형을 학습하였다. 구조 표지는 이 단계에서 쓰이지 않는다.</li>
+    <li><strong>규모 확대</strong>: 모형을 800만 개 매개변수에서 150억 개 매개변수까지 확대하였다. 당시까지 가장 큰 단백질 언어 모형이다.</li>
+    <li><strong>구조 예측 모듈</strong>: 언어 모형의 표현을 입력으로 받아 원자 수준 좌표를 출력하는 종단간 구조 예측기를 구성하였다. 다중서열정렬을 입력으로 쓰지 않는다.</li>
+    <li><strong>규모별 평가</strong>: 모형 크기를 달리하며 구조 예측 정확도를 측정하고, 상동 서열 수에 따른 개선 양상을 분석하였다.</li>
+    <li><strong>혼란도와의 상관</strong>: 언어 모형이 서열을 얼마나 잘 이해하는지를 나타내는 혼란도와 구조 예측 정확도의 상관을 분석하였다.</li>
+    <li><strong>대규모 적용</strong>: 메타유전체 서열 자료 전체에 적용하여 구조를 예측하고 신뢰도를 함께 기록하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="정렬 기반 방법과 언어 모형 기반 방법의 비교">
+      <text class="svg-t" x="40" y="24">정보를 어디에서 가져오는가</text>
+
+      <rect x="36" y="42" width="340" height="110" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="50" y="64" fill="#1d4e6f">정렬 기반 (제45강)</text>
+      <text class="svg-s" x="50" y="88" fill="#1d4e6f">추론할 때마다 데이터베이스를 검색한다</text>
+      <text class="svg-s" x="50" y="108" fill="#1d4e6f">상동 서열을 모아 정렬을 만든다</text>
+      <text class="svg-s" x="50" y="128" fill="#1d4e6f">함께 변하는 잔기 쌍에서 접촉을 추정</text>
+      <text class="svg-s" x="50" y="146" fill="#6a7482">상동체가 적으면 정보가 부족하다</text>
+
+      <rect x="396" y="42" width="328" height="110" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="410" y="64" fill="#3a6b4a">언어 모형 기반</text>
+      <text class="svg-s" x="410" y="88" fill="#3a6b4a">학습할 때 수백만 서열의 양상을 흡수</text>
+      <text class="svg-s" x="410" y="108" fill="#3a6b4a">추론할 때는 단일 서열만 입력</text>
+      <text class="svg-s" x="410" y="128" fill="#3a6b4a">검색 단계가 사라진다</text>
+      <text class="svg-s" x="410" y="146" fill="#3a6b4a">최대 60배 빠른 예측</text>
+
+      <text class="svg-s" x="36" y="188">비용을 추론 단계에서 학습 단계로 옮긴 설계이다. 학습은 한 번이고 추론은 수억 번이므로 전체 비용이 줄어든다.</text>
+      <text class="svg-s" x="36" y="212">다만 학습 자료에 없던 종류의 서열에 대해서는 흡수한 양상이 적용되지 않을 수 있다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 두 방식의 비교. 진화 정보를 언제 가져오는가의 차이이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">규모 확대와 구조의 출현</span></div>
+    <dl>
+      <dt>주장</dt>
+      <dd>대규모 언어 모형을 이용하여 일차 서열에서 전원자 수준의 단백질 구조를 직접 추론할 수 있음을 보였다.</dd>
+      <dt>규모</dt>
+      <dd>언어 모형을 800만 개에서 150억 개 매개변수까지 확대하였다. 당시 평가된 단백질 언어 모형 가운데 가장 크다.</dd>
+      <dt>출현</dt>
+      <dd>단백질 서열의 언어 모형이 150억 개 매개변수까지 확대되면서, 학습된 표현 안에 원자 수준 해상도의 단백질 구조 상이 나타났다.</dd>
+      <dt>규모 의존성</dt>
+      <dd>큰 모형이 모든 수준에서 더 좋은 성능을 보였다. 1억 5천만 개 매개변수 모형이 이전 세대의 6억 5천만 개 매개변수 모형과 비슷한 수준이었다.</dd>
+      <dt>혼란도와의 상관</dt>
+      <dd>언어 모형이 단백질 서열을 얼마나 이해하는지를 나타내는 혼란도와 구조 예측 정확도 사이에 강한 상관이 있었다. 언어 모형화와 구조 학습이 밀접히 연결되어 있음을 시사한다.</dd>
+      <dt>해석</dt>
+      <dd>구조 표지 없이 서열만으로 학습했는데 구조 정보가 생겼다는 점이 이 결과의 핵심이다. 아미노산을 맞히려면 그 자리의 제약을 알아야 하고, 그 제약의 상당 부분이 구조에서 온다. 과제가 간접적으로 구조를 가르친 것이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="가려진 아미노산 예측 과제가 구조를 가르치는 논리">
+      <text class="svg-t" x="40" y="24">가린 자리를 맞히려면 무엇을 알아야 하는가</text>
+
+      <rect x="40" y="42" width="520" height="30" rx="3" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <g font-size="10" font-family="monospace" fill="#2c3e50">
+        <text x="56" y="62">M K V L A</text>
+        <text x="190" y="62">?</text>
+        <text x="230" y="62">G D T W I R S E</text>
+      </g>
+      <rect x="180" y="44" width="26" height="26" fill="none" stroke="#b03a2e" stroke-width="2"/>
+
+      <text class="svg-s" x="40" y="104">이 자리에 올 수 있는 아미노산은 주변 환경의 제약을 받는다.</text>
+      <rect x="40" y="118" width="220" height="24" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="135" fill="#1d4e6f">단백질 내부인가 표면인가</text>
+      <rect x="276" y="118" width="220" height="24" rx="3" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="290" y="135" fill="#8a5a1a">어떤 이차 구조에 속하는가</text>
+      <rect x="512" y="118" width="212" height="24" rx="3" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="526" y="135" fill="#3a6b4a">어떤 잔기와 접촉하는가</text>
+
+      <text class="svg-s" x="40" y="178">세 질문 모두 구조에 관한 것이다. 서열만 보고 아미노산을 맞히는 훈련이 구조를 가르치는 경로가 된다.</text>
+      <text class="svg-s" x="40" y="202">구조 표지를 전혀 쓰지 않고도 표현 안에 구조 정보가 축적되는 이유가 여기에 있다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 학습 과제의 논리. 간접적 과제가 구조 표현을 유도한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">메타유전체 단백질의 대규모 구조 규명</span></div>
+    <dl>
+      <dt>속도</dt>
+      <dd>고해상도 구조 예측에서 한 자릿수 규모의 가속을 달성하였다. 기존 최고 수준 방법보다 최대 60배 빨랐다.</dd>
+      <dt>적용</dt>
+      <dd>이 능력으로 메타유전체 단백질에 대한 대규모 구조 규명을 수행하였다. 6억 1,700만 개가 넘는 메타유전체 단백질 서열의 구조를 예측하여 지도를 구축하였다.</dd>
+      <dt>범위</dt>
+      <dd>메타유전체 서열 데이터베이스의 거의 모든 서열을 접었다.</dd>
+      <dt>신뢰도</dt>
+      <dd>예측 가운데 2억 2,500만 개 이상이 높은 신뢰도로 예측되었다.</dd>
+      <dt>의의</dt>
+      <dd>천연 단백질의 방대한 폭과 다양성에 대한 전망을 제공한다. 메타유전체 단백질에 대한 최초의 대규모 구조 규명이다.</dd>
+      <dt>해석</dt>
+      <dd>전체 6억 1,700만 개 가운데 높은 신뢰도가 2억 2,500만 개라는 점에 주의가 필요하다. 나머지는 신뢰도가 낮으며, 그 이유는 서열이 짧거나 단편이거나 본래 무질서할 수 있다. 신뢰도 지표를 함께 제공하는 것이 이런 대규모 예측에서 필수적이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="예측 규모와 신뢰도 분포">
+      <text class="svg-t" x="40" y="24">예측 규모와 신뢰도</text>
+
+      <rect x="40" y="44" width="684" height="40" rx="3" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="40" y="44" width="249" height="40" fill="#3a6b4a"/>
+      <text class="svg-s" x="56" y="68" fill="#ffffff">높은 신뢰도 2억 2,500만 개 이상</text>
+      <text class="svg-s" x="330" y="68" fill="#6a7482">나머지 — 신뢰도 낮음</text>
+      <text class="svg-s" x="40" y="106">전체 6억 1,700만 개 이상 메타유전체 단백질 서열</text>
+
+      <text class="svg-s" x="40" y="146">신뢰도가 낮은 예측의 가능한 이유: 짧은 서열, 유전자 단편, 본래 무질서 영역, 학습 자료에 없던 유형.</text>
+      <text class="svg-s" x="40" y="172">대규모 예측에서는 '얼마나 많이 예측했는가'보다 '어느 예측을 믿을 수 있는가'가 실질적인 문제가 된다.</text>
+      <text class="svg-s" x="40" y="198">신뢰도 지표를 함께 내놓는 설계가 여기서 필수적인 이유이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 규모와 신뢰도. 예측의 수와 사용 가능한 예측의 수는 다르다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>방법</th><td>단백질 서열의 가려진 아미노산을 예측하는 언어 모형을 학습하고, 그 표현에서 원자 수준 구조를 직접 추론하였다.</td></tr>
+      <tr><th>규모</th><td>모형을 150억 개 매개변수까지 확대하였고, 규모가 커질수록 구조 정보가 더 정확해졌다.</td></tr>
+      <tr><th>상관</th><td>언어 모형의 혼란도와 구조 예측 정확도 사이에 강한 상관이 있었다.</td></tr>
+      <tr><th>속도</th><td>다중서열정렬을 쓰지 않으므로 기존 방법보다 최대 60배 빠르다.</td></tr>
+      <tr><th>적용</th><td>6억 1,700만 개 이상의 메타유전체 단백질 서열을 접었고, 그 가운데 2억 2,500만 개 이상이 높은 신뢰도를 보였다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문은 두 가지를 동시에 보였다. 하나는 서열만으로 학습한 모형이 구조 정보를 획득한다는 사실이고, 다른 하나는 그 속도가 새로운 규모의 분석을 가능하게 한다는 점이다. 두 번째가 실질적 기여이다. 6억 개 규모의 구조 예측은 정렬 기반 방법으로는 수행하기 어렵다. 메타유전체 서열은 상동체가 알려지지 않은 경우가 많아 정렬 기반 방법이 특히 불리한 영역이기도 하다. 정확도 면에서는 정렬 기반 방법에 다소 못 미친다. 따라서 두 방법은 대체 관계가 아니라 용도가 다르다. 하나의 단백질을 정밀하게 보려면 정렬 기반 방법을, 수억 개를 훑어보려면 언어 모형 기반 방법을 쓴다. 이후 단백질 언어 모형은 구조 예측을 넘어 변이 효과 예측, 기능 주석, 서열 설계로 확장되었고, 서열과 구조와 기능을 함께 다루는 다중 모드 모형으로 발전하였다. 제46강의 서열 설계와 결합되어, 설계와 예측을 같은 표현 공간에서 수행하려는 방향도 추구되고 있다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>정확도는 정렬 기반 최고 수준 방법에 다소 못 미친다. 속도와 정확도의 교환 관계가 있다.</li>
+    <li>학습 자료에 있던 서열 분포에 의존한다. 그 분포에서 멀리 떨어진 서열에 대해서는 성능이 떨어질 수 있다.</li>
+    <li>6억 개 가운데 높은 신뢰도 예측은 2억 2,500만 개이다. 나머지의 해석에는 주의가 필요하다.</li>
+    <li>단일 사슬 구조를 예측한다. 복합체와 리간드 결합 상태는 다루지 않는다.</li>
+    <li>혼란도와 예측 정확도의 상관은 관찰된 연관이다. 혼란도가 낮은 것이 구조를 정확히 안다는 증거로 직접 쓰이기는 어렵다.</li>
+    <li>메타유전체 서열은 유전자 호출의 오류로 단편이거나 잘못 이어진 경우가 있다. 입력 자료의 품질이 예측의 상한을 정한다.</li>
+    <li>모형이 획득한 구조 정보가 어떤 형태로 표현되는지는 설명되지 않았다. 해석 가능성의 문제가 남는다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>가려진 아미노산을 예측하는 과제가 왜 구조 정보를 가르치는지 설명하라.
+      <span class="sub">검토 사항: 어떤 자리에 어떤 아미노산이 올 수 있는지를 정하는 제약의 성격.</span></li>
+    <li>다중서열정렬에 의존하는 방법과 의존하지 않는 방법의 장단점을 각각 제시하고, 어떤 상황에서 어느 쪽을 선택해야 하는지 논하라.</li>
+    <li>비용을 추론 단계에서 학습 단계로 옮기는 설계의 이점과 위험을 제시하라.
+      <span class="sub">검토 사항: 학습은 한 번, 추론은 수억 번.</span></li>
+    <li>6억 개 예측 가운데 2억 2,500만 개만 높은 신뢰도라는 사실을 어떻게 해석해야 하는가.
+      <span class="sub">검토 사항: 신뢰도가 낮은 예측의 가능한 원인들.</span></li>
+    <li>모형 규모의 확대가 능력의 출현으로 이어진다는 주장을 검증하려면 어떤 증거가 필요한가.</li>
+    <li>메타유전체 단백질의 구조를 대량으로 아는 것이 생물학에 어떤 새로운 질문을 가능하게 하는가. 구체적인 예를 들어 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>단백질 언어 모형</dt><dd>단백질 서열을 토큰 열로 다루어 학습하는 신경망 모형.</dd></div>
+    <div><dt>가려진 토큰 예측</dt><dd>입력의 일부를 가리고 그것을 맞히도록 학습시키는 방식.</dd></div>
+    <div><dt>혼란도(perplexity)</dt><dd>언어 모형이 자료를 얼마나 잘 예측하는지 나타내는 지표. 낮을수록 좋다.</dd></div>
+    <div><dt>매개변수</dt><dd>모형이 학습으로 조정하는 수치. 모형의 규모를 나타내는 지표로 쓰인다.</dd></div>
+    <div><dt>종단간 예측</dt><dd>입력에서 최종 출력까지 하나의 모형으로 직접 예측하는 방식.</dd></div>
+    <div><dt>메타유전체</dt><dd>환경 시료에서 직접 얻은 전체 유전체 서열. 배양하지 않은 생물의 서열을 포함한다.</dd></div>
+    <div><dt>신뢰도 지표</dt><dd>예측의 정확도를 모형 자신이 추정한 값.</dd></div>
+    <div><dt>고아 단백질</dt><dd>상동 서열이 거의 알려지지 않은 단백질.</dd></div>
+    <div><dt>출현(emergence)</dt><dd>모형 규모가 커질 때 작은 모형에 없던 능력이 나타나는 현상.</dd></div>
+    <div><dt>다중 모드 모형</dt><dd>서열, 구조, 기능 등 여러 종류의 정보를 함께 다루는 모형.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Jumper J, et al. Highly accurate protein structure prediction with AlphaFold. <em>Nature</em> 2021. <span class="pm">PMID 34265844</span>
+      <span class="note">제45강. 정렬 기반 접근.</span></li>
+    <li>Rives A, et al. Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences. <em>Proc Natl Acad Sci USA</em> 2021. <span class="pm">PMID 33876751</span>
+      <span class="note">단백질 언어 모형의 선행 연구.</span></li>
+    <li>Meier J, et al. Language models enable zero-shot prediction of the effects of mutations on protein function. <em>Adv Neural Inf Process Syst</em> 2021.
+      <span class="note">변이 효과 예측으로의 확장.</span></li>
+    <li>Hayes T, et al. Simulating 500 million years of evolution with a language model. <em>Science</em> 2025. <span class="pm">PMID 39818825</span>
+      <span class="note">서열·구조·기능을 함께 다루는 후속 모형.</span></li>
+    <li>Dauparas J, et al. Robust deep learning based protein sequence design using ProteinMPNN. <em>Science</em> 2022. <span class="pm">PMID 36108050</span>
+      <span class="note">제46강. 설계 쪽의 대응물.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제47강 (C08-L47)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

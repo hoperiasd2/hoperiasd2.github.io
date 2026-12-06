@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L17 · 산소 감지: VHL에 의한 HIF의 산소 의존적 분해</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제17강 &nbsp;C08-L17</span>
+  </div>
+  <h1>산소 감지: VHL에 의한 HIF의 산소 의존적 분해</h1>
+  <p class="subtitle">종양억제유전자 산물이 전사인자의 산소 의존적 파괴를 매개한다는 사실에서 산소 감지 기작이 드러난다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Maxwell PH, Wiesener MS, Chang GW, Clifford SC, Vaux EC, Cockman ME, Wykoff CC, Pugh CW, Maher ER, Ratcliffe PJ.</span>
+      <span class="ttl">The tumour suppressor protein VHL targets hypoxia-inducible factors for oxygen-dependent proteolysis.</span>
+      <em>Nature</em>. 1999 May 20;399(6733):271–275.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/10353251/" target="_blank" rel="noopener">10353251</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/20459" target="_blank" rel="noopener">10.1038/20459</a></span><span class="tag">2019년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>세포가 산소 농도를 감지하여 유전자 발현을 바꾸는 체계의 구성 요소를 설명한다.</li>
+    <li>HIF α 소단위의 안정성 조절이 전사 조절보다 상위에 있는 이유를 서술한다.</li>
+    <li>VHL 결손 세포라는 자연 발생 변이체를 이용한 접근의 논리를 재구성한다.</li>
+    <li>철 의존성 관찰이 산소 감지 기작에 대해 시사한 바와 그 한계를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    산소 공급이 부족해지면 세포는 에너지 대사, 혈관 신생, 세포자멸사에 관여하는 유전자들의 발현을 바꾼다. 이 반응의 중심에 있는 전사인자가 저산소 유도 인자 1(HIF-1)이다. HIF의 α 소단위는 정상 산소 조건에서 프로테아솜에 의해 빠르게 분해되지만 저산소 조건에서는 안정화된다. 즉 조절은 전사량이 아니라 <em>단백질의 수명</em>에서 일어난다.
+  </p>
+  <p>
+    흥미로운 단서가 하나 있었다. 코발트 이온이나 철 킬레이트제를 처리하면 산소가 충분한데도 저산소와 같은 반응이 나타난다. 이는 산소를 감지하는 장치가 철을 포함한 단백질일 가능성을 시사하였다. 그러나 HIF α를 분해로 보내는 실제 기구가 무엇인지는 알려지지 않았다.
+  </p>
+  <p>
+    별개의 맥락에서, 폰 히펠-린다우(VHL) 증후군은 혈관이 과도하게 발달하는 종양을 특징으로 하는 유전성 암 증후군이며 VHL 유전자의 변이가 원인이다. VHL 관련 종양의 혈관 과형성은 혈관 신생 인자의 과발현과 연관되어 있었다. 이 두 갈래의 관찰이 하나의 경로로 수렴할 수 있는지가 이 논문의 출발점이다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">실험계의 이점</div>
+    <p>
+      VHL 결손 신장암 세포주는 자연적으로 생긴 유전적 결손 상태를 배양 가능한 형태로 제공한다. 여기에 정상 pVHL을 되돌려 넣으면 결손과 복구를 같은 세포 배경에서 비교할 수 있다. 유전자 조작으로 변이를 만드는 대신, 이미 존재하는 환자 유래 변이를 실험계로 사용한 셈이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>연결</strong>: pVHL은 HIF 조절에 관여하는가.</li>
+    <li><strong>방향</strong>: pVHL이 없으면 HIF α는 어떻게 되는가.</li>
+    <li><strong>결합</strong>: pVHL과 HIF는 직접 상호작용하는가.</li>
+    <li><strong>조건</strong>: 그 상호작용은 산소와 철의 상태에 따라 달라지는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>세포계</strong>: VHL이 결손된 신장암 세포주와 여기에 정상 pVHL을 재도입한 세포를 비교하였다.</li>
+    <li><strong>단백질 안정성 측정</strong>: 정상 산소와 저산소 조건에서 HIF α 소단위의 양과 HIF-1의 활성을 측정하였다.</li>
+    <li><strong>상호작용 분석</strong>: pVHL과 HIF의 결합을 면역침강으로 검출하였다.</li>
+    <li><strong>조건 교란</strong>: 철 킬레이트제와 코발트 이온을 처리하여 결합과 분해가 어떻게 변하는지 관찰하였다.</li>
+    <li><strong>프로테아솜 억제</strong>: 프로테아솜을 억제한 조건에서 축적되는 pVHL 결합 기질을 비교하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="산소 조건에 따른 HIF 알파 소단위의 운명 모식도">
+      <text class="svg-t" x="40" y="24">산소 조건에 따른 HIF α의 운명</text>
+
+      <rect x="40" y="38" width="330" height="150" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="58" fill="#1d4e6f">정상 산소 (normoxia)</text>
+      <rect x="64" y="72" width="80" height="26" rx="3" fill="#dce9f2" stroke="#1d4e6f"/>
+      <text class="svg-s" x="90" y="89" fill="#1d4e6f">HIF α</text>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="150" y1="85" x2="172" y2="85"/><polygon points="178,85 168,80 168,90"/>
+      </g>
+      <rect x="184" y="72" width="80" height="26" rx="3" fill="#e6f1e8" stroke="#3a6b4a"/>
+      <text class="svg-s" x="208" y="89" fill="#3a6b4a">pVHL</text>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="270" y1="85" x2="292" y2="85"/><polygon points="298,85 288,80 288,90"/>
+      </g>
+      <rect x="252" y="112" width="104" height="26" rx="3" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="268" y="129" fill="#8a3a2e">프로테아솜 분해</text>
+      <text class="svg-s" x="64" y="166">HIF α는 빠르게 분해되어 축적되지 않는다.</text>
+
+      <rect x="390" y="38" width="334" height="150" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="404" y="58" fill="#8a5a1a">저산소 · 철 킬레이트 · 코발트</text>
+      <rect x="414" y="72" width="80" height="26" rx="3" fill="#dce9f2" stroke="#1d4e6f"/>
+      <text class="svg-s" x="440" y="89" fill="#1d4e6f">HIF α</text>
+      <line x1="500" y1="85" x2="528" y2="85" stroke="#b03a2e" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <line x1="508" y1="76" x2="520" y2="94" stroke="#b03a2e" stroke-width="2.4"/>
+      <rect x="540" y="72" width="80" height="26" rx="3" fill="#e6f1e8" stroke="#3a6b4a"/>
+      <text class="svg-s" x="564" y="89" fill="#3a6b4a">pVHL</text>
+      <text class="svg-s" x="414" y="130" fill="#8a5a1a">결합이 일어나지 않아 분해되지 않는다.</text>
+      <text class="svg-s" x="414" y="150" fill="#8a5a1a">HIF α가 축적되고 HIF-1이 활성화된다.</text>
+      <text class="svg-s" x="414" y="170" fill="#8a5a1a">VHL 결손 세포에서도 같은 결과가 나타난다.</text>
+
+      <text class="svg-s" x="40" y="212">산소는 전사량이 아니라 단백질의 수명을 조절한다. 조절의 지점이 어디인지를 정확히 짚는 것이 이 체계 이해의 출발점이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 산소 조건에 따른 HIF α의 운명. 정상 산소에서는 pVHL과의 결합을 거쳐 분해되고, 저산소나 철 제거 조건에서는 결합이 끊겨 축적된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">VHL 결손 세포에서 HIF α는 항상 안정화되어 있다</span></div>
+    <dl>
+      <dt>관찰</dt>
+      <dd>VHL이 결손된 세포에서 HIF α 소단위는 산소 농도와 무관하게 지속적으로 안정화되어 있었고, HIF-1이 활성화된 상태였다.</dd>
+      <dt>복구</dt>
+      <dd>정상 pVHL을 되돌려 넣으면 산소 의존적 조절이 회복되었다.</dd>
+      <dt>해석</dt>
+      <dd>pVHL은 HIF α의 산소 의존적 분해에 필수적이다. 이로써 두 갈래의 연구, 즉 산소 감지 기작과 VHL 종양 억제 기능이 하나의 경로로 연결된다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">상호작용의 철 의존성</span></div>
+    <dl>
+      <dt>결합</dt>
+      <dd>HIF-1은 pVHL과 결합하였다.</dd>
+      <dt>조건 의존성</dt>
+      <dd>철 킬레이트제나 코발트 이온에 노출된 세포에서는 HIF-1이 pVHL로부터 해리되었다.</dd>
+      <dt>결론</dt>
+      <dd>따라서 HIF-1과 pVHL의 상호작용은 철에 의존하며, 이 상호작용이 HIF α 소단위의 산소 의존적 분해에 필요하다.</dd>
+      <dt>해석</dt>
+      <dd>코발트와 철 킬레이트제가 저산소를 모방한다는 오래된 관찰이 여기서 분자적 설명을 얻는다. 세 가지 조건 — 저산소, 철 제거, 코발트 — 이 모두 같은 결합 단계를 차단하기 때문에 같은 표현형을 낸다.</dd>
+      <dt>남은 문제</dt>
+      <dd>철이 정확히 어느 반응에 쓰이는지, 산소가 어떤 화학 반응의 기질인지는 이 논문에서 규명되지 않았다. 이후 프롤린 하이드록실화효소가 산소와 철을 사용하여 HIF α의 특정 프롤린 잔기를 하이드록실화하고, 그 변형이 pVHL 결합의 표지가 된다는 사실이 밝혀졌다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 196" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="VHL 종양의 혈관 과형성에 대한 설명 모식도">
+      <text class="svg-t" x="40" y="24">종양 표현형과의 연결</text>
+      <rect x="40" y="38" width="150" height="40" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="62" y="62">VHL 유전자 변이</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="196" y1="58" x2="216" y2="58"/><polygon points="222,58 212,53 212,63"/>
+      </g>
+      <rect x="230" y="38" width="170" height="40" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="244" y="62" fill="#1d4e6f">HIF-1의 항시적 활성화</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="406" y1="58" x2="426" y2="58"/><polygon points="432,58 422,53 422,63"/>
+      </g>
+      <rect x="440" y="38" width="186" height="40" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="454" y="62" fill="#8a3a2e">혈관 신생 유전자 과발현</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="316" y1="84" x2="316" y2="104"/><polygon points="316,110 311,100 321,100"/>
+      </g>
+      <rect x="230" y="118" width="300" height="40" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="244" y="142" fill="#3a6b4a">VHL 관련 종양의 혈관 과형성 표현형</text>
+      <text class="svg-s" x="40" y="186">종양억제유전자의 기능을 '증식 억제'가 아니라 '산소 신호의 종결'로 이해하게 되는 전환이다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 분자 기작과 종양 표현형의 연결. HIF-1의 항시적 활성화가 VHL 관련 종양의 혈관 과형성을 설명한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">함의</span>
+      <span class="fig-title">종양 표현형의 설명</span></div>
+    <dl>
+      <dt>설명</dt>
+      <dd>VHL 변이로 pVHL 기능이 소실되면 HIF-1이 항시적으로 활성화되고, 혈관 신생 관련 유전자가 과발현된다. 이것이 VHL 관련 종양의 혈관 과형성 표현형을 설명할 수 있다.</dd>
+      <dt>개념의 전환</dt>
+      <dd>종양억제유전자의 기능을 세포 주기 제어가 아니라 산소 신호 경로의 종결로 이해하게 된다.</dd>
+      <dt>연구의 초점</dt>
+      <dd>pVHL과 HIF-1의 상호작용은 세포의 산소 감지를 이해하는 새로운 초점이 된다.</dd>
+      <dt>해석</dt>
+      <dd>질환 유전학에서 출발한 단서가 기초 생리 기작의 규명으로 이어진 사례이다. VHL 결손 세포가 없었다면 이 경로를 이 시점에 포착하기 어려웠을 것이다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>핵심 결론</th><td>pVHL은 HIF α 소단위의 산소 의존적 분해에 필수적이며, VHL 결손 세포에서 HIF α는 항시 안정화된다.</td></tr>
+      <tr><th>상호작용</th><td>HIF-1은 pVHL과 결합하며, 이 결합은 철에 의존한다.</td></tr>
+      <tr><th>통합적 설명</th><td>저산소, 철 킬레이트, 코발트가 같은 효과를 내는 이유가 하나의 결합 단계로 설명된다.</td></tr>
+      <tr><th>질환 연결</th><td>HIF-1의 항시적 활성화가 VHL 관련 종양의 혈관 과형성을 설명한다.</td></tr>
+      <tr><th>남은 문제</th><td>철과 산소가 관여하는 화학 반응의 정체는 규명되지 않았다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이듬해 여러 연구진이 HIF α의 특정 프롤린 잔기가 하이드록실화되고, 그 하이드록실화가 pVHL 결합의 인식 표지가 된다는 사실을 밝혔다. 하이드록실화를 수행하는 프롤린 하이드록실화효소는 산소와 2-옥소글루타르산을 기질로 사용하고 활성 부위에 철을 필요로 한다. 산소가 부족하면 반응이 느려지고, 철을 제거하거나 코발트로 치환하면 효소가 작동하지 않는다. 이로써 세 가지 조건이 같은 결과를 내는 이유가 완전히 설명되었다. pVHL은 유비퀴틴 연결효소 복합체의 기질 인식 구성 요소로 밝혀졌다. 이 경로는 신장암 치료제, 빈혈 치료를 위한 HIF 프롤린 하이드록실화효소 억제제의 표적이 되었다. Kaelin, Ratcliffe, Semenza는 2019년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>pVHL과 HIF의 결합이 직접적인지, 매개 인자를 거치는지는 이 논문에서 확정되지 않았다.</li>
+    <li>철 의존성은 킬레이트제와 코발트를 이용한 간접적 관찰이며, 철이 관여하는 반응의 정체는 규명되지 않았다.</li>
+    <li>산소 자체가 어떤 화학 반응의 기질인지, 즉 감지의 1차 사건이 무엇인지는 제시되지 않았다. 이 논문은 분해 단계를 특정했을 뿐이다.</li>
+    <li>실험은 주로 배양 세포주, 특히 VHL 결손 신장암 세포에서 수행되었다. 세포 종류와 조직에 따른 차이는 다루어지지 않았다.</li>
+    <li>HIF-1 활성화가 종양 혈관 과형성을 설명할 수 있다는 것은 상관에 근거한 제안이며, 인과를 직접 증명하지는 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>조절이 전사량이 아니라 단백질 분해 속도에서 일어날 때의 이점을 설명하라.
+      <span class="sub">검토 사항: 반응 속도, 가역성, 에너지 비용.</span></li>
+    <li>VHL 결손 세포주를 실험계로 사용한 것의 장점과 한계를 논하라.</li>
+    <li>저산소, 철 킬레이트, 코발트가 모두 같은 표현형을 내는 현상을 이 논문의 결과로 어떻게 설명하는가. 그리고 그 설명이 완결되려면 무엇이 더 필요한가.
+      <span class="sub">검토 사항: 철이 어떤 효소 반응의 보조 인자인지.</span></li>
+    <li>pVHL과 HIF의 결합이 철에 의존한다는 관찰에서, 산소를 감지하는 1차 장치의 성격을 어떻게 추론할 수 있는가.</li>
+    <li>종양억제유전자의 기능이 '신호 경로의 종결'일 수 있다는 관점이 암 생물학에 주는 함의를 논하라.
+      <span class="sub">검토 사항: 기능 상실이 왜 증식 이득으로 이어지는가.</span></li>
+    <li>이 경로를 표적하는 약물을 설계한다면 어느 단계를 선택하겠는가. 신장암 치료와 빈혈 치료에서 요구되는 방향이 서로 반대라는 점을 고려하여 서술하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>HIF-1</dt><dd>저산소 유도 인자 1. α와 β 소단위로 이루어진 전사인자이다.</dd></div>
+    <div><dt>HIF α 소단위</dt><dd>산소 조건에 따라 안정성이 조절되는 소단위. 조절의 핵심 지점이다.</dd></div>
+    <div><dt>pVHL</dt><dd>폰 히펠-린다우 유전자의 산물. 유비퀴틴 연결효소 복합체의 기질 인식 구성 요소이다.</dd></div>
+    <div><dt>프로테아솜</dt><dd>유비퀴틴이 붙은 단백질을 분해하는 복합체.</dd></div>
+    <div><dt>저산소 모방 물질</dt><dd>코발트 이온, 철 킬레이트제 등 산소가 충분한데도 저산소 반응을 유도하는 물질.</dd></div>
+    <div><dt>철단백질 산소 감지기</dt><dd>철을 포함하여 산소 농도에 반응하는 단백질이 감지 장치라는 가설.</dd></div>
+    <div><dt>프롤린 하이드록실화</dt><dd>HIF α의 특정 프롤린 잔기에 하이드록실기를 붙이는 반응. 후속 연구에서 밝혀졌다.</dd></div>
+    <div><dt>2-옥소글루타르산 의존성 효소</dt><dd>산소와 2-옥소글루타르산을 기질로 사용하고 철을 필요로 하는 효소군.</dd></div>
+    <div><dt>혈관 신생</dt><dd>새로운 혈관이 형성되는 과정. HIF 표적 유전자들이 관여한다.</dd></div>
+    <div><dt>VHL 증후군</dt><dd>VHL 유전자 변이로 생기는 유전성 암 증후군. 혈관이 풍부한 종양을 특징으로 한다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Semenza GL, Wang GL. A nuclear factor induced by hypoxia via de novo protein synthesis binds to the human erythropoietin gene enhancer at a site required for transcriptional activation. <em>Mol Cell Biol</em> 1992. <span class="pm">PMID 1448077</span>
+      <span class="note">HIF-1의 동정.</span></li>
+    <li>Ivan M, et al. HIFalpha targeted for VHL-mediated destruction by proline hydroxylation: implications for O2 sensing. <em>Science</em> 2001. <span class="pm">PMID 11292862</span>
+      <span class="note">프롤린 하이드록실화가 pVHL 인식 표지임을 보인 연구.</span></li>
+    <li>Jaakkola P, et al. Targeting of HIF-alpha to the von Hippel-Lindau ubiquitylation complex by O2-regulated prolyl hydroxylation. <em>Science</em> 2001. <span class="pm">PMID 11292861</span>
+      <span class="note">같은 결론에 도달한 독립적 보고.</span></li>
+    <li>Epstein AC, et al. C. elegans EGL-9 and mammalian homologs define a family of dioxygenases that regulate HIF by prolyl hydroxylation. <em>Cell</em> 2001. <span class="pm">PMID 11595184</span>
+      <span class="note">프롤린 하이드록실화효소의 동정.</span></li>
+    <li>Kaelin WG Jr, Ratcliffe PJ. Oxygen sensing by metazoans: the central role of the HIF hydroxylase pathway. <em>Mol Cell</em> 2008. <span class="pm">PMID 18498744</span>
+      <span class="note">경로 전체에 대한 종설.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제17강 (C08-L17)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

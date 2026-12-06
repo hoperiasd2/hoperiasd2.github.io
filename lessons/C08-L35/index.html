@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L35 · CTLA-4 차단에 의한 항종양 면역 증강</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제35강 &nbsp;C08-L35</span>
+  </div>
+  <h1>CTLA-4 차단에 의한 항종양 면역 증강</h1>
+  <p class="subtitle">종양을 공격하는 대신 면역의 제동 장치를 풀어 준다는 발상의 전환</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Leach DR, Krummel MF, Allison JP.</span>
+      <span class="ttl">Enhancement of antitumor immunity by CTLA-4 blockade.</span>
+      <em>Science</em>. 1996 Mar 22;271(5256):1734–1736.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/8596936/" target="_blank" rel="noopener">8596936</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.271.5256.1734" target="_blank" rel="noopener">10.1126/science.271.5256.1734</a></span><span class="tag">2018년 노벨생리의학상 연계</span><span class="tag">전문 <a href="https://crl.berkeley.edu/wp-content/uploads/2014/05/Leach_et_al_Science.pdf" target="_blank" rel="noopener">공개 PDF</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>T세포 활성화의 2신호 모형과 공동자극의 개념을 설명한다.</li>
+    <li>CD28과 CTLA-4가 같은 리간드를 두고 상반된 작용을 한다는 구도를 서술한다.</li>
+    <li>종양 세포가 아니라 숙주 면역을 표적으로 삼는 전략의 논리적 전환을 설명한다.</li>
+    <li>기존 종양의 퇴축과 재접종 저항성이 각각 무엇을 입증하는지 구분하여 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    T세포가 활성화되려면 두 가지 신호가 필요하다. 항원 수용체를 통한 항원 특이적 신호가 첫 번째이고, CD28을 통한 공동자극이 두 번째이다. 두 번째 신호가 없으면 T세포는 활성화되지 않거나 오히려 반응하지 않는 상태가 된다.
+  </p>
+  <p>
+    많은 종양이 면역원성이 낮은 이유 가운데 하나로, 종양 세포가 CD28 매개 공동자극에 필요한 신호를 제공하지 못한다는 점이 지목되어 왔다. 이 관점에서 자연스러운 해법은 공동자극을 보충하는 것이다. 실제로 종양 세포에 B7을 발현시키면 면역 반응이 개선된다는 보고가 있었다.
+  </p>
+  <p>
+    그런데 같은 B7 리간드에 결합하는 또 다른 수용체가 있었다. CD28의 동족체인 CTLA-4는 B7-1과 B7-2에 CD28보다 훨씬 높은 친화도로 결합한다. 시험관 실험에서 CTLA-4를 항체로 가교하면 T세포 반응이 억제되고, 반대로 CTLA-4를 항체로 차단하면 증식 반응이 증강되었다. 즉 CTLA-4는 T세포 활성화의 음성 조절자이다. 여기서 질문이 뒤집힌다. 가속 페달을 밟는 대신 브레이크를 떼면 어떻게 되는가.
+  </p>
+  <div class="box box--key">
+    <div class="bt">전략의 전환</div>
+    <p>
+      당시 암 면역 치료의 주류는 면역계를 <em>자극</em>하는 것이었다. 백신, 사이토카인, 공동자극 분자의 도입이 모두 그 방향이다. 이 논문의 접근은 반대이다. 자극을 더하는 대신 이미 걸려 있는 억제를 제거한다. 표적도 바뀐다. 항체가 결합하는 것은 종양 세포가 아니라 환자 자신의 T세포이다. 치료의 대상이 종양에서 숙주 면역계로 옮겨 간 셈이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>효과</strong>: 생체에서 CTLA-4를 차단하면 종양이 거부되는가.</li>
+    <li><strong>기존 종양</strong>: 이미 자리 잡은 종양에도 효과가 있는가.</li>
+    <li><strong>기억</strong>: 거부가 일어난 동물은 이후의 종양 접종에 저항하는가.</li>
+    <li><strong>특이성</strong>: CD28을 자극하는 항체와 비교하면 어떠한가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>동물과 종양</strong>: BALB/c 생쥐의 옆구리에 대장암 세포주를 피하 주사하였다. 숙주 유래 B7을 발현하는 변이주와 발현하지 않는 모세포주를 각각 사용하여 비교하였다.</li>
+    <li><strong>항체 투여</strong>: 항CTLA-4 단일클론항체 9H10을 복강 내로 투여하였다. 종양 주입 당일, 3일, 6일에 각각 100, 50, 50 µg을 주었다.</li>
+    <li><strong>대조군</strong>: 항CD28 항체 투여군과 무처치 대조군을 함께 두었다.</li>
+    <li><strong>종양 측정</strong>: 피하 종양의 성장을 추적하며 캘리퍼로 직경을 측정하였다.</li>
+    <li><strong>기존 종양 실험</strong>: 종양이 이미 형성된 뒤에 치료를 시작하는 조건을 별도로 설정하였다.</li>
+    <li><strong>재접종 실험</strong>: 종양을 완전히 거부한 생쥐에게 70일 뒤 반대쪽 옆구리에 야생형 종양 세포를 다시 접종하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="CD28과 CTLA-4의 상반된 작용 모식도">
+      <text class="svg-t" x="40" y="24">같은 리간드, 반대 방향의 신호</text>
+      <rect x="300" y="44" width="160" height="30" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="330" y="64" fill="#8a5a1a">B7-1 / B7-2</text>
+      <text class="svg-s" x="300" y="92">항원제시세포 표면</text>
+
+      <line x1="40" y1="130" x2="720" y2="130" stroke="#dfe3e8"/>
+
+      <rect x="150" y="150" width="160" height="34" rx="4" fill="#dce9f2" stroke="#1d4e6f"/>
+      <text class="svg-s" x="196" y="172" fill="#1d4e6f">CD28</text>
+      <g stroke="#3a6b4a" stroke-width="2" fill="#3a6b4a">
+        <line x1="230" y1="146" x2="330" y2="80"/><polygon points="336,76 324,78 330,88"/>
+      </g>
+      <text class="svg-s" x="150" y="202" fill="#3a6b4a">공동자극 — 활성화를 촉진</text>
+
+      <rect x="450" y="150" width="160" height="34" rx="4" fill="#f7dcd9" stroke="#b03a2e"/>
+      <text class="svg-s" x="492" y="172" fill="#8a3a2e">CTLA-4</text>
+      <g stroke="#b03a2e" stroke-width="2" fill="#b03a2e">
+        <line x1="520" y1="146" x2="420" y2="80"/><polygon points="414,76 426,78 420,88"/>
+      </g>
+      <text class="svg-s" x="420" y="202" fill="#8a3a2e">억제 — 활성화를 제동</text>
+      <text class="svg-s" x="420" y="220" fill="#8a3a2e">B7에 대한 친화도가 CD28보다 훨씬 높다</text>
+
+      <text class="svg-s" x="40" y="118">T세포 표면의 두 수용체가 같은 리간드를 두고 경쟁하되, 전달하는 신호의 부호가 반대이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> CD28과 CTLA-4. 같은 리간드에 결합하지만 한쪽은 가속, 다른 쪽은 제동 신호를 전달한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">CTLA-4 차단이 종양 거부를 유도한다</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>B7을 발현하는 대장암 세포주를 BALB/c 생쥐에 피하 주사하고, 항CTLA-4 항체 9H10 또는 항CD28 항체를 복강 내로 투여하였다. 투여는 종양 주입 당일과 3일, 6일에 이루어졌다.</dd>
+      <dt>결과</dt>
+      <dd>항CTLA-4 처치는 종양의 거부를 가속하였다. 항CD28 처치군과 대조군에서는 같은 효과가 나타나지 않았다.</dd>
+      <dt>B7 음성 종양</dt>
+      <dd>B7을 발현하지 않는 모세포주에서도 CTLA-4 차단은 종양 거부를 유의하게 증강시켰다.</dd>
+      <dt>해석</dt>
+      <dd>종양 세포에 공동자극 분자를 넣어 주지 않아도 효과가 나타난다는 점이 중요하다. 부족한 것은 자극이 아니라 과도한 억제였을 가능성을 시사한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="세 가지 실험이 각각 입증하는 것">
+      <text class="svg-t" x="40" y="24">세 실험과 각각의 결론</text>
+
+      <rect x="40" y="38" width="220" height="150" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="60" fill="#1d4e6f">① 동시 투여</text>
+      <text class="svg-s" x="54" y="84">종양 주입과 동시에 치료</text>
+      <text class="svg-s" x="54" y="110" fill="#1d4e6f">→ 종양 거부</text>
+      <text class="svg-s" x="54" y="140" fill="#6a7482">면역 반응이 일어날 수 있음을</text>
+      <text class="svg-s" x="54" y="158" fill="#6a7482">보인다</text>
+
+      <rect x="276" y="38" width="220" height="150" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="290" y="60" fill="#8a5a1a">② 기존 종양</text>
+      <text class="svg-s" x="290" y="84">이미 자리 잡은 종양에 치료</text>
+      <text class="svg-s" x="290" y="110" fill="#8a5a1a">→ 성장 억제와 퇴축</text>
+      <text class="svg-s" x="290" y="140" fill="#6a7482">예방이 아니라 치료가</text>
+      <text class="svg-s" x="290" y="158" fill="#6a7482">가능함을 보인다</text>
+
+      <rect x="512" y="38" width="212" height="150" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="526" y="60" fill="#3a6b4a">③ 재접종</text>
+      <text class="svg-s" x="526" y="84">거부한 생쥐에 70일 뒤</text>
+      <text class="svg-s" x="526" y="102">야생형 종양 재접종</text>
+      <text class="svg-s" x="526" y="128" fill="#3a6b4a">→ 다시 거부</text>
+      <text class="svg-s" x="526" y="158" fill="#6a7482">면역 기억이 형성됨을 보인다</text>
+
+      <text class="svg-s" x="40" y="216">세 실험은 서로 다른 주장을 뒷받침한다. 하나로 묶어 '효과가 있다'고 말하면 각각의 함의를 놓친다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 세 실험의 논리적 구분. 발생 억제, 기존 종양 치료, 면역 기억은 서로 다른 수준의 주장이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">기존 종양의 퇴축과 면역 기억</span></div>
+    <dl>
+      <dt>기존 종양</dt>
+      <dd>이미 형성된 종양에 대해서도 항CTLA-4 처치는 성장을 억제하고 퇴축을 유도하였다. 예방적 효과에 그치지 않는다.</dd>
+      <dt>재접종</dt>
+      <dd>종양을 완전히 거부한 생쥐에게 70일 뒤 반대쪽 옆구리에 야생형 종양 세포를 다시 접종하자 이 역시 거부되었다.</dd>
+      <dt>의미</dt>
+      <dd>재접종 저항성은 치료 과정에서 종양에 대한 면역 기억이 형성되었음을 뜻한다. 항체가 몸에서 사라진 뒤에도 보호가 유지된다.</dd>
+      <dt>결론</dt>
+      <dd>저자들은 CTLA-4의 억제 작용을 차단하면 종양 세포에 대한 효과적 면역 반응이 가능해지고 증강될 수 있다고 결론하였다.</dd>
+      <dt>해석</dt>
+      <dd>면역 기억의 형성은 이 접근이 일시적 효과가 아님을 보여 준다. 동시에 기억이 형성되려면 애초에 종양 반응성 T세포가 존재했어야 한다는 뜻이기도 하다. CTLA-4 차단은 없던 반응을 만드는 것이 아니라 억제되어 있던 반응을 풀어 준다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 196" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="자극 전략과 제동 해제 전략의 비교">
+      <text class="svg-t" x="40" y="24">두 가지 접근</text>
+      <rect x="40" y="38" width="330" height="116" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="60">자극을 더하는 전략</text>
+      <text class="svg-s" x="54" y="84">· 종양 백신, 사이토카인</text>
+      <text class="svg-s" x="54" y="104">· 종양에 공동자극 분자 도입</text>
+      <text class="svg-s" x="54" y="130" fill="#6a7482">표적: 종양 세포 또는 항원 제시</text>
+
+      <rect x="390" y="38" width="334" height="116" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="404" y="60" fill="#3a6b4a">제동을 푸는 전략</text>
+      <text class="svg-s" x="404" y="84" fill="#3a6b4a">· 억제 수용체를 항체로 차단</text>
+      <text class="svg-s" x="404" y="104" fill="#3a6b4a">· 이미 존재하는 반응을 해방</text>
+      <text class="svg-s" x="404" y="130" fill="#3a6b4a">표적: 환자 자신의 T세포</text>
+      <text class="svg-s" x="40" y="184">약이 종양을 죽이지 않는다는 점이 이 전략의 특징이자, 효과와 부작용을 모두 설명하는 핵심이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 두 전략의 대비. 표적이 종양에서 숙주 면역으로 옮겨 간다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>기작적 전제</th><td>CTLA-4는 B7에 높은 친화도로 결합하는 T세포 활성화의 음성 조절자이다.</td></tr>
+      <tr><th>주 결과</th><td>생체에서 CTLA-4를 항체로 차단하면 종양이 거부되며, 이미 형성된 종양에서도 효과가 나타난다.</td></tr>
+      <tr><th>면역 기억</th><td>거부가 일어난 동물은 이후의 종양 접종에도 저항한다.</td></tr>
+      <tr><th>전략</th><td>약물의 표적은 종양 세포가 아니라 환자 자신의 T세포이다.</td></tr>
+      <tr><th>결론</th><td>CTLA-4의 억제 효과를 차단하면 종양 세포에 대한 효과적 면역 반응이 가능해지고 증강된다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 결과는 면역관문 억제라는 치료 범주의 출발점이 되었다. CTLA-4를 표적하는 이필리무맙이 전이성 흑색종에서 생존 연장을 보여 2011년에 승인되었고, 뒤이어 다른 억제 수용체인 PD-1과 그 리간드 PD-L1을 표적하는 약물들이 개발되어 여러 암종에서 표준 치료의 일부가 되었다. 일부 환자에서는 장기간 지속되는 반응이 관찰되는데, 이는 면역 기억의 형성과 부합한다. 한편 제동을 푸는 전략은 그 자체로 자가면역 유사 이상반응을 동반한다. 대장염, 간염, 내분비 장애 등이 대표적이며, 이는 기작에서 직접 따라 나오는 결과이다. 남은 과제는 누가 반응할지를 미리 가려내는 일, 반응하지 않는 환자의 기작을 이해하는 일, 그리고 효과와 독성의 균형을 맞추는 일이다. Allison은 PD-1을 발견한 Honjo와 함께 2018년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>생쥐 이식 종양 모델의 결과이다. 사람의 자연 발생 암과는 돌연변이 부담, 면역 환경, 진행 속도가 다르다.</li>
+    <li>사용한 종양 세포주는 면역원성이 비교적 높은 모델일 수 있다. 면역원성이 낮은 종양에서도 같은 효과가 나타날지는 별도의 검정이 필요하다.</li>
+    <li>항체 투여가 종양 주입 당일부터 시작되는 조건이 주를 이룬다. 기존 종양 실험이 있으나 임상 상황과는 시간 규모가 다르다.</li>
+    <li>어떤 T세포 집단이 효과를 매개하는지, CTLA-4 차단이 어느 단계에서 작용하는지는 이 논문에서 규명되지 않았다.</li>
+    <li>자가면역 유사 독성은 이 연구의 범위에서 평가되지 않았다. 기작상 예상되는 결과이지만 당시에는 다루어지지 않았다.</li>
+    <li>반응과 비반응을 가르는 요인이 제시되지 않았다. 이 문제는 임상 적용에서 핵심 쟁점이 된다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>T세포 활성화의 2신호 모형을 설명하고, 종양이 면역을 회피하는 방식을 이 모형 안에서 기술하라.
+      <span class="sub">검토 사항: 신호 1만 있고 신호 2가 없을 때 T세포의 운명.</span></li>
+    <li>'자극을 더하는 전략'과 '제동을 푸는 전략'의 차이를 설명하고, 후자가 전자보다 유리할 수 있는 조건을 제시하라.</li>
+    <li>동시 투여 실험, 기존 종양 실험, 재접종 실험이 각각 입증하는 바를 구분하라.
+      <span class="sub">검토 사항: 예방, 치료, 기억은 서로 다른 주장이다.</span></li>
+    <li>재접종 저항성이 관찰되었다는 사실에서 치료 기작에 대해 무엇을 추론할 수 있는가.
+      <span class="sub">검토 사항: 기억이 형성되려면 무엇이 먼저 있어야 하는가.</span></li>
+    <li>면역관문 억제의 자가면역 유사 독성이 기작에서 직접 따라 나오는 이유를 설명하고, 효과와 독성을 분리할 수 있는 전략을 제안하라.</li>
+    <li>약물이 종양을 직접 죽이지 않는다는 점이 임상시험 설계와 평가에 어떤 차이를 만드는가. 반응 평가 기준과 생존 곡선의 형태를 중심으로 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>2신호 모형</dt><dd>T세포 활성화에 항원 특이적 신호와 공동자극 신호가 모두 필요하다는 모형.</dd></div>
+    <div><dt>공동자극</dt><dd>CD28 등을 통해 전달되는 두 번째 활성화 신호.</dd></div>
+    <div><dt>B7-1 / B7-2</dt><dd>항원제시세포 표면의 리간드. CD28과 CTLA-4 양쪽에 결합한다.</dd></div>
+    <div><dt>CTLA-4</dt><dd>CD28의 동족체이자 T세포 활성화의 음성 조절자. B7에 대한 친화도가 더 높다.</dd></div>
+    <div><dt>면역관문</dt><dd>면역 반응의 과도한 활성화를 막는 억제성 경로.</dd></div>
+    <div><dt>면역관문 억제제</dt><dd>이 억제 경로를 차단하여 면역 반응을 증강시키는 약물.</dd></div>
+    <div><dt>단일클론항체</dt><dd>특정 항원에만 결합하도록 만들어진 항체. 9H10은 항CTLA-4 항체이다.</dd></div>
+    <div><dt>면역 기억</dt><dd>항원에 대한 반응이 이후의 재노출에서 더 빠르고 강하게 일어나는 성질.</dd></div>
+    <div><dt>이식 종양 모델</dt><dd>배양한 종양 세포를 동물에 주입하여 만드는 실험 모델.</dd></div>
+    <div><dt>면역 관련 이상반응</dt><dd>면역관문 억제 치료에서 나타나는 자가면역 유사 독성.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Krummel MF, Allison JP. CD28 and CTLA-4 have opposing effects on the response of T cells to stimulation. <em>J Exp Med</em> 1995. <span class="pm">PMID 7543139</span>
+      <span class="note">CTLA-4가 음성 조절자임을 보인 선행 연구.</span></li>
+    <li>Hodi FS, et al. Improved survival with ipilimumab in patients with metastatic melanoma. <em>N Engl J Med</em> 2010. <span class="pm">PMID 20525992</span>
+      <span class="note">CTLA-4 차단의 임상 성공.</span></li>
+    <li>Ishida Y, et al. Induced expression of PD-1, a novel member of the immunoglobulin gene superfamily, upon programmed cell death. <em>EMBO J</em> 1992. <span class="pm">PMID 1396582</span>
+      <span class="note">PD-1의 발견.</span></li>
+    <li>Topalian SL, et al. Safety, activity, and immune correlates of anti-PD-1 antibody in cancer. <em>N Engl J Med</em> 2012. <span class="pm">PMID 22658127</span>
+      <span class="note">PD-1 차단의 임상 결과.</span></li>
+    <li>Routy B, et al. Gut microbiome influences efficacy of PD-1-based immunotherapy against epithelial tumors. <em>Science</em> 2018. <span class="pm">PMID 29097494</span>
+      <span class="note">제44강. 반응을 좌우하는 숙주 요인.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제35강 (C08-L35)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L08 · Hi-C: 유전체의 3차원 접힘 원리</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제8강 &nbsp;C08-L08</span>
+  </div>
+  <h1>Hi-C: 유전체의 3차원 접힘 원리</h1>
+  <p class="subtitle">근접 결찰과 대량 서열분석을 결합하여 유전체 전체의 공간적 접촉 지도를 작성한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Lieberman-Aiden E, van Berkum NL, Williams L, Imakaev M, Ragoczy T, Telling A, et al.</span>
+      <span class="ttl">Comprehensive mapping of long-range interactions reveals folding principles of the human genome.</span>
+      <em>Science</em>. 2009 Oct 9;326(5950):289–93.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/19815776/" target="_blank" rel="noopener">19815776</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.1181369" target="_blank" rel="noopener">10.1126/science.1181369</a></span><span class="tag">온라인 선공개 2009-10-09</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2858594/" target="_blank" rel="noopener">PMC2858594</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>3C 계열 방법의 한계와 Hi-C가 그것을 해결한 지점을 설명한다.</li>
+    <li>비오틴 표지와 스트렙타비딘 분리가 Hi-C에서 수행하는 역할을 설명한다.</li>
+    <li>접촉 행렬의 정규화와 상관행렬 분해를 통해 A·B 구획이 정의되는 과정을 서술한다.</li>
+    <li>접촉 확률의 거듭제곱 지수로 두 고분자 모형을 구별하는 논리를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    유전체는 핵 안에서 단순히 무작위로 뭉쳐 있지 않다. 현미경 관찰은 각 염색체가 비교적 독립적인 영역을 차지한다는 염색체 영역(chromosome territory) 개념을 제시해 왔고, 전사 조절에서는 수십 kb에서 수 Mb 떨어진 조절 요소가 프로모터와 물리적으로 접촉한다는 사례가 축적되어 있었다.
+  </p>
+  <p>
+    염색체 구조 포착(3C)과 그 변형인 4C, 5C는 이러한 접촉을 검출할 수 있었으나, 모두 표적 좌위를 미리 지정해야 했다. 즉 어디를 볼지 정한 뒤에만 볼 수 있었으므로 유전체 전체를 선입견 없이 조사할 수 없었다. 필요한 것은 모든 좌위 쌍의 접촉을 동시에 측정하는 방법이었다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">무엇을 측정하는가</div>
+    <p>
+      Hi-C가 측정하는 것은 거리가 아니라 <em>접촉 빈도</em>이며, 그것도 수백만 개 세포의 평균이다. 한 세포의 입체 구조를 찍는 것이 아니라, 집단 전체에서 두 좌위가 가까이 있을 확률을 추정한다. 이 구분은 결과 해석에서 반복적으로 중요해진다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구가 던진 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>측정</strong>: 표적을 미리 정하지 않고 유전체 전체의 접촉을 측정할 수 있는가.</li>
+    <li><strong>구조</strong>: 접촉 지도에 염색체 영역과 그 이상의 조직 원리가 나타나는가.</li>
+    <li><strong>구획</strong>: 유전체는 어떤 단위로 나뉘며 그 단위는 무엇과 상관하는가.</li>
+    <li><strong>물리 모형</strong>: Mb 규모의 접힘은 어떤 고분자 모형과 일치하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>세포</strong>: 핵형이 정상인 사람 림프모구 세포주 GM06990을 주로 사용하고, K562 등 다른 세포로 재현성을 확인하였다.</li>
+    <li><strong>가교와 절단</strong>: 포름알데히드로 단백질–DNA 복합체를 가교하여 공간적으로 가까운 구간을 고정한 뒤 제한효소로 절단하였다.</li>
+    <li><strong>비오틴 표지와 결찰</strong>: 절단으로 생긴 돌출 말단을 비오틴이 결합된 뉴클레오타이드로 메워 평활 말단을 만들고, 매우 묽은 조건에서 결찰하여 분자 내 결합이 우세하도록 하였다.</li>
+    <li><strong>선택적 회수</strong>: DNA를 전단한 뒤 스트렙타비딘 비드로 비오틴이 포함된 접합부만 선택적으로 회수하였다.</li>
+    <li><strong>서열분석과 행렬 구성</strong>: 양말단 서열분석으로 결찰된 두 구간의 좌표를 동시에 읽고, 유전체를 1 Mb 구간으로 나누어 접촉 행렬을 구성하였다.</li>
+    <li><strong>정규화와 분해</strong>: 유전체 거리에 따른 평균 접촉 확률로 각 원소를 나누어 정규화 행렬을 만들고, 행 간 상관계수로 상관행렬을 구성한 뒤 주성분 분석으로 구획을 분해하였다.</li>
+    <li><strong>모형 비교</strong>: 접촉 확률의 거리 의존성을 측정하여 몬테카를로 시뮬레이션 결과와 비교하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Hi-C 실험 절차 모식도">
+      <text class="svg-t" x="40" y="26">Hi-C의 절차</text>
+      <g font-size="9">
+      <rect x="36" y="44" width="104" height="52" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="66" fill="#1d4e6f">① 포름알데히드</text>
+      <text class="svg-s" x="66" y="82" fill="#1d4e6f">가교</text>
+      <rect x="152" y="44" width="104" height="52" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="170" y="66">② 제한효소</text>
+      <text class="svg-s" x="186" y="82">절단</text>
+      <rect x="268" y="44" width="116" height="52" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="282" y="66" fill="#8a5a1a">③ 비오틴으로</text>
+      <text class="svg-s" x="282" y="82" fill="#8a5a1a">말단 메움</text>
+      <rect x="396" y="44" width="110" height="52" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="408" y="66">④ 희석 조건에서</text>
+      <text class="svg-s" x="420" y="82">평활 결찰</text>
+      <rect x="518" y="44" width="110" height="52" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="530" y="66" fill="#8a3a2e">⑤ 전단 후</text>
+      <text class="svg-s" x="530" y="82" fill="#8a3a2e">스트렙타비딘 회수</text>
+      <rect x="640" y="44" width="84" height="52" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="652" y="66" fill="#3a6b4a">⑥ 양말단</text>
+      <text class="svg-s" x="652" y="82" fill="#3a6b4a">서열분석</text>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="140" y1="70" x2="148" y2="70"/><polygon points="152,70 144,66 144,74"/>
+        <line x1="256" y1="70" x2="264" y2="70"/><polygon points="268,70 260,66 260,74"/>
+        <line x1="384" y1="70" x2="392" y2="70"/><polygon points="396,70 388,66 388,74"/>
+        <line x1="506" y1="70" x2="514" y2="70"/><polygon points="518,70 510,66 510,74"/>
+        <line x1="628" y1="70" x2="636" y2="70"/><polygon points="640,70 632,66 632,74"/>
+      </g>
+      <text class="svg-s" x="36" y="128">③과 ⑤가 Hi-C의 핵심이다. 비오틴 표지는 실제로 결찰된 접합부만을 표시하고, 스트렙타비딘 회수는 그것만 골라낸다.</text>
+      <text class="svg-s" x="36" y="148">그 결과 표적 좌위를 미리 정하지 않고도 접합부만 선택적으로 서열분석할 수 있다.</text>
+      <text class="svg-s" x="36" y="168">양말단 서열분석은 결찰된 두 구간의 유전체 좌표를 동시에 제공하므로, 모든 좌위 쌍의 접촉을 한 번에 집계할 수 있다.</text>
+      <text class="svg-s" x="36" y="188">유전체를 1 Mb 구간으로 나누어 접촉 행렬을 구성하였다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> Hi-C의 실험 절차. 3C 계열과의 차이는 비오틴 표지에 의한 접합부 선택과 양말단 서열분석에 의한 전역적 집계에 있다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1</span>
+      <span class="fig-title">방법의 구성과 접촉 행렬</span></div>
+    <dl>
+      <dt>원리</dt>
+      <dd>공간적으로 가까운 두 구간을 가교로 고정한 뒤 절단하고 다시 결찰하면, 서열상 멀리 떨어져 있어도 물리적으로 인접했던 구간끼리 연결된 분자가 만들어진다.</dd>
+      <dt>선택성</dt>
+      <dd>비오틴이 포함된 접합부만 스트렙타비딘 비드로 회수하므로, 결찰되지 않은 단편과 자가 결찰 산물이 제거된다.</dd>
+      <dt>판독</dt>
+      <dd>양말단 서열분석으로 결찰된 두 구간의 좌표를 동시에 읽는다. 유전체를 1 Mb 구간으로 나누고, 두 구간 사이의 결찰 산물 수를 행렬 원소로 삼아 접촉 행렬을 구성하였다.</dd>
+      <dt>규모</dt>
+      <dd>초기 라이브러리에서 유전체에 고유하게 정렬된 읽기 가운데 670만 개가 멀리 떨어진 구간 사이의 접촉에 해당하였다.</dd>
+      <dt>해석</dt>
+      <dd>표적을 미리 정하지 않는다는 점이 3C·4C·5C와의 결정적 차이이다. 동시에 1 Mb라는 해상도는 이 읽기 수에서 통계적으로 의미 있는 집계가 가능한 한계에서 결정된 것이다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 2</span>
+      <span class="fig-title">염색체 영역의 확인</span></div>
+    <dl>
+      <dt>거리 의존성</dt>
+      <dd>같은 염색체 안에서 두 좌위의 접촉 확률은 유전체 거리가 멀어질수록 감소하였으며, 1번 염색체에서는 약 90 Mb 부근에서 더 이상 감소하지 않고 평탄해졌다.</dd>
+      <dt>영역의 증거</dt>
+      <dd>200 Mb를 넘는 거리에서도 같은 염색체 안의 접촉 확률은 서로 다른 염색체 사이의 평균 접촉 확률보다 항상 높았다. 이는 각 염색체가 공간적으로 분리된 영역을 차지함을 뜻한다.</dd>
+      <dt>염색체 간 배치</dt>
+      <dd>작고 유전자가 풍부한 염색체들은 서로 가까이 위치하는 경향을 보였다.</dd>
+      <dt>해석</dt>
+      <dd>형광 제자리 혼성화로 제시되어 온 염색체 영역 개념이 전 유전체 규모의 접촉 자료로 독립적으로 확인되었다. 서로 다른 원리의 두 측정이 같은 결론에 도달한 사례이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 238" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="접촉 행렬에서 A B 구획을 도출하는 과정 모식도">
+      <text class="svg-t" x="40" y="24">구획 분해의 세 단계</text>
+      <rect x="40" y="38" width="150" height="150" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <g fill="#c9847b" opacity="0.75">
+        <rect x="40" y="38" width="150" height="150" fill="#f7dcd9"/>
+        <polygon points="40,38 190,188 190,160 68,38" fill="#b03a2e" opacity="0.5"/>
+      </g>
+      <text class="svg-s" x="46" y="206">① 접촉 행렬 M</text>
+      <text class="svg-s" x="46" y="222">거리 효과가 지배적이다</text>
+
+      <polygon points="210,112 200,107 200,117" fill="#9aa4b0"/>
+      <line x1="194" y1="112" x2="204" y2="112" stroke="#9aa4b0" stroke-width="1.6"/>
+
+      <rect x="220" y="38" width="150" height="150" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <g opacity="0.8">
+        <rect x="220" y="38" width="36" height="150" fill="#f7dcd9"/>
+        <rect x="292" y="38" width="36" height="150" fill="#f7dcd9"/>
+        <rect x="220" y="38" width="150" height="36" fill="#f7dcd9"/>
+        <rect x="220" y="110" width="150" height="36" fill="#f7dcd9"/>
+        <rect x="256" y="74" width="36" height="36" fill="#dce9f2"/>
+        <rect x="328" y="74" width="42" height="36" fill="#dce9f2"/>
+        <rect x="256" y="146" width="36" height="42" fill="#dce9f2"/>
+        <rect x="328" y="146" width="42" height="42" fill="#dce9f2"/>
+      </g>
+      <text class="svg-s" x="226" y="206">② 정규화 행렬 M*</text>
+      <text class="svg-s" x="226" y="222">격자무늬(plaid)가 드러난다</text>
+
+      <polygon points="390,112 380,107 380,117" fill="#9aa4b0"/>
+      <line x1="374" y1="112" x2="384" y2="112" stroke="#9aa4b0" stroke-width="1.6"/>
+
+      <rect x="400" y="38" width="150" height="150" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <text class="svg-s" x="412" y="110">행 간 피어슨 상관</text>
+      <text class="svg-s" x="412" y="126">→ 주성분 분석</text>
+      <text class="svg-s" x="406" y="206">③ 상관행렬 C</text>
+      <text class="svg-s" x="406" y="222">두 집합으로 분해된다</text>
+
+      <rect x="570" y="38" width="154" height="70" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="582" y="60" fill="#3a6b4a">A 구획</text>
+      <text class="svg-s" x="582" y="78" fill="#3a6b4a">유전자 풍부, 전사 활성</text>
+      <text class="svg-s" x="582" y="96" fill="#3a6b4a">DNase 민감, 열린 염색질</text>
+      <rect x="570" y="118" width="154" height="70" rx="4" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="582" y="140">B 구획</text>
+      <text class="svg-s" x="582" y="158">유전자 희박, 전사 낮음</text>
+      <text class="svg-s" x="582" y="176">닫힌 염색질</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 접촉 행렬에서 구획을 도출하는 과정. 거리 효과를 제거해야 격자무늬가 드러나고, 상관 구조를 분해해야 두 구획이 정의된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 3</span>
+      <span class="fig-title">A·B 두 구획으로의 분해</span></div>
+    <dl>
+      <dt>정규화</dt>
+      <dd>접촉 확률은 유전체 거리에 강하게 의존하므로, 각 원소를 같은 거리에서의 유전체 전체 평균 접촉 확률로 나누어 정규화 행렬을 구성하였다.</dd>
+      <dt>격자무늬</dt>
+      <dd>정규화 행렬에는 접촉이 증가한 블록과 감소한 블록이 교대로 나타나는 격자무늬가 관찰되었다. 공간적으로 가까운 두 구간은 이웃을 공유하므로 상호작용 양상이 서로 닮는다.</dd>
+      <dt>분해</dt>
+      <dd>행 사이의 피어슨 상관계수로 상관행렬을 만들고 이를 분해한 결과, 각 염색체가 두 개의 좌위 집합으로 나뉘었다. 같은 집합 안에서는 접촉이 증가하고 다른 집합과는 감소하였다.</dd>
+      <dt>특징</dt>
+      <dd>한쪽 집합(A)은 유전자가 풍부하고 전사가 활발하며 DNase에 민감한 열린 염색질에 해당하였고, 다른 쪽(B)은 그 반대였다.</dd>
+      <dt>해석</dt>
+      <dd>열린 염색질과 닫힌 염색질이 유전체 전체 규모에서 서로 분리되어 두 개의 공간적 구획을 형성한다. 이 구획은 염색체 내부뿐 아니라 염색체를 가로질러 정의된다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="접촉 확률의 거듭제곱 법칙과 두 고분자 모형 비교">
+      <text class="svg-t" x="40" y="24">접촉 확률의 거리 의존성 (로그–로그)</text>
+      <rect x="150" y="46" width="130" height="130" fill="#fbf5ea" opacity="0.8"/>
+      <line x1="70" y1="190" x2="440" y2="190" stroke="#2c3e50" stroke-width="1.6"/>
+      <line x1="70" y1="40" x2="70" y2="190" stroke="#2c3e50" stroke-width="1.6"/>
+      <text class="svg-s" x="300" y="208">유전체 거리 s</text>
+      <text class="svg-s" x="20" y="48">접촉</text><text class="svg-s" x="20" y="62">확률</text>
+      <line x1="80" y1="58" x2="420" y2="166" stroke="#b03a2e" stroke-width="2.4"/>
+      <line x1="80" y1="58" x2="330" y2="190" stroke="#1d4e6f" stroke-width="2" stroke-dasharray="5 4"/>
+      <text class="svg-s" x="190" y="66" fill="#8a3a2e">관찰: 기울기 약 −1.08</text>
+      <text class="svg-s" x="150" y="36">500 kb – 7 Mb 구간</text>
+      <text class="svg-s" x="300" y="176" fill="#1d4e6f">평형 구형체 예측: −3/2</text>
+
+      <rect x="470" y="46" width="250" height="60" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="484" y="68" fill="#8a3a2e">프랙탈 구형체 (fractal globule)</text>
+      <text class="svg-s" x="484" y="86" fill="#8a3a2e">예측 지수 약 −1 · 매듭이 없고 국소적으로</text>
+      <text class="svg-s" x="484" y="100" fill="#8a3a2e">접고 펼치기 쉽다</text>
+
+      <rect x="470" y="118" width="250" height="60" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="484" y="140" fill="#1d4e6f">평형 구형체 (equilibrium globule)</text>
+      <text class="svg-s" x="484" y="158" fill="#1d4e6f">예측 지수 −3/2 · 사슬이 서로 얽혀</text>
+      <text class="svg-s" x="484" y="172" fill="#1d4e6f">국소적 풀기가 어렵다</text>
+
+      <text class="svg-s" x="70" y="228">두 모형은 같은 밀도로 포장되지만 얽힘의 정도가 다르다. 관찰된 지수는 프랙탈 구형체 쪽과 일치하였다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 접촉 확률의 거듭제곱 지수에 의한 모형 구별. 500 kb에서 7 Mb 구간에서 관찰된 기울기는 약 −1.08로, 프랙탈 구형체의 예측에 가깝다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 4</span>
+      <span class="fig-title">Mb 규모의 접힘은 프랙탈 구형체와 일치한다</span></div>
+    <dl>
+      <dt>측정</dt>
+      <dd>유전체 전체에 걸쳐 평균한 접촉 확률은 500 kb에서 7 Mb 구간에서 거듭제곱 법칙을 따랐으며, 기울기는 약 −1.08이었다.</dd>
+      <dt>모형 비교</dt>
+      <dd>몬테카를로 시뮬레이션에서 평형 구형체는 −3/2에 가까운 기울기를, 프랙탈 구형체는 −1에 매우 가까운 기울기를 보였다. 관찰값은 후자와 일치하였다.</dd>
+      <dt>프랙탈 구형체의 성질</dt>
+      <dd>이 구조는 매듭이 없고 사슬이 서로 관통하지 않으면서도 조밀하게 포장된다. 따라서 임의의 구간을 국소적으로 펼쳤다가 다시 접을 수 있다.</dd>
+      <dt>기능적 함의</dt>
+      <dd>전사나 복제를 위해 특정 구간을 펼쳐야 할 때 나머지 구조를 흐트러뜨리지 않아도 된다는 점에서, 접근성과 조밀성을 동시에 만족하는 구조이다.</dd>
+      <dt>해석</dt>
+      <dd>저자들은 자료가 프랙탈 구형체와 가장 잘 맞는다고 보았으나, 고려하지 않은 다른 구조가 같은 지수를 낼 가능성을 배제하지는 못한다고 밝혔다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>방법</th><td>비오틴 표지 접합부의 선택적 회수와 양말단 서열분석을 결합하여 표적 지정 없이 전 유전체 접촉 지도를 작성하였다.</td></tr>
+      <tr><th>염색체 영역</th><td>같은 염색체 내 접촉은 먼 거리에서도 염색체 간 접촉보다 항상 높아 염색체 영역의 존재가 확인되었다.</td></tr>
+      <tr><th>구획</th><td>유전체는 열린 염색질에 해당하는 A 구획과 닫힌 염색질에 해당하는 B 구획으로 분해된다.</td></tr>
+      <tr><th>물리 모형</th><td>500 kb–7 Mb 구간의 접촉 확률 지수는 약 −1.08로, 프랙탈 구형체 모형과 일치한다.</td></tr>
+      <tr><th>해상도</th><td>1 Mb 해상도에서는 그보다 작은 규모의 구조를 볼 수 없다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Hi-C는 이후 읽기 깊이를 늘리고 핵 내 결찰(in situ Hi-C) 방식을 도입하면서 해상도를 크게 높였다. 그 결과 Mb 이하 규모에서 위상학적 결합 영역(TAD)과 CTCF·cohesin에 의존하는 루프가 발견되었고, 루프 압출(loop extrusion) 모형이 제시되었다. A·B 구획은 더 세분된 하위 구획으로 분해되었으며, 최근에는 수백 염기 수준의 해상도에서도 구획 구조가 보고되었다. 본 논문은 유전체 구조 연구를 현미경 관찰에서 서열 기반 정량 측정으로 옮긴 출발점에 해당한다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>1 Mb 해상도에서는 TAD나 개별 루프처럼 그보다 작은 규모의 구조를 검출할 수 없다. 이 논문의 결론은 Mb 이상 규모에 한정된다.</li>
+    <li>측정값은 수백만 세포의 평균이다. 관찰된 접촉 양상이 모든 세포에 공통된 구조인지, 세포마다 다른 구조의 평균인지는 구별되지 않는다.</li>
+    <li>접촉 빈도는 거리의 단조 함수로 가정되지만, 가교 효율과 염색질 상태에 따른 편향이 존재할 수 있다.</li>
+    <li>프랙탈 구형체는 자료와 가장 잘 맞는 모형일 뿐이며, 저자들도 다른 구조가 같은 지수를 낼 가능성을 배제하지 않았다.</li>
+    <li>분석은 주로 한 종류의 림프모구 세포주에 기반하므로, 세포 종류에 따른 차이는 충분히 다루어지지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>비오틴 표지와 스트렙타비딘 회수를 생략하면 어떤 산물이 라이브러리를 지배하게 되는가. 그 결과 접촉 행렬에 어떤 왜곡이 생기는지 설명하라.
+      <span class="sub">검토 사항: 결찰되지 않은 단편과 자가 결찰 산물의 비율.</span></li>
+    <li>접촉 행렬을 거리에 따라 정규화하지 않으면 격자무늬가 보이지 않는 이유를 설명하라.</li>
+    <li>접촉 확률의 거듭제곱 지수 하나로 두 고분자 모형을 구별하는 논증의 강점과 약점을 각각 제시하라.
+      <span class="sub">검토 사항: 같은 지수를 낼 수 있는 다른 구조의 존재 가능성.</span></li>
+    <li>수백만 세포의 평균이라는 점이 결과 해석에 주는 제약을 설명하고, 이를 극복할 수 있는 실험 전략을 제안하라.</li>
+    <li>A·B 구획은 전사 활성과 상관한다. 이 상관에서 인과 방향을 결정하려면 어떤 실험이 필요한가.
+      <span class="sub">검토 사항: 전사를 억제했을 때 구획이 유지되는지를 보는 실험.</span></li>
+    <li>1 Mb 해상도를 100 kb 이하로 높이려면 무엇이 필요한가. 읽기 수와 해상도의 관계를 정량적으로 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>3C / 4C / 5C</dt><dd>염색체 구조 포착과 그 변형들. 모두 표적 좌위를 미리 지정해야 한다.</dd></div>
+    <div><dt>Hi-C</dt><dd>비오틴 표지와 양말단 서열분석으로 전 유전체 접촉을 측정하는 방법.</dd></div>
+    <div><dt>접촉 행렬</dt><dd>유전체를 일정 구간으로 나누고 구간 쌍 사이의 결찰 산물 수를 원소로 하는 행렬.</dd></div>
+    <div><dt>정규화 행렬</dt><dd>유전체 거리에 따른 평균 접촉 확률로 나누어 거리 효과를 제거한 행렬.</dd></div>
+    <div><dt>격자무늬(plaid)</dt><dd>정규화 행렬에서 접촉이 증가·감소한 블록이 교대로 나타나는 양상.</dd></div>
+    <div><dt>A·B 구획</dt><dd>열린 염색질과 닫힌 염색질에 각각 대응하는 두 개의 공간적 구획.</dd></div>
+    <div><dt>염색체 영역</dt><dd>각 염색체가 핵 안에서 비교적 독립적인 공간을 차지하는 현상.</dd></div>
+    <div><dt>프랙탈 구형체</dt><dd>매듭 없이 조밀하게 포장되며 국소적 풀기가 가능한 고분자 구조. 접촉 지수 약 −1.</dd></div>
+    <div><dt>평형 구형체</dt><dd>사슬이 서로 얽힌 열역학적 평형 상태의 구조. 접촉 지수 −3/2.</dd></div>
+    <div><dt>TAD</dt><dd>위상학적 결합 영역. 더 높은 해상도의 후속 연구에서 발견된 Mb 이하 규모의 구조.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Dekker J, et al. Capturing chromosome conformation. <em>Science</em> 2002. <span class="pm">PMID 11847345</span>
+      <span class="note">3C 방법의 원형.</span></li>
+    <li>Dixon JR, et al. Topological domains in mammalian genomes identified by analysis of chromatin interactions. <em>Nature</em> 2012. <span class="pm">PMID 22495300</span>
+      <span class="note">TAD의 발견.</span></li>
+    <li>Rao SS, et al. A 3D map of the human genome at kilobase resolution reveals principles of chromatin looping. <em>Cell</em> 2014. <span class="pm">PMID 25497547</span>
+      <span class="note">핵 내 결찰 Hi-C와 kb 해상도 루프 지도.</span></li>
+    <li>Fudenberg G, et al. Formation of chromosomal domains by loop extrusion. <em>Cell Rep</em> 2016. <span class="pm">PMID 27210764</span>
+      <span class="note">루프 압출 모형.</span></li>
+    <li>Nora EP, et al. Targeted degradation of CTCF decouples local insulation of chromosome domains from genomic compartmentalization. <em>Cell</em> 2017. <span class="pm">PMID 28525758</span>
+      <span class="note">구획과 TAD가 서로 다른 기작에 의존함을 보인 연구.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제8강 (C08-L08)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

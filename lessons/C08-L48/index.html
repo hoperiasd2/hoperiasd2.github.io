@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L48 · SARS-CoV-2 스파이크 단백질의 저온전자현미경 구조</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제48강 &nbsp;C08-L48</span>
+  </div>
+  <h1>SARS-CoV-2 스파이크 단백질의 저온전자현미경 구조</h1>
+  <p class="subtitle">서열 공개 6주 만에 융합 전 구조를 풀고 수용체 결합 친화도를 측정한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Wrapp D, Wang N, Corbett KS, Goldsmith JA, Hsieh CL, Abiona O, Graham BS, McLellan JS.</span>
+      <span class="ttl">Cryo-EM structure of the 2019-nCoV spike in the prefusion conformation.</span>
+      <em>Science</em>. 2020 Mar 13;367(6483):1260–1263.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/32075877/" target="_blank" rel="noopener">32075877</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.abb2507" target="_blank" rel="noopener">10.1126/science.abb2507</a></span><span class="tag">온라인 선공개 2020-02-19</span><span class="tag">bioRxiv 선공개 2020-02-15</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>바이러스 융합 단백질의 준안정 상태와 구조 안정화 설계의 근거를 설명한다.</li>
+    <li>저온전자현미경이 당화된 막단백질 삼량체 구조 결정에 적합한 이유를 서술한다.</li>
+    <li>수용체 결합 친화도의 측정이 전파력 추론에 쓰일 때의 한계를 설명한다.</li>
+    <li>선행 연구의 축적이 신속한 대응을 가능하게 하는 경로를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    코로나바이러스의 스파이크(S) 당단백질은 백신, 치료용 항체, 진단의 핵심 표적이다. 바이러스 표면에 돌출된 삼량체로, 숙주 세포의 수용체에 결합하고 바이러스 막과 숙주 세포막의 융합을 매개한다.
+  </p>
+  <p>
+    스파이크 단백질은 준안정한 융합 전 형태로 존재하며, 극적인 구조 재배열을 거쳐 두 막을 융합시킨다. 이 기능이 필수적이므로 항체에 의한 중화의 취약한 표적이 된다. 따라서 융합 전 구조를 규명하면 백신 설계와 치료제 개발에 원자 수준의 정보를 제공할 수 있다.
+  </p>
+  <p>
+    2019년 말 중국에서 새로운 코로나바이러스가 보고되었다. SARS-CoV와 비교하여 사람 사이의 전파가 더 쉽게 일어나는 것으로 보였고, 여러 대륙으로 확산되어 세계보건기구가 2020년 1월 30일에 국제적 공중보건 비상사태를 선포하였다.
+  </p>
+  <p>
+    이 바이러스가 SARS-CoV와 같은 숙주 세포 수용체인 안지오텐신 전환 효소 2(ACE2)를 사용한다는 보고가 잇따랐다. 같은 수용체를 쓰고 전체적 구조가 유사하다면, SARS-CoV에 대한 기존 지식과 시약을 활용할 수 있다. 그 활용 가능성의 범위를 정하는 것이 시급한 과제였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">융합 전 구조를 어떻게 붙잡는가</div>
+    <p>
+      융합 단백질의 융합 전 형태는 준안정하다. 즉 더 낮은 에너지 상태인 융합 후 형태로 넘어갈 준비가 되어 있다. 그대로 발현시키면 상당 부분이 융합 후 형태로 바뀌어 백신이나 구조 연구에 쓸 수 없다. 이 문제는 호흡기세포융합바이러스와 다른 코로나바이러스 연구에서 이미 다루어져 왔고, 구조 변화에 필요한 움직임을 막는 변이를 도입하여 융합 전 형태를 고정하는 방법이 개발되어 있었다. 이 논문은 그 방법을 새 바이러스에 적용하였다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>구조</strong>: 융합 전 스파이크 삼량체의 구조는 어떠한가.</li>
+    <li><strong>수용체 결합 상태</strong>: 수용체 결합 도메인은 어떤 배치를 취하는가.</li>
+    <li><strong>친화도</strong>: ACE2에 대한 결합 친화도는 SARS-CoV와 어떻게 다른가.</li>
+    <li><strong>교차 반응</strong>: 기존 SARS-CoV 항체가 이 바이러스에 결합하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>발현 설계</strong>: 융합 전 형태로 안정화된 스파이크 세포외 영역을 재조합 발현하였다. FreeStyle 293 세포에서 배양액 1리터당 약 0.5 밀리그램을 얻었다.</li>
+    <li><strong>정제</strong>: 친화 크로마토그래피와 크기 배제 크로마토그래피로 균질하게 정제하였다. 완전히 당화된 상태의 단백질이다.</li>
+    <li><strong>저온전자현미경</strong>: 정제 단백질로 시료 격자를 제작하고 3,207개의 현미경 영상 동영상을 수집하여 처리하였다. 2차원 분류, 3차원 분류, 비균일 3차원 정련을 거쳤다.</li>
+    <li><strong>표면 플라스몬 공명</strong>: 정제된 ACE2를 농도별로 흘려 결합 동역학을 측정하고 1:1 결합 모형으로 맞추었다.</li>
+    <li><strong>음성 염색 전자현미경</strong>: ACE2와 스파이크 세포외 영역의 복합체를 형성시켜 관찰하였다.</li>
+    <li><strong>항체 결합 검정</strong>: 이미 발표된 SARS-CoV 수용체 결합 도메인 특이적 단클론 항체들의 결합을 검정하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="스파이크 삼량체와 수용체 결합 도메인의 두 상태">
+      <text class="svg-t" x="40" y="24">수용체 결합 도메인의 두 배치</text>
+
+      <text class="svg-l" x="90" y="52">모두 '내려간' 상태</text>
+      <path d="M80,180 L80,120 Q80,104 96,104 L184,104 Q200,104 200,120 L200,180 Z"
+            fill="#eef4f8" stroke="#8fb3c9"/>
+      <ellipse cx="108" cy="96" rx="22" ry="14" fill="#dce9f2" stroke="#8fb3c9"/>
+      <ellipse cx="140" cy="90" rx="22" ry="14" fill="#dce9f2" stroke="#8fb3c9"/>
+      <ellipse cx="172" cy="96" rx="22" ry="14" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="78" y="204">수용체에 접근할 수 없다</text>
+      <text class="svg-s" x="84" y="224" fill="#6a7482">항체 표적이 가려져 있다</text>
+
+      <text class="svg-l" x="330" y="52">하나가 '올라간' 상태</text>
+      <path d="M320,180 L320,120 Q320,104 336,104 L424,104 Q440,104 440,120 L440,180 Z"
+            fill="#eef4f8" stroke="#8fb3c9"/>
+      <ellipse cx="348" cy="96" rx="22" ry="14" fill="#dce9f2" stroke="#8fb3c9"/>
+      <ellipse cx="412" cy="96" rx="22" ry="14" fill="#dce9f2" stroke="#8fb3c9"/>
+      <g transform="rotate(-62 380 72)">
+        <ellipse cx="380" cy="72" rx="22" ry="14" fill="#f7dcd9" stroke="#b03a2e" stroke-width="1.6"/>
+      </g>
+      <text class="svg-s" x="318" y="204" fill="#8a3a2e">수용체에 접근 가능</text>
+      <text class="svg-s" x="318" y="224" fill="#8a3a2e">관찰된 삼량체의 우세한 상태</text>
+
+      <rect x="494" y="60" width="230" height="132" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="508" y="84" fill="#8a5a1a">비대칭 삼량체</text>
+      <text class="svg-s" x="508" y="108" fill="#8a5a1a">세 개의 수용체 결합 도메인 가운데</text>
+      <text class="svg-s" x="508" y="126" fill="#8a5a1a">하나만 위로 회전되어 있다</text>
+      <text class="svg-s" x="508" y="152" fill="#8a5a1a">결합과 은폐를 교환하는 구조이다</text>
+      <text class="svg-s" x="508" y="176" fill="#8a5a1a">3.5 Å 해상도</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 수용체 결합 도메인의 두 배치. 우세한 상태는 하나만 올라간 비대칭 삼량체이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">융합 전 삼량체 구조</span></div>
+    <dl>
+      <dt>목적</dt>
+      <dd>의학적 대응 수단의 개발을 촉진하기 위하여 융합 전 형태의 스파이크 삼량체 구조를 결정하였다.</dd>
+      <dt>해상도</dt>
+      <dd>저온전자현미경으로 3.5 Å 해상도의 구조를 얻었다. 3,207개 영상 동영상을 수집하여 처리한 결과이다.</dd>
+      <dt>우세한 상태</dt>
+      <dd>삼량체의 우세한 상태는 세 개의 수용체 결합 도메인 가운데 하나가 위로 회전하여 수용체에 접근 가능한 형태를 취한 것이었다.</dd>
+      <dt>전체 구조</dt>
+      <dd>전체 구조는 SARS-CoV 스파이크와 유사하였다. 개별 구조 도메인을 SARS-CoV의 대응 도메인에 정렬하면 잘 겹쳐졌다.</dd>
+      <dt>유연 영역</dt>
+      <dd>보고된 다른 코로나바이러스 스파이크 세포외 영역 구조와 마찬가지로, 연결자 도메인 이후에서 밀도가 희미해졌다. 융합 전 형태에서 칠중 반복 2 영역이 유연함을 반영한다.</dd>
+      <dt>해석</dt>
+      <dd>'하나만 올라간' 상태가 우세하다는 관찰은 바이러스가 처한 교환 관계를 보여 준다. 수용체 결합 도메인이 올라가야 수용체에 결합할 수 있지만, 올라간 상태는 항체에 노출된다. 하나만 올리는 것이 두 요구의 타협점이다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">ACE2 친화도와 항체 교차 반응</span></div>
+    <dl>
+      <dt>친화도 측정</dt>
+      <dd>표면 플라스몬 공명으로 결합 동역학을 정량하였다. ACE2는 2019-nCoV 스파이크 세포외 영역에 약 15 nM의 친화도로 결합하였으며, 이는 ACE2가 SARS-CoV 스파이크에 결합하는 것보다 약 10배에서 20배 높은 친화도이다.</dd>
+      <dt>복합체 관찰</dt>
+      <dd>ACE2와 스파이크 세포외 영역의 복합체를 음성 염색 전자현미경으로 관찰한 결과, SARS-CoV 스파이크와 ACE2가 형성하는 복합체와 매우 유사하였다.</dd>
+      <dt>전파력 추론</dt>
+      <dd>사람 ACE2에 대한 높은 친화도가 이 바이러스가 사람 사이에서 쉽게 전파되는 데 기여할 수 있으나, 이 가능성을 검증하려면 추가 연구가 필요하다고 기술되었다.</dd>
+      <dt>항체 교차 반응</dt>
+      <dd>이미 발표된 여러 SARS-CoV 수용체 결합 도메인 특이적 단클론 항체를 검정한 결과, 2019-nCoV 스파이크에 유의미한 결합을 보이지 않았다. 두 수용체 결합 도메인 사이의 항체 교차 반응성이 제한적일 수 있음을 시사한다.</dd>
+      <dt>해석</dt>
+      <dd>두 결과의 방향이 다르다. 구조와 수용체 사용은 유사하므로 구조 지식은 이전될 수 있다. 그러나 항체는 이전되지 않는다. 항체는 표면의 세부 형태를 인식하므로, 전체 접힘이 같아도 표면이 달라지면 결합하지 않는다. 기존 치료용 항체를 그대로 쓸 수 없다는 실무적 결론이 여기서 나온다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="이전 가능한 지식과 이전 불가능한 지식">
+      <text class="svg-t" x="40" y="24">SARS-CoV 연구에서 무엇이 이전되는가</text>
+
+      <rect x="40" y="38" width="336" height="130" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="60" fill="#3a6b4a">이전되는 것</text>
+      <text class="svg-s" x="54" y="84" fill="#3a6b4a">융합 전 안정화 설계 전략</text>
+      <text class="svg-s" x="54" y="104" fill="#3a6b4a">전체 접힘과 도메인 배치</text>
+      <text class="svg-s" x="54" y="124" fill="#3a6b4a">수용체 사용 (ACE2)</text>
+      <text class="svg-s" x="54" y="144" fill="#3a6b4a">구조 결정 방법과 발현 체계</text>
+
+      <rect x="396" y="38" width="328" height="130" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="410" y="60" fill="#8a3a2e">이전되지 않는 것</text>
+      <text class="svg-s" x="410" y="84" fill="#8a3a2e">기존 중화 항체의 결합</text>
+      <text class="svg-s" x="410" y="104" fill="#8a3a2e">수용체 결합 친화도의 크기</text>
+      <text class="svg-s" x="410" y="124" fill="#8a3a2e">표면 에피토프의 세부 형태</text>
+      <text class="svg-s" x="410" y="144" fill="#8a3a2e">전파력과 병원성</text>
+
+      <text class="svg-s" x="40" y="196">전체 설계는 보존되고 표면의 세부는 달라진다. 항체는 세부를 보므로 이전되지 않는다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 지식의 이전 가능성. 수준에 따라 이전되는 정도가 다르다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="서열 공개에서 구조 공개까지의 시간">
+      <text class="svg-t" x="40" y="24">대응 속도</text>
+      <line x1="80" y1="112" x2="700" y2="112" stroke="#2c3e50" stroke-width="1.6"/>
+
+      <circle cx="120" cy="112" r="6" fill="#1d4e6f"/>
+      <text class="svg-s" x="90" y="98" fill="#1d4e6f">2020년 1월</text>
+      <text class="svg-s" x="86" y="136">바이러스 서열 공개</text>
+
+      <circle cx="330" cy="112" r="6" fill="#d9a94c"/>
+      <text class="svg-s" x="298" y="98" fill="#8a5a1a">1월 30일</text>
+      <text class="svg-s" x="276" y="136">국제 공중보건 비상사태</text>
+
+      <circle cx="560" cy="112" r="6" fill="#b03a2e"/>
+      <text class="svg-s" x="528" y="98" fill="#8a3a2e">2월 15·19일</text>
+      <text class="svg-s" x="516" y="136">선공개 및 학술지 게재</text>
+
+      <text class="svg-s" x="40" y="176">서열 공개에서 구조 공개까지 약 6주이다. 이 속도는 선행 연구의 축적에서 나온다.</text>
+      <text class="svg-s" x="40" y="200">안정화 설계, 발현 체계, 구조 결정 절차가 이미 준비되어 있었기 때문에 새 서열에 바로 적용할 수 있었다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 대응 속도. 준비된 방법론이 있을 때 신속한 대응이 가능하다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>구조</th><td>융합 전 형태의 스파이크 삼량체 구조를 3.5 Å 해상도로 결정하였다.</td></tr>
+      <tr><th>배치</th><td>우세한 상태는 세 수용체 결합 도메인 가운데 하나가 위로 회전한 수용체 접근 가능 형태였다.</td></tr>
+      <tr><th>유사성</th><td>전체 구조는 SARS-CoV 스파이크와 유사하였고, ACE2 복합체의 모양도 유사하였다.</td></tr>
+      <tr><th>친화도</th><td>ACE2는 약 15 nM의 친화도로 결합하였으며, SARS-CoV 스파이크에 대한 결합보다 약 10–20배 높았다.</td></tr>
+      <tr><th>항체</th><td>발표된 SARS-CoV 수용체 결합 도메인 특이적 단클론 항체들은 유의미한 결합을 보이지 않았다.</td></tr>
+      <tr><th>의의</th><td>이 구조가 진행 중인 공중보건 위기에 대응하는 의학적 대응 수단의 신속한 개발과 평가를 가능하게 한다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 구조와 안정화된 스파이크 설계는 백신 개발에 직접 사용되었다. 제39강에서 다룬 뉴클레오사이드 변형 mRNA 기술과 결합되어, 융합 전 형태로 안정화된 스파이크를 암호화하는 mRNA 백신이 개발되었다. 기초 구조생물학과 핵산 전달 기술이 각각 수십 년에 걸쳐 축적된 결과가 한 시점에서 결합된 사례이다. 구조 자체도 계속 정련되었다. 추가적인 안정화 변이를 도입하여 발현량과 안정성을 높인 설계가 발표되었고, 수용체 결합 도메인에 결합하는 중화 항체들의 구조가 잇따라 규명되어 에피토프 분류가 정립되었다. 이후 변이 바이러스가 등장하면서 수용체 결합 도메인의 변이가 항체 회피와 ACE2 친화도 변화를 동시에 일으키는 양상이 구조적으로 설명되었다. 이 논문이 지적한 '항체 교차 반응성의 제한'이라는 문제가 같은 바이러스의 변이체 사이에서도 반복된 것이다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>재조합 발현된 세포외 영역의 구조이다. 바이러스 입자 표면의 온전한 스파이크와 완전히 같지 않을 수 있다.</li>
+    <li>융합 전 형태를 고정하기 위해 안정화 변이가 도입되었다. 그 변이가 구조에 미치는 영향을 배제할 수 없다.</li>
+    <li>3.5 Å 해상도에서는 곁사슬의 세부 배치와 당 사슬의 상세한 구조를 확정하기 어렵다.</li>
+    <li>연결자 도메인 이후의 밀도가 희미하여 그 영역의 구조는 규명되지 않았다.</li>
+    <li>수용체 친화도가 높다는 것과 전파력이 크다는 것 사이의 관계는 추론이며, 논문 자체도 추가 연구가 필요하다고 기술하였다.</li>
+    <li>검정한 항체는 발표된 SARS-CoV 수용체 결합 도메인 특이적 항체들에 한정된다. 다른 에피토프를 인식하는 항체의 교차 반응성은 평가되지 않았다.</li>
+    <li>단일한 융합 전 구조이며, 융합 과정에서 일어나는 구조 변화의 중간 단계는 다루어지지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>바이러스 융합 단백질의 융합 전 형태가 준안정하다는 성질이 백신 항원 설계에 어떤 문제를 일으키는지 설명하라.
+      <span class="sub">검토 사항: 융합 후 형태로의 자발적 전환.</span></li>
+    <li>'수용체 결합 도메인 하나만 올라간 상태'가 우세하다는 관찰에서 바이러스가 처한 교환 관계를 읽어 내라.</li>
+    <li>전체 접힘이 유사한데도 기존 항체가 결합하지 않은 이유를 설명하라.
+      <span class="sub">검토 사항: 항체가 인식하는 것은 어느 수준의 구조인가.</span></li>
+    <li>수용체 친화도가 높다는 측정에서 전파력이 크다는 결론을 바로 내릴 수 없는 이유를 제시하라.
+      <span class="sub">검토 사항: 세포 진입 효율을 결정하는 다른 요소들.</span></li>
+    <li>서열 공개에서 구조 공개까지 약 6주가 걸렸다. 이 속도를 가능하게 한 선행 조건들을 구체적으로 열거하라.</li>
+    <li>이 논문이 지적한 항체 교차 반응성의 제한이 이후 변이 바이러스의 등장에서 어떻게 반복되었는지 설명하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>스파이크(S) 당단백질</dt><dd>코로나바이러스 표면의 삼량체 당단백질. 수용체 결합과 막 융합을 매개한다.</dd></div>
+    <div><dt>융합 전 형태</dt><dd>막 융합이 일어나기 전의 준안정한 구조 상태.</dd></div>
+    <div><dt>융합 후 형태</dt><dd>막 융합 후의 안정한 구조 상태. 항원으로서의 가치가 낮다.</dd></div>
+    <div><dt>수용체 결합 도메인(RBD)</dt><dd>수용체에 직접 결합하는 영역.</dd></div>
+    <div><dt>ACE2</dt><dd>안지오텐신 전환 효소 2. SARS-CoV와 SARS-CoV-2의 숙주 세포 수용체이다.</dd></div>
+    <div><dt>저온전자현미경(cryo-EM)</dt><dd>급속 동결한 시료를 전자현미경으로 관찰하여 구조를 재구성하는 방법.</dd></div>
+    <div><dt>표면 플라스몬 공명(SPR)</dt><dd>결합 동역학과 친화도를 실시간으로 측정하는 방법.</dd></div>
+    <div><dt>해리상수(K_D)</dt><dd>결합의 세기를 나타내는 값. 작을수록 강하게 결합한다.</dd></div>
+    <div><dt>에피토프</dt><dd>항체가 인식하는 항원 표면의 특정 부위.</dd></div>
+    <div><dt>안정화 변이</dt><dd>준안정한 구조 상태를 고정하기 위해 도입하는 아미노산 치환.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Walls AC, et al. Structure, function, and antigenicity of the SARS-CoV-2 spike glycoprotein. <em>Cell</em> 2020. <span class="pm">PMID 32155444</span>
+      <span class="note">같은 시기의 독립적 구조 연구.</span></li>
+    <li>Pallesen J, et al. Immunogenicity and structures of a rationally designed prefusion MERS-CoV spike antigen. <em>Proc Natl Acad Sci USA</em> 2017. <span class="pm">PMID 28807998</span>
+      <span class="note">융합 전 안정화 설계의 선행 연구.</span></li>
+    <li>Hsieh CL, et al. Structure-based design of prefusion-stabilized SARS-CoV-2 spikes. <em>Science</em> 2020. <span class="pm">PMID 32703906</span>
+      <span class="note">안정성을 더 높인 설계.</span></li>
+    <li>Corbett KS, et al. SARS-CoV-2 mRNA vaccine design enabled by prototype pathogen preparedness. <em>Nature</em> 2020. <span class="pm">PMID 32756549</span>
+      <span class="note">구조에서 백신 설계로의 연결.</span></li>
+    <li>Karikó K, et al. Suppression of RNA recognition by Toll-like receptors. <em>Immunity</em> 2005. <span class="pm">PMID 16111635</span>
+      <span class="note">제39강. 전달 기술의 기초.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제48강 (C08-L48)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

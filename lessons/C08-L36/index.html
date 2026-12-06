@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L36 · TRACERx: 비소세포폐암의 진화 추적</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제36강 &nbsp;C08-L36</span>
+  </div>
+  <h1>TRACERx: 비소세포폐암의 진화 추적</h1>
+  <p class="subtitle">한 종양의 여러 부위를 따로 서열분석하여 계통수를 그리고 재발 위험과 연결한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Jamal-Hanjani M, Wilson GA, McGranahan N, Birkbak NJ, Watkins TBK, Veeriah S, et al.; TRACERx Consortium.</span>
+      <span class="ttl">Tracking the evolution of non-small-cell lung cancer.</span>
+      <em>N Engl J Med</em>. 2017 Jun 1;376(22):2109–2121.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/28445112/" target="_blank" rel="noopener">28445112</a></span><span class="tag">DOI <a href="https://doi.org/10.1056/NEJMoa1616288" target="_blank" rel="noopener">10.1056/NEJMoa1616288</a></span><span class="tag">온라인 선공개 2017-04-26</span><span class="tag">임상시험 NCT01888601</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>종양 내 이질성이 왜 단일 생검으로는 포착되지 않는지 설명한다.</li>
+    <li>다부위 서열분석에서 클론과 서브클론을 구분하는 논리를 서술한다.</li>
+    <li>체성 돌연변이와 복제수 변화가 제공하는 정보의 차이를 설명한다.</li>
+    <li>전향적 코호트 설계가 후향적 분석보다 나은 점과 그 비용을 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    폐암은 전 세계 암 사망의 가장 큰 원인이며 비소세포폐암이 가장 흔한 유형이다. 대규모 서열분석 연구들이 비소세포폐암의 유전체 지형을 밝혔고 선암과 편평세포암의 유전체 차이도 정리되었다. 그러나 이들 연구는 대부분 종양 하나에서 한 조각만 떼어 분석하였다.
+  </p>
+  <p>
+    하나의 종양은 유전적으로 균질하지 않다. 종양이 자라는 동안 세포들은 계속 변이를 축적하고, 서로 다른 변이를 가진 하위 집단이 공존한다. 이것이 종양 내 이질성이다. 한 조각만 보면 그 조각에 있는 변이만 보이므로, 어떤 변이가 종양 전체에 공통인지 일부에만 있는지 구별할 수 없다. 이 구별은 치료 설계에서 결정적이다. 모든 세포가 가진 변이를 표적해야 전체가 반응하기 때문이다.
+  </p>
+  <p>
+    지금까지 이질성과 암 유전체 진화에 관한 자료는 소규모 후향적 코호트에 국한되어 있었다. 후향적 수집은 시료의 질과 임상 정보가 균일하지 않고, 추적 관찰이 체계적이지 않다는 한계가 있다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">전향적 설계의 의미</div>
+    <p>
+      TRACERx는 2014년 4월에 모집을 시작한 다기관 전향적 코호트 연구이다. 전향적이라는 말은 가설과 분석 계획을 먼저 세우고, 정해진 절차에 따라 시료와 임상 정보를 수집한다는 뜻이다. 최종 목표는 비소세포폐암 환자 842명을 모집하여 종양 내 이질성이 수술 후 임상 경과에 어떤 영향을 주는지 규명하는 것이며, 이 논문은 그중 처음 100명에 대한 보고이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>이질성의 규모</strong>: 초기 비소세포폐암에서 종양 내 이질성은 어느 정도인가.</li>
+    <li><strong>진화의 역사</strong>: 변이의 순서를 재구성할 수 있는가.</li>
+    <li><strong>클론성</strong>: 어떤 유전자 변이가 종양 전체에 공통이고 어떤 것이 일부에만 있는가.</li>
+    <li><strong>예후</strong>: 이질성의 어떤 측면이 재발과 연관되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>코호트</strong>: 전신 치료를 받은 적이 없는 초기 비소세포폐암 환자 100명에게서 수술 시 종양 시료를 수집하였다.</li>
+    <li><strong>다부위 표본</strong>: 한 종양에서 공간적으로 떨어진 여러 부위를 따로 채취하였다. 총 327개 종양 부위를 분석하였다.</li>
+    <li><strong>서열분석</strong>: 각 부위에 대해 전엑솜 서열분석을 수행하고, 체성 돌연변이와 복제수 변화를 호출하였다.</li>
+    <li><strong>계통 재구성</strong>: 부위별 변이 분포를 이용하여 종양의 계통수를 그렸다. 모든 부위에 공통인 변이는 클론성, 일부 부위에만 있는 변이는 서브클론성으로 분류하였다.</li>
+    <li><strong>변이 과정 분석</strong>: 돌연변이 서명을 분석하여 종양 발생 과정에서 작용한 변이 과정을 추정하였다.</li>
+    <li><strong>임상 연계</strong>: 무재발 생존 기간을 추적하여 이질성 지표와의 연관을 평가하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="단일 생검과 다부위 표본의 차이 모식도">
+      <text class="svg-t" x="40" y="24">왜 여러 부위를 보아야 하는가</text>
+
+      <text class="svg-l" x="40" y="54">단일 생검</text>
+      <ellipse cx="220" cy="118" rx="100" ry="62" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <path d="M140,118 q40,-50 90,-36 q60,16 70,42 q-20,46 -80,52 q-60,0 -80,-58 z" fill="#eef4f8" opacity="0.6"/>
+      <circle cx="188" cy="96" r="22" fill="#f7dcd9" opacity="0.8"/>
+      <circle cx="258" cy="140" r="24" fill="#e6f1e8" opacity="0.8"/>
+      <rect x="176" y="84" width="24" height="24" fill="none" stroke="#b03a2e" stroke-width="2"/>
+      <text class="svg-s" x="140" y="200">한 조각만 보면 그 조각의 변이만 보인다</text>
+
+      <text class="svg-l" x="420" y="54">다부위 표본</text>
+      <ellipse cx="580" cy="118" rx="100" ry="62" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <path d="M500,118 q40,-50 90,-36 q60,16 70,42 q-20,46 -80,52 q-60,0 -80,-58 z" fill="#eef4f8" opacity="0.6"/>
+      <circle cx="548" cy="96" r="22" fill="#f7dcd9" opacity="0.8"/>
+      <circle cx="618" cy="140" r="24" fill="#e6f1e8" opacity="0.8"/>
+      <g fill="none" stroke="#1d4e6f" stroke-width="2">
+        <rect x="536" y="84" width="24" height="24"/><rect x="606" y="128" width="24" height="24"/>
+        <rect x="572" y="104" width="24" height="24"/><rect x="536" y="136" width="24" height="24"/>
+      </g>
+      <text class="svg-s" x="470" y="200">공통 변이와 부위 특이적 변이를 구별할 수 있다</text>
+      <text class="svg-s" x="40" y="224">같은 종양에서 떼어 낸 조각들을 비교해야 '전체에 있는가'를 물을 수 있다. 100명에서 총 327개 부위를 분석하였다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 단일 생검과 다부위 표본. 비교 대상이 있어야 클론성을 판정할 수 있다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="종양 계통수에서 줄기와 가지 변이 구분">
+      <text class="svg-t" x="40" y="24">계통수: 줄기와 가지</text>
+      <line x1="200" y1="196" x2="200" y2="120" stroke="#1d4e6f" stroke-width="7"/>
+      <line x1="200" y1="120" x2="130" y2="62" stroke="#c9847b" stroke-width="4"/>
+      <line x1="200" y1="120" x2="268" y2="70" stroke="#c9847b" stroke-width="4"/>
+      <line x1="268" y1="70" x2="238" y2="40" stroke="#d9a94c" stroke-width="3"/>
+      <line x1="268" y1="70" x2="316" y2="44" stroke="#d9a94c" stroke-width="3"/>
+      <circle cx="130" cy="58" r="10" fill="#f7dcd9" stroke="#b03a2e"/>
+      <circle cx="238" cy="36" r="10" fill="#f7dcd9" stroke="#b03a2e"/>
+      <circle cx="318" cy="40" r="10" fill="#f7dcd9" stroke="#b03a2e"/>
+      <text class="svg-s" x="150" y="210">종양 시작</text>
+
+      <rect x="380" y="44" width="344" height="60" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="394" y="66" fill="#1d4e6f">줄기(클론성) 변이 — 모든 부위에 존재</text>
+      <text class="svg-s" x="394" y="88" fill="#1d4e6f">종양 초기에 생겼고 모든 세포가 가진다. 표적하면 전체가 반응할 수 있다.</text>
+
+      <rect x="380" y="118" width="344" height="60" rx="4" fill="#fbf0ee" stroke="#c9847b"/>
+      <text class="svg-s" x="394" y="140" fill="#8a3a2e">가지(서브클론성) 변이 — 일부 부위에만 존재</text>
+      <text class="svg-s" x="394" y="162" fill="#8a3a2e">나중에 생겼고 일부 세포만 가진다. 표적해도 나머지가 남는다.</text>
+      <text class="svg-s" x="40" y="226">변이가 줄기에 있는지 가지에 있는지는 단일 생검으로 알 수 없다. 이 구분이 치료 표적 선정의 전제가 된다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 종양 계통수. 변이의 위치가 치료 표적으로서의 가치를 결정한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">계통수와 클론성의 목록</span></div>
+    <dl>
+      <dt>규모</dt>
+      <dd>100명의 초기 비소세포폐암 환자에서 총 327개 종양 부위를 서열분석하였다.</dd>
+      <dt>계통 재구성</dt>
+      <dd>부위별 변이 분포를 이용하여 각 종양의 진화 역사를 재구성하고, 클론성 사건과 서브클론성 사건의 목록을 작성하였다.</dd>
+      <dt>이질성</dt>
+      <dd>종양 내 이질성은 상당한 수준으로 관찰되었다. 일부 유전자 변이는 모든 부위에 공통이었고, 다른 변이는 일부 부위에만 존재하였다.</dd>
+      <dt>치료적 함의</dt>
+      <dd>계통수가 그려지면 어떤 변이가 줄기에 있고 어떤 변이가 가지에 있는지 알 수 있다. 줄기 변이를 표적해야 종양 전체가 반응할 가능성이 있다.</dd>
+      <dt>해석</dt>
+      <dd>같은 유전자의 변이라도 그것이 클론성인지 서브클론성인지에 따라 치료 표적으로서의 가치가 달라진다. 단일 생검에 기반한 치료 결정이 왜 불충분할 수 있는지를 이 자료가 보여 준다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">염색체 불안정성과 재발 예측</span></div>
+    <dl>
+      <dt>질문</dt>
+      <dd>이질성의 어떤 측면이 임상 경과와 연관되는가. 점돌연변이의 이질성인가, 복제수 변화의 이질성인가.</dd>
+      <dt>결과</dt>
+      <dd>서브클론성 복제수 변화의 비율, 즉 염색체 수준의 이질성이 무재발 생존과 연관되었다. 이 지표가 재발의 예후 예측 인자로 제시되었다.</dd>
+      <dt>대비</dt>
+      <dd>점돌연변이 수준의 이질성보다 염색체 수준의 불안정성이 더 강한 예후 정보를 제공하였다.</dd>
+      <dt>해석</dt>
+      <dd>염색체 불안정성은 진행 중인 과정이다. 서브클론성 복제수 변화가 많다는 것은 종양이 지금도 활발히 변하고 있다는 뜻이며, 변화가 계속되는 종양은 치료를 피해 가는 변이를 만들 기회도 많다. 상태가 아니라 과정을 측정한 지표라는 점이 중요하다.</dd>
+      <dt>단서</dt>
+      <dd>100명 코호트에서 얻은 연관이며, 전체 842명 목표 코호트에서의 검증이 남아 있다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="두 종류의 이질성 지표 비교">
+      <text class="svg-t" x="40" y="24">무엇을 세는가에 따라 달라지는 예후 정보</text>
+
+      <rect x="40" y="38" width="330" height="118" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="60">점돌연변이의 이질성</text>
+      <g fill="#9aa4b0">
+        <circle cx="70" cy="90" r="4"/><circle cx="96" cy="100" r="4"/><circle cx="122" cy="86" r="4"/>
+        <circle cx="148" cy="104" r="4"/><circle cx="174" cy="92" r="4"/>
+      </g>
+      <text class="svg-s" x="54" y="130">개별 염기의 변화를 센다</text>
+      <text class="svg-s" x="54" y="148" fill="#6a7482">예후 정보는 상대적으로 약하다</text>
+
+      <rect x="390" y="38" width="334" height="118" rx="4" fill="#fbf0ee" stroke="#c9847b"/>
+      <text class="svg-s" x="404" y="60" fill="#8a3a2e">복제수 변화의 이질성</text>
+      <g fill="#c9847b">
+        <rect x="420" y="80" width="60" height="12"/><rect x="420" y="98" width="30" height="12"/>
+        <rect x="500" y="80" width="90" height="12"/><rect x="500" y="98" width="120" height="12"/>
+      </g>
+      <text class="svg-s" x="404" y="130" fill="#8a3a2e">염색체 구간의 증폭과 결실을 본다</text>
+      <text class="svg-s" x="404" y="148" fill="#8a3a2e">서브클론성 비율이 재발과 연관된다</text>
+      <text class="svg-s" x="40" y="194">진행 중인 불안정성을 반영하는 지표가 더 강한 예후 정보를 준다. 상태보다 과정이 예측력을 가진다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 두 종류의 이질성 지표. 염색체 수준의 진행성 불안정성이 재발과 더 강하게 연관되었다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>설계</th><td>전향적 다기관 코호트에서 초기 비소세포폐암 100명, 327개 종양 부위를 다부위 전엑솜 서열분석하였다.</td></tr>
+      <tr><th>이질성</th><td>종양 내 이질성이 상당한 수준으로 존재하며, 클론성 변이와 서브클론성 변이가 구별된다.</td></tr>
+      <tr><th>계통</th><td>부위별 변이 분포에서 각 종양의 진화 역사를 재구성할 수 있다.</td></tr>
+      <tr><th>예후</th><td>서브클론성 복제수 변화의 비율, 즉 염색체 불안정성이 재발의 예후 예측 인자로 제시되었다.</td></tr>
+      <tr><th>위치</th><td>전체 842명 목표 코호트의 첫 100명에 대한 중간 보고이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    TRACERx는 같은 환자군에서 수술 후 혈장의 순환 종양 DNA를 추적하는 연구로 이어졌다. 환자별 계통수에서 고른 클론성·서브클론성 변이를 표적하는 맞춤 검사 패널을 만들어, 임상적으로 재발이 확인되기 전에 재발을 예측하고 전이를 일으키는 서브클론을 추정할 수 있음을 보였다. 이후 코호트가 확대되면서 면역 회피 기작, 전이 경로, 보조 치료에 대한 반응을 다룬 보고가 이어졌다. 임상적으로는 두 방향의 함의가 있다. 하나는 치료 표적을 고를 때 클론성 여부를 함께 보아야 한다는 것이고, 다른 하나는 염색체 불안정성을 예후 계층화에 활용할 수 있다는 것이다. 동시에 다부위 서열분석은 비용과 조직 요구량이 커서 일상 진료에 그대로 적용하기 어렵다는 과제가 남는다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>전체 목표 코호트 842명 가운데 첫 100명의 결과이다. 예후 연관은 더 큰 코호트에서 검증되어야 한다.</li>
+    <li>수술로 절제 가능한 초기 병기 환자에 한정된다. 진행성 병기나 수술 불가 환자에는 일반화할 수 없다.</li>
+    <li>부위를 몇 개 채취하든 종양 전체를 표본화하는 것은 아니다. 관찰되지 않은 서브클론이 남아 있을 수 있으며, 따라서 '클론성'은 측정된 부위 범위 안에서의 판정이다.</li>
+    <li>전엑솜 서열분석은 암호화 영역에 한정된다. 비암호화 영역의 변이와 구조 변이의 상당 부분은 포착되지 않는다.</li>
+    <li>예후 연관은 관찰된 상관이며, 염색체 불안정성이 재발의 원인인지 동반 지표인지는 구별되지 않는다.</li>
+    <li>다부위 채취와 서열분석의 비용 및 조직 요구량이 커서 일상 진료로의 확장이 제한된다.</li>
+    <li>무재발 생존을 평가변수로 삼았으므로 추적 기간이 길어질수록 결론이 달라질 수 있다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>단일 생검으로는 변이의 클론성을 판정할 수 없는 이유를 설명하고, 그것이 치료 결정에 미치는 영향을 논하라.
+      <span class="sub">검토 사항: 서브클론성 변이를 표적했을 때 예상되는 경과.</span></li>
+    <li>후향적 코호트와 전향적 코호트의 차이를 설명하고, 전향적 설계가 치르는 비용을 제시하라.</li>
+    <li>점돌연변이의 이질성보다 복제수 변화의 이질성이 더 강한 예후 정보를 준 이유를 추론하라.
+      <span class="sub">검토 사항: 상태를 재는 지표와 진행 중인 과정을 재는 지표의 차이.</span></li>
+    <li>여러 부위를 채취해도 '클론성'은 측정 범위 안에서의 판정이라는 점이 결론에 어떤 제약을 두는가.
+      <span class="sub">검토 사항: 관찰되지 않은 서브클론의 가능성.</span></li>
+    <li>염색체 불안정성이 재발의 원인인지 동반 지표인지 구별하려면 어떤 연구가 필요한가.</li>
+    <li>다부위 서열분석의 비용 문제를 우회하면서 같은 정보를 얻을 수 있는 방법을 제안하라. 순환 종양 DNA의 활용 가능성을 중심으로 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>종양 내 이질성</dt><dd>하나의 종양 안에 유전적으로 서로 다른 세포 집단이 공존하는 현상.</dd></div>
+    <div><dt>다부위 서열분석</dt><dd>한 종양의 여러 부위를 따로 채취하여 각각 서열분석하는 방법.</dd></div>
+    <div><dt>클론성 변이</dt><dd>종양의 모든 세포가 공유하는 변이. 계통수의 줄기에 해당한다.</dd></div>
+    <div><dt>서브클론성 변이</dt><dd>일부 세포 집단만 가진 변이. 계통수의 가지에 해당한다.</dd></div>
+    <div><dt>계통수</dt><dd>변이의 공유 양상에서 재구성한 종양 세포 집단의 진화 관계.</dd></div>
+    <div><dt>복제수 변화(CNA)</dt><dd>염색체 구간의 증폭 또는 결실.</dd></div>
+    <div><dt>염색체 불안정성</dt><dd>염색체 수와 구조의 변화가 지속적으로 일어나는 상태.</dd></div>
+    <div><dt>전엑솜 서열분석</dt><dd>유전체의 단백질 암호화 영역만을 집중적으로 읽는 방법.</dd></div>
+    <div><dt>무재발 생존</dt><dd>치료 후 재발 없이 생존한 기간.</dd></div>
+    <div><dt>순환 종양 DNA(ctDNA)</dt><dd>혈액에 떠다니는 종양 유래 DNA 조각. 비침습적 추적에 쓰인다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Gerlinger M, et al. Intratumor heterogeneity and branched evolution revealed by multiregion sequencing. <em>N Engl J Med</em> 2012. <span class="pm">PMID 22397650</span>
+      <span class="note">신장암에서 다부위 서열분석으로 분지 진화를 보인 선행 연구.</span></li>
+    <li>Abbosh C, et al. Phylogenetic ctDNA analysis depicts early stage lung cancer evolution. <em>Nature</em> 2017. <span class="pm">PMID 28445469</span>
+      <span class="note">같은 코호트에서 순환 종양 DNA로 재발을 추적한 동반 연구.</span></li>
+    <li>McGranahan N, et al. Clonal neoantigens elicit T cell immunoreactivity and sensitivity to immune checkpoint blockade. <em>Science</em> 2016. <span class="pm">PMID 26940869</span>
+      <span class="note">클론성 신생항원과 면역치료 반응.</span></li>
+    <li>Rosenthal R, et al. Neoantigen-directed immune escape in lung cancer evolution. <em>Nature</em> 2019. <span class="pm">PMID 30894752</span>
+      <span class="note">TRACERx 코호트의 면역 회피 분석.</span></li>
+    <li>Hanahan D. Hallmarks of cancer: new dimensions. <em>Cancer Discov</em> 2022. <span class="pm">PMID 35022204</span>
+      <span class="note">제26강. 암 생물학의 개념틀.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제36강 (C08-L36)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

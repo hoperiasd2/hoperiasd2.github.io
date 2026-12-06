@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L49 · 최소 세균 유전체의 설계와 합성</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제49강 &nbsp;C08-L49</span>
+  </div>
+  <h1>최소 세균 유전체의 설계와 합성</h1>
+  <p class="subtitle">설계·합성·시험 주기를 반복하여 473개 유전자로 자율 복제하는 세포를 만든다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Hutchison CA 3rd, Chuang RY, Noskov VN, Assad-Garcia N, Deerinck TJ, Ellisman MH, et al.</span>
+      <span class="ttl">Design and synthesis of a minimal bacterial genome.</span>
+      <em>Science</em>. 2016 Mar 25;351(6280):aad6253.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/27013737/" target="_blank" rel="noopener">27013737</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.aad6253" target="_blank" rel="noopener">10.1126/science.aad6253</a></span><span class="tag">연구 논문 요약 형식</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>비교유전체학으로 정의한 핵심 유전자 집합이 실제 최소 유전체와 다른 이유를 설명한다.</li>
+    <li>유전자 중복이 필수성 판정을 왜 어렵게 하는지 서술한다.</li>
+    <li>설계·합성·시험 주기라는 공학적 접근이 생물학에서 갖는 의미를 설명한다.</li>
+    <li>기능이 알려지지 않은 유전자가 남는다는 결과의 함의를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    최초의 유전체 서열들이 발표된 이후, 여러 세균 모델에서 비필수 유전자를 찾고 보존된 핵심 유전 기능 집합을 정의하는 작업이 많이 이루어졌다. 비교유전체학적 방법으로 <em>Mycoplasma genitalium</em>과 <em>Haemophilus influenzae</em>의 유전체를 비교하면 약 250개의 필수 유전자로 이루어진 보존된 핵심이 드러난다. 이는 어느 쪽 유전체보다도 훨씬 작은 수이다.
+  </p>
+  <p>
+    그러나 비교와 실제는 다르다. 하나의 필수 기능을 둘 이상의 유전자 산물이 수행할 수 있는 경우가 흔하다. 그런 경우 두 유전자 모두 단독으로는 필수가 아니고, 따라서 반드시 보존되지도 않는다. 비교유전체학으로 정의한 핵심 집합이 실제로 작동하는 최소 유전체와 일치하지 않는 이유가 여기에 있다.
+  </p>
+  <p>
+    1999년에 전역 트랜스포존 돌연변이 유발법이 도입되어 <em>M. genitalium</em>에서 실험적으로 필수성을 판정하는 작업이 시작되었다. 그러나 유전자를 하나씩 불활성화하여 얻은 목록을 모두 합쳐 한 번에 제거하면 작동하지 않는다. 개별적으로 비필수인 유전자들을 동시에 제거할 때 생기는 문제가 있기 때문이다.
+  </p>
+  <p>
+    이 연구의 목표는 모든 유전자의 분자적·생물학적 기능을 규명할 수 있을 정도로 단순한 세포를 만드는 것이다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">준필수 유전자라는 범주</div>
+    <p>
+      트랜스포존 돌연변이 유발 결과는 흔히 필수와 비필수로 이분된다. 그러나 이 연구는 세 범주로 나누었다. 제거하면 죽는 필수 유전자, 제거해도 되는 비필수 유전자, 그리고 제거해도 살지만 성장이 매우 느려지는 준필수 유전자이다. 준필수 유전자를 비필수로 분류하여 제거하면, 개별적으로는 살아남아도 여러 개를 함께 제거했을 때 실용적으로 배양할 수 없는 세포가 된다. 이 범주의 도입이 초기 설계가 왜 실패했는지를 설명하였다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>최소 크기</strong>: 자율 복제하는 세포에 필요한 최소 유전자 수는 얼마인가.</li>
+    <li><strong>설계 가능성</strong>: 지식에 기반한 설계로 그 유전체를 만들 수 있는가.</li>
+    <li><strong>실패의 원인</strong>: 초기 설계가 작동하지 않은 이유는 무엇인가.</li>
+    <li><strong>남은 미지</strong>: 최소 유전체에 기능이 알려지지 않은 유전자가 남는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>출발 유전체</strong>: <em>Mycoplasma mycoides</em> JCVI-syn1.0의 1,079 킬로염기쌍 합성 유전체를 최소화 대상으로 삼았다. 이미 화학적으로 합성되어 세포에 이식된 유전체이다.</li>
+    <li><strong>전유전체 설계</strong>: 분자생물학의 집적된 지식과 제한된 트랜스포존 자료를 결합하여 초기 설계를 작성하였다.</li>
+    <li><strong>화학적 합성</strong>: 설계된 유전체를 완전 화학 합성으로 제작하였다. 유전체를 여러 구간으로 나누어 합성하고 조립하는 방식을 사용하였다.</li>
+    <li><strong>개선된 트랜스포존 돌연변이 유발</strong>: Tn5 삽입 클론을 대량으로 만들어 유전자를 필수, 준필수, 비필수로 분류하였다.</li>
+    <li><strong>설계·합성·시험 주기</strong>: 설계와 합성, 시험을 세 차례 더 반복하면서 준필수 유전자를 보존하도록 설계를 수정하였다.</li>
+    <li><strong>표현형 평가</strong>: 배가 시간과 집락 형태를 측정하여 실용적 배양 가능성을 확인하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="유전자 중복이 필수성 판정을 어렵게 만드는 구조">
+      <text class="svg-t" x="40" y="24">왜 '개별적으로 비필수'를 모두 제거할 수 없는가</text>
+
+      <rect x="40" y="42" width="330" height="110" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="64">한 기능을 두 유전자가 담당</text>
+      <rect x="66" y="80" width="80" height="22" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="92" y="95" fill="#1d4e6f">유전자 A</text>
+      <rect x="170" y="80" width="80" height="22" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="196" y="95" fill="#1d4e6f">유전자 B</text>
+      <text class="svg-s" x="276" y="95">→ 기능 X</text>
+      <text class="svg-s" x="54" y="124" fill="#6a7482">A만 제거 → 생존 (B가 대신한다)</text>
+      <text class="svg-s" x="54" y="142" fill="#6a7482">B만 제거 → 생존 (A가 대신한다)</text>
+
+      <rect x="396" y="42" width="328" height="110" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="410" y="64" fill="#8a3a2e">둘 다 비필수로 분류된다</text>
+      <text class="svg-s" x="410" y="90" fill="#8a3a2e">두 유전자를 함께 제거 → 죽는다</text>
+      <text class="svg-s" x="410" y="116" fill="#8a3a2e">개별 판정을 합산할 수 없다</text>
+      <text class="svg-s" x="410" y="142" fill="#8a3a2e">보존되지도 않으므로 비교유전체학에도 안 걸린다</text>
+
+      <text class="svg-s" x="40" y="186">하나씩 지워 본 결과를 모아 한 번에 지우면 작동하지 않는다. 이것이 최소 유전체 설계의 핵심 난점이다.</text>
+      <text class="svg-s" x="40" y="212">따라서 설계는 한 번에 끝나지 않고, 실패에서 배우는 반복 주기가 필요해진다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 유전자 중복의 문제. 개별 필수성 판정은 합산 가능하지 않다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">JCVI-syn3.0</span></div>
+    <dl>
+      <dt>방법</dt>
+      <dd>전유전체 설계와 완전 화학 합성을 이용하여 <em>Mycoplasma mycoides</em> JCVI-syn1.0의 1,079 킬로염기쌍 합성 유전체를 최소화하였다.</dd>
+      <dt>초기 실패</dt>
+      <dd>개선된 트랜스포존 돌연변이 유발법을 통해, 강건한 성장에 필요한 준필수 유전자라는 범주가 드러났다. 이것이 초기 설계가 실패한 이유를 설명하였다.</dd>
+      <dt>반복 주기</dt>
+      <dd>준필수 유전자를 보존하면서 설계·합성·시험의 세 주기를 거쳐 JCVI-syn3.0을 만들었다.</dd>
+      <dt>결과</dt>
+      <dd>JCVI-syn3.0은 531 킬로염기쌍, 473개 유전자로 이루어지며, 자연계에서 발견되는 어떤 자율 복제 세포보다도 작은 유전체를 가진다.</dd>
+      <dt>표현형</dt>
+      <dd>배가 시간은 약 180분이고, JCVI-syn1.0과 형태적으로 유사한 집락을 형성한다. 작은 유전체 크기와 실험 생물로서 작업 가능한 성장 속도 사이의 타협이다.</dd>
+      <dt>구성</dt>
+      <dd>거대분자의 합성과 가공에 관여하는 유전자는 거의 모두 보존되었다. 예상과 달리, 생물학적 기능이 알려지지 않은 유전자 149개도 포함되어 있었다.</dd>
+      <dt>의의</dt>
+      <dd>JCVI-syn3.0은 생명의 핵심 기능을 탐구하고 전유전체 설계를 모색하는 다용도 플랫폼이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="설계 합성 시험 주기">
+      <text class="svg-t" x="40" y="24">설계·합성·시험 주기</text>
+
+      <circle cx="380" cy="128" r="74" fill="none" stroke="#dfe3e8" stroke-width="1.6"/>
+      <rect x="306" y="42" width="148" height="34" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="358" y="64" fill="#1d4e6f">설계</text>
+      <rect x="462" y="112" width="148" height="34" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="520" y="134" fill="#8a5a1a">합성</text>
+      <rect x="150" y="112" width="148" height="34" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="206" y="134" fill="#3a6b4a">시험</text>
+      <rect x="306" y="186" width="148" height="34" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="344" y="208" fill="#8a3a2e">실패 분석</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="454" y1="66" x2="486" y2="104"/><polygon points="492,112 486,98 478,106"/>
+        <line x1="486" y1="146" x2="300" y2="146" stroke-dasharray="0"/><polygon points="292,146 304,140 304,152"/>
+        <line x1="216" y1="146" x2="300" y2="196"/><polygon points="308,201 296,194 302,187"/>
+        <line x1="380" y1="186" x2="380" y2="84"/><polygon points="380,76 374,88 386,88"/>
+      </g>
+      <text class="svg-s" x="40" y="80">첫 설계가 실패하였다.</text>
+      <text class="svg-s" x="40" y="100">실패의 원인을 분석하여</text>
+      <text class="svg-s" x="40" y="120">준필수 유전자라는</text>
+      <text class="svg-s" x="40" y="140">범주를 찾아냈고,</text>
+      <text class="svg-s" x="40" y="160">그 지식을 다음 설계에</text>
+      <text class="svg-s" x="40" y="180">반영하였다.</text>
+      <text class="svg-s" x="620" y="60">세 주기 반복</text>
+      <text class="svg-s" x="620" y="80">→ JCVI-syn3.0</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 반복 주기. 실패가 지식이 되어 다음 설계에 들어간다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="최소 유전체의 구성">
+      <text class="svg-t" x="40" y="24">JCVI-syn3.0의 유전자 구성</text>
+
+      <rect x="40" y="44" width="684" height="36" rx="3" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="40" y="44" width="469" height="36" fill="#8fb3c9"/>
+      <rect x="509" y="44" width="215" height="36" fill="#c9847b"/>
+      <text class="svg-s" x="56" y="67" fill="#ffffff">기능이 알려진 유전자 324개</text>
+      <text class="svg-s" x="528" y="67" fill="#ffffff">기능 미지 149개</text>
+      <text class="svg-s" x="40" y="100">전체 473개 유전자 · 531 킬로염기쌍</text>
+
+      <text class="svg-s" x="40" y="140">거대분자의 합성과 가공에 관여하는 유전자는 거의 모두 남았다. 유전자 발현과 복제의 기계는 줄일 수 없다.</text>
+      <text class="svg-s" x="40" y="164">그러나 최소 세포에서도 기능이 알려지지 않은 유전자가 전체의 3분의 1 가까이를 차지한다.</text>
+      <text class="svg-s" x="40" y="192">제거할 수 없으므로 필요하다는 것은 알지만, 무엇을 하는지는 모른다. 이것이 이 연구의 가장 중요한 결과이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 최소 유전체의 구성. 필요성은 확인되었으나 기능은 미지인 유전자가 다수 남는다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>출발</th><td><em>M. mycoides</em> JCVI-syn1.0의 1,079 킬로염기쌍 합성 유전체를 최소화 대상으로 삼았다.</td></tr>
+      <tr><th>실패와 진단</th><td>초기 설계가 작동하지 않았고, 개선된 트랜스포존 돌연변이 유발로 강건한 성장에 필요한 준필수 유전자 범주를 찾아 그 이유를 설명하였다.</td></tr>
+      <tr><th>결과</th><td>설계·합성·시험 세 주기를 거쳐 531 킬로염기쌍, 473개 유전자의 JCVI-syn3.0을 얻었다.</td></tr>
+      <tr><th>성질</th><td>자연계의 어떤 자율 복제 세포보다 작은 유전체이며, 배가 시간은 약 180분이다.</td></tr>
+      <tr><th>구성</th><td>거대분자 합성·가공 유전자는 거의 모두 보존되었고, 기능이 알려지지 않은 유전자 149개가 포함되었다.</td></tr>
+      <tr><th>용도</th><td>생명의 핵심 기능 연구와 전유전체 설계를 위한 다용도 플랫폼이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 연구는 두 가지를 보였다. 하나는 유전체 규모의 설계와 합성이 공학적 반복 주기로 수행될 수 있다는 점이다. 제작하고, 작동하지 않으면 원인을 찾고, 설계를 수정하여 다시 만드는 절차가 유전체 수준에서 성립하였다. 다른 하나는 더 중요한 결과이다. 최소 유전체에서도 기능이 알려지지 않은 유전자가 149개 남았다. 전체 473개의 3분의 1에 가까운 수이다. 유전체 서열분석과 수십 년의 분자생물학 연구를 거친 뒤에도, 가장 단순한 자율 복제 세포의 유전자 구성을 완전히 설명하지 못한다. 이후 JCVI-syn3.0은 세포 분열이 불규칙하다는 문제가 확인되었고, 일부 유전자를 되돌려 정상적인 세포 분열을 회복한 JCVI-syn3A가 만들어졌다. 이 변종은 단일 세포 수준의 생리 연구와 전체 세포 계산 모델의 기반이 되었다. 기능 미지 유전자들에 대한 규명 작업도 이어져 일부는 막 수송체와 세포 분열 관련 기능으로 밝혀졌다. 최소 유전체는 완성된 답이 아니라 무엇을 모르는지를 분명하게 드러내는 도구로 기능하고 있다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li><em>Mycoplasma</em>는 영양 요구가 많은 기생성 세균이며, 풍부한 배지에서 배양된다. 자유 생활 세균의 최소 유전체는 이보다 훨씬 클 것이다.</li>
+    <li>최소성은 환경에 상대적이다. 실험실 배지 조건에서의 최소이며, 다른 조건에서는 다른 유전자가 필요하다.</li>
+    <li>배가 시간이 약 180분으로 JCVI-syn1.0보다 느리다. 유전체 크기와 성장 속도의 타협이라고 저자들도 기술하였다.</li>
+    <li>유전자 473개 가운데 149개의 기능이 알려지지 않았다. 최소 유전체의 구성을 기능적으로 완전히 설명하지 못한다.</li>
+    <li>세포 분열의 규칙성에 문제가 있음이 이후에 확인되었다. 생존과 정상적 생리는 다른 기준이다.</li>
+    <li>준필수 유전자의 분류는 측정한 성장 조건과 기준에 의존한다. 기준을 달리하면 분류가 달라진다.</li>
+    <li>유전체는 설계·합성되었으나 세포의 나머지 부분은 기존 세포에서 온 것이다. 세포 전체를 처음부터 만든 것은 아니다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>비교유전체학으로 정의한 핵심 유전자 집합이 실제 최소 유전체와 일치하지 않는 이유를 설명하라.
+      <span class="sub">검토 사항: 하나의 기능을 여러 유전자가 담당하는 경우.</span></li>
+    <li>개별적으로 비필수인 유전자들을 모두 제거하면 작동하지 않는다. 이 현상을 '필수성의 비가산성'이라는 관점에서 설명하라.</li>
+    <li>준필수 유전자라는 범주를 도입한 것이 왜 중요했는지 설명하라.
+      <span class="sub">검토 사항: 생존과 실용적 배양 가능성의 차이.</span></li>
+    <li>'최소'라는 개념이 환경에 상대적이라는 점을 설명하고, 자유 생활 세균에서 최소 유전체가 더 클 이유를 제시하라.
+      <span class="sub">검토 사항: 영양 요구와 생합성 경로.</span></li>
+    <li>최소 유전체에 기능 미지 유전자가 149개 남았다는 결과를 어떻게 해석해야 하는가. 이것이 분자생물학의 현재 상태에 대해 말해 주는 것은 무엇인가.</li>
+    <li>설계·합성·시험 주기라는 공학적 접근이 생물학 연구에서 갖는 장점과 한계를 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>최소 유전체</dt><dd>자율 복제하는 세포에 필요한 최소한의 유전자 집합을 담은 유전체.</dd></div>
+    <div><dt>JCVI-syn1.0</dt><dd>화학적으로 합성한 <em>M. mycoides</em> 유전체를 이식하여 만든 세포. 1,079 킬로염기쌍.</dd></div>
+    <div><dt>JCVI-syn3.0</dt><dd>최소화된 유전체를 가진 세포. 531 킬로염기쌍, 473개 유전자.</dd></div>
+    <div><dt>필수 유전자</dt><dd>제거하면 세포가 생존하지 못하는 유전자.</dd></div>
+    <div><dt>준필수 유전자</dt><dd>제거해도 생존하지만 강건한 성장에 필요한 유전자.</dd></div>
+    <div><dt>트랜스포존 돌연변이 유발</dt><dd>전위인자를 무작위로 삽입하여 유전자를 불활성화하고 필수성을 판정하는 방법.</dd></div>
+    <div><dt>전유전체 설계</dt><dd>유전체 전체의 서열을 목적에 맞게 설계하는 작업.</dd></div>
+    <div><dt>유전자 중복성</dt><dd>하나의 기능을 둘 이상의 유전자 산물이 수행할 수 있는 성질.</dd></div>
+    <div><dt>배가 시간</dt><dd>세포 수가 두 배가 되는 데 걸리는 시간.</dd></div>
+    <div><dt><em>Mycoplasma</em></dt><dd>세포벽이 없고 유전체가 작은 기생성 세균 속.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Gibson DG, et al. Creation of a bacterial cell controlled by a chemically synthesized genome. <em>Science</em> 2010. <span class="pm">PMID 20488990</span>
+      <span class="note">JCVI-syn1.0의 제작.</span></li>
+    <li>Hutchison CA, et al. Global transposon mutagenesis and a minimal Mycoplasma genome. <em>Science</em> 1999. <span class="pm">PMID 10591650</span>
+      <span class="note">트랜스포존 돌연변이 유발의 도입.</span></li>
+    <li>Pelletier JF, et al. Genetic requirements for cell division in a genomically minimal cell. <em>Cell</em> 2021.
+      <span class="note">JCVI-syn3A와 세포 분열 문제.</span></li>
+    <li>Fraser CM, et al. The minimal gene complement of Mycoplasma genitalium. <em>Science</em> 1995. <span class="pm">PMID 7569993</span>
+      <span class="note">비교유전체학적 핵심 유전자 추정.</span></li>
+    <li>Breuer M, et al. Essential metabolism for a minimal cell. <em>eLife</em> 2019. <span class="pm">PMID 30657448</span>
+      <span class="note">최소 세포의 대사 모델링.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제49강 (C08-L49)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

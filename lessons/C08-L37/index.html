@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L37 · Tlr4 변이와 LPS 선천면역 감지</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제37강 &nbsp;C08-L37</span>
+  </div>
+  <h1>Tlr4 변이와 LPS 선천면역 감지</h1>
+  <p class="subtitle">엔도톡신에 반응하지 않는 생쥐 계통의 원인 유전자를 위치 클로닝으로 찾아낸다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Poltorak A, He X, Smirnova I, Liu MY, Van Huffel C, Du X, Birdwell D, Alejos E, Silva M, Galanos C, Freudenberg M, Ricciardi-Castagnoli P, Layton B, Beutler B.</span>
+      <span class="ttl">Defective LPS signaling in C3H/HeJ and C57BL/10ScCr mice: mutations in Tlr4 gene.</span>
+      <em>Science</em>. 1998 Dec 11;282(5396):2085–2088.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/9851930/" target="_blank" rel="noopener">9851930</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.282.5396.2085" target="_blank" rel="noopener">10.1126/science.282.5396.2085</a></span><span class="tag">2011년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>선천면역이 병원체를 인식하는 방식에 관한 당시의 이론적 공백을 설명한다.</li>
+    <li>자연 발생 변이 계통을 출발점으로 삼는 위치 클로닝의 절차와 논리를 서술한다.</li>
+    <li>두 계통에서 서로 다른 유형의 변이가 발견된 것이 왜 강력한 증거인지 설명한다.</li>
+    <li>'자연 발생 변이에서 출발하는 유전학'의 장점과 한계를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    그람음성균의 외막 성분인 리포다당류(LPS, 엔도톡신)는 숙주에 강력한 전신 염증 반응을 일으킨다. 미량으로도 발열, 혈압 저하, 패혈성 쇼크를 유발한다. 숙주가 이 물질을 감지한다는 것은 분명했으나, 감지하는 수용체가 무엇인지는 알려지지 않았다.
+  </p>
+  <p>
+    결정적 단서는 두 생쥐 계통에 있었다. C3H/HeJ와 C57BL/10ScCr 계통은 LPS에 거의 반응하지 않는다. LPS의 통상적인 생물학적 효과를 전혀 보이지 않으면서도, 다른 세균 산물과 LPS에 의해 유도되는 대부분의 사이토카인에는 정상적으로 반응한다. 이 선택적 결함은 단일 유전자좌 Lps의 대립유전자 변이에 의한 것으로 지도화되어 있었다. 두 계통은 엔도톡신에 저항하지만, 그 대가로 그람음성균 감염에는 매우 취약하다.
+  </p>
+  <p>
+    적응면역에서는 항원 수용체의 다양성이 유전자 재배열로 생성된다는 설명이 확립되어 있었다. 그러나 선천면역은 재배열 없이 고정된 수용체로 작동한다. 그런 수용체가 어떻게 병원체를 구별하는지, 그리고 그 수용체가 무엇인지는 공백으로 남아 있었다. Lps 유전자좌의 정체를 밝히는 일은 이 공백을 메우는 직접적 경로였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">왜 위치 클로닝인가</div>
+    <p>
+      이 경우에는 후보 유전자를 추정할 근거가 거의 없었다. LPS 수용체가 어떤 종류의 단백질인지조차 알려지지 않았기 때문이다. 남은 방법은 표현형에서 출발하여 유전자 위치를 좁혀 가는 위치 클로닝이다. 교배와 유전적 지도화로 후보 구간을 줄이고, 그 안의 유전자를 모두 조사한 뒤, 표현형과 함께 분리되는 변이를 찾는다. 이 방법은 유전자의 기능을 미리 가정하지 않는다는 점에서 강력하다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 단순하다.</p>
+  <ol>
+    <li><strong>위치</strong>: Lps 유전자좌는 어디에 있는가.</li>
+    <li><strong>정체</strong>: 그 구간의 어떤 유전자가 원인인가.</li>
+    <li><strong>변이</strong>: 두 저반응 계통에서 그 유전자에 어떤 변화가 있는가.</li>
+    <li><strong>함의</strong>: 그 유전자의 정상 기능은 무엇인가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>유전적 지도화</strong>: LPS 저반응 표현형을 분리하는 교배 자손을 대량으로 분석하여 Lps 유전자좌의 위치를 좁혔다.</li>
+    <li><strong>후보 구간 분석</strong>: 좁혀진 구간 안의 전사 단위를 모두 동정하였다.</li>
+    <li><strong>서열 비교</strong>: 후보 유전자의 서열을 정상 계통과 저반응 계통에서 비교하였다.</li>
+    <li><strong>두 계통의 독립적 검정</strong>: C3H/HeJ와 C57BL/10ScCr 두 계통을 각각 분석하여, 같은 유전자에 서로 다른 변이가 있는지 확인하였다.</li>
+    <li><strong>표현형 대조</strong>: LPS에 대한 반응성과 다른 세균 산물에 대한 반응성을 비교하여 결함의 선택성을 확인하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="위치 클로닝의 절차 모식도">
+      <text class="svg-t" x="40" y="24">위치 클로닝의 절차</text>
+      <g font-size="9">
+      <rect x="34" y="44" width="124" height="54" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="46" y="66" fill="#1d4e6f">① 표현형 정의</text>
+      <text class="svg-s" x="46" y="84" fill="#1d4e6f">LPS 무반응</text>
+      <rect x="180" y="44" width="124" height="54" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="192" y="66">② 교배와 지도화</text>
+      <text class="svg-s" x="192" y="84">후보 구간 축소</text>
+      <rect x="326" y="44" width="124" height="54" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="338" y="66" fill="#8a5a1a">③ 구간 내 유전자</text>
+      <text class="svg-s" x="338" y="84" fill="#8a5a1a">전사 단위 동정</text>
+      <rect x="472" y="44" width="124" height="54" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="484" y="66" fill="#8a3a2e">④ 서열 비교</text>
+      <text class="svg-s" x="484" y="84" fill="#8a3a2e">변이 탐색</text>
+      <rect x="618" y="44" width="106" height="54" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="630" y="66" fill="#3a6b4a">⑤ 확정</text>
+      <text class="svg-s" x="630" y="84" fill="#3a6b4a">Tlr4</text>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="158" y1="69" x2="170" y2="69"/><polygon points="176,69 166,64 166,74"/>
+        <line x1="304" y1="69" x2="316" y2="69"/><polygon points="322,69 312,64 312,74"/>
+        <line x1="450" y1="69" x2="462" y2="69"/><polygon points="468,69 458,64 458,74"/>
+        <line x1="596" y1="69" x2="608" y2="69"/><polygon points="614,69 604,64 604,74"/>
+      </g>
+      <text class="svg-s" x="34" y="136">유전자의 기능을 미리 가정하지 않는다. 출발점은 표현형이고, 도착점은 그 표현형과 함께 분리되는 서열 변화이다.</text>
+      <text class="svg-s" x="34" y="160">찾으려는 분자가 어떤 계열인지 모를 때 쓸 수 있는 거의 유일한 방법이다.</text>
+      <text class="svg-s" x="34" y="186">대가는 시간이다. 교배와 지도화에만 수년이 걸린다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 위치 클로닝. 표현형에서 출발하여 유전자에 도달하는 경로이다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="두 계통에서 발견된 서로 다른 유형의 변이">
+      <text class="svg-t" x="40" y="24">같은 유전자, 서로 다른 두 변이</text>
+
+      <text class="svg-l" x="40" y="62">C3H/HeJ</text>
+      <rect x="180" y="46" width="420" height="24" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="196" y="63" fill="#1d4e6f">Tlr4 — 전장 전사체가 존재한다</text>
+      <line x1="470" y1="40" x2="470" y2="76" stroke="#b03a2e" stroke-width="2.4"/>
+      <text class="svg-s" x="404" y="34" fill="#8a3a2e">세 번째 엑손의 미스센스 변이</text>
+      <text class="svg-s" x="620" y="63" fill="#8a3a2e">712번 Pro → His</text>
+      <text class="svg-s" x="180" y="92">공동우성 — 변이 단백질이 신호 전달을 방해한다</text>
+
+      <text class="svg-l" x="40" y="138">C57BL/10ScCr</text>
+      <rect x="180" y="122" width="420" height="24" fill="#f2f3f5" stroke="#b9c2cb" stroke-dasharray="5 4"/>
+      <text class="svg-s" x="196" y="139">Tlr4 — 무효 변이</text>
+      <text class="svg-s" x="620" y="139" fill="#6a7482">동형접합</text>
+      <text class="svg-s" x="180" y="168">열성 — 단백질이 아예 만들어지지 않는다</text>
+
+      <text class="svg-s" x="40" y="198">서로 독립적으로 생긴 두 계통에서 같은 유전자의 서로 다른 변이가 같은 표현형을 낸다. 우연일 확률이 매우 낮다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 두 계통의 변이. 유형이 다른 두 변이가 같은 유전자에서 발견된 것이 인과를 뒷받침하는 핵심 증거이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">Lps 유전자좌는 Tlr4였다</span></div>
+    <dl>
+      <dt>문제</dt>
+      <dd>Lps 유전자의 변이는 C3H/HeJ와 C57BL/10ScCr 생쥐에서 LPS 신호 전달을 선택적으로 차단하여, 이들을 엔도톡신에 저항하게 만들지만 그람음성균 감염에는 매우 취약하게 한다.</dd>
+      <dt>C3H/HeJ</dt>
+      <dd>이 계통의 공동우성 Lps<sup>d</sup> 대립유전자는 Toll 유사 수용체 4 유전자(Tlr4)의 세 번째 엑손에 있는 미스센스 변이에 해당하였다. 폴리펩타이드 712번 위치의 프롤린이 히스티딘으로 치환되는 것으로 예측되었다.</dd>
+      <dt>C57BL/10ScCr</dt>
+      <dd>이 계통은 Tlr4의 무효 변이에 대해 동형접합이었다.</dd>
+      <dt>결론</dt>
+      <dd>포유류의 Tlr4 단백질은 주로 LPS의 인식을 담당하도록 적응하였으며, LPS 신호를 원형질막을 가로질러 전달하는 것으로 추정된다.</dd>
+      <dt>임상적 함의</dt>
+      <dd>Tlr4의 파괴적 변이는 그람음성균 패혈증의 발생 소인이 되지만, 면역 기능의 대부분은 손상되지 않은 채로 남는다.</dd>
+      <dt>해석</dt>
+      <dd>두 계통에서 변이의 <em>유형</em>이 다르다는 점이 결정적이다. 하나는 점돌연변이이고 다른 하나는 무효 변이이다. 서로 독립적으로 생긴 두 계통에서 같은 유전자의 서로 다른 변이가 같은 표현형을 낸다면, 연관이 우연일 가능성은 매우 낮다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="결함의 선택성 모식도">
+      <text class="svg-t" x="40" y="24">결함의 선택성</text>
+
+      <text class="svg-l" x="40" y="60">LPS 자극</text>
+      <rect x="220" y="46" width="380" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="220" y="46" width="14" height="20" fill="#c9847b"/>
+      <text class="svg-s" x="614" y="61" fill="#8a3a2e">반응 거의 없음</text>
+
+      <text class="svg-l" x="40" y="96">다른 세균 산물</text>
+      <rect x="220" y="82" width="380" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="220" y="82" width="356" height="20" fill="#3a6b4a"/>
+      <text class="svg-s" x="614" y="97" fill="#3a6b4a">정상 반응</text>
+
+      <text class="svg-l" x="40" y="132">사이토카인 자극</text>
+      <rect x="220" y="118" width="380" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="220" y="118" width="348" height="20" fill="#3a6b4a"/>
+      <text class="svg-s" x="614" y="133" fill="#3a6b4a">정상 반응</text>
+
+      <text class="svg-s" x="40" y="172">단일 유전자의 결함이 한 종류의 자극에만 영향을 준다. 이 선택성이 '전용 수용체'의 존재를 시사한다.</text>
+      <text class="svg-s" x="40" y="194">전반적 면역 결핍이었다면 수용체가 아니라 하류 공통 경로의 문제였을 것이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 결함의 선택성. 한 자극에만 특이적인 결함이 전용 수용체의 존재를 가리킨다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>동정</th><td>LPS 저반응 표현형의 원인 유전자좌 Lps는 Toll 유사 수용체 4 유전자(Tlr4)였다.</td></tr>
+      <tr><th>C3H/HeJ</th><td>세 번째 엑손의 미스센스 변이로 712번 프롤린이 히스티딘으로 치환된다. 공동우성이다.</td></tr>
+      <tr><th>C57BL/10ScCr</th><td>Tlr4의 무효 변이에 대해 동형접합이다.</td></tr>
+      <tr><th>기능</th><td>포유류 Tlr4는 주로 LPS 인식을 담당하며, 그 신호를 원형질막을 가로질러 전달하는 것으로 추정된다.</td></tr>
+      <tr><th>임상</th><td>Tlr4의 파괴적 변이는 그람음성균 패혈증의 소인이 되지만 면역 기능의 대부분은 보존된다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 발견은 선천면역 연구의 전환점이 되었다. 초파리에서 Toll이 곰팡이 감염 방어에 필요하다는 선행 발견과 맞물려, Toll 유사 수용체 계열이 병원체의 보존된 분자 양상을 인식하는 선천면역 수용체군임이 확립되었다. 이후 여러 TLR이 각각 세균 지질단백질, 편모 단백질, 이중가닥 RNA, 비메틸화 CpG DNA 등을 인식한다는 점이 밝혀졌고, 세포질에서 작동하는 다른 감지 체계들도 발견되었다. 제40강의 cGAS-STING 경로와 제41강의 인플라마좀이 그 예이다. 임상적으로는 패혈증에서 TLR4 경로를 차단하려는 시도가 이어졌으나 대규모 임상시험에서 뚜렷한 이득을 보이지 못하였다. 감지 자체를 막는 것이 반드시 이로운 결과를 낳지는 않는다는 점이 교훈으로 남았다. Beutler는 Hoffmann, Steinman과 함께 2011년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>유전적 연관과 서열 변이의 동정이며, Tlr4가 LPS에 직접 결합한다는 생화학적 증명은 포함되지 않았다. 실제로 LPS 인식에는 MD-2와 CD14 등 보조 분자가 함께 필요하다는 점이 이후에 밝혀졌다.</li>
+    <li>생쥐의 자연 발생 변이에서 출발하였으므로, 사람 TLR4의 기능과 변이의 임상적 의미는 별도의 연구가 필요하다.</li>
+    <li>두 계통이 LPS 외의 자극에는 정상 반응한다는 관찰은 결함의 선택성을 보이지만, 검정한 자극의 범위 안에서의 결론이다.</li>
+    <li>Tlr4가 LPS 신호를 막을 가로질러 전달한다는 것은 구조와 변이 위치에서 추정된 것이며 직접 증명되지 않았다.</li>
+    <li>C3H/HeJ 변이가 왜 공동우성으로 작용하는지의 분자적 기작은 이 논문에서 설명되지 않았다.</li>
+    <li>위치 클로닝은 원인 유전자를 특정하지만 그 유전자가 어떤 경로를 통해 작동하는지는 알려 주지 않는다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>적응면역의 항원 인식과 선천면역의 병원체 인식은 어떻게 다른가. 선천면역 수용체가 갖추어야 할 조건을 제시하라.
+      <span class="sub">검토 사항: 재배열 없이 고정된 수용체로 다양한 병원체를 구별하는 방법.</span></li>
+    <li>후보 유전자 접근을 쓸 수 없는 상황에서 위치 클로닝이 유일한 선택이 되는 이유를 설명하라.</li>
+    <li>두 계통에서 변이의 유형이 다르다는 점이 왜 강력한 증거인지 설명하라. 한 계통만 있었다면 결론의 강도가 어떻게 달라지는가.
+      <span class="sub">검토 사항: 독립적 사건의 수렴.</span></li>
+    <li>LPS에만 선택적으로 반응하지 않고 다른 자극에는 정상 반응한다는 관찰에서 무엇을 추론할 수 있는가.
+      <span class="sub">검토 사항: 수용체 수준의 결함과 하류 공통 경로의 결함을 구별하는 논리.</span></li>
+    <li>엔도톡신에 저항하면서 그람음성균 감염에는 취약하다는 표현형의 조합이 숙주 방어에서 염증 반응이 갖는 역할에 대해 무엇을 말해 주는가.</li>
+    <li>TLR4 차단이 패혈증 치료에서 기대만큼의 이득을 내지 못한 이유를 추론하라. 감지를 막는 것과 결과를 조절하는 것의 차이를 중심으로 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>리포다당류(LPS)</dt><dd>그람음성균 외막의 성분. 엔도톡신이라고도 하며 강력한 염증 반응을 유발한다.</dd></div>
+    <div><dt>엔도톡신 내성</dt><dd>LPS에 대한 반응이 결여된 상태.</dd></div>
+    <div><dt>Lps 유전자좌</dt><dd>생쥐 4번 염색체에 지도화된 LPS 반응성 결정 유전자좌.</dd></div>
+    <div><dt>Toll 유사 수용체(TLR)</dt><dd>초파리 Toll과 상동인 선천면역 수용체 계열.</dd></div>
+    <div><dt>위치 클로닝</dt><dd>표현형에서 출발하여 유전적 지도화로 원인 유전자를 찾는 방법.</dd></div>
+    <div><dt>미스센스 변이</dt><dd>아미노산 하나가 다른 아미노산으로 바뀌는 변이.</dd></div>
+    <div><dt>무효 변이</dt><dd>유전자 산물이 만들어지지 않거나 기능을 완전히 잃는 변이.</dd></div>
+    <div><dt>공동우성</dt><dd>이형접합 상태에서도 표현형에 영향을 주는 대립유전자의 성질.</dd></div>
+    <div><dt>선천면역</dt><dd>유전자 재배열 없이 고정된 수용체로 병원체를 인식하는 면역 체계.</dd></div>
+    <div><dt>패혈증</dt><dd>감염에 대한 숙주 반응의 조절 실패로 장기 기능 부전이 생기는 상태.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Lemaitre B, et al. The dorsoventral regulatory gene cassette spätzle/Toll/cactus controls the potent antifungal response in Drosophila adults. <em>Cell</em> 1996. <span class="pm">PMID 8808632</span>
+      <span class="note">초파리 Toll의 면역 기능 발견.</span></li>
+    <li>Medzhitov R, Preston-Hurlburt P, Janeway CA Jr. A human homologue of the Drosophila Toll protein signals activation of adaptive immunity. <em>Nature</em> 1997. <span class="pm">PMID 9237759</span>
+      <span class="note">사람 Toll 유사 수용체의 동정.</span></li>
+    <li>Qureshi ST, et al. Endotoxin-tolerant mice have mutations in Toll-like receptor 4 (Tlr4). <em>J Exp Med</em> 1999. <span class="pm">PMID 9989976</span>
+      <span class="note">같은 결론에 도달한 독립적 연구.</span></li>
+    <li>Shimazu R, et al. MD-2, a molecule that confers lipopolysaccharide responsiveness on Toll-like receptor 4. <em>J Exp Med</em> 1999. <span class="pm">PMID 10359581</span>
+      <span class="note">LPS 인식에 필요한 보조 분자.</span></li>
+    <li>Park BS, et al. The structural basis of lipopolysaccharide recognition by the TLR4-MD-2 complex. <em>Nature</em> 2009. <span class="pm">PMID 19252480</span>
+      <span class="note">LPS 인식의 구조적 근거.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제37강 (C08-L37)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

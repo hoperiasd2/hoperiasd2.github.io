@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L10 · 겸상적혈구병·β-지중해빈혈의 CRISPR-Cas9 임상 치료</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제10강 &nbsp;C08-L10</span>
+  </div>
+  <h1>겸상적혈구병·β-지중해빈혈의 CRISPR-Cas9 임상 치료</h1>
+  <p class="subtitle">원인 유전자가 아니라 억제자의 조직 특이적 인핸서를 끊어 태아 헤모글로빈을 되살린다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Frangoul H, Altshuler D, Cappellini MD, Chen YS, Domm J, Eustace BK, et al.</span>
+      <span class="ttl">CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia.</span>
+      <em>N Engl J Med</em>. 2021 Jan 21;384(3):252–260.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/33283989/" target="_blank" rel="noopener">33283989</a></span><span class="tag">DOI <a href="https://doi.org/10.1056/NEJMoa2031054" target="_blank" rel="noopener">10.1056/NEJMoa2031054</a></span><span class="tag">온라인 선공개 2020-12-05</span><span class="tag">임상시험 NCT03655678 · NCT03745287</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>태아 헤모글로빈 재활성화가 두 질환 모두에 유효한 치료 전략인 이유를 혈색소 생물학으로 설명한다.</li>
+    <li>원인 유전자가 아니라 BCL11A의 적혈구 특이 인핸서를 표적으로 삼은 설계의 근거를 서술한다.</li>
+    <li>체외 편집-자가 이식 치료의 전체 공정과 각 단계의 위험 요인을 설명한다.</li>
+    <li>환자 2명의 결과에서 도출할 수 있는 결론과 도출할 수 없는 결론을 구분하여 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    겸상적혈구병과 수혈 의존성 β-지중해빈혈은 모두 β-글로빈 유전자의 이상에서 비롯된다. 전자는 점돌연변이로 생긴 비정상 헤모글로빈이 탈산소 조건에서 중합하여 적혈구를 변형시키고 혈관 폐색을 일으키며, 후자는 β-글로빈 생산 부족으로 사슬 불균형과 비효율적 조혈이 생겨 평생 수혈이 필요하다.
+  </p>
+  <p>
+    두 질환에는 공통된 수식 인자가 있다. 태아기에 발현되는 γ-글로빈으로 이루어진 태아 헤모글로빈(HbF)이 성인기까지 높게 유지되는 사람들, 즉 유전성 태아헤모글로빈 지속증(HPFH)을 가진 환자들은 증상이 뚜렷하게 가볍다. HbF는 겸상 헤모글로빈의 중합을 방해하고, β-지중해빈혈에서는 부족한 β 사슬을 대신하여 사슬 균형을 회복시킨다. 따라서 성인에서 HbF를 다시 켜는 것이 두 질환 모두에 적용 가능한 전략이 된다.
+  </p>
+  <p>
+    BCL11A는 성인 적혈구에서 γ-글로빈 발현을 억제하는 전사인자이다. 그러나 BCL11A는 신경계와 림프구 발생에도 필요하므로 유전자 자체를 없앨 수는 없다. 해결의 실마리는 BCL11A 유전자 2번 인트론에 있는 적혈구 계열 특이적 인핸서였다. 이 인핸서만 파괴하면 적혈구에서만 BCL11A 발현이 감소하고 다른 조직의 기능은 보존된다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">표적 선택의 논리</div>
+    <p>
+      이 치료는 질환의 원인 변이를 교정하지 않는다. 원인은 그대로 둔 채, 질환의 경과를 완화하는 것으로 이미 알려진 자연 발생 상태(HPFH)를 인위적으로 재현한다. 표적도 단백질 암호화 서열이 아니라 비암호화 조절 요소이며, 정밀한 서열 치환이 아니라 비상동말단연결로 생기는 삽입·결실로 전사인자 결합부위를 망가뜨리면 충분하다. 즉 편집의 정확도 요구가 상대적으로 낮다는 점이 이 표적의 실용적 장점이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구가 확인하고자 한 것은 다음과 같다.</p>
+  <ol>
+    <li><strong>표적 타당성</strong>: 적혈구 특이 인핸서를 파괴하면 HbF가 충분히 증가하는가.</li>
+    <li><strong>편집 효율</strong>: 조혈모세포에서 임상적으로 의미 있는 비율의 편집이 가능한가.</li>
+    <li><strong>지속성</strong>: 편집된 세포가 생착하여 장기간 유지되는가.</li>
+    <li><strong>임상 효과</strong>: 수혈 의존성과 혈관 폐색 발작이 실제로 사라지는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>전임상 검증</strong>: 건강한 공여자의 CD34+ 조혈모·전구세포에 가이드 RNA–Cas9 리보핵단백질을 전기천공으로 도입하여 BCL11A 적혈구 특이 인핸서를 편집하고, γ-글로빈 mRNA와 HbF 단백질 수준을 측정하였다.</li>
+    <li><strong>표적 설계</strong>: BCL11A 2번 인트론의 적혈구 계열 특이 인핸서 가운데 DNase 과민부위 +58 영역에 있는 GATA1 결합부위를 표적으로 하는 단일 가이드 RNA를 사용하였다. 비상동말단연결로 생긴 삽입·결실이 결합부위를 파괴한다.</li>
+    <li><strong>환자</strong>: 수혈 의존성 β-지중해빈혈 환자 1명과 중증 겸상적혈구병 환자 1명을 대상으로 하였다.</li>
+    <li><strong>치료 공정</strong>: 환자 자신의 CD34+ 세포를 동원·채집하여 체외에서 편집하고(CTX001), 부설판으로 골수를 제거한 뒤 자가 주입하였다.</li>
+    <li><strong>추적 관찰</strong>: 말초혈과 골수에서 대립유전자 편집 빈도, 총 헤모글로빈과 HbF 수준, HbF를 함유한 적혈구의 비율, 수혈 필요성과 혈관 폐색 발작 발생을 추적하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 244" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="BCL11A 적혈구 특이 인핸서 표적화의 논리 모식도">
+      <text class="svg-t" x="40" y="24">왜 BCL11A 유전자가 아니라 인핸서인가</text>
+
+      <rect x="40" y="40" width="300" height="74" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="60">BCL11A 유전자 전체를 제거하면</text>
+      <text class="svg-s" x="54" y="78" fill="#8a3a2e">적혈구에서 γ-글로빈 억제는 풀리지만</text>
+      <text class="svg-s" x="54" y="96" fill="#8a3a2e">신경계·림프구 발생에도 영향을 준다</text>
+
+      <rect x="380" y="40" width="340" height="74" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="394" y="60" fill="#3a6b4a">적혈구 계열 특이 인핸서만 파괴하면</text>
+      <text class="svg-s" x="394" y="78" fill="#3a6b4a">적혈구에서만 BCL11A 발현이 감소하고</text>
+      <text class="svg-s" x="394" y="96" fill="#3a6b4a">다른 조직의 기능은 보존된다</text>
+
+      <line x1="40" y1="134" x2="720" y2="134" stroke="#dfe3e8"/>
+      <text class="svg-t" x="40" y="158">표적 구조</text>
+      <rect x="40" y="170" width="90" height="22" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="62" y="186" fill="#1d4e6f">엑손 2</text>
+      <rect x="130" y="170" width="300" height="22" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="142" y="186">인트론 2 — 적혈구 특이 인핸서</text>
+      <rect x="320" y="170" width="52" height="22" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="326" y="186" fill="#8a3a2e">DHS+58</text>
+      <rect x="430" y="170" width="90" height="22" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="452" y="186" fill="#1d4e6f">엑손 3</text>
+      <line x1="346" y1="196" x2="346" y2="212" stroke="#b03a2e" stroke-width="2" stroke-dasharray="4 3"/>
+      <text class="svg-s" x="360" y="214" fill="#8a3a2e">GATA1 결합부위를 삽입·결실로 파괴 → BCL11A 전사 감소 → γ-글로빈과 HbF 증가</text>
+      <text class="svg-s" x="40" y="236">정밀한 서열 치환이 아니라 비상동말단연결에 의한 결합부위 파괴로 충분하다는 점이 설계의 실용적 장점이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 표적 선택의 논리. 전사인자 자체가 아니라 그 유전자의 조직 특이적 조절 요소를 끊음으로써 효과를 적혈구 계열에 한정한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">전임상</span>
+      <span class="fig-title">건강 공여자 세포에서의 편집</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>건강한 공여자의 CD34+ 세포에 가이드 RNA–Cas9 리보핵단백질을 전기천공으로 도입하였다. 리보핵단백질은 세포 내에서 빠르게 분해되므로 지속적 발현에 따른 오프타깃 축적 위험이 낮다.</dd>
+      <dt>편집 효율</dt>
+      <dd>평균 대립유전자 편집 빈도는 약 80%였으며, 장기 재증식 조혈모세포를 포함한 하위 집단 전반에서 균일하였다. 편집의 대부분은 양쪽 대립유전자에서 일어났다.</dd>
+      <dt>발현 변화</dt>
+      <dd>γ-글로빈 mRNA가 증가하였고, HbF가 전체 헤모글로빈에서 차지하는 비율은 평균 약 32%였다.</dd>
+      <dt>해석</dt>
+      <dd>치료 효과가 지속되려면 분화된 세포가 아니라 장기 재증식 조혈모세포가 편집되어야 한다. 하위 집단 전반에 걸친 균일한 편집은 이 조건이 충족되었음을 시사한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="체외 편집 자가 이식 치료 공정 모식도">
+      <g font-size="9">
+      <rect x="36" y="40" width="112" height="54" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="48" y="62" fill="#1d4e6f">① 동원과 채집</text>
+      <text class="svg-s" x="48" y="80" fill="#1d4e6f">환자 CD34+ 세포</text>
+      <rect x="166" y="40" width="112" height="54" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="178" y="62" fill="#8a5a1a">② 체외 편집</text>
+      <text class="svg-s" x="178" y="80" fill="#8a5a1a">RNP 전기천공</text>
+      <rect x="296" y="40" width="112" height="54" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="308" y="62" fill="#8a3a2e">③ 골수 제거</text>
+      <text class="svg-s" x="308" y="80" fill="#8a3a2e">부설판 투여</text>
+      <rect x="426" y="40" width="112" height="54" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="438" y="62">④ 자가 주입</text>
+      <text class="svg-s" x="438" y="80">CTX001</text>
+      <rect x="556" y="40" width="112" height="54" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="568" y="62" fill="#3a6b4a">⑤ 생착과 추적</text>
+      <text class="svg-s" x="568" y="80" fill="#3a6b4a">1년 이상 관찰</text>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="148" y1="67" x2="158" y2="67"/><polygon points="164,67 154,62 154,72"/>
+        <line x1="278" y1="67" x2="288" y2="67"/><polygon points="294,67 284,62 284,72"/>
+        <line x1="408" y1="67" x2="418" y2="67"/><polygon points="424,67 414,62 414,72"/>
+        <line x1="538" y1="67" x2="548" y2="67"/><polygon points="544,67 534,62 534,72"/>
+      </g>
+      <text class="svg-s" x="36" y="124">③의 골수 제거는 편집된 세포가 자리 잡을 공간을 만들기 위한 것이며, 이 치료에서 독성의 상당 부분이 여기에서 비롯된다.</text>
+      <text class="svg-s" x="36" y="146">자가 세포를 사용하므로 이식편대숙주병과 공여자 적합성 문제는 발생하지 않는다.</text>
+      <text class="svg-s" x="36" y="168">편집 자체는 체외에서 이루어지므로 생체 내 전달 문제를 우회한다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 체외 편집–자가 이식의 공정. 편집은 체외에서 이루어지고, 전처치로서의 골수 제거가 별도의 위험 요인을 구성한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">환자 1</span>
+      <span class="fig-title">수혈 의존성 β-지중해빈혈</span></div>
+    <dl>
+      <dt>치료 전</dt>
+      <dd>치료 전 연평균 약 34회의 수혈을 받았다.</dd>
+      <dt>투여 제제</dt>
+      <dd>투여된 CTX001의 대립유전자 편집 빈도는 68.9%였다.</dd>
+      <dt>경과</dt>
+      <dd>부설판으로 골수를 제거한 뒤 자가 주입하였고, 생착 후 총 헤모글로빈과 HbF가 상승하였다.</dd>
+      <dt>결과</dt>
+      <dd>1년 이상의 추적에서 수혈 없이 지내는 상태가 유지되었다.</dd>
+      <dt>해석</dt>
+      <dd>수혈 의존성 환자에서 수혈 중단은 명확한 임상 종결점이다. 대체 설명이 적다는 점에서 해석이 비교적 단순하다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">환자 2</span>
+      <span class="fig-title">중증 겸상적혈구병</span></div>
+    <dl>
+      <dt>치료 전</dt>
+      <dd>기저 상태에서 HbF는 9.1%, 겸상 헤모글로빈은 74.1%였으며 반복적인 혈관 폐색 발작이 있었다.</dd>
+      <dt>투여 제제</dt>
+      <dd>두 개의 제조 로트로 구성된 CTX001의 대립유전자 편집 빈도는 각각 82.6%와 78.7%였다.</dd>
+      <dt>경과</dt>
+      <dd>주입 후 HbF가 상승하였고, 투여 3개월 시점부터 변화가 뚜렷하였다.</dd>
+      <dt>결과</dt>
+      <dd>1년 이상의 추적에서 혈관 폐색 발작이 발생하지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>겸상적혈구병에서는 HbF의 총량뿐 아니라 분포가 중요하다. HbF가 일부 적혈구에만 몰려 있으면 나머지 적혈구는 여전히 중합에 취약하기 때문이다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">공통 결과</span>
+      <span class="fig-title">편집의 지속성과 HbF의 분포</span></div>
+    <dl>
+      <dt>지속성</dt>
+      <dd>두 환자 모두 1년 이상이 지난 시점에서 골수와 말초혈에서 높은 대립유전자 편집 빈도가 유지되었다. 12개월 시점의 말초혈 편집 빈도는 각각 60%를 조금 넘는 수준이었다.</dd>
+      <dt>분포</dt>
+      <dd>증가한 HbF는 특정 세포에 몰리지 않고 적혈구 전반에 고르게 분포하였다(pancellular).</dd>
+      <dt>임상 종결점</dt>
+      <dd>β-지중해빈혈 환자는 수혈 독립 상태가 되었고, 겸상적혈구병 환자는 혈관 폐색 발작이 사라졌다.</dd>
+      <dt>해석</dt>
+      <dd>편집 비율이 시간이 지나도 유지된다는 것은 장기 재증식 조혈모세포가 편집되어 생착하였음을 뜻한다. 분화된 전구세포만 편집되었다면 편집 비율은 수개월 내에 감소했을 것이다. 범세포적 HbF 분포는 편집이 소수 클론에 국한되지 않았음을 보여준다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>전략</th><td>원인 변이를 교정하는 대신, 증상을 완화하는 것으로 알려진 자연 상태(HbF 지속)를 인위적으로 재현하였다.</td></tr>
+      <tr><th>표적</th><td>BCL11A의 적혈구 계열 특이 인핸서 DHS+58의 GATA1 결합부위를 삽입·결실로 파괴하였다.</td></tr>
+      <tr><th>효율</th><td>전임상에서 평균 약 80%, 투여 제제에서 68.9%와 78.7–82.6%의 대립유전자 편집 빈도가 확인되었다.</td></tr>
+      <tr><th>임상 결과</th><td>환자 2명에서 1년 이상 편집이 유지되고 HbF가 범세포적으로 증가하였으며, 수혈 독립과 혈관 폐색 발작 소실이 관찰되었다.</td></tr>
+      <tr><th>성격</th><td>이 논문은 2명에 대한 단보이며, 안전성과 유효성의 확정적 근거가 아니다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 보고 이후 동일한 접근이 더 많은 환자에서 평가되었고, exagamglogene autotemcel(exa-cel)이라는 이름으로 2023년 말부터 여러 규제기관의 승인을 받았다. CRISPR 기반 치료제로서는 최초의 승인 사례이다. 남은 과제는 골수 제거 전처치의 독성을 줄이는 것, 체외 공정 대신 생체 내 전달을 구현하는 것, 그리고 질환 부담이 가장 큰 지역에서의 접근성과 비용 문제이다. 제1강의 생화학적 발견에서 임상 적용까지 약 10년이 걸렸다는 점도 함께 기록해 둘 만하다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>환자 2명의 결과이다. 안전성과 유효성을 판단하기에는 표본이 지나치게 작고 대조군이 없다.</li>
+    <li>추적 기간이 1년을 조금 넘는 수준이다. 조혈모세포 편집의 장기 영향, 특히 클론 선택과 악성 전환 위험은 수년 이상의 관찰을 필요로 한다.</li>
+    <li>부설판 골수 제거는 불임, 감염, 이차 악성종양 등 그 자체의 위험을 수반한다. 치료의 위험 중 상당 부분이 편집이 아니라 전처치에서 온다.</li>
+    <li>오프타깃 편집은 예측 기반 부위를 중심으로 평가되었으며, 평가되지 않은 부위에서의 편집 가능성을 완전히 배제할 수 없다.</li>
+    <li>체외 편집과 자가 이식은 고도의 시설과 비용을 요구한다. 두 질환의 부담이 가장 큰 지역에서 적용하기 어렵다는 구조적 한계가 있다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>원인 유전자를 교정하는 대신 HbF를 재활성화하는 전략의 장점과 단점을 각각 제시하라.
+      <span class="sub">검토 사항: 두 질환에 동일한 제제를 쓸 수 있다는 점, 그리고 원인이 남아 있다는 점.</span></li>
+    <li>BCL11A 코딩 서열이 아니라 적혈구 특이 인핸서를 표적으로 삼은 이유를 설명하고, 이러한 조직 특이적 조절 요소 표적화가 일반적으로 적용 가능한 전략인지 논하라.
+      <span class="sub">검토 사항: 다른 질환에서 유사한 인핸서가 알려져 있는지.</span></li>
+    <li>편집 비율이 1년 이상 유지된다는 관찰이 어떤 세포가 편집되었음을 뜻하는지 설명하라.</li>
+    <li>HbF의 총량뿐 아니라 '범세포적 분포'가 중요한 이유를 겸상적혈구병의 병태생리로 설명하라.
+      <span class="sub">검토 사항: HbF가 일부 적혈구에만 존재할 때 나머지 적혈구에서 일어나는 일.</span></li>
+    <li>이 치료의 위험 가운데 유전자 편집에서 비롯된 것과 전처치에서 비롯된 것을 구분하고, 각각을 줄이기 위한 전략을 제안하라.</li>
+    <li>환자 2명의 결과로부터 도출할 수 있는 결론과 도출할 수 없는 결론을 구분하여 서술하라. 단보 형식의 조기 보고가 갖는 가치와 위험을 함께 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>태아 헤모글로빈(HbF)</dt><dd>γ-글로빈 두 사슬과 α-글로빈 두 사슬로 이루어진 헤모글로빈. 출생 후 대부분 성인형으로 전환된다.</dd></div>
+    <div><dt>HPFH</dt><dd>유전성 태아헤모글로빈 지속증. 성인기까지 HbF가 높게 유지되며 겸상적혈구병과 지중해빈혈의 증상을 완화한다.</dd></div>
+    <div><dt>BCL11A</dt><dd>성인 적혈구에서 γ-글로빈 발현을 억제하는 전사인자. 신경계와 림프구 발생에도 관여한다.</dd></div>
+    <div><dt>적혈구 특이 인핸서</dt><dd>BCL11A 2번 인트론에 있는 조절 요소. 적혈구 계열에서만 BCL11A 발현을 유도한다.</dd></div>
+    <div><dt>DHS+58</dt><dd>해당 인핸서 내 DNase 과민부위. GATA1 결합부위를 포함한다.</dd></div>
+    <div><dt>리보핵단백질(RNP)</dt><dd>가이드 RNA와 Cas9 단백질의 복합체. 세포 내에서 빠르게 분해되어 노출 시간이 짧다.</dd></div>
+    <div><dt>CD34+ 조혈모·전구세포</dt><dd>조혈 능력을 가진 세포 분획. 체외 편집과 자가 이식의 대상이다.</dd></div>
+    <div><dt>골수 제거(myeloablation)</dt><dd>이식 전 기존 조혈세포를 제거하는 전처치. 부설판 등이 사용된다.</dd></div>
+    <div><dt>범세포적 분포</dt><dd>증가한 HbF가 일부 적혈구가 아니라 전반에 고르게 존재하는 상태.</dd></div>
+    <div><dt>혈관 폐색 발작(VOC)</dt><dd>겸상적혈구병에서 변형된 적혈구가 미세혈관을 막아 발생하는 급성 통증 발작.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Canver MC, et al. BCL11A enhancer dissection by Cas9-mediated in situ saturating mutagenesis. <em>Nature</em> 2015. <span class="pm">PMID 26375006</span>
+      <span class="note">표적 인핸서의 핵심 부위를 포화 돌연변이로 특정한 선행 연구.</span></li>
+    <li>Bauer DE, et al. An erythroid enhancer of BCL11A subject to genetic variation determines fetal hemoglobin level. <em>Science</em> 2013. <span class="pm">PMID 24115442</span>
+      <span class="note">적혈구 특이 인핸서의 발견.</span></li>
+    <li>Frangoul H, et al. Exagamglogene autotemcel for severe sickle cell disease. <em>N Engl J Med</em> 2024. <span class="pm">PMID 38661449</span>
+      <span class="note">확대된 환자군에서의 후속 결과.</span></li>
+    <li>Locatelli F, et al. Exagamglogene autotemcel for transfusion-dependent β-thalassemia. <em>N Engl J Med</em> 2024. <span class="pm">PMID 38657265</span>
+      <span class="note">β-지중해빈혈에서의 후속 결과.</span></li>
+    <li>Jinek M, et al. A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. <em>Science</em> 2012. <span class="pm">PMID 22745249</span>
+      <span class="note">제1강. 이 치료의 기술적 출발점.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제10강 (C08-L10)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

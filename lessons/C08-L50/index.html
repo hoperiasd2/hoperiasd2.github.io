@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L50 · 프리온: 단백질성 감염 입자</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제50강 &nbsp;C08-L50</span>
+  </div>
+  <h1>프리온: 단백질성 감염 입자</h1>
+  <p class="subtitle">핵산을 변형하는 처리에 저항하는 감염체의 성질에서 새로운 범주를 제안한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Prusiner SB.</span>
+      <span class="ttl">Novel proteinaceous infectious particles cause scrapie.</span>
+      <em>Science</em>. 1982 Apr 9;216(4542):136–144.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/6801762/" target="_blank" rel="noopener">6801762</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.6801762" target="_blank" rel="noopener">10.1126/science.6801762</a></span><span class="tag">1997년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>감염체의 성질을 불활성화 저항성으로 추론하는 실험 논리를 설명한다.</li>
+    <li>음성 결과를 근거로 가설을 세울 때의 요건과 위험을 서술한다.</li>
+    <li>기존 범주에 맞지 않는 관찰에 새 범주를 제안하는 일의 과학적 위치를 평가한다.</li>
+    <li>분자생물학의 중심 원리와 충돌하는 주장이 수용되기까지 필요한 증거를 논한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    스크래피는 양과 염소의 중추신경계 퇴행성 질환이다. 감염 후 긴 잠복기를 거쳐 발병한다. 사람의 쿠루, 크로이츠펠트-야콥병, 게르스트만-슈트로이슬러 증후군, 밍크의 전염성 뇌증, 사슴과 엘크의 만성 소모성 질환이 같은 범주에 속한다. 모두 전파 가능하고, 잠복기가 매우 길며, 뇌 조직에 해면상 변화를 일으킨다.
+  </p>
+  <p>
+    감염성이 있으므로 감염체가 존재한다. 그러나 그 성질은 알려지지 않았다. 통상적인 바이러스보다 작아 보였고, 일반적인 바이러스 불활성화 처리에 저항하였다.
+  </p>
+  <p>
+    1967년에 스크래피 감염체가 핵산 없이 복제하는지를 묻는 연구가 발표되었고, 자외선과 이온화 방사선에 대한 저항성이 핵산 의존적 복제와 맞지 않는다는 점이 지적되었다. 그러나 결정적 결론에 이르지는 못하였다.
+  </p>
+  <p>
+    당시의 범주는 바이러스, 플라스미드, 바이로이드였다. 바이로이드는 단백질 껍질이 없는 작은 감염성 RNA로, 식물 병원체로서 1970년대에 확립되었다. 스크래피 감염체가 이들 가운데 어디에 속하는지가 문제였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">불활성화 저항성으로 성질을 추론하는 논리</div>
+    <p>
+      감염체를 분리하여 직접 조사할 수 없을 때 쓰는 방법이 있다. 여러 종류의 처리를 가하고 감염성이 남는지 본다. 단백질을 변형하는 처리로 감염성이 사라진다면 단백질이 필요하다는 뜻이고, 핵산을 변형하는 처리로 감염성이 사라지지 않는다면 핵산이 필요하지 않을 가능성이 생긴다. 전자는 양성 결과이고 후자는 음성 결과이다. 음성 결과로 '없다'를 주장하려면 그 처리가 실제로 핵산을 변형한다는 점이 별도로 확인되어야 하고, 검출 한계도 고려되어야 한다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 논문이 다룬 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>단백질</strong>: 감염성에 단백질이 필요한가.</li>
+    <li><strong>핵산</strong>: 감염성에 핵산이 필요한가.</li>
+    <li><strong>크기</strong>: 감염체의 크기는 균일한가.</li>
+    <li><strong>범주</strong>: 기존의 바이러스, 플라스미드, 바이로이드에 속하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>감염성 측정</strong>: 감염체를 실험동물에 접종하고 발병까지의 잠복기로 감염가를 정량하였다. 잠복기가 짧을수록 감염가가 높다.</li>
+    <li><strong>단백질 변형 처리</strong>: 단백질을 변형하거나 분해하는 여러 처리를 가한 뒤 감염성이 유지되는지 검정하였다.</li>
+    <li><strong>핵산 변형 처리</strong>: 핵산을 변형하는 데 더 특이적인 다섯 가지 처리를 가한 뒤 감염성을 검정하였다.</li>
+    <li><strong>알칼리 처리</strong>: 알칼리에 의한 불활성화를 검정하였다.</li>
+    <li><strong>크기 분석</strong>: 감염체의 크기 분포를 분석하고 그 이질성의 원인을 검토하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="불활성화 처리의 결과">
+      <text class="svg-t" x="40" y="24">무엇이 감염성을 없애는가</text>
+
+      <rect x="40" y="40" width="684" height="52" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="54" y="62" fill="#8a3a2e">단백질을 변형하는 처리 → 감염성 소실</text>
+      <text class="svg-s" x="54" y="82" fill="#8a3a2e">서로 구별되는 여섯 가지 증거가 감염체에 감염성을 위해 필요한 단백질이 들어 있음을 보였다</text>
+
+      <rect x="40" y="104" width="684" height="52" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="126" fill="#3a6b4a">핵산 변형에 더 특이적인 다섯 가지 처리 → 감염성 유지</text>
+      <text class="svg-s" x="54" y="146" fill="#3a6b4a">불활성화를 일으키지 못하였다</text>
+
+      <rect x="40" y="168" width="684" height="34" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="54" y="190" fill="#8a5a1a">알칼리 → 비가역적 불활성화</text>
+
+      <text class="svg-s" x="40" y="226">단백질 쪽은 양성 결과이고 핵산 쪽은 음성 결과이다. 두 종류의 증거는 강도가 다르다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 불활성화 처리의 결과. 단백질 의존성과 핵산 비의존성이 대비된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">프리온이라는 용어의 제안</span></div>
+    <dl>
+      <dt>질환</dt>
+      <dd>감염과 긴 잠복기를 거친 뒤 스크래피 감염체는 중추신경계의 퇴행성 질환을 일으킨다.</dd>
+      <dt>단백질 요구</dt>
+      <dd>서로 구별되는 여섯 가지 증거가 스크래피 감염체에 감염성을 위해 필요한 단백질이 들어 있음을 보였다.</dd>
+      <dt>핵산 비의존</dt>
+      <dd>스크래피 감염체는 알칼리에 의해 비가역적으로 불활성화되지만, 핵산을 변형하는 데 더 특이적인 다섯 가지 처리는 불활성화를 일으키지 못하였다.</dd>
+      <dt>크기 이질성</dt>
+      <dd>감염체는 크기에 대해 이질성을 보이며, 이는 그 소수성의 결과로 보인다.</dd>
+      <dt>범주의 제안</dt>
+      <dd>스크래피 감염체의 신규한 성질이 그것을 바이러스, 플라스미드, 바이로이드와 구별하므로, 핵산을 변형하는 대부분의 처리에 의한 불활성화에 저항하는 작은 단백질성 감염 입자를 나타내기 위하여 '프리온(prion)'이라는 새 용어가 제안되었다.</dd>
+      <dt>중심 원리와의 충돌</dt>
+      <dd>저자는 이 입자가 자신의 생합성을 암호화할 수 있다는 가설을 제시하였고, 그 가설이 분자생물학의 '중심 원리'와 충돌한다고 명시하였다.</dd>
+      <dt>해석</dt>
+      <dd>제안된 것은 설명이 아니라 범주이다. 기존 범주 가운데 어느 것에도 들어맞지 않는 관찰에 이름을 붙인 것이며, 그 이름은 '핵산 변형에 저항하는 단백질성 감염 입자'라는 관찰된 성질을 기술한다. 기작을 설명하지는 않는다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="기존 범주와 새 범주">
+      <text class="svg-t" x="40" y="24">당시의 범주와 들어맞지 않는 관찰</text>
+
+      <rect x="40" y="42" width="200" height="40" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="66">바이러스 — 핵산 + 단백질 껍질</text>
+      <rect x="40" y="92" width="200" height="40" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="116">플라스미드 — 핵산</text>
+      <rect x="40" y="142" width="200" height="40" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="166">바이로이드 — 껍질 없는 RNA</text>
+
+      <text class="svg-s" x="264" y="116">세 범주 모두 핵산을 가진다</text>
+
+      <rect x="470" y="78" width="254" height="68" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="484" y="102" fill="#8a3a2e">관찰: 핵산 변형에 저항한다</text>
+      <text class="svg-s" x="484" y="126" fill="#8a3a2e">단백질이 감염성에 필요하다</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="430" y1="112" x2="452" y2="112"/><polygon points="462,112 450,106 450,118"/>
+      </g>
+      <text class="svg-s" x="40" y="212">새 범주를 만드는 일은 설명을 제시하는 일과 다르다. 이름은 관찰을 정리하고, 설명은 그 뒤에 와야 한다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 범주의 공백. 기존 분류에 들어맞지 않는 관찰에 이름이 붙었다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="음성 결과로 주장할 때의 요건">
+      <text class="svg-t" x="40" y="24">'핵산이 없다'를 음성 결과로 주장할 때</text>
+
+      <rect x="40" y="40" width="336" height="124" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="62" fill="#3a6b4a">필요한 확인</text>
+      <text class="svg-s" x="54" y="86" fill="#3a6b4a">그 처리가 실제로 핵산을 변형하는가</text>
+      <text class="svg-s" x="54" y="106" fill="#3a6b4a">양성 대조에서 작동하는가</text>
+      <text class="svg-s" x="54" y="126" fill="#3a6b4a">검출 한계는 어디인가</text>
+      <text class="svg-s" x="54" y="148" fill="#3a6b4a">여러 독립적 처리로 반복되는가</text>
+
+      <rect x="396" y="40" width="328" height="124" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="410" y="62" fill="#8a3a2e">남는 위험</text>
+      <text class="svg-s" x="410" y="86" fill="#8a3a2e">매우 적은 양의 핵산이 숨어 있을 가능성</text>
+      <text class="svg-s" x="410" y="106" fill="#8a3a2e">단백질에 보호된 핵산</text>
+      <text class="svg-s" x="410" y="126" fill="#8a3a2e">알려지지 않은 형태의 핵산</text>
+      <text class="svg-s" x="410" y="148" fill="#8a3a2e">음성 결과는 '없음'을 증명하지 않는다</text>
+
+      <text class="svg-s" x="40" y="196">이 논문이 받은 비판의 대부분이 이 지점을 겨냥하였다. 결론을 뒷받침하는 증거는 수십 년에 걸쳐 축적되었다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 음성 결과의 논리적 위치. 저항성은 부재의 간접 증거일 뿐이다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>질환</th><td>스크래피 감염체는 감염과 긴 잠복기 후 중추신경계의 퇴행성 질환을 일으킨다.</td></tr>
+      <tr><th>단백질</th><td>서로 구별되는 여섯 가지 증거가 감염체에 감염성을 위해 필요한 단백질이 들어 있음을 보였다.</td></tr>
+      <tr><th>핵산</th><td>알칼리에 의해 비가역적으로 불활성화되지만, 핵산 변형에 더 특이적인 다섯 가지 처리는 불활성화를 일으키지 못하였다.</td></tr>
+      <tr><th>크기</th><td>감염체는 크기에 이질성을 보이며 이는 소수성의 결과로 보인다.</td></tr>
+      <tr><th>범주</th><td>기존의 바이러스, 플라스미드, 바이로이드와 구별되므로 '프리온'이라는 새 용어를 제안하였다.</td></tr>
+      <tr><th>명시된 충돌</th><td>이 입자가 자신의 생합성을 암호화할 수 있다는 가설은 분자생물학의 중심 원리와 충돌한다고 기술되었다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 제안은 당시에 널리 받아들여지지 않았다. 음성 결과를 근거로 핵산의 부재를 주장했고, 분자생물학의 기본 전제와 충돌했기 때문이다. 결론을 뒷받침하는 증거는 이후 수십 년에 걸쳐 축적되었다. 프리온 단백질(PrP)이 동정되었고, 그것을 암호화하는 유전자가 숙주 유전체에 정상적으로 존재한다는 점이 밝혀졌다. 즉 프리온은 새로운 유전 정보를 가져오는 것이 아니라 숙주 자신의 단백질이 비정상적 구조로 접힌 형태였다. 비정상 구조가 정상 구조를 같은 구조로 전환시키면서 증식한다는 모델이 제시되었고, 이 모델은 중심 원리와 충돌하지 않는다. 정보가 서열에 있는 것이 아니라 구조에 있기 때문이다. 프리온 단백질 유전자를 결손시킨 생쥐가 스크래피에 저항한다는 결과가 결정적 증거가 되었고, 시험관에서 재조합 단백질로 감염성을 만들어 내는 실험이 뒤따랐다. 1990년대 영국의 소 해면상 뇌증 유행과 사람의 변종 크로이츠펠트-야콥병 발생으로 이 질환군은 공중보건 문제가 되었다. 개념적 파급은 더 넓었다. 알츠하이머병의 아밀로이드-β와 타우, 파킨슨병의 알파-시누클레인이 유사한 방식으로 구조를 전파한다는 증거가 축적되어, '프리온 유사 전파'가 신경퇴행성 질환 연구의 중심 개념이 되었다. 이들은 사람 사이에서 전파되지 않으므로 감염성 질환은 아니지만, 구조가 정보를 전달한다는 원리는 공유한다. Prusiner는 1997년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>핵산의 부재는 음성 결과로 추론되었다. 음성 결과는 부재를 증명하지 않는다.</li>
+    <li>핵산 변형 처리가 감염체 내부의 핵산에 실제로 도달했는지 확인하기 어렵다. 단백질에 보호된 소량의 핵산이 남아 있을 가능성이 당시에 배제되지 않았다.</li>
+    <li>감염체가 정제되지 않았다. 뇌 조직 유래 분획이므로 여러 성분이 섞여 있다.</li>
+    <li>'자신의 생합성을 암호화한다'는 가설은 이후 사실이 아님이 밝혀졌다. 프리온 단백질 유전자는 숙주 유전체에 있다.</li>
+    <li>증식 기작이 제시되지 않았다. 단백질만으로 어떻게 증가하는지는 설명되지 않았다.</li>
+    <li>감염가 측정은 동물 접종에 의존하므로 시간이 오래 걸리고 정밀도가 제한된다.</li>
+    <li>크기 이질성을 소수성으로 설명한 것은 추정이다.</li>
+    <li>여러 전달성 해면상 뇌증이 같은 범주인지는 당시에 확립되지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>불활성화 저항성으로 감염체의 성질을 추론하는 논리를 설명하고, 단백질 쪽 증거와 핵산 쪽 증거의 강도 차이를 지적하라.
+      <span class="sub">검토 사항: 양성 결과와 음성 결과.</span></li>
+    <li>음성 결과를 근거로 '없다'를 주장하려면 어떤 확인이 필요한가. 구체적으로 열거하라.</li>
+    <li>새 범주를 제안하는 일과 기작을 설명하는 일의 차이를 설명하라. 이 논문은 어느 쪽을 수행하였는가.
+      <span class="sub">검토 사항: 이름 붙이기의 과학적 위치.</span></li>
+    <li>'자신의 생합성을 암호화한다'는 가설이 틀렸음에도 '프리온'이라는 범주가 살아남은 이유를 설명하라.
+      <span class="sub">검토 사항: 관찰에 근거한 범주와 기작 가설의 분리.</span></li>
+    <li>프리온 단백질 유전자가 숙주 유전체에 있다는 발견이 중심 원리와의 충돌을 어떻게 해소하는지 설명하라.</li>
+    <li>알츠하이머병과 파킨슨병의 단백질 응집이 '프리온 유사'로 불리지만 사람 사이에 전파되지는 않는다. 이 구분이 왜 중요한지 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>스크래피</dt><dd>양과 염소의 전달성 해면상 뇌증.</dd></div>
+    <div><dt>프리온</dt><dd>핵산 변형 처리에 저항하는 작은 단백질성 감염 입자.</dd></div>
+    <div><dt>전달성 해면상 뇌증</dt><dd>뇌 조직에 해면상 변화를 일으키는 전파 가능한 퇴행성 질환군.</dd></div>
+    <div><dt>잠복기</dt><dd>감염에서 발병까지의 기간. 프리온 질환에서는 매우 길다.</dd></div>
+    <div><dt>불활성화</dt><dd>감염체의 감염성을 없애는 처리.</dd></div>
+    <div><dt>바이로이드</dt><dd>단백질 껍질이 없는 작은 감염성 RNA. 식물 병원체이다.</dd></div>
+    <div><dt>중심 원리</dt><dd>유전 정보가 DNA에서 RNA로, RNA에서 단백질로 흐른다는 분자생물학의 기본 도식.</dd></div>
+    <div><dt>프리온 단백질(PrP)</dt><dd>숙주 유전체에 암호화된 단백질. 비정상 구조로 접히면 질환을 일으킨다.</dd></div>
+    <div><dt>구조 전파</dt><dd>비정상 구조의 단백질이 정상 단백질을 같은 구조로 전환시키는 과정.</dd></div>
+    <div><dt>프리온 유사 전파</dt><dd>응집체가 세포와 조직 사이로 구조를 전파하는 현상. 신경퇴행성 질환에서 관찰된다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Alper T, Cramp WA, Haig DA, Clarke MC. Does the agent of scrapie replicate without nucleic acid? <em>Nature</em> 1967. <span class="pm">PMID 4963878</span>
+      <span class="note">방사선 저항성에서 핵산 비의존성을 제기한 선행 연구.</span></li>
+    <li>Diener TO, McKinley MP, Prusiner SB. Viroids and prions. <em>Proc Natl Acad Sci USA</em> 1982. <span class="pm">PMID 6813855</span>
+      <span class="note">바이로이드와 프리온의 비교.</span></li>
+    <li>Oesch B, et al. A cellular gene encodes scrapie PrP 27-30. <em>Cell</em> 1985. <span class="pm">PMID 2859120</span>
+      <span class="note">프리온 단백질 유전자가 숙주 유전체에 있음을 보인 연구.</span></li>
+    <li>Büeler H, et al. Mice devoid of PrP are resistant to scrapie. <em>Cell</em> 1993. <span class="pm">PMID 8100741</span>
+      <span class="note">유전자 결손 생쥐를 이용한 결정적 검정.</span></li>
+    <li>Jucker M, Walker LC. Self-propagation of pathogenic protein aggregates in neurodegenerative diseases. <em>Nature</em> 2013. <span class="pm">PMID 24005412</span>
+      <span class="note">프리온 유사 전파 개념의 확장.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제50강 (C08-L50)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

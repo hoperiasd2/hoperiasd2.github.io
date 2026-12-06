@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L12 · 단일 Lgr5 줄기세포가 만드는 장 오가노이드</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제12강 &nbsp;C08-L12</span>
+  </div>
+  <h1>단일 Lgr5 줄기세포가 만드는 장 오가노이드</h1>
+  <p class="subtitle">중간엽 적소 없이 상피 줄기세포 하나가 은와-융모 구조를 자기조직화한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Sato T, Vries RG, Snippert HJ, van de Wetering M, Barker N, Stange DE, van Es JH, Abo A, Kujala P, Peters PJ, Clevers H.</span>
+      <span class="ttl">Single Lgr5 stem cells build crypt-villus structures in vitro without a mesenchymal niche.</span>
+      <em>Nature</em>. 2009 May 14;459(7244):262–265.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/19329995/" target="_blank" rel="noopener">19329995</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/nature07935" target="_blank" rel="noopener">10.1038/nature07935</a></span><span class="tag">온라인 선공개 2009-03-29</span><span class="tag">전문 <a href="https://www.hubrecht.eu/app/uploads/2017/11/nature07935.pdf" target="_blank" rel="noopener">Hubrecht 공개본</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>성체 줄기세포 배양에서 적소(niche)가 수행한다고 여겨진 역할과 그 가정을 설명한다.</li>
+    <li>ENR 배지 조성이 어떤 선행 관찰에서 도출되었는지 각 성분별로 서술한다.</li>
+    <li>단일 세포 배양에서 anoikis가 왜 장벽이 되는지, ROCK 억제가 어떻게 이를 우회하는지 설명한다.</li>
+    <li>자기조직화라는 결론이 어떤 관찰에 의해 뒷받침되는지, 그리고 무엇이 증명되지 않았는지 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    소장 상피는 성체 포유류에서 가장 빠르게 자기재생하는 조직이다. 은와(crypt) 바닥에는 약 여섯 개의 분열 중인 Lgr5 양성 줄기세포가 존재하며, 이들이 융모(villus)로 올라가는 모든 분화 세포를 공급한다는 것이 선행 연구에서 확립되어 있었다.
+  </p>
+  <p>
+    그러나 이 줄기세포를 체외에서 유지하는 일은 별개의 문제였다. 당시 통용되던 가정은 줄기세포의 유지와 분화 패턴 형성에 중간엽 세포가 제공하는 적소가 필수적이라는 것이었다. 실제로 상피만 분리하여 배양하면 금세 사멸하였다. 따라서 두 가지 해석이 가능했다. 중간엽 세포 자체가 필요한 것인가, 아니면 중간엽 세포가 분비하는 인자들만 공급하면 충분한 것인가. 후자가 맞다면 적소는 세포가 아니라 신호의 집합으로 환원될 수 있다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">배지 조성의 근거</div>
+    <p>
+      저자들은 임의로 인자를 탐색하지 않고, 생체 내 관찰에서 역으로 조성을 설계하였다. 첫째, Wnt 신호는 은와 증식에 필수적이며 Wnt 작용제인 R-spondin 1은 생체에서 뚜렷한 은와 과형성을 유도한다. 둘째, 표피성장인자(EGF) 신호는 장 증식과 관련된다. 셋째, Noggin을 과발현시킨 생쥐에서는 은와의 수가 증가한다. 세 관찰은 각각 증식 유지, 성장 자극, 골형성단백질(BMP) 신호 차단에 대응한다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>적소의 본질</strong>: 상피 줄기세포의 유지에 중간엽 <em>세포</em>가 필요한가, 아니면 <em>인자</em>만으로 충분한가.</li>
+    <li><strong>최소 조성</strong>: 필요한 인자는 무엇이며 각각 어느 단계에서 요구되는가.</li>
+    <li><strong>단일 세포</strong>: 줄기세포 하나에서 구조 전체를 만들 수 있는가.</li>
+    <li><strong>위계 유지</strong>: 체외 구조에서도 줄기세포–분화세포의 위계가 유지되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>기질과 배지</strong>: 분리한 은와를 마트리젤에 현탁하여 3차원으로 배양하고, EGF·Noggin·R-spondin 1을 포함한 배지를 덮었다.</li>
+    <li><strong>성분 의존성 시험</strong>: 각 인자를 제외한 조건에서 초기 성장과 계대 유지를 비교하여 단계별 요구성을 구분하였다.</li>
+    <li><strong>단일 세포 분리</strong>: Lgr5–EGFP–ires–CreERT2 생쥐의 장에서 GFP 고발현 세포를 유세포 분석으로 단일 세포 단위로 분취하였다.</li>
+    <li><strong>세포사 억제</strong>: 단일 세포가 즉시 사멸하는 문제에 대해, 배아줄기세포의 anoikis를 억제한다고 알려진 Rho 인산화효소 억제제 Y-27632를 처리하였다.</li>
+    <li><strong>구조와 세포형 분석</strong>: 형성된 구조의 형태를 추적하고, 흡수세포·배상세포·장내분비세포·파네트세포 등 분화 세포형의 존재를 표지와 전자현미경으로 확인하였다.</li>
+    <li><strong>계보 추적</strong>: CreERT2 계통을 이용한 추적 실험으로 체외 구조 내에서 Lgr5 양성 세포의 위계가 유지되는지 확인하였다.</li>
+    <li><strong>장기 배양</strong>: 8개월 이상 계대 배양하며 특성이 유지되는지 관찰하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="생체 내 관찰에서 배지 조성을 역설계하는 논리 모식도">
+      <text class="svg-t" x="40" y="24">생체 내 관찰 → 배지 성분</text>
+
+      <rect x="40" y="40" width="300" height="42" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="58">Wnt 신호는 은와 증식에 필수적이며</text>
+      <text class="svg-s" x="54" y="74">R-spondin 1은 생체에서 은와 과형성을 유도한다</text>
+      <line x1="346" y1="61" x2="396" y2="61" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="402,61 392,56 392,66" fill="#9aa4b0"/>
+      <rect x="410" y="42" width="130" height="38" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="436" y="66" fill="#8a3a2e">R-spondin 1</text>
+
+      <rect x="40" y="92" width="300" height="42" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="110">표피성장인자 신호는 장 상피의</text>
+      <text class="svg-s" x="54" y="126">증식과 관련된다</text>
+      <line x1="346" y1="113" x2="396" y2="113" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="402,113 392,108 392,118" fill="#9aa4b0"/>
+      <rect x="410" y="94" width="130" height="38" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="452" y="118" fill="#8a5a1a">EGF</text>
+
+      <rect x="40" y="144" width="300" height="42" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="162">Noggin을 과발현한 생쥐에서</text>
+      <text class="svg-s" x="54" y="178">은와의 수가 증가한다</text>
+      <line x1="346" y1="165" x2="396" y2="165" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="402,165 392,160 392,170" fill="#9aa4b0"/>
+      <rect x="410" y="146" width="130" height="38" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="444" y="170" fill="#3a6b4a">Noggin</text>
+
+      <rect x="566" y="42" width="158" height="142" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="580" y="96" fill="#1d4e6f">ENR 배지</text>
+      <text class="svg-s" x="580" y="116" fill="#1d4e6f">+ 마트리젤 3차원 기질</text>
+      <text class="svg-s" x="580" y="136" fill="#1d4e6f">중간엽 세포는 넣지 않는다</text>
+      <text class="svg-s" x="40" y="212">인자를 무작위로 탐색한 것이 아니라, 생체에서 이미 알려진 세 가지 관찰을 각각 하나의 성분으로 번역하였다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 배지 조성의 역설계. 생체 내에서 은와 증식을 좌우한다고 알려진 세 신호를 각각 재조합 인자로 치환하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">배양 조건</span>
+      <span class="fig-title">EGF·Noggin·R-spondin 1과 단계별 요구성</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>분리한 은와를 마트리젤에 현탁하고 세 인자를 포함한 배지에서 배양하였다. 중간엽 세포는 포함되지 않았다.</dd>
+      <dt>초기 성장</dt>
+      <dd>은와의 성장에는 EGF와 R-spondin 1이 요구되었다.</dd>
+      <dt>계대 유지</dt>
+      <dd>Noggin의 필요성은 초기 성장이 아니라 계대 과정에서 드러났다. 즉 각 인자는 서로 다른 단계에서 요구된다.</dd>
+      <dt>장기 배양</dt>
+      <dd>형성된 구조는 8개월 이상 계대하면서도 아래에 기술된 특성을 잃지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>성분을 하나씩 제외하는 실험을 초기 성장과 계대의 두 단계로 나누어 평가한 점이 중요하다. 한 시점만 보았다면 Noggin의 역할을 놓쳤을 것이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="단일 Lgr5 양성 세포에서 오가노이드가 형성되는 과정 모식도">
+      <text class="svg-t" x="40" y="24">단일 세포에서 구조까지</text>
+      <circle cx="80" cy="96" r="14" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="2"/>
+      <text class="svg-s" x="46" y="132">단일 Lgr5–GFP</text>
+      <text class="svg-s" x="52" y="146">고발현 세포</text>
+      <text class="svg-s" x="40" y="168" fill="#8a3a2e">그대로 분취하면 즉시 사멸한다</text>
+
+      <line x1="106" y1="96" x2="150" y2="96" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="156,96 146,91 146,101" fill="#9aa4b0"/>
+      <rect x="128" y="40" width="112" height="34" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="140" y="61" fill="#8a5a1a">Y-27632 처리</text>
+      <text class="svg-s" x="118" y="192" fill="#8a5a1a">Rho 인산화효소 억제로 anoikis를 줄인다</text>
+
+      <circle cx="196" cy="96" r="10" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.6"/>
+      <circle cx="214" cy="96" r="10" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.6"/>
+      <line x1="236" y1="96" x2="276" y2="96" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="282,96 272,91 272,101" fill="#9aa4b0"/>
+
+      <circle cx="326" cy="96" r="32" fill="#fff" stroke="#2c3e50" stroke-width="2.2"/>
+      <circle cx="326" cy="96" r="22" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="296" y="148">낭포 형성</text>
+      <line x1="366" y1="96" x2="406" y2="96" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="412,96 402,91 402,101" fill="#9aa4b0"/>
+
+      <g>
+        <circle cx="500" cy="96" r="36" fill="#fff" stroke="#2c3e50" stroke-width="2.2"/>
+        <circle cx="500" cy="96" r="24" fill="#f7f8fa" stroke="#b9c2cb"/>
+        <circle cx="466" cy="64" r="13" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.8"/>
+        <circle cx="536" cy="66" r="13" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.8"/>
+        <circle cx="470" cy="130" r="13" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.8"/>
+        <circle cx="534" cy="128" r="13" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.8"/>
+      </g>
+      <text class="svg-s" x="452" y="166">은와 유사 출아 형성</text>
+
+      <rect x="580" y="54" width="150" height="86" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="592" y="76" fill="#1d4e6f">출아 끝: Lgr5 양성</text>
+      <text class="svg-s" x="592" y="94" fill="#1d4e6f">줄기세포와 파네트세포</text>
+      <text class="svg-s" x="592" y="116" fill="#1d4e6f">중앙 내강: 탈락한 세포</text>
+      <text class="svg-s" x="592" y="134" fill="#1d4e6f">융모 유사 상피 영역</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 단일 세포에서 오가노이드까지. 단일 세포 분리의 장벽은 영양 요구가 아니라 부착 소실에 의한 세포사였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">단일 Lgr5 양성 세포가 은와-융모 구조를 만든다</span></div>
+    <dl>
+      <dt>장벽</dt>
+      <dd>Lgr5–GFP 고발현 세포를 단일 세포로 분취하면 즉시 사멸하였다. 세포가 기질과의 부착을 잃을 때 일어나는 세포사(anoikis)가 원인으로 지목되었다.</dd>
+      <dt>해결</dt>
+      <dd>배아줄기세포의 anoikis를 억제한다고 알려진 Rho 인산화효소 억제제 Y-27632를 처리하자 세포사가 유의하게 감소하였고, 단일 세포에서 배양을 시작할 수 있게 되었다.</dd>
+      <dt>형성 과정</dt>
+      <dd>단일 세포는 분열하여 낭포 형태의 구조를 만들고, 이어서 은와를 닮은 출아 구조가 생겼다. 출아는 반복적으로 분열하며 구조가 확장되었다.</dd>
+      <dt>세포 구성</dt>
+      <dd>형성된 구조에는 흡수세포, 배상세포, 장내분비세포, 파네트세포 등 분화 세포형이 모두 존재하였다.</dd>
+      <dt>위계 유지</dt>
+      <dd>계보 추적 실험에서 체외 구조 내에서도 Lgr5 양성 세포를 정점으로 하는 줄기세포 위계가 유지됨이 확인되었다.</dd>
+      <dt>해석</dt>
+      <dd>중간엽 세포가 전혀 없는 조건에서 구조와 세포 구성이 재현되었다는 점이 결론의 핵심이다. 적소의 기능 가운데 적어도 이 배양에서 요구되는 부분은 세 가지 분비 인자로 치환 가능하였다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 196" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="자기조직화 결론의 논리 구조 모식도">
+      <text class="svg-t" x="40" y="24">자기조직화라는 결론이 성립하는 조건</text>
+      <rect x="40" y="38" width="216" height="104" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="60">외부에서 주어진 것</text>
+      <text class="svg-s" x="54" y="82">· 3차원 기질(마트리젤)</text>
+      <text class="svg-s" x="54" y="102">· 균일하게 녹아 있는 세 인자</text>
+      <text class="svg-s" x="54" y="122">· 세포사 억제제</text>
+
+      <line x1="262" y1="90" x2="300" y2="90" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="306,90 296,85 296,95" fill="#9aa4b0"/>
+
+      <rect x="314" y="38" width="216" height="104" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="328" y="60" fill="#3a6b4a">세포가 스스로 만든 것</text>
+      <text class="svg-s" x="328" y="82" fill="#3a6b4a">· 은와와 융모의 공간적 분리</text>
+      <text class="svg-s" x="328" y="102" fill="#3a6b4a">· 줄기세포–분화세포 위계</text>
+      <text class="svg-s" x="328" y="122" fill="#3a6b4a">· 네 가지 분화 세포형의 배치</text>
+
+      <rect x="548" y="38" width="176" height="104" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="562" y="60" fill="#1d4e6f">따라서</text>
+      <text class="svg-s" x="562" y="82" fill="#1d4e6f">공간 정보는 외부에서</text>
+      <text class="svg-s" x="562" y="100" fill="#1d4e6f">주어지지 않았다.</text>
+      <text class="svg-s" x="562" y="122" fill="#1d4e6f">패턴은 내부에서 생긴다.</text>
+      <text class="svg-s" x="40" y="170">배지의 인자들은 어느 방향으로도 기울어 있지 않다. 그럼에도 구조에는 방향성과 위치 정보가 나타난다.</text>
+      <text class="svg-s" x="40" y="188">이것이 '자기조직화'라는 표현의 근거이며, 동시에 그 기작은 이 논문에서 설명되지 않는다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 자기조직화 결론의 논리. 외부에서 주어진 것과 세포가 스스로 만든 것을 구분하면 결론의 범위가 분명해진다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>조성</th><td>EGF, Noggin, R-spondin 1과 3차원 기질만으로 장 상피를 장기 배양할 수 있다. 중간엽 세포는 필요하지 않다.</td></tr>
+      <tr><th>단계성</th><td>EGF와 R-spondin 1은 초기 성장에, Noggin은 계대 유지에 요구된다.</td></tr>
+      <tr><th>단일 세포</th><td>Y-27632로 세포사를 억제하면 단일 Lgr5 양성 세포에서 구조 전체를 만들 수 있다.</td></tr>
+      <tr><th>구성</th><td>형성된 구조는 흡수세포·배상세포·장내분비세포·파네트세포를 포함하고 줄기세포 위계를 유지한다.</td></tr>
+      <tr><th>결론</th><td>은와-융모 단위는 비상피 세포 적소 없이도 단일 줄기세포에서 만들어지는 자기조직화 구조이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 배양법은 이후 사람 조직으로 확장되어 대장, 선종, 선암, 바렛 상피의 오가노이드가 수립되었고, 위·간·췌장·폐·전립선 등 다른 장기로도 넓혀졌다. 환자 유래 오가노이드는 약물 반응 예측과 낭포성 섬유증의 기능적 진단에 사용되고 있으며, 오가노이드 생검 보관소(biobank)가 구축되었다. 제13강의 대뇌 오가노이드는 같은 자기조직화 원리를 다능성 줄기세포와 신경 조직에 적용한 사례이다. 한편 파네트세포가 Lgr5 세포에 인접하여 Wnt 등을 공급한다는 후속 연구는, 상피 내부에 또 다른 적소가 존재함을 보여 적소 개념을 다시 세분화하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>마트리젤은 조성이 완전히 규정되지 않은 종양 유래 기질이다. 기질이 제공하는 신호를 통제하거나 분리할 수 없다.</li>
+    <li>중간엽 세포가 필요하지 않다는 결론은 이 배양 조건에서의 이야기이다. 생체 내에서 중간엽 세포가 수행하는 역할을 부정하지는 않는다.</li>
+    <li>자기조직화의 기작은 설명되지 않았다. 균일한 배지에서 어떻게 공간적 비대칭이 생기는지는 열린 문제로 남는다.</li>
+    <li>단일 세포에서 오가노이드가 형성되는 비율은 낮으며, 성공한 세포와 실패한 세포의 차이는 규명되지 않았다.</li>
+    <li>오가노이드에는 면역세포, 혈관, 신경, 미생물군이 없다. 장 생리의 상당 부분을 재현하지 못한다.</li>
+    <li>내강이 닫혀 있어 관강 쪽 자극을 가하기 어렵고, 물질 전달과 노폐물 축적의 제약이 있다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>'적소가 필요하다'는 가정과 '적소가 제공하는 인자가 필요하다'는 가정은 어떻게 다른가. 이 논문은 둘 중 무엇을 반증하였는가.
+      <span class="sub">검토 사항: 중간엽 세포를 제거한 조건에서 무엇이 재현되었는지.</span></li>
+    <li>EGF·R-spondin 1은 초기 성장에, Noggin은 계대에 필요하다는 결과에서 각 신호의 역할을 추론하라.</li>
+    <li>단일 세포 배양의 장벽이 영양 공급이 아니라 anoikis였다는 점이 시사하는 바를 설명하라.
+      <span class="sub">검토 사항: 세포가 주변 세포와의 접촉을 잃을 때 일어나는 일.</span></li>
+    <li>균일한 배지 안에서 은와와 융모라는 공간적 구분이 생기는 현상을 설명할 가설을 제시하고, 검증 실험을 설계하라.
+      <span class="sub">검토 사항: 세포가 스스로 만드는 국소적 신호의 가능성.</span></li>
+    <li>오가노이드에 면역세포·신경·혈관·미생물군이 없다는 점은 어떤 연구 질문을 불가능하게 만드는가. 반대로 그 단순함이 유리한 질문은 무엇인가.</li>
+    <li>환자 유래 오가노이드로 약물 반응을 예측한다고 할 때, 그 예측이 임상적으로 타당함을 입증하려면 어떤 연구가 필요한가.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>은와(crypt)</dt><dd>소장 상피의 함입 구조. 바닥에 줄기세포가 위치한다.</dd></div>
+    <div><dt>융모(villus)</dt><dd>장 내강으로 돌출한 흡수 표면 구조. 분화된 세포들로 덮여 있다.</dd></div>
+    <div><dt>Lgr5</dt><dd>은와 바닥의 분열 중인 줄기세포를 표지하는 Wnt 표적 유전자.</dd></div>
+    <div><dt>적소(niche)</dt><dd>줄기세포의 유지와 운명을 결정하는 국소 환경.</dd></div>
+    <div><dt>오가노이드</dt><dd>체외에서 자기조직화하여 장기의 구조와 세포 구성을 부분적으로 재현한 3차원 배양체.</dd></div>
+    <div><dt>R-spondin 1</dt><dd>Wnt 신호를 증폭하는 분비 인자.</dd></div>
+    <div><dt>Noggin</dt><dd>BMP 신호를 차단하는 분비 인자.</dd></div>
+    <div><dt>마트리젤</dt><dd>기저막 성분이 풍부한 종양 유래 3차원 기질.</dd></div>
+    <div><dt>anoikis</dt><dd>세포가 기질이나 이웃 세포와의 부착을 잃을 때 일어나는 세포사.</dd></div>
+    <div><dt>Y-27632</dt><dd>Rho 인산화효소 억제제. 단일 세포 배양에서 세포사를 줄인다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Barker N, et al. Identification of stem cells in small intestine and colon by marker gene Lgr5. <em>Nature</em> 2007. <span class="pm">PMID 17934449</span>
+      <span class="note">Lgr5를 장 줄기세포 표지로 동정한 선행 연구.</span></li>
+    <li>Sato T, et al. Paneth cells constitute the niche for Lgr5 stem cells in intestinal crypts. <em>Nature</em> 2011. <span class="pm">PMID 21113151</span>
+      <span class="note">상피 내부의 적소로서 파네트세포의 역할.</span></li>
+    <li>Sato T, et al. Long-term expansion of epithelial organoids from human colon, adenoma, adenocarcinoma, and Barrett's epithelium. <em>Gastroenterology</em> 2011. <span class="pm">PMID 21889923</span>
+      <span class="note">사람 조직으로의 확장.</span></li>
+    <li>Dekkers JF, et al. A functional CFTR assay using primary cystic fibrosis intestinal organoids. <em>Nat Med</em> 2013. <span class="pm">PMID 23727931</span>
+      <span class="note">환자 유래 오가노이드의 기능적 진단 적용.</span></li>
+    <li>Lancaster MA, et al. Cerebral organoids model human brain development and microcephaly. <em>Nature</em> 2013. <span class="pm">PMID 23995685</span>
+      <span class="note">제13강. 같은 자기조직화 원리의 신경 조직 적용.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제12강 (C08-L12)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L16 · 페롭토시스(Ferroptosis): 철 의존적 비세포사멸성 세포사</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제16강 &nbsp;C08-L16</span>
+  </div>
+  <h1>페롭토시스(Ferroptosis): 철 의존적 비세포사멸성 세포사</h1>
+  <p class="subtitle">암세포 선택적 살상 화합물의 작용 기전을 추적하다가 새로운 세포사 양식을 정의한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Dixon SJ, Lemberg KM, Lamprecht MR, Skouta R, Zaitsev EM, Gleason CE, Patel DN, Bauer AJ, Cantley AM, Yang WS, Morrison B 3rd, Stockwell BR.</span>
+      <span class="ttl">Ferroptosis: an iron-dependent form of nonapoptotic cell death.</span>
+      <em>Cell</em>. 2012 May 25;149(5):1060–1072.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/22632970/" target="_blank" rel="noopener">22632970</a></span><span class="tag">DOI <a href="https://doi.org/10.1016/j.cell.2012.03.042" target="_blank" rel="noopener">10.1016/j.cell.2012.03.042</a></span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3367386/" target="_blank" rel="noopener">PMC3367386</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>조절된 세포사가 세포자멸사 하나가 아니라는 인식이 어떻게 형성되었는지 서술한다.</li>
+    <li>새로운 세포사 양식을 정의할 때 요구되는 기준(형태·생화학·유전학적 구별)을 설명한다.</li>
+    <li>erastin이 시스틴/글루탐산 역수송체를 억제하여 글루타티온을 고갈시키는 경로를 설명한다.</li>
+    <li>철 의존성과 지질 과산화의 관계, 그리고 신경 흥분독성과의 연결 가능성을 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    오랫동안 조절된 세포사는 사실상 세포자멸사(apoptosis)와 동의어로 취급되었다. 카스파제가 관여하지 않는 죽음은 대개 수동적 괴사로 분류되었다. 그러나 PARP-1과 AIF1에 의존하는 파르타나토스, 카스파제-1에 의존하는 파이롭토시스, RIPK1에 의존하는 네크롭토시스 등 조절된 비세포사멸성 경로가 차례로 보고되면서 이 구도가 흔들리고 있었다.
+  </p>
+  <p>
+    한편 종양학에서는 RAS 계열 소형 GTP 가수분해효소가 전체 암의 약 30%에서 변이되어 있음에도 직접 표적하기 어렵다는 문제가 있었다. 이에 대한 우회 전략으로, 변이형 RAS를 가진 세포에만 선택적으로 치명적인 화합물을 찾는 탐색이 수행되었다. 그렇게 동정된 것이 구조적으로 서로 무관한 erastin과 RSL3이며, 이들을 통칭하여 RAS 선택적 치사(RSL) 화합물이라 불렀다. 이 논문은 '왜 죽는가'를 묻는 과정에서 출발한다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">단서가 된 이례적 관찰</div>
+    <p>
+      여러 치사 화합물을 체계적으로 비교한 선행 연구에서, 철 킬레이트제로 세포사가 억제되는 경우는 매우 드문 현상이었다. erastin에 의한 죽음은 그 드문 사례에 속하였다. 흔하지 않은 억제 양상은 흔하지 않은 기작을 시사한다. 저자들은 이 단서를 좇아 erastin이 활성화하는 경로가 기존 세포사 경로와 구별되는지를 체계적으로 검정하였다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구가 던진 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>구별</strong>: erastin에 의한 죽음은 세포자멸사·괴사·자가포식과 구별되는가.</li>
+    <li><strong>의존성</strong>: 철에 의존한다면 다른 금속으로 대체되는가.</li>
+    <li><strong>경로</strong>: erastin은 세포 안에서 무엇을 표적하여 죽음을 유발하는가.</li>
+    <li><strong>억제</strong>: 이 죽음을 특이적으로 막는 화합물이 존재하는가.</li>
+    <li><strong>확장</strong>: 같은 경로가 병리적 상황에서도 작동하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>세포사 양식 비교</strong>: 카스파제 억제, 세포자멸사 실행 인자 BAX·BAK의 결손, 괴사와 자가포식 경로의 억제 등 기존 경로를 각각 차단하고 erastin과 RSL3에 의한 죽음이 영향을 받는지 검정하였다.</li>
+    <li><strong>금속 의존성</strong>: 철 킬레이트제와 다른 금속의 킬레이트제를 비교하여 의존하는 금속을 특정하였다.</li>
+    <li><strong>대사체 분석</strong>: erastin 처리 후 세포 내 대사체의 변화를 측정하여 고갈되거나 축적되는 분자를 찾았다.</li>
+    <li><strong>글루타티온 정량</strong>: 여러 세포주에서 에르만 시약을 이용해 글루타티온 농도를 측정하고 용량 의존성을 확인하였다.</li>
+    <li><strong>표적 동정</strong>: 친화성 정제로 erastin의 직접 표적을 탐색하고, RSL3와의 차이를 비교하였다.</li>
+    <li><strong>유전학적 비교</strong>: erastin에 의한 죽음에 필요한 유전자군을 세포자멸사·괴사 유도 물질의 경우와 비교하였다.</li>
+    <li><strong>억제제 탐색</strong>: 세포사를 막는 소분자를 탐색하여 ferrostatin-1을 동정하고, 쥐 뇌 절편의 글루탐산 유도 세포사에도 효과가 있는지 시험하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="erastin에 의한 세포사가 기존 경로와 구별됨을 보이는 검정 모식도">
+      <text class="svg-t" x="40" y="24">기존 세포사 경로의 차단은 erastin 치사를 막지 못한다</text>
+
+      <text class="svg-l" x="40" y="60">카스파제 억제</text>
+      <rect x="230" y="46" width="330" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="46" width="320" height="18" fill="#c9847b"/>
+      <text class="svg-s" x="572" y="60" fill="#8a3a2e">세포사 유지</text>
+
+      <text class="svg-l" x="40" y="90">BAX·BAK 결손</text>
+      <rect x="230" y="76" width="330" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="76" width="316" height="18" fill="#c9847b"/>
+      <text class="svg-s" x="572" y="90" fill="#8a3a2e">세포사 유지</text>
+
+      <text class="svg-l" x="40" y="120">괴사·자가포식 경로 억제</text>
+      <rect x="230" y="106" width="330" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="106" width="310" height="18" fill="#c9847b"/>
+      <text class="svg-s" x="572" y="120" fill="#8a3a2e">세포사 유지</text>
+
+      <text class="svg-l" x="40" y="150">철 킬레이트제</text>
+      <rect x="230" y="136" width="330" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="136" width="36" height="18" fill="#3a6b4a"/>
+      <text class="svg-s" x="572" y="150" fill="#3a6b4a">세포사 차단</text>
+
+      <text class="svg-l" x="40" y="180">ferrostatin-1</text>
+      <rect x="230" y="166" width="330" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="166" width="28" height="18" fill="#3a6b4a"/>
+      <text class="svg-s" x="572" y="180" fill="#3a6b4a">세포사 차단</text>
+
+      <text class="svg-s" x="40" y="212">형태·생화학·유전학의 세 측면에서 기존 경로와 구별되었고, 철 의존성이 고유한 표지가 되었다. 다른 금속으로는 대체되지 않았다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 새로운 세포사 양식을 정의하는 검정의 구조. 기존 경로의 차단으로는 막히지 않고 철 제거로는 막힌다는 비대칭이 핵심이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">기존 세포사 경로와의 구별</span></div>
+    <dl>
+      <dt>출발</dt>
+      <dd>변이형 RAS를 가진 세포에 선택적으로 치명적인 화합물 erastin과 RSL3의 작용 기전을 추적하였다.</dd>
+      <dt>차단되지 않음</dt>
+      <dd>erastin과 RSL3에 의한 죽음은 카스파제 억제로도, 세포자멸사 실행 인자 BAX·BAK의 결손으로도 약화되지 않았다. 괴사와 자가포식 경로의 억제로도 막히지 않았다.</dd>
+      <dt>유전학적 구별</dt>
+      <dd>erastin에 의한 죽음에는 세포자멸사나 괴사를 유도하는 물질과는 구별되는 유전자군이 요구되었다.</dd>
+      <dt>철 의존성</dt>
+      <dd>세포사는 세포 내 철에 의존하였으며, 다른 금속으로는 대체되지 않았다.</dd>
+      <dt>명명</dt>
+      <dd>형태적, 생화학적, 유전학적으로 세포자멸사·괴사·자가포식과 구별되는 이 과정을 페롭토시스로 명명하였다.</dd>
+      <dt>해석</dt>
+      <dd>새로운 세포사 양식을 주장하려면 '기존 경로가 아니다'라는 음성 증거와 '고유한 요구 조건이 있다'는 양성 증거가 함께 필요하다. 철 의존성이 후자의 역할을 하였다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="erastin의 작용 경로 모식도">
+      <text class="svg-t" x="40" y="24">erastin의 작용 경로</text>
+      <line x1="150" y1="44" x2="150" y2="196" stroke="#2c3e50" stroke-width="3"/>
+      <text class="svg-s" x="96" y="40">세포막</text>
+      <rect x="132" y="80" width="36" height="46" fill="#dce9f2" stroke="#1d4e6f" stroke-width="1.6"/>
+      <text class="svg-s" x="80" y="140">system x</text><text class="svg-s" x="122" y="144">c</text>
+      <text class="svg-s" x="40" y="70">시스틴</text>
+      <g stroke="#3a6b4a" stroke-width="1.6" fill="#3a6b4a">
+        <line x1="84" y1="92" x2="124" y2="92"/><polygon points="130,92 120,87 120,97"/>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="1.4" fill="#9aa4b0">
+        <line x1="176" y1="114" x2="136" y2="114"/><polygon points="130,114 140,109 140,119"/>
+      </g>
+      <text class="svg-s" x="180" y="118">글루탐산</text>
+
+      <line x1="150" y1="103" x2="150" y2="103" stroke="none"/>
+      <line x1="96" y1="66" x2="124" y2="66" stroke="#b03a2e" stroke-width="2.6"/>
+      <line x1="104" y1="58" x2="116" y2="74" stroke="#b03a2e" stroke-width="2.6"/>
+      <text class="svg-s" x="40" y="54" fill="#8a3a2e">erastin이 차단</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="212" y1="92" x2="244" y2="92"/><polygon points="250,92 240,87 240,97"/>
+      </g>
+      <rect x="256" y="72" width="130" height="40" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="270" y="97">세포 내 시스테인 감소</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="390" y1="92" x2="420" y2="92"/><polygon points="426,92 416,87 416,97"/>
+      </g>
+      <rect x="432" y="72" width="130" height="40" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="452" y="97" fill="#8a5a1a">글루타티온 고갈</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="566" y1="92" x2="596" y2="92"/><polygon points="602,92 592,87 592,97"/>
+      </g>
+      <rect x="608" y="60" width="118" height="64" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="620" y="84" fill="#8a3a2e">항산화 방어 공백</text>
+      <text class="svg-s" x="620" y="104" fill="#8a3a2e">철 의존적 산화 손상</text>
+      <text class="svg-s" x="636" y="118" fill="#8a3a2e">→ 세포사</text>
+
+      <text class="svg-s" x="40" y="176">대사체 분석에서 환원형과 산화형 글루타티온이 모두 유의하게 감소하였고, 리소인지질이 증가하였다.</text>
+      <text class="svg-s" x="40" y="196">리소인지질의 증가는 막 지질의 산화적 손상을 반영하는 것으로 해석되었다.</text>
+      <text class="svg-s" x="40" y="220">RSL3는 같은 종착점에 이르지만 역수송체와 VDAC을 거치지 않는다. 즉 하나의 경로에 두 개의 서로 다른 진입점이 있다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> erastin의 작용 경로. 시스틴 유입 차단이 글루타티온 고갈로 이어지고, 철이 존재하는 조건에서 산화적 손상이 치명적으로 진행된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">시스틴 수송 억제에서 글루타티온 고갈로</span></div>
+    <dl>
+      <dt>표적</dt>
+      <dd>erastin은 글루탐산과 마찬가지로 시스틴/글루탐산 역수송체(system x<sub>c</sub><sup>−</sup>)를 통한 시스틴 유입을 억제하였다.</dd>
+      <dt>결과</dt>
+      <dd>시스테인 공급이 끊기면 글루타티온 합성이 제한된다. 대사체 분석에서 환원형과 산화형 글루타티온이 모두 유의하게 감소하였고, 리소인지질이 증가하였다.</dd>
+      <dt>용량 의존성</dt>
+      <dd>여러 세포주에서 erastin에 의한 글루타티온 고갈은 용량 의존적이었다.</dd>
+      <dt>또 다른 진입점</dt>
+      <dd>선행 연구에서 친화성 정제로 erastin의 직접 표적으로 전압의존성 음이온 통로 VDAC2/3가 동정되었으나, RSL3는 이들에 의존하지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>구조가 전혀 다른 두 화합물이 같은 종착점에 도달한다는 사실은, 이 죽음이 특정 화합물의 독성이 아니라 세포가 가진 하나의 경로임을 뜻한다. 항산화 방어의 공백과 철의 존재가 결합할 때 산화적 파괴가 진행된다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 3</span>
+      <span class="fig-title">ferrostatin-1과 흥분독성의 연결</span></div>
+    <dl>
+      <dt>억제제 동정</dt>
+      <dd>소분자 탐색을 통해 암세포에서 페롭토시스를 강력하게 억제하는 ferrostatin-1을 동정하였다.</dd>
+      <dt>뇌 절편</dt>
+      <dd>ferrostatin-1은 쥐 기관형 뇌 절편에서 글루탐산에 의해 유도되는 세포사도 억제하였다.</dd>
+      <dt>함의</dt>
+      <dd>글루탐산 역시 시스틴/글루탐산 역수송체를 통해 시스틴 유입을 저해한다. 따라서 신경계의 흥분독성과 암세포에서의 페롭토시스가 동일한 생화학적 경로를 공유할 가능성이 제기된다.</dd>
+      <dt>양방향 응용</dt>
+      <dd>페롭토시스를 활성화하면 특정 암세포를 비세포사멸성 방식으로 제거할 수 있고, 반대로 억제하면 신경퇴행성 손상으로부터 보호할 수 있다.</dd>
+      <dt>해석</dt>
+      <dd>특이적 억제제의 확보는 새로운 세포사 양식을 정의하는 데 결정적이다. 억제제가 있어야 그 경로의 관여 여부를 다른 맥락에서 검정할 수 있기 때문이다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>정의</th><td>페롭토시스는 세포 내 철에 의존하며 형태·생화학·유전학적으로 세포자멸사, 괴사, 자가포식과 구별되는 조절된 세포사이다.</td></tr>
+      <tr><th>기작</th><td>erastin은 시스틴/글루탐산 역수송체를 억제하여 글루타티온을 고갈시키고, 그 결과 철 의존적 산화 손상이 진행된다.</td></tr>
+      <tr><th>진입점</th><td>RSL3는 역수송체와 VDAC을 거치지 않고 같은 종착점에 도달한다.</td></tr>
+      <tr><th>억제제</th><td>ferrostatin-1은 암세포의 페롭토시스와 뇌 절편의 글루탐산 유도 세포사를 모두 억제한다.</td></tr>
+      <tr><th>응용</th><td>활성화는 특정 암세포의 제거에, 억제는 신경 손상의 보호에 각각 적용될 수 있다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이후 글루타티온 과산화효소 4(GPX4)가 페롭토시스의 핵심 억제 인자로 동정되어 RSL3가 GPX4를 직접 억제한다는 점이 밝혀졌고, 이로써 지질 과산화의 제거가 이 경로의 중심 축임이 확립되었다. 다가불포화지방산이 막 인지질에 삽입되는 정도가 민감도를 결정한다는 점, FSP1–CoQ10 경로가 GPX4와 병렬로 작동한다는 점도 보고되었다. 임상적으로는 치료 저항성 암세포가 페롭토시스에 취약하다는 관찰이 축적되었고, 허혈 재관류 손상과 신경퇴행에서는 억제제가 보호 효과를 보였다. liproxstatin-1 등 개선된 억제제가 개발되었다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>실험의 대부분이 배양 세포주와 조직 절편에서 수행되었다. 생체 내에서 페롭토시스가 일어나는지, 어떤 생리적 상황에서 일어나는지는 이 논문의 범위를 벗어난다.</li>
+    <li>erastin과 RSL3는 합성 화합물이다. 자연적으로 이 경로를 활성화하는 생리적 신호가 무엇인지는 제시되지 않았다.</li>
+    <li>철 의존성은 킬레이트제로 보인 것이며, 철이 정확히 어느 반응에 관여하는지의 분자적 세부는 규명되지 않았다.</li>
+    <li>세포사 양식의 구별은 사용한 억제제와 결손 세포주의 범위에 의존한다. 검정하지 않은 경로가 관여할 가능성은 남는다.</li>
+    <li>뇌 절편에서의 글루탐산 유도 세포사와 암세포의 페롭토시스가 같은 과정이라는 결론은 공통 억제제가 작동한다는 간접 증거에 기반한다.</li>
+    <li>RAS 선택성의 기작, 즉 왜 변이형 RAS를 가진 세포가 더 민감한지는 충분히 설명되지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>새로운 세포사 양식을 정의하려면 어떤 증거가 필요한가. 이 논문이 제시한 음성 증거와 양성 증거를 각각 정리하라.
+      <span class="sub">검토 사항: '기존 경로가 아니다'만으로는 왜 부족한가.</span></li>
+    <li>철 킬레이트제로 억제되는 세포사가 드문 현상이라는 사실이 왜 중요한 단서가 되었는지 설명하라.</li>
+    <li>구조가 전혀 다른 erastin과 RSL3가 같은 종착점에 이른다는 관찰에서 무엇을 추론할 수 있는가.
+      <span class="sub">검토 사항: 화합물의 독성과 세포 고유 경로의 구별.</span></li>
+    <li>시스틴 유입 차단이 글루타티온 고갈로 이어지는 경로를 설명하고, 이 경로의 어느 단계를 표적하면 세포사를 막을 수 있을지 제시하라.
+      <span class="sub">검토 사항: 시스테인 공급의 대체 경로.</span></li>
+    <li>같은 경로를 암에서는 활성화하고 신경계에서는 억제하려 한다. 이러한 양방향 응용에서 생길 수 있는 문제를 논하라.</li>
+    <li>'조절된 세포사'와 '수동적 괴사'를 구별하는 기준은 무엇인가. 페롭토시스는 그 기준에서 어디에 위치하는지 서술하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>페롭토시스</dt><dd>철에 의존하는 비세포사멸성 조절 세포사. 지질 과산화의 축적을 특징으로 한다.</dd></div>
+    <div><dt>erastin</dt><dd>변이형 RAS 세포에 선택적으로 치명적인 화합물. 시스틴/글루탐산 역수송체를 억제한다.</dd></div>
+    <div><dt>RSL3</dt><dd>또 다른 RAS 선택적 치사 화합물. 역수송체를 거치지 않고 같은 경로를 활성화한다.</dd></div>
+    <div><dt>system x<sub>c</sub><sup>−</sup></dt><dd>시스틴을 들여오고 글루탐산을 내보내는 역수송체. SLC7A11이 구성 요소이다.</dd></div>
+    <div><dt>글루타티온(GSH)</dt><dd>세포의 주요 환원성 항산화 분자. 합성에 시스테인이 필요하다.</dd></div>
+    <div><dt>ferrostatin-1</dt><dd>페롭토시스를 특이적으로 억제하는 소분자.</dd></div>
+    <div><dt>VDAC2/3</dt><dd>전압의존성 음이온 통로. erastin의 직접 표적으로 보고되었다.</dd></div>
+    <div><dt>지질 과산화</dt><dd>막 지질이 산화되어 손상되는 반응. 철이 촉매로 작용한다.</dd></div>
+    <div><dt>흥분독성</dt><dd>과도한 글루탐산 노출로 신경세포가 죽는 현상.</dd></div>
+    <div><dt>기관형 뇌 절편</dt><dd>조직 구조를 유지한 채 배양하는 뇌 절편 표본.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Dolma S, et al. Identification of genotype-selective antitumor agents using synthetic lethal chemical screening in engineered human tumor cells. <em>Cancer Cell</em> 2003. <span class="pm">PMID 12676586</span>
+      <span class="note">erastin의 최초 동정.</span></li>
+    <li>Yagoda N, et al. RAS-RAF-MEK-dependent oxidative cell death involving voltage-dependent anion channels. <em>Nature</em> 2007. <span class="pm">PMID 17568748</span>
+      <span class="note">VDAC을 erastin의 직접 표적으로 동정한 연구.</span></li>
+    <li>Yang WS, et al. Regulation of ferroptotic cancer cell death by GPX4. <em>Cell</em> 2014. <span class="pm">PMID 24439385</span>
+      <span class="note">GPX4를 핵심 조절 인자로 확립한 후속 연구.</span></li>
+    <li>Friedmann Angeli JP, et al. Inactivation of the ferroptosis regulator Gpx4 triggers acute renal failure in mice. <em>Nat Cell Biol</em> 2014. <span class="pm">PMID 25402683</span>
+      <span class="note">생체 내에서의 페롭토시스와 liproxstatin-1.</span></li>
+    <li>Doll S, et al. FSP1 is a glutathione-independent ferroptosis suppressor. <em>Nature</em> 2019. <span class="pm">PMID 31634899</span>
+      <span class="note">GPX4와 병렬로 작동하는 방어 경로.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제16강 (C08-L16)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L11 · 유도만능줄기세포(iPSC): 네 가지 인자에 의한 재프로그래밍</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제11강 &nbsp;C08-L11</span>
+  </div>
+  <h1>유도만능줄기세포(iPSC): 네 가지 인자에 의한 재프로그래밍</h1>
+  <p class="subtitle">분화된 섬유아세포에 전사인자 네 개를 도입하여 배아줄기세포에 준하는 상태로 되돌린다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Takahashi K, Yamanaka S.</span>
+      <span class="ttl">Induction of pluripotent stem cells from mouse embryonic and adult fibroblast cultures by defined factors.</span>
+      <em>Cell</em>. 2006 Aug 25;126(4):663–676.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/16904174/" target="_blank" rel="noopener">16904174</a></span><span class="tag">DOI <a href="https://doi.org/10.1016/j.cell.2006.07.024" target="_blank" rel="noopener">10.1016/j.cell.2006.07.024</a></span><span class="tag">2012년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>분화의 가역성을 둘러싼 선행 연구의 맥락에서 이 논문의 질문을 위치시킨다.</li>
+    <li>Fbx15-βgeo 선별계의 설계 원리와 그것이 가능하게 한 대규모 조합 탐색을 설명한다.</li>
+    <li>24개 후보에서 4개 인자를 좁혀 간 제거 실험의 논리를 재구성한다.</li>
+    <li>iPS 세포가 배아줄기세포와 같은 점과 다른 점을 구분하고, 이 논문이 증명한 범위를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    체세포 핵이식과 세포 융합 실험은 분화된 세포의 핵이 만능성 상태로 되돌아갈 수 있음을 보여 왔다. 난자의 세포질이나 배아줄기세포의 세포질에 분화된 핵을 놓으면 유전자 발현 양상이 초기화된다. 이는 분화가 유전정보의 소실이 아니라 가역적인 후성유전적 상태의 문제임을 뜻한다.
+  </p>
+  <p>
+    그러나 그 초기화를 일으키는 실체가 무엇인지는 알려지지 않았다. 난자나 배아줄기세포에 들어 있는 수많은 인자 가운데 어떤 것이 핵심인가. 저자들은 만능성을 유지하는 데 관여한다고 알려진 인자들을 체세포에 직접 도입하면 난자나 융합 없이도 초기화를 재현할 수 있으리라고 가정하였다. 문제는 후보가 수십 개이고 조합의 수가 지나치게 많아, 하나씩 시험하는 방식으로는 탐색이 불가능하다는 점이었다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">탐색 문제의 구조</div>
+    <p>
+      후보가 24개일 때 가능한 부분집합은 1,600만 개가 넘는다. 저자들의 전략은 조합을 하나씩 시도하는 대신, 전부 넣은 뒤 하나씩 빼는 것이었다. 전부 넣은 조건에서 결과가 나타난다면, 어떤 인자를 뺐을 때 결과가 사라지는지를 보아 필수 인자를 역으로 찾아낼 수 있다. 이 설계가 성립하려면 성공한 세포만 살아남는 선별 장치가 반드시 필요하다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>선별</strong>: 만능성을 획득한 극소수의 세포만 골라내는 장치를 어떻게 만드는가.</li>
+    <li><strong>충분성</strong>: 정의된 인자들의 도입만으로 체세포를 만능 상태로 되돌릴 수 있는가.</li>
+    <li><strong>최소 집합</strong>: 그렇다면 필요한 인자는 몇 개이며 무엇인가.</li>
+    <li><strong>동등성</strong>: 얻어진 세포는 배아줄기세포와 어디까지 같은가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>후보 선정</strong>: 배아줄기세포에서 만능성 유지에 관여한다고 알려진 24개 유전자를 후보로 선정하였다.</li>
+    <li><strong>선별계 구축</strong>: 배아줄기세포와 초기 배아에서 특이적으로 발현되는 Fbx15 좌위에 상동재조합으로 βgeo 카세트를 넣었다. βgeo는 β-갈락토시다아제와 네오마이신 저항성의 융합 단백질이므로, Fbx15가 켜진 세포만 G418에서 살아남는다. Fbx15 자체는 배아줄기세포의 만능성에 필수적이지 않다.</li>
+    <li><strong>도입</strong>: 이 녹인 생쥐에서 얻은 배아 섬유아세포에 24개 유전자를 레트로바이러스로 도입하고 STO 지지세포 위에서 배양하였다.</li>
+    <li><strong>제거 실험</strong>: 24개 전부를 넣은 조건에서 콜로니가 생기는 것을 확인한 뒤, 한 번에 하나씩 빼면서 콜로니 형성이 소실되거나 크게 감소하는 인자를 찾았다.</li>
+    <li><strong>특성 분석</strong>: 얻어진 세포의 형태, 증식, 만능성 표지 유전자 발현, 유전체 전반의 발현 양상, 프로모터 DNA 메틸화를 배아줄기세포와 비교하였다.</li>
+    <li><strong>분화능 검정</strong>: 배아체 형성, 누드 생쥐 피하 이식에 의한 기형종 형성, 배반포 주입에 의한 배아 기여를 시험하였다.</li>
+    <li><strong>성체 세포 확장</strong>: 배아 섬유아세포뿐 아니라 성체 꼬리 끝 섬유아세포에서도 같은 절차를 적용하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Fbx15-beta-geo 선별계와 24인자 도입 전략 모식도">
+      <text class="svg-t" x="40" y="24">선별계의 설계</text>
+      <rect x="40" y="38" width="120" height="24" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="72" y="55" fill="#1d4e6f">Fbx15 좌위</text>
+      <rect x="160" y="38" width="120" height="24" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="188" y="55" fill="#3a6b4a">βgeo 카세트</text>
+      <text class="svg-s" x="296" y="48">Fbx15는 배아줄기세포와 초기 배아에서만 켜진다</text>
+      <text class="svg-s" x="296" y="64">βgeo = β-갈락토시다아제 + 네오마이신 저항성</text>
+
+      <line x1="40" y1="82" x2="720" y2="82" stroke="#dfe3e8"/>
+
+      <rect x="40" y="98" width="130" height="50" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="52" y="118">녹인 생쥐에서 얻은</text>
+      <text class="svg-s" x="52" y="136">배아 섬유아세포</text>
+      <line x1="170" y1="123" x2="188" y2="123" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="194,123 184,118 184,128" fill="#9aa4b0"/>
+
+      <rect x="200" y="98" width="140" height="50" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="212" y="118" fill="#8a5a1a">24개 후보 유전자를</text>
+      <text class="svg-s" x="212" y="136" fill="#8a5a1a">레트로바이러스로 도입</text>
+      <line x1="340" y1="123" x2="358" y2="123" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="364,123 354,118 354,128" fill="#9aa4b0"/>
+
+      <rect x="370" y="98" width="130" height="50" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="382" y="118" fill="#8a3a2e">G418 선별</text>
+      <text class="svg-s" x="382" y="136" fill="#8a3a2e">Fbx15가 켜진 세포만 생존</text>
+      <line x1="500" y1="123" x2="518" y2="123" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="524,123 514,118 514,128" fill="#9aa4b0"/>
+
+      <rect x="530" y="98" width="140" height="50" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="542" y="118" fill="#3a6b4a">도입 16일째</text>
+      <text class="svg-s" x="542" y="136" fill="#3a6b4a">저항성 콜로니 출현</text>
+
+      <text class="svg-s" x="40" y="180">선별 장치가 없으면 극소수의 성공 세포를 수많은 미전환 섬유아세포 속에서 찾아낼 수 없다.</text>
+      <text class="svg-s" x="40" y="200">Fbx15가 만능성 자체에 필수적이지 않다는 점도 중요하다. 선별 표지가 결과에 개입하지 않기 때문이다.</text>
+      <text class="svg-s" x="40" y="220">이 콜로니에서 유래한 세포를 유도만능줄기세포(iPS cell)로 명명하였다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> Fbx15-βgeo 선별계. 만능성 상태에서만 켜지는 좌위에 약제 저항성 유전자를 넣어, 성공한 소수의 세포만 살아남게 하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1</span>
+      <span class="fig-title">24개 인자의 동시 도입</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>배아줄기세포에서 만능성 유지에 관여한다고 알려진 24개 후보를 선정하고, Fbx15-βgeo 녹인 배아 섬유아세포에 레트로바이러스로 도입하였다.</dd>
+      <dt>결과</dt>
+      <dd>24개를 모두 도입한 조건에서 도입 16일째 G418 저항성 콜로니가 관찰되었다. 콜로니는 배아줄기세포와 유사한 형태를 보였다.</dd>
+      <dt>명명</dt>
+      <dd>이 세포를 유도만능줄기세포(induced pluripotent stem cell, iPS cell)로 명명하였다.</dd>
+      <dt>해석</dt>
+      <dd>이 단계에서 증명된 것은 '정의된 인자들의 집합으로 초기화가 가능하다'는 사실이다. 어떤 인자가 필요한지는 아직 알 수 없다. 그러나 가능하다는 사실만으로도 탐색의 방향이 결정된다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="인자 제거 실험의 논리 모식도">
+      <text class="svg-t" x="40" y="24">제거 실험: 하나씩 빼면서 필수 인자를 찾는다</text>
+      <text class="svg-s" x="40" y="46">막대는 각 조건에서 형성된 G418 저항성 콜로니 수를 개념적으로 나타낸다.</text>
+
+      <text class="svg-l" x="40" y="78">24개 전부</text>
+      <rect x="190" y="64" width="420" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="190" y="64" width="360" height="18" fill="#1d4e6f"/>
+      <text class="svg-s" x="620" y="78">기준</text>
+
+      <text class="svg-l" x="40" y="108">Oct3/4 제외</text>
+      <rect x="190" y="94" width="420" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <text class="svg-s" x="620" y="108" fill="#8a3a2e">콜로니 없음</text>
+
+      <text class="svg-l" x="40" y="132">Sox2 제외</text>
+      <rect x="190" y="118" width="420" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <text class="svg-s" x="620" y="132" fill="#8a3a2e">콜로니 없음</text>
+
+      <text class="svg-l" x="40" y="156">Klf4 제외</text>
+      <rect x="190" y="142" width="420" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <text class="svg-s" x="620" y="156" fill="#8a3a2e">콜로니 없음</text>
+
+      <text class="svg-l" x="40" y="180">c-Myc 제외</text>
+      <rect x="190" y="166" width="420" height="18" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="190" y="166" width="42" height="18" fill="#c9847b"/>
+      <text class="svg-s" x="620" y="180" fill="#8a3a2e">크게 감소</text>
+
+      <text class="svg-s" x="40" y="202">나머지 20개 인자는 하나씩 빼도 콜로니 형성이 유지되었다. 네 인자만으로 재구성하자 iPS 세포가 생성되었다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 제거 실험의 논리. 조합을 더해 가는 대신 빼면서 필수 인자를 역으로 특정하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 2</span>
+      <span class="fig-title">네 가지 인자로의 수렴</span></div>
+    <dl>
+      <dt>제거 실험</dt>
+      <dd>24개 전부를 도입한 조건을 기준으로 하나씩 제외하며 콜로니 형성을 비교하였다. Oct3/4, Sox2, Klf4를 각각 제외하면 저항성 콜로니가 형성되지 않았고, c-Myc을 제외하면 콜로니가 크게 감소하였다.</dd>
+      <dt>재구성</dt>
+      <dd>이 네 인자만을 도입하자 iPS 세포가 생성되었다. 즉 네 인자는 이 조건에서 필요하고 또한 충분하였다.</dd>
+      <dt>확장</dt>
+      <dd>배아 섬유아세포뿐 아니라 성체 꼬리 끝 섬유아세포에서도 같은 네 인자로 iPS 세포를 얻었다. 초기화가 배아 조직에 국한되지 않음을 뜻한다.</dd>
+      <dt>해석</dt>
+      <dd>제거 설계는 조합 폭발을 피하는 동시에, 각 인자의 기여를 같은 배경에서 비교할 수 있게 한다. 다만 이 방법은 '24개 전부가 있는 상태에서의 필수성'을 측정하므로, 다른 배경에서는 다른 최소 집합이 가능하다는 점을 배제하지 않는다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="iPS 세포와 배아줄기세포의 비교 모식도">
+      <text class="svg-t" x="40" y="24">iPS 세포의 특성 평가</text>
+      <rect x="40" y="38" width="330" height="140" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="60" fill="#3a6b4a">배아줄기세포와 같았던 점</text>
+      <text class="svg-s" x="54" y="82" fill="#3a6b4a">· 콜로니 형태와 증식 양상</text>
+      <text class="svg-s" x="54" y="102" fill="#3a6b4a">· 만능성 표지 유전자의 발현</text>
+      <text class="svg-s" x="54" y="122" fill="#3a6b4a">· 배아체 형성 능력</text>
+      <text class="svg-s" x="54" y="142" fill="#3a6b4a">· 누드 생쥐에서 세 배엽을 포함한</text>
+      <text class="svg-s" x="64" y="160" fill="#3a6b4a">  기형종 형성</text>
+
+      <rect x="390" y="38" width="330" height="140" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="404" y="60" fill="#8a3a2e">달랐던 점</text>
+      <text class="svg-s" x="404" y="82" fill="#8a3a2e">· 유전체 전반의 발현 양상이 동일하지 않음</text>
+      <text class="svg-s" x="404" y="102" fill="#8a3a2e">· 만능성 유전자 프로모터의 DNA 메틸화가</text>
+      <text class="svg-s" x="414" y="120" fill="#8a3a2e">  완전히 해제되지 않음</text>
+      <text class="svg-s" x="404" y="142" fill="#8a3a2e">· 배반포 주입 시 배아 발생에 기여하였으나</text>
+      <text class="svg-s" x="414" y="160" fill="#8a3a2e">  생식계열 전달은 확인되지 않음</text>
+      <text class="svg-s" x="40" y="200">이 논문의 iPS 세포는 Fbx15 발현을 기준으로 선별된 것이며, 이후 더 엄격한 선별 표지를 쓴 연구에서 차이가 해소되었다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> iPS 세포와 배아줄기세포의 비교. 기능적 분화능은 확인되었으나 후성유전적 초기화는 불완전하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 3–6</span>
+      <span class="fig-title">iPS 세포의 특성과 한계</span></div>
+    <dl>
+      <dt>유사점</dt>
+      <dd>iPS 세포는 배아줄기세포와 유사한 콜로니 형태와 증식 양상을 보였고, 만능성 표지 유전자를 발현하였으며, 배아체를 형성하였다.</dd>
+      <dt>분화능</dt>
+      <dd>누드 생쥐에 피하 이식하면 세 배엽 모두에서 유래한 조직을 포함하는 기형종을 형성하였다. 만능성의 기능적 기준을 충족한다.</dd>
+      <dt>차이점</dt>
+      <dd>유전체 전반의 발현 양상은 배아줄기세포와 완전히 일치하지 않았다. 만능성 유전자 프로모터의 DNA 메틸화도 완전히 해제되지 않았다.</dd>
+      <dt>배아 기여</dt>
+      <dd>배반포에 주입하였을 때 배아 발생에 기여하였으나, 생식계열로의 전달은 확인되지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>선별 표지인 Fbx15는 만능성 상태에서 비교적 이른 시기에 켜지므로, 초기화가 완전히 끝나지 않은 세포도 선별을 통과할 수 있다. 이 논문의 한계는 기술의 한계라기보다 선별 기준의 엄격성 문제였으며, 이후 Nanog 등 더 늦게 켜지는 유전자를 선별 표지로 사용한 연구에서 생식계열 전달이 가능한 iPS 세포가 얻어졌다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>핵심 결론</th><td>Oct3/4, Sox2, Klf4, c-Myc 네 전사인자의 도입만으로 분화된 섬유아세포를 만능 상태로 되돌릴 수 있다.</td></tr>
+      <tr><th>방법론</th><td>Fbx15-βgeo 선별계와 제거 실험의 조합이 조합 폭발을 피하면서 필수 인자를 특정하게 하였다.</td></tr>
+      <tr><th>일반성</th><td>배아 섬유아세포와 성체 섬유아세포 모두에서 작동하였다.</td></tr>
+      <tr><th>기능 검정</th><td>세 배엽을 포함한 기형종 형성으로 만능성이 기능적으로 확인되었다.</td></tr>
+      <tr><th>미완</th><td>전역 발현과 DNA 메틸화는 배아줄기세포와 완전히 같지 않았고, 생식계열 전달은 확인되지 않았다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이듬해 더 엄격한 선별 표지를 사용하여 생식계열 전달이 가능한 생쥐 iPS 세포가 보고되었고, 같은 해에 사람 섬유아세포에서도 iPS 세포가 수립되었다. 이후 재프로그래밍은 레트로바이러스 대신 에피솜 벡터, mRNA, 단백질, 저분자 화합물을 사용하는 방향으로 발전하였고, c-Myc을 제외한 조합도 가능해졌다. iPS 세포는 질환 모델링, 약물 반응 평가, 세포 치료의 재료로 사용되고 있으며, 분화된 상태를 직접 다른 세포 유형으로 전환하는 직접 전환 연구로도 이어졌다. Yamanaka는 2012년 노벨생리의학상을 수상하였다. 부분적 재프로그래밍을 노화 연구에 적용한 사례는 제19강에서 다룬다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>레트로바이러스를 사용하므로 도입 유전자가 유전체에 삽입된다. 삽입 위치에 따른 영향과 도입 유전자의 재활성화 위험이 있다.</li>
+    <li>c-Myc은 알려진 발암유전자이며, 이 방식으로 만든 세포는 종양 형성 위험을 수반한다.</li>
+    <li>재프로그래밍 효율이 매우 낮다. 왜 극소수의 세포만 전환되는지, 그 세포가 원래 특별했는지는 설명되지 않았다.</li>
+    <li>Fbx15 선별로 얻은 세포는 전역 발현과 메틸화에서 배아줄기세포와 차이를 보였다. 만능성의 기준을 무엇으로 삼을지의 문제가 남는다.</li>
+    <li>생식계열 전달이 확인되지 않아, 이 논문 시점에서 만능성의 가장 엄격한 기준은 충족되지 않았다.</li>
+    <li>결과는 생쥐 세포에 한정되며, 사람 세포에서의 성립은 이후 연구를 기다려야 했다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>24개 후보를 하나씩 조합하는 대신 전부 넣고 하나씩 빼는 설계를 택한 이유를 설명하고, 이 설계가 놓칠 수 있는 경우를 제시하라.
+      <span class="sub">검토 사항: 두 인자가 서로를 대체할 수 있는 경우에 제거 실험이 어떤 결과를 보일지.</span></li>
+    <li>선별 표지로 사용한 Fbx15가 만능성 유지에 필수적이지 않다는 점이 왜 중요한가.</li>
+    <li>이 논문의 iPS 세포가 배아줄기세포와 전역 발현·메틸화에서 달랐던 이유를 선별 기준의 관점에서 설명하라.
+      <span class="sub">검토 사항: 초기화 과정에서 유전자들이 켜지는 시간적 순서.</span></li>
+    <li>재프로그래밍 효율이 매우 낮다는 사실을 설명할 수 있는 가설을 두 가지 제시하고, 이를 구별할 실험을 설계하라.</li>
+    <li>기형종 형성, 배아체 형성, 배반포 기여, 생식계열 전달은 모두 만능성의 검정법이다. 엄격성의 순서대로 배열하고 각각이 무엇을 보증하는지 설명하라.
+      <span class="sub">검토 사항: 각 검정이 요구하는 분화의 범위와 기능적 통합의 정도.</span></li>
+    <li>체세포 핵이식과 인자 도입에 의한 재프로그래밍을 비교하라. 두 방법이 밝히는 생물학적 사실은 각각 무엇인가.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>만능성(pluripotency)</dt><dd>세 배엽 모두의 세포로 분화할 수 있는 능력.</dd></div>
+    <div><dt>iPS 세포</dt><dd>정의된 인자의 도입으로 체세포에서 유도된 만능줄기세포.</dd></div>
+    <div><dt>Fbx15</dt><dd>배아줄기세포와 초기 배아에서 특이적으로 발현되는 유전자. 만능성 유지에는 필수적이지 않다.</dd></div>
+    <div><dt>βgeo</dt><dd>β-갈락토시다아제와 네오마이신 저항성의 융합 단백질. 발현 보고와 약제 선별을 동시에 수행한다.</dd></div>
+    <div><dt>G418</dt><dd>네오마이신 계열 항생제. 저항성 유전자를 발현하는 세포만 생존한다.</dd></div>
+    <div><dt>레트로바이러스 전달</dt><dd>유전자를 숙주 유전체에 삽입하여 지속적으로 발현시키는 전달 방식.</dd></div>
+    <div><dt>배아체</dt><dd>부유 배양에서 만능줄기세포가 형성하는 구형 구조. 자발적 분화의 지표로 쓰인다.</dd></div>
+    <div><dt>기형종</dt><dd>세 배엽에서 유래한 조직이 섞여 있는 종양. 만능성의 생체 내 검정법으로 사용된다.</dd></div>
+    <div><dt>생식계열 전달</dt><dd>주입한 세포가 생식세포로 분화하여 다음 세대로 전달되는 것. 만능성의 가장 엄격한 기준이다.</dd></div>
+    <div><dt>후성유전적 초기화</dt><dd>DNA 메틸화와 히스톤 변형 등 분화 상태를 규정하는 표지가 배아 상태로 되돌아가는 과정.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Okita K, Ichisaka T, Yamanaka S. Generation of germline-competent induced pluripotent stem cells. <em>Nature</em> 2007. <span class="pm">PMID 17554338</span>
+      <span class="note">Nanog를 선별 표지로 사용하여 생식계열 전달이 가능한 iPS 세포를 얻었다.</span></li>
+    <li>Takahashi K, et al. Induction of pluripotent stem cells from adult human fibroblasts by defined factors. <em>Cell</em> 2007. <span class="pm">PMID 18035408</span>
+      <span class="note">사람 세포에서의 iPS 세포 수립.</span></li>
+    <li>Yu J, et al. Induced pluripotent stem cell lines derived from human somatic cells. <em>Science</em> 2007. <span class="pm">PMID 18029452</span>
+      <span class="note">다른 인자 조합을 사용한 독립적 보고.</span></li>
+    <li>Gurdon JB. The developmental capacity of nuclei taken from intestinal epithelium cells of feeding tadpoles. <em>J Embryol Exp Morphol</em> 1962. <span class="pm">PMID 13951335</span>
+      <span class="note">체세포 핵이식으로 분화의 가역성을 보인 선행 연구.</span></li>
+    <li>Ocampo A, et al. In vivo amelioration of age-associated hallmarks by partial reprogramming. <em>Cell</em> 2016. <span class="pm">PMID 27984723</span>
+      <span class="note">제19강. 재프로그래밍 인자를 노화 연구에 적용한 사례.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제11강 (C08-L11)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

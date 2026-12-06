@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L42 · Foxp3와 조절 T세포의 발생</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제42강 &nbsp;C08-L42</span>
+  </div>
+  <h1>Foxp3와 조절 T세포의 발생</h1>
+  <p class="subtitle">한 전사인자의 강제 발현이 순진 T세포를 억제 세포로 전환한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Hori S, Nomura T, Sakaguchi S.</span>
+      <span class="ttl">Control of regulatory T cell development by the transcription factor Foxp3.</span>
+      <em>Science</em>. 2003 Feb 14;299(5609):1057–1061.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/12522256/" target="_blank" rel="noopener">12522256</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.1079490" target="_blank" rel="noopener">10.1126/science.1079490</a></span><span class="tag">온라인 선공개 2003-01-09</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>면역학적 자기관용이 수동적 제거만으로 설명되지 않는 이유를 서술한다.</li>
+    <li>사람 질환과 생쥐 돌연변이의 대응이 연구의 단서를 제공하는 과정을 설명한다.</li>
+    <li>강제 발현 실험이 '충분하다'를 보이는 논리를 서술한다.</li>
+    <li>계통 결정 전사인자라는 개념과 그 한계를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    면역계는 자기 성분에 반응하는 림프구를 제거해야 한다. 흉선에서 자기 항원에 강하게 반응하는 T세포가 제거되는 것이 중추성 관용의 기작이다. 그러나 이 과정은 완전하지 않아 자기반응성 T세포가 말초로 빠져나온다.
+  </p>
+  <p>
+    조절 T세포는 자기반응성 림프구를 능동적으로 억제함으로써 면역학적 자기관용의 유지에 관여한다. CD4와 CD25를 함께 발현하는 세포군이 이 기능을 담당한다는 점이 선행 연구에서 확립되어 있었다. 그러나 이들의 발생을 결정하는 분자적 기작은 거의 알려지지 않았다. CD25는 인터루킨-2 수용체의 한 사슬로, 활성화된 보통의 T세포도 발현하므로 조절 T세포만을 특정하는 표지가 되지 못한다는 문제가 있었다.
+  </p>
+  <p>
+    단서는 두 가지 질환에 있었다. 생쥐의 scurfy 돌연변이와 사람의 IPEX 증후군은 모두 치명적인 다장기 자가면역을 일으키며, 두 질환 모두 Foxp3 유전자의 변이에 의한 것으로 밝혀져 있었다. Foxp3는 포크헤드/윙드헬릭스 전사인자를 암호화한다. 두 질환의 표현형이 조절 T세포의 결손으로 설명될 수 있다는 점이 이 연구의 출발 가설이었다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">계통 결정 전사인자라는 개념</div>
+    <p>
+      T세포의 분화에서 특정 전사인자가 세포의 운명을 결정하는 사례가 알려져 있었다. T-bet은 Th1 계통을, GATA-3는 Th2 계통을 지정한다. 이런 인자들은 두 가지 성질을 가진다. 해당 계통에서 특이적으로 발현되고, 강제로 발현시키면 다른 세포를 그 계통으로 전환시킨다. Foxp3가 조절 T세포에 대해 같은 역할을 하는지가 이 연구가 검정한 명제이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>발현</strong>: Foxp3는 조절 T세포에서 특이적으로 발현되는가.</li>
+    <li><strong>충분성</strong>: Foxp3를 강제 발현시키면 순진 T세포가 조절 T세포가 되는가.</li>
+    <li><strong>표현형</strong>: 전환된 세포는 자연 발생 조절 T세포와 얼마나 닮았는가.</li>
+    <li><strong>기능</strong>: 생체 내에서 자가면역을 억제하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>발현 분석</strong>: CD4⁺CD25⁺ 세포군과 CD4⁺CD25⁻ 세포군, 그리고 다른 면역세포 집단에서 Foxp3의 발현을 비교하였다.</li>
+    <li><strong>레트로바이러스 전달</strong>: 정상 생쥐의 말초 CD4⁺CD25⁻ 순진 T세포에 레트로바이러스로 Foxp3를 도입하여 강제 발현시켰다.</li>
+    <li><strong>표현형 검정</strong>: 전환된 세포의 증식 능력과 T세포 수용체 자극에 대한 사이토카인 분비를 측정하였다.</li>
+    <li><strong>억제능 검정</strong>: 체외에서 다른 T세포의 증식을 억제하는지 확인하였다.</li>
+    <li><strong>생체 내 검정</strong>: 염증성 장질환과 자가면역 위염 모델에 세포를 이입하여 질환 발생을 억제하는지 평가하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="자기관용의 두 기작 모식도">
+      <text class="svg-t" x="40" y="24">자기관용의 두 기작</text>
+
+      <rect x="40" y="40" width="330" height="112" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="62" fill="#1d4e6f">중추성 관용 — 제거</text>
+      <text class="svg-s" x="54" y="88" fill="#1d4e6f">흉선에서 자기반응성 T세포를 죽인다</text>
+      <text class="svg-s" x="54" y="110" fill="#1d4e6f">완전하지 않다</text>
+      <text class="svg-s" x="54" y="132" fill="#6a7482">빠져나온 세포가 말초에 존재한다</text>
+
+      <rect x="390" y="40" width="334" height="112" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="404" y="62" fill="#3a6b4a">말초성 관용 — 능동적 억제</text>
+      <text class="svg-s" x="404" y="88" fill="#3a6b4a">조절 T세포가 자기반응성 세포를 억제한다</text>
+      <text class="svg-s" x="404" y="110" fill="#3a6b4a">계속 작동해야 한다</text>
+      <text class="svg-s" x="404" y="132" fill="#3a6b4a">결손되면 치명적 자가면역 (scurfy, IPEX)</text>
+
+      <text class="svg-s" x="40" y="194">제거만으로 설명되지 않는 부분이 있다. 억제를 담당하는 세포가 따로 있고, 그 세포가 없으면 전신 자가면역이 일어난다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 자기관용의 두 기작. 조절 T세포는 능동적 억제를 담당한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">Foxp3의 특이적 발현</span></div>
+    <dl>
+      <dt>배경</dt>
+      <dd>조절 T세포는 자기반응성 림프구를 능동적으로 억제함으로써 면역학적 자기관용의 유지에 관여한다. 그러나 그 발생의 분자적 기작은 거의 알려지지 않았다.</dd>
+      <dt>관찰</dt>
+      <dd>Foxp3는 자연적으로 발생하는 CD4⁺ 조절 T세포에서 특이적으로 발현되었다. 주로 CD4⁺CD25⁺ 세포군이 이 유전자를 발현하였다.</dd>
+      <dt>Foxp3의 정체</dt>
+      <dd>Foxp3는 사람과 생쥐에서 자가면역·염증 증후군의 원인이 되는 유전적 결함을 가진 전사인자를 암호화한다. 사람의 IPEX 증후군과 생쥐의 scurfy 돌연변이가 여기에 해당한다.</dd>
+      <dt>해석</dt>
+      <dd>표지의 문제가 여기서 해결된다. CD25는 활성화된 보통의 T세포도 발현하므로 조절 T세포를 특정하지 못한다. Foxp3는 계통에 특이적이므로 더 나은 표지가 된다. 다만 전사인자는 핵 안에 있어 세포를 살려둔 채로 염색할 수 없다는 실용적 제약이 뒤따른다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="강제 발현 실험의 논리">
+      <text class="svg-t" x="40" y="24">강제 발현 실험: 충분성의 검정</text>
+
+      <rect x="40" y="44" width="140" height="56" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="52" y="66">CD4⁺CD25⁻</text>
+      <text class="svg-s" x="52" y="84">순진 T세포</text>
+
+      <rect x="246" y="44" width="150" height="56" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="258" y="66" fill="#8a5a1a">레트로바이러스로</text>
+      <text class="svg-s" x="258" y="84" fill="#8a5a1a">Foxp3 도입</text>
+
+      <rect x="462" y="44" width="262" height="56" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="474" y="66" fill="#3a6b4a">조절 T세포 표현형으로 전환</text>
+      <text class="svg-s" x="474" y="84" fill="#3a6b4a">자연 발생 조절 T세포와 유사</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="180" y1="72" x2="226" y2="72"/><polygon points="236,72 224,66 224,78"/>
+        <line x1="396" y1="72" x2="442" y2="72"/><polygon points="452,72 440,66 440,78"/>
+      </g>
+
+      <line x1="40" y1="126" x2="724" y2="126" stroke="#dfe3e8"/>
+      <text class="svg-s" x="40" y="152">결손 실험은 '없으면 안 된다'를 보인다 — 필요조건.</text>
+      <text class="svg-s" x="40" y="176">강제 발현 실험은 '넣으면 된다'를 보인다 — 충분조건.</text>
+      <text class="svg-s" x="40" y="206">두 결과가 함께 있을 때 '이 인자가 계통을 결정한다'는 주장이 성립한다. 한쪽만으로는 부족하다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 필요성과 충분성. 강제 발현 실험이 메우는 논리적 공백.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">강제 발현에 의한 전환</span></div>
+    <dl>
+      <dt>실험</dt>
+      <dd>정상 생쥐의 말초 CD4⁺CD25⁻ T세포에 레트로바이러스로 Foxp3를 도입하였다.</dd>
+      <dt>전환</dt>
+      <dd>Foxp3의 레트로바이러스 유전자 전달은 순진 T세포를 자연적으로 발생하는 CD4⁺ 조절 T세포와 유사한 조절 T세포 표현형으로 전환시켰다.</dd>
+      <dt>표현형</dt>
+      <dd>Foxp3를 발현하는 세포는 T세포 수용체 자극에 대해 증식이 저조하였고, 인터루킨-2, 인터페론-γ, 인터루킨-4, 인터루킨-10을 거의 분비하지 않았다. 전형적인 조절 T세포와 같은 성질이다.</dd>
+      <dt>생체 내 기능</dt>
+      <dd>이 세포들은 염증성 장질환과 자가면역 위염의 발생을 억제하였다.</dd>
+      <dt>결론</dt>
+      <dd>Foxp3는 조절 T세포의 발생을 위한 핵심 조절 유전자이다.</dd>
+      <dt>해석</dt>
+      <dd>전환된 세포가 자연 발생 조절 T세포와 '유사'하다는 표현에 주의할 필요가 있다. 여러 지표에서 닮았다는 것이지 동일하다는 뜻은 아니다. 전사인자 하나의 발현으로 계통의 모든 성질이 재현되는지는 더 정밀한 비교가 필요하다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="조절 T세포의 양면성">
+      <text class="svg-t" x="40" y="24">억제 능력의 두 얼굴</text>
+
+      <rect x="40" y="40" width="330" height="112" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="62" fill="#3a6b4a">억제가 필요한 경우</text>
+      <text class="svg-s" x="54" y="88" fill="#3a6b4a">자가면역 질환</text>
+      <text class="svg-s" x="54" y="110" fill="#3a6b4a">장기 이식 거부</text>
+      <text class="svg-s" x="54" y="132" fill="#3a6b4a">→ 조절 T세포를 늘린다</text>
+
+      <rect x="390" y="40" width="334" height="112" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="404" y="62" fill="#8a3a2e">억제가 해로운 경우</text>
+      <text class="svg-s" x="404" y="88" fill="#8a3a2e">종양 면역</text>
+      <text class="svg-s" x="404" y="110" fill="#8a3a2e">만성 감염</text>
+      <text class="svg-s" x="404" y="132" fill="#8a3a2e">→ 조절 T세포를 줄인다</text>
+
+      <text class="svg-s" x="40" y="186">같은 세포를 어느 방향으로 조절할지는 질환에 따라 정반대가 된다. 전신적 조작이 위험한 이유이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 조절 T세포 조작의 양방향성. 목표에 따라 증강과 억제가 갈린다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>발현</th><td>Foxp3는 자연적으로 발생하는 CD4⁺ 조절 T세포에서 특이적으로 발현된다.</td></tr>
+      <tr><th>질환 연관</th><td>Foxp3는 사람과 생쥐의 자가면역·염증 증후군에서 유전적으로 결손되는 전사인자를 암호화한다.</td></tr>
+      <tr><th>전환</th><td>레트로바이러스를 이용한 Foxp3 유전자 전달은 순진 T세포를 조절 T세포 표현형으로 전환시킨다.</td></tr>
+      <tr><th>표현형</th><td>전환된 세포는 증식이 저조하고 사이토카인 분비가 적으며, 자연 발생 조절 T세포와 유사하다.</td></tr>
+      <tr><th>기능</th><td>염증성 장질환과 자가면역 위염을 억제한다.</td></tr>
+      <tr><th>결론</th><td>Foxp3는 조절 T세포 발생의 핵심 조절 유전자이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    같은 시기에 두 연구실이 독립적으로 같은 결론에 도달하였다. scurfy 생쥐와 Foxp3 결손 생쥐의 치명적 자가면역 증후군이 CD4⁺CD25⁻ T세포 자체의 결함이 아니라 조절 T세포의 결손에서 비롯된다는 점, 그리고 Foxp3의 이소성 발현이 말초 CD4⁺CD25⁻ T세포에 억제 기능을 부여한다는 점이 함께 보고되었다. 이후 Foxp3는 조절 T세포의 표준 표지로 자리 잡았고, 흉선에서 유래하는 조절 T세포와 말초에서 유도되는 조절 T세포의 구분, Foxp3 유전자좌의 후성유전학적 조절, 조절 T세포 안정성의 문제로 연구가 확장되었다. 응용 측면에서는 두 방향이 모두 추구되고 있다. 자가면역 질환과 이식 거부에서는 조절 T세포를 늘리거나 체외에서 증폭하여 이입하는 전략이, 종양에서는 종양 내 조절 T세포를 줄이는 전략이 시도되고 있다. 제35강의 CTLA-4가 조절 T세포에 높게 발현되어 그 억제 기능에 관여한다는 점은 두 주제를 잇는 연결 고리이다. Sakaguchi는 조절 T세포의 발견으로 2025년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>레트로바이러스에 의한 과발현은 생리적 발현 수준과 다르다. 전사인자의 양에 따라 표적 유전자 집합이 달라질 수 있다.</li>
+    <li>전환된 세포가 자연 발생 조절 T세포와 '유사'하다는 것이지 동일하다는 증명은 아니다.</li>
+    <li>Foxp3가 어떤 표적 유전자를 조절하여 억제 기능을 만드는지 설명되지 않았다.</li>
+    <li>억제의 분자적 기작이 다루어지지 않았다. 접촉 의존적 억제인지 분비 인자에 의한 것인지 구별되지 않았다.</li>
+    <li>생쥐 실험이다. 사람 FOXP3의 역할은 별도의 연구로 확인되었으며, 사람에서는 활성화된 보통의 T세포도 일시적으로 FOXP3를 발현한다는 차이가 이후에 밝혀졌다.</li>
+    <li>흉선에서 유래하는 조절 T세포와 말초에서 유도되는 조절 T세포의 구분이 당시에는 명확하지 않았다.</li>
+    <li>전사인자는 세포 내부에 있으므로 살아 있는 세포를 분리하는 표지로는 직접 쓸 수 없다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>자기반응성 T세포를 제거하는 기작만으로 자기관용이 설명되지 않는 이유를 서술하라.
+      <span class="sub">검토 사항: 중추성 관용의 불완전성.</span></li>
+    <li>사람 질환과 생쥐 돌연변이가 같은 유전자에 의한 것이라는 사실이 연구에 어떤 이점을 주는가.</li>
+    <li>결손 실험과 강제 발현 실험이 각각 무엇을 증명하는지 구분하고, 계통 결정 인자를 주장하려면 왜 둘 다 필요한지 설명하라.
+      <span class="sub">검토 사항: 필요조건과 충분조건.</span></li>
+    <li>CD25가 조절 T세포의 표지로 불충분한 이유를 설명하고, Foxp3가 더 나은 표지인 이유와 그 실용적 한계를 함께 제시하라.
+      <span class="sub">검토 사항: 세포 내 단백질을 표지로 쓸 때의 제약.</span></li>
+    <li>조절 T세포를 늘리는 치료와 줄이는 치료가 동시에 추구되고 있다. 전신적 조작이 가지는 위험을 구체적으로 논하라.</li>
+    <li>전사인자 하나의 발현으로 세포 계통이 결정된다는 설명의 한계를 지적하라. 어떤 추가 요소가 관여할 수 있는가.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>조절 T세포(Treg)</dt><dd>자기반응성 림프구를 억제하여 자기관용을 유지하는 T세포 집단.</dd></div>
+    <div><dt>Foxp3</dt><dd>포크헤드 계열 전사인자. 조절 T세포의 계통 결정 인자이다.</dd></div>
+    <div><dt>자기관용</dt><dd>면역계가 자기 성분에 반응하지 않는 상태.</dd></div>
+    <div><dt>중추성 관용</dt><dd>흉선에서 자기반응성 T세포가 제거되는 기작.</dd></div>
+    <div><dt>말초성 관용</dt><dd>흉선 밖에서 자기반응성 세포의 활성을 억제하는 기작.</dd></div>
+    <div><dt>scurfy</dt><dd>Foxp3 변이로 치명적 자가면역을 보이는 생쥐 계통.</dd></div>
+    <div><dt>IPEX 증후군</dt><dd>FOXP3 변이에 의한 사람의 X염색체 연관 면역조절이상·다내분비병증·장병증.</dd></div>
+    <div><dt>CD25</dt><dd>인터루킨-2 수용체 α 사슬. 활성화된 T세포도 발현한다.</dd></div>
+    <div><dt>레트로바이러스 유전자 전달</dt><dd>분열하는 세포의 유전체에 유전자를 삽입하여 발현시키는 방법.</dd></div>
+    <div><dt>계통 결정 전사인자</dt><dd>특정 세포 계통의 발생을 지정하는 전사인자. T-bet, GATA-3 등이 예이다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Fontenot JD, Gavin MA, Rudensky AY. Foxp3 programs the development and function of CD4+CD25+ regulatory T cells. <em>Nat Immunol</em> 2003. <span class="pm">PMID 12612578</span>
+      <span class="note">같은 결론에 도달한 독립적 연구.</span></li>
+    <li>Sakaguchi S, et al. Immunologic self-tolerance maintained by activated T cells expressing IL-2 receptor alpha-chains (CD25). <em>J Immunol</em> 1995. <span class="pm">PMID 7636184</span>
+      <span class="note">CD4+CD25+ 조절 T세포의 최초 동정.</span></li>
+    <li>Bennett CL, et al. The immune dysregulation, polyendocrinopathy, enteropathy, X-linked syndrome (IPEX) is caused by mutations of FOXP3. <em>Nat Genet</em> 2001. <span class="pm">PMID 11137993</span>
+      <span class="note">사람 질환의 원인 유전자 동정.</span></li>
+    <li>Wing K, et al. CTLA-4 control over Foxp3+ regulatory T cell function. <em>Science</em> 2008. <span class="pm">PMID 18845758</span>
+      <span class="note">조절 T세포의 억제 기작과 CTLA-4.</span></li>
+    <li>Leach DR, Krummel MF, Allison JP. Enhancement of antitumor immunity by CTLA-4 blockade. <em>Science</em> 1996. <span class="pm">PMID 8596936</span>
+      <span class="note">제35강. 억제 해제의 다른 축.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제42강 (C08-L42)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

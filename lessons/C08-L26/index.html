@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L26 · 암의 특징(Hallmarks of Cancer): 새로운 차원</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제26강 &nbsp;C08-L26</span>
+  </div>
+  <h1>암의 특징(Hallmarks of Cancer): 새로운 차원</h1>
+  <p class="subtitle">방대한 암 연구를 몇 개의 기능적 능력으로 압축하는 개념틀과 그 최신 확장</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Hanahan D.</span>
+      <span class="ttl">Hallmarks of cancer: new dimensions.</span>
+      <em>Cancer Discov</em>. 2022 Jan;12(1):31–46.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/35022204/" target="_blank" rel="noopener">35022204</a></span><span class="tag">DOI <a href="https://doi.org/10.1158/2159-8290.CD-21-1059" target="_blank" rel="noopener">10.1158/2159-8290.CD-21-1059</a></span><span class="tag">종설(review) 논문</span><span class="tag">온라인 선공개 2021-11-29</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>'암의 특징'이라는 개념틀이 무엇을 하는 도구인지, 그리고 무엇을 하지 않는지 설명한다.</li>
+    <li>특징(hallmark)과 조력 특성(enabling characteristic)의 구분을 서술한다.</li>
+    <li>2022년에 새로 제안된 네 항목의 내용과 그 근거의 성격을 설명한다.</li>
+    <li>발견 논문이 아닌 개념틀 논문을 강독할 때의 평가 기준을 세운다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    암은 수백 가지 질환의 집합이며, 유전형과 표현형의 다양성은 사실상 끝이 없다. 실험과 계산 기술이 발전하면서 이 다양성에 관한 자료는 더욱 빠르게 축적되고 있다. 문제는 자료의 부족이 아니라 자료를 조직할 원리의 부족이었다.
+  </p>
+  <p>
+    2000년에 제시된 '암의 특징'은 이 문제에 대한 하나의 답이었다. 정상 세포가 종양 세포로 바뀌는 과정에서 획득하는 <em>기능적 능력</em>을 여섯 가지로 정리한 것이다. 2011년 개정판에서는 두 가지가 '떠오르는 특징'으로, 두 가지가 '조력 특성'으로 추가되었다. 그로부터 11년이 지난 시점에서, 떠오르는 특징으로 분류되었던 두 항목은 이제 원래의 여섯 가지와 마찬가지로 핵심 특징으로 간주할 수 있게 되었다.
+  </p>
+  <p>
+    이 논문은 그다음 단계를 묻는다. 지난 10여 년의 연구에서 또 어떤 측면이 개념틀에 편입될 만한 후보로 떠올랐는가.
+  </p>
+  <div class="box box--key">
+    <div class="bt">개념틀의 성격</div>
+    <p>
+      '암의 특징'은 발견이 아니라 <em>발견법(heuristic)</em>이다. 복잡성을 잠정적인 원리의 집합으로 압축하는 도구이며, 그 자체로 검정 가능한 가설이 아니다. 따라서 평가 기준도 달라진다. 참인가 거짓인가가 아니라, 연구를 조직하고 소통을 가능하게 하는 데 유용한가, 그리고 새로운 자료를 수용할 만큼 유연한가를 묻게 된다. 저자 자신도 제시된 항목들이 '잠정적'임을 거듭 강조한다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 종설이 다루는 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>개정의 필요</strong>: 기존 개념틀로 포괄되지 않는 암의 측면은 무엇인가.</li>
+    <li><strong>범주의 구분</strong>: 새 항목은 특징인가, 조력 특성인가, 미세환경의 구성 요소인가.</li>
+    <li><strong>근거의 수준</strong>: 각 제안을 뒷받침하는 증거는 어느 정도인가.</li>
+    <li><strong>함의</strong>: 개정된 틀은 암 의학에 어떤 방향을 제시하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>형식</strong>: 이 논문은 실험 논문이 아니라 종설이다. 새로운 자료를 생산하지 않고, 축적된 문헌을 검토하여 개념틀을 재구성한다.</li>
+    <li><strong>범주 정의</strong>: 기능적 능력 자체를 가리키는 '특징'과, 그 능력을 획득하게 하는 분자·세포 수준의 기작을 가리키는 '조력 특성'을 구분한다.</li>
+    <li><strong>기존 항목의 재평가</strong>: 2011년에 떠오르는 특징으로 분류했던 항목들이 핵심 특징으로 승격될 수 있는지 검토한다.</li>
+    <li><strong>신규 항목 제안</strong>: 각 후보에 대해 지지하는 문헌을 제시하되, 제시된 예가 예시적이며 망라적이지 않음을 명시한다.</li>
+    <li><strong>미세환경 구성 요소 보완</strong>: 종양 미세환경에서 기능적으로 중요한 세포 유형의 목록을 갱신한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 214" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="특징과 조력 특성의 구분 모식도">
+      <text class="svg-t" x="40" y="24">개념틀의 두 층위</text>
+      <rect x="40" y="40" width="330" height="128" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="62" fill="#1d4e6f">특징 (hallmark)</text>
+      <text class="svg-s" x="54" y="88" fill="#1d4e6f">세포가 정상에서 종양으로 가는 과정에서</text>
+      <text class="svg-s" x="54" y="106" fill="#1d4e6f">획득하는 <tspan font-weight="700">기능적 능력</tspan></text>
+      <text class="svg-s" x="54" y="134" fill="#6a7482">무엇을 할 수 있게 되는가</text>
+      <text class="svg-s" x="54" y="156" fill="#6a7482">예: 증식 신호의 지속, 세포사 회피, 전이</text>
+
+      <rect x="390" y="40" width="334" height="128" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="404" y="62" fill="#8a5a1a">조력 특성 (enabling characteristic)</text>
+      <text class="svg-s" x="404" y="88" fill="#8a5a1a">그 능력을 획득하게 <tspan font-weight="700">만드는 기작</tspan></text>
+      <text class="svg-s" x="404" y="114" fill="#6a7482">어떻게 그렇게 되는가</text>
+      <text class="svg-s" x="404" y="140" fill="#6a7482">예: 유전체 불안정성과 변이,</text>
+      <text class="svg-s" x="416" y="158" fill="#6a7482">종양 촉진 염증</text>
+      <text class="svg-s" x="40" y="200">능력과 그 획득 기작을 분리한 것이 이 개념틀의 구조적 장점이다. 같은 능력이 서로 다른 기작으로 획득될 수 있기 때문이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 특징과 조력 특성의 구분. 무엇을 할 수 있게 되는가와 어떻게 그렇게 되는가를 서로 다른 층위로 다룬다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">개념틀</span>
+      <span class="fig-title">기존 구성의 정리</span></div>
+    <dl>
+      <dt>출발</dt>
+      <dd>암의 특징은 정상 세포가 신생물 성장 상태로 이행하면서 획득하는 기능적 능력의 집합으로 제안되었다.</dd>
+      <dt>두 범주</dt>
+      <dd>능력 자체를 가리키는 '특징'과, 그 능력을 얻게 하는 기작을 가리키는 '조력 특성'이 구분된다.</dd>
+      <dt>승격</dt>
+      <dd>2011년 개정에서 '떠오르는 특징'으로 분류되었던 두 항목은 11년이 지난 지금 원래의 여섯 가지와 마찬가지로 핵심 특징으로 간주할 수 있으며, 현재의 도식에 그렇게 포함된다.</dd>
+      <dt>해석</dt>
+      <dd>개념틀이 시간에 따라 개정된다는 사실 자체가 이것이 가설이 아니라 도구임을 보여 준다. 도구는 참·거짓이 아니라 유용성으로 평가된다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="2022년에 제안된 네 가지 항목 모식도">
+      <text class="svg-t" x="40" y="24">2022년에 제안된 네 항목</text>
+
+      <rect x="40" y="38" width="330" height="86" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="54" y="60" fill="#1d4e6f">새로운 특징으로 제안</text>
+      <text class="svg-l" x="54" y="86" fill="#1d4e6f">표현형 가소성의 해제</text>
+      <text class="svg-s" x="54" y="108" fill="#6a7482">분화가 교란되어 세포가 정체성을 바꿀 수 있게 된다</text>
+
+      <rect x="390" y="38" width="334" height="86" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="404" y="60" fill="#8a5a1a">새로운 조력 특성으로 제안</text>
+      <text class="svg-l" x="404" y="84" fill="#8a5a1a">비변이성 후성유전적 재프로그래밍</text>
+      <text class="svg-l" x="404" y="106" fill="#8a5a1a">다형적 미생물군</text>
+
+      <rect x="40" y="136" width="684" height="62" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="158" fill="#3a6b4a">미세환경 구성 요소로 추가 제안</text>
+      <text class="svg-l" x="54" y="182" fill="#3a6b4a">노화세포 — 다양한 기원의 노화세포가 종양 미세환경의 기능적 세포 유형 목록에 더해질 수 있다</text>
+      <text class="svg-s" x="40" y="226">네 항목은 서로 다른 범주에 속한다. 무엇이 능력이고 무엇이 기작이며 무엇이 환경의 구성 요소인지 구분하는 것이 이 제안의 핵심이다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 2022년 제안의 구조. 네 항목이 각각 다른 범주에 배치된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">제안 1</span>
+      <span class="fig-title">표현형 가소성의 해제</span></div>
+    <dl>
+      <dt>내용</dt>
+      <dd>정상 세포에서는 분화 상태를 바꾸는 능력이 제한되어 있다. 암세포는 이 제약을 풀어 분화를 교란된 여러 형태로 전환할 수 있다.</dd>
+      <dt>범주</dt>
+      <dd>저자는 이것이 조력 특성이 아니라 그 자체로 구별되는 하나의 특징적 능력일 가능성을 제기한다.</dd>
+      <dt>근거</dt>
+      <dd>표현형 가소성이 암의 발생과 진행에서 핵심적 구성 요소임을 시사하는 증거가 축적되어 있다.</dd>
+      <dt>함의</dt>
+      <dd>가소성이 하나의 능력이라면, 그것을 표적하는 접근이 성립한다. 분화를 유도하여 암세포의 정체성을 고정하려는 분화 치료가 그 예이다.</dd>
+      <dt>해석</dt>
+      <dd>기존 특징들이 대체로 '증식한다, 죽지 않는다, 퍼진다'처럼 행동에 관한 것이었다면, 가소성은 '무엇이 될 수 있는가'에 관한 능력이다. 범주의 성격이 다르다는 점에서 논쟁의 여지가 있다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">제안 2–3</span>
+      <span class="fig-title">두 가지 조력 특성</span></div>
+    <dl>
+      <dt>비변이성 후성유전적 재프로그래밍</dt>
+      <dd>DNA 서열의 변이 없이 후성유전적 조절의 변화만으로도 특징적 능력이 획득될 수 있다. 이는 암을 변이의 축적으로만 보는 관점을 보완한다.</dd>
+      <dt>다형적 미생물군</dt>
+      <dd>사람마다 다른 미생물군의 조성이 암의 발생과 진행, 치료 반응에 영향을 준다. 숙주의 유전체 밖에 있는 요인이 조력 특성으로 제안된 첫 사례이다.</dd>
+      <dt>범주의 선택</dt>
+      <dd>두 항목은 능력 자체가 아니라 능력을 획득하게 하는 경로이므로 조력 특성으로 분류된다. 기존의 유전체 불안정성, 종양 촉진 염증과 같은 층위이다.</dd>
+      <dt>해석</dt>
+      <dd>미생물군을 조력 특성으로 포함한 것은 개념틀의 경계를 세포 바깥으로 확장한다는 뜻이다. 제44강에서 다룰 면역항암제 반응과 미생물군의 관계가 이 제안의 배경 가운데 하나이다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">제안 4</span>
+      <span class="fig-title">미세환경의 구성 요소로서 노화세포</span></div>
+    <dl>
+      <dt>내용</dt>
+      <dd>다양한 기원의 노화세포가 종양 미세환경에서 기능적으로 중요한 세포 유형의 목록에 추가될 수 있다.</dd>
+      <dt>배경</dt>
+      <dd>노화세포는 분열을 멈춘 상태이지만 염증성 인자와 분해효소를 분비한다. 이 분비물이 주변 종양 세포의 증식, 침윤, 치료 저항에 영향을 줄 수 있다.</dd>
+      <dt>범주</dt>
+      <dd>이것은 특징이나 조력 특성이 아니라, 종양을 구성하는 세포 유형의 목록에 관한 수정이다.</dd>
+      <dt>해석</dt>
+      <dd>제18강에서 다룬 노화세포 제거 전략이 암 치료와 연결되는 지점이다. 다만 노화세포는 암 억제 기작이기도 하므로, 그 역할은 맥락에 따라 양면적이다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>성격</th><td>이 논문은 실험 논문이 아니라 개념틀을 재구성하는 종설이다.</td></tr>
+      <tr><th>승격</th><td>2011년의 떠오르는 특징 두 가지는 이제 핵심 특징으로 간주된다.</td></tr>
+      <tr><th>새 특징</th><td>표현형 가소성의 해제가 구별되는 특징적 능력으로 제안되었다.</td></tr>
+      <tr><th>새 조력 특성</th><td>비변이성 후성유전적 재프로그래밍과 다형적 미생물군이 제안되었다.</td></tr>
+      <tr><th>미세환경</th><td>노화세포가 종양 미세환경의 기능적 세포 유형으로 추가 제안되었다.</td></tr>
+      <tr><th>단서</th><td>저자는 제시된 예가 예시적이며 망라적이지 않고, 제안이 잠정적임을 명시한다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    암의 특징 개념틀은 교육, 연구 설계, 치료 전략의 분류에 널리 쓰이고 있다. 특징별로 표적 치료제를 배치하는 도식은 임상 개발의 지형을 보여 주는 데 유용하다. 동시에 비판도 있다. 개념틀이 지나치게 포괄적이어서 반증 가능성이 없다는 지적, 세포 자율적 능력에 치중하여 조직과 개체 수준의 맥락을 과소평가한다는 지적, 특징의 목록화가 기작의 이해를 대체할 수 없다는 지적이 그것이다. 강독에서는 이 개념틀을 외워야 할 목록이 아니라, 축적되는 자료를 조직하는 하나의 방식으로 다루는 것이 적절하다. 그 방식의 장점과 한계를 함께 보는 것이 이 강의의 목표이다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>종설이므로 새로운 자료를 제시하지 않는다. 제안의 타당성은 인용된 문헌의 강도에 의존한다.</li>
+    <li>저자 스스로 밝히듯 제시된 예는 예시적이며 망라적이지 않다. 반대 증거가 체계적으로 검토되지는 않았다.</li>
+    <li>개념틀 자체는 반증 가능한 가설이 아니다. 따라서 참·거짓을 묻는 방식으로 평가할 수 없다.</li>
+    <li>새 항목을 특징과 조력 특성 가운데 어디에 배치할지는 판단의 문제이며, 객관적 기준이 제시되어 있지 않다.</li>
+    <li>암종 간 차이가 큰데도 단일한 목록으로 기술하므로, 특정 암에서는 일부 항목이 적용되지 않을 수 있다.</li>
+    <li>세포가 획득하는 능력에 초점이 있어, 조직 구조와 개체 수준의 요인은 상대적으로 덜 다루어진다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>'특징'과 '조력 특성'의 구분이 왜 필요한지 설명하고, 둘의 경계가 모호해지는 사례를 들어 보라.
+      <span class="sub">검토 사항: 같은 능력이 여러 기작으로 획득될 수 있다는 점.</span></li>
+    <li>표현형 가소성을 조력 특성이 아니라 특징으로 분류한 저자의 판단을 평가하라. 반대 주장을 구성해 보라.</li>
+    <li>다형적 미생물군을 조력 특성에 포함한 것은 개념틀의 경계를 어떻게 바꾸는가.
+      <span class="sub">검토 사항: 숙주 유전체 밖의 요인을 포함할 때 생기는 문제.</span></li>
+    <li>노화세포가 암 억제 기작이면서 동시에 종양 미세환경의 구성 요소라는 양면성을 어떻게 다루어야 하는가.
+      <span class="sub">검토 사항: 맥락 의존적 역할을 개념틀에 담는 방법.</span></li>
+    <li>개념틀이 반증 가능하지 않다는 비판에 대해 어떻게 응답할 수 있는가. 발견법으로서의 가치와 과학적 가설로서의 요건을 구분하여 논하라.</li>
+    <li>자신이 연구하거나 관심 있는 암종을 하나 골라, 이 개념틀의 각 항목이 그 암종에서 어떻게 나타나는지 정리해 보라. 적용되지 않는 항목이 있다면 그 이유를 생각해 보라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>암의 특징(hallmark)</dt><dd>정상 세포가 종양 세포로 이행하며 획득하는 기능적 능력.</dd></div>
+    <div><dt>조력 특성(enabling characteristic)</dt><dd>특징적 능력의 획득을 가능하게 하는 분자·세포 수준의 기작.</dd></div>
+    <div><dt>발견법(heuristic)</dt><dd>복잡한 대상을 다루기 쉽게 정리하는 사고의 도구. 검정 가능한 가설과는 다르다.</dd></div>
+    <div><dt>표현형 가소성</dt><dd>세포가 분화 상태를 바꿀 수 있는 능력.</dd></div>
+    <div><dt>비변이성 후성유전적 재프로그래밍</dt><dd>DNA 서열 변화 없이 후성유전적 조절의 변화로 형질이 바뀌는 현상.</dd></div>
+    <div><dt>다형적 미생물군</dt><dd>개인마다 조성이 다른 미생물 집단.</dd></div>
+    <div><dt>종양 미세환경</dt><dd>종양 세포를 둘러싼 비종양 세포와 세포외 기질의 총체.</dd></div>
+    <div><dt>노화세포</dt><dd>분열을 멈추었으나 분비 활성을 유지하는 세포.</dd></div>
+    <div><dt>분화 치료</dt><dd>암세포를 분화시켜 증식 능력을 잃게 하려는 치료 전략.</dd></div>
+    <div><dt>유전체 불안정성</dt><dd>변이와 염색체 이상이 축적되기 쉬운 상태. 대표적인 조력 특성이다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Hanahan D, Weinberg RA. The hallmarks of cancer. <em>Cell</em> 2000. <span class="pm">PMID 10647931</span>
+      <span class="note">개념틀의 최초 제안.</span></li>
+    <li>Hanahan D, Weinberg RA. Hallmarks of cancer: the next generation. <em>Cell</em> 2011. <span class="pm">PMID 21376230</span>
+      <span class="note">두 가지 떠오르는 특징과 두 가지 조력 특성을 추가한 개정판.</span></li>
+    <li>Flavahan WA, Gaskell E, Bernstein BE. Epigenetic plasticity and the hallmarks of cancer. <em>Science</em> 2017. <span class="pm">PMID 28729483</span>
+      <span class="note">후성유전적 가소성에 관한 검토.</span></li>
+    <li>Sepich-Poore GD, et al. The microbiome and human cancer. <em>Science</em> 2021. <span class="pm">PMID 33766858</span>
+      <span class="note">미생물군과 암의 관계에 관한 종설.</span></li>
+    <li>Baker DJ, et al. Clearance of p16Ink4a-positive senescent cells delays ageing-associated disorders. <em>Nature</em> 2011. <span class="pm">PMID 22048312</span>
+      <span class="note">제18강. 노화세포 제거 전략.</span></li>
+    <li>Routy B, et al. Gut microbiome influences efficacy of PD-1-based immunotherapy against epithelial tumors. <em>Science</em> 2018. <span class="pm">PMID 29097494</span>
+      <span class="note">제44강. 미생물군과 치료 반응.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제26강 (C08-L26)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

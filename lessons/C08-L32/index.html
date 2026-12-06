@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L32 · SNARE 복합체: 시냅스 소포 표적화와 융합</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제32강 &nbsp;C08-L32</span>
+  </div>
+  <h1>SNARE 복합체: 시냅스 소포 표적화와 융합</h1>
+  <p class="subtitle">융합 기구의 가용성 성분을 미끼로 삼아 막에 박힌 수용체를 낚아 올린다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Söllner T, Whiteheart SW, Brunner M, Erdjument-Bromage H, Geromanos S, Tempst P, Rothman JE.</span>
+      <span class="ttl">SNAP receptors implicated in vesicle targeting and fusion.</span>
+      <em>Nature</em>. 1993 Mar 25;362(6418):318–324.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/8455717/" target="_blank" rel="noopener">8455717</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/362318a0" target="_blank" rel="noopener">10.1038/362318a0</a></span><span class="tag">2013년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>소포 수송에서 '표적 특이성'이라는 문제가 무엇인지 정의한다.</li>
+    <li>친화성 정제가 미지의 결합 상대를 분리하는 데 어떻게 쓰이는지 설명한다.</li>
+    <li>분리된 네 단백질의 국재 양상이 왜 결정적 단서가 되었는지 서술한다.</li>
+    <li>SNARE 가설의 설명력과, 이 논문이 직접 보이지 않은 부분을 구분하여 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    진핵세포 안에서 물질은 막으로 둘러싸인 소포를 통해 이동한다. 소포는 출발 막에서 떨어져 나와 목적 막과 융합한다. 여기서 두 가지 문제가 생긴다. 첫째, 막 융합은 어떻게 일어나는가. 둘째, 소포는 어떻게 올바른 목적지를 찾는가.
+  </p>
+  <p>
+    첫 번째 문제에 대해서는 진전이 있었다. N-에틸말레이미드 감수성 융합 단백질(NSF)과 가용성 NSF 부착 단백질(SNAP)이 세포 내 막 융합 기구의 필수 구성 요소로 보인다는 점이 생화학적 재구성 실험에서 확립되어 있었다. 이 두 성분은 가용성이며, 골지체 수송을 비롯한 여러 경로에서 공통으로 작용하였다.
+  </p>
+  <p>
+    그러나 가용성 성분만으로는 두 번째 문제를 설명할 수 없다. 모든 수송 단계에서 같은 NSF와 SNAP이 쓰인다면, 소포가 목적지를 고르는 특이성은 어디에서 오는가. 논리적으로 남는 가능성은 하나이다. NSF와 SNAP이 막에 결합할 때 매개하는 <em>막 단백질 수용체</em>가 있고, 그 수용체가 막마다 다르다면 특이성이 설명된다. 그런 수용체가 존재하는지, 존재한다면 무엇인지가 이 논문의 질문이다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">정제 전략</div>
+    <p>
+      찾으려는 것은 'NSF와 SNAP에 결합하는 미지의 막 단백질'이다. 이름도 성질도 모르는 단백질을 찾는 방법은 그것이 붙는 상대를 미끼로 쓰는 것이다. NSF와 SNAP이 표적에 자연적으로 결합한다는 성질을 그대로 이용하여, 결합한 것을 통째로 끌어낸 뒤 무엇이 딸려 나왔는지 확인한다. 이 전략에서는 무엇이 나올지 미리 가정하지 않는다는 점이 중요하다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>존재</strong>: NSF와 SNAP이 결합하는 막 수용체가 존재하는가.</li>
+    <li><strong>정체</strong>: 존재한다면 그것은 무엇인가.</li>
+    <li><strong>국재</strong>: 그 단백질들은 소포와 표적 막 가운데 어디에 있는가.</li>
+    <li><strong>일반성</strong>: 유사한 단백질이 다른 수송 경로에도 존재하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>친화성 정제</strong>: NSF와 SNAP이 표적에 자연적으로 결합하는 성질에 기반한 친화성 정제 절차를 고안하여, 소의 뇌에서 SNAP 수용체를 분리하였다.</li>
+    <li><strong>단백질 동정</strong>: 분리된 단백질을 서열분석하여 정체를 확인하였다.</li>
+    <li><strong>국재 확인</strong>: 동정된 단백질들이 시냅스 소포에 있는지 원형질막에 있는지 구분하였다.</li>
+    <li><strong>복합체 분석</strong>: NSF, SNAP, 그리고 분리된 수용체들이 형성하는 복합체의 조성과 ATP 가수분해에 따른 변화를 조사하였다.</li>
+    <li><strong>상동 단백질 탐색</strong>: 분리된 단백질들과 유사한 단백질이 다른 소포와 표적 막에도 존재하는지 검토하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="친화성 정제 전략 모식도">
+      <text class="svg-t" x="40" y="24">미끼로 쓴 것과 낚인 것</text>
+      <rect x="36" y="44" width="150" height="58" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="48" y="66" fill="#1d4e6f">알려진 가용성 성분</text>
+      <text class="svg-s" x="48" y="88" fill="#1d4e6f">NSF · SNAP</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="188" y1="73" x2="202" y2="73"/><polygon points="208,73 198,68 198,78"/>
+      </g>
+      <rect x="216" y="44" width="170" height="58" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="228" y="66" fill="#8a5a1a">소 뇌 추출물과 결합시켜</text>
+      <text class="svg-s" x="228" y="88" fill="#8a5a1a">친화성 정제</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="388" y1="73" x2="402" y2="73"/><polygon points="408,73 398,68 398,78"/>
+      </g>
+      <rect x="416" y="44" width="308" height="58" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="428" y="66" fill="#3a6b4a">딸려 나온 네 가지 주요 단백질</text>
+      <text class="svg-s" x="428" y="88" fill="#3a6b4a">모두 시냅스와 연관된 단백질이었다</text>
+
+      <text class="svg-s" x="36" y="142">무엇이 나올지 가정하지 않는 정제였다는 점이 중요하다. 결과가 예상을 벗어났기에 의미가 있다.</text>
+      <text class="svg-s" x="36" y="164">일반적 막 수송 기구의 수용체를 찾았는데, 나온 것은 모두 신경전달물질 방출에 관여한다고 알려진 단백질들이었다.</text>
+      <text class="svg-s" x="36" y="190">서로 다른 두 연구 전통, 즉 세포내 수송 생화학과 시냅스 생리학이 여기서 만난다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 친화성 정제 전략. 알려진 가용성 성분을 미끼로 삼아 미지의 막 수용체를 분리하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">분리된 것은 모두 시냅스 단백질이었다</span></div>
+    <dl>
+      <dt>정제</dt>
+      <dd>NSF와 SNAP이 표적에 자연적으로 결합하는 성질을 이용한 친화성 정제로 소의 뇌에서 SNAP 수용체(SNARE)를 분리하였다.</dd>
+      <dt>결과</dt>
+      <dd>분리된 네 가지 주요 단백질은 모두 시냅스와 연관된 단백질이었다. 한 종류는 시냅스 소포에 위치하고 다른 종류는 원형질막에 위치하였다.</dd>
+      <dt>구성</dt>
+      <dd>소포 쪽 단백질로는 시냅토브레빈(VAMP)과 시냅토태그민이, 원형질막 쪽 단백질로는 신택신과 SNAP-25가 포함되었다.</dd>
+      <dt>해석</dt>
+      <dd>가장 중요한 관찰은 <em>어디에 있는가</em>이다. 분리된 단백질들이 소포 쪽과 표적 막 쪽으로 나뉘어 있다는 사실은, 이들이 양쪽에서 서로 짝을 이루어 소포와 표적을 연결할 수 있음을 뜻한다. 특이성의 자리가 여기에 있을 수 있다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="v-SNARE와 t-SNARE의 짝짓기 모식도">
+      <text class="svg-t" x="40" y="24">소포 쪽과 표적 막 쪽의 짝짓기</text>
+      <circle cx="200" cy="90" r="52" fill="#fbfcfd" stroke="#2c3e50" stroke-width="2"/>
+      <text class="svg-s" x="168" y="52">시냅스 소포</text>
+      <rect x="186" y="136" width="10" height="22" fill="#b03a2e"/>
+      <rect x="204" y="136" width="10" height="22" fill="#c9847b"/>
+      <text class="svg-s" x="120" y="172" fill="#8a3a2e">시냅토브레빈(VAMP) · 시냅토태그민</text>
+
+      <line x1="60" y1="182" x2="700" y2="182" stroke="#2c3e50" stroke-width="4"/>
+      <rect x="186" y="164" width="10" height="18" fill="#1d4e6f"/>
+      <rect x="204" y="164" width="10" height="18" fill="#8fb3c9"/>
+      <text class="svg-s" x="250" y="178" fill="#1d4e6f">신택신 · SNAP-25 (원형질막)</text>
+
+      <rect x="420" y="44" width="304" height="110" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="434" y="66" fill="#1d4e6f">SNARE 가설</text>
+      <text class="svg-s" x="434" y="90" fill="#1d4e6f">소포 쪽 SNARE와 표적 막 쪽 SNARE가</text>
+      <text class="svg-s" x="434" y="108" fill="#1d4e6f">상보적으로 짝을 이루어 목적지를 결정한다</text>
+      <text class="svg-s" x="434" y="132" fill="#1d4e6f">짝지어진 복합체는 SNAP과 NSF의</text>
+      <text class="svg-s" x="434" y="148" fill="#1d4e6f">수용체로 작용한다</text>
+      <text class="svg-s" x="40" y="212">막마다 다른 SNARE가 존재한다면, 공통의 융합 기구를 쓰면서도 목적지를 구별할 수 있다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> SNARE 가설의 구조. 공통의 융합 기구와 막별로 다른 수용체가 융합 능력과 표적 특이성을 분담한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">보편적 기구와 특이적 수용체</span></div>
+    <dl>
+      <dt>상동 단백질</dt>
+      <dd>분리된 단백질들과 관련된 SNARE 유사 단백질이 다수 존재하며, 각각은 한 종류의 소포 또는 표적 막에 특이적인 것으로 보였다.</dd>
+      <dt>추론</dt>
+      <dd>이는 NSF와 SNAP이 구성적 융합과 조절된 융합 모두에 공통되는 보편적 융합 기구의 구성 요소일 수 있음을 시사한다. 신경전달물질 방출도 그 조절된 융합의 한 사례이다.</dd>
+      <dt>특이성의 자리</dt>
+      <dd>SNARE는 소포와 표적 사이의 특이성을 보장하는 역할을 할 수 있다. 융합의 실행은 공통 기구가 맡고, 어디에 융합할지는 막마다 다른 SNARE의 짝짓기가 정한다.</dd>
+      <dt>복합체</dt>
+      <dd>분리된 SNARE들은 SNAP, NSF와 함께 복합체를 이루며, ATP 가수분해에 따라 해체된다.</dd>
+      <dt>해석</dt>
+      <dd>이 구도는 설계 원리로서 경제적이다. 수송 경로마다 전혀 다른 융합 기구를 만드는 대신, 하나의 기구에 주소표만 바꾸어 다는 방식이기 때문이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="공통 기구와 가변 수용체의 분업 모식도">
+      <text class="svg-t" x="40" y="24">기능의 분업</text>
+      <rect x="40" y="38" width="330" height="116" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="60">공통 성분 — 어디서나 같다</text>
+      <rect x="54" y="74" width="130" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="100" y="91" fill="#1d4e6f">NSF</text>
+      <rect x="194" y="74" width="130" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="238" y="91" fill="#1d4e6f">SNAP</text>
+      <text class="svg-s" x="54" y="124">융합을 실행하는 기구</text>
+      <text class="svg-s" x="54" y="144">모든 수송 단계에서 동일하게 쓰인다</text>
+
+      <rect x="390" y="38" width="334" height="116" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="404" y="60" fill="#3a6b4a">가변 성분 — 막마다 다르다</text>
+      <rect x="404" y="74" width="140" height="26" rx="3" fill="#fff" stroke="#8fb79a"/>
+      <text class="svg-s" x="440" y="91" fill="#3a6b4a">소포 쪽 SNARE</text>
+      <rect x="554" y="74" width="156" height="26" rx="3" fill="#fff" stroke="#8fb79a"/>
+      <text class="svg-s" x="588" y="91" fill="#3a6b4a">표적 막 쪽 SNARE</text>
+      <text class="svg-s" x="404" y="124" fill="#3a6b4a">어디에 융합할지를 결정하는 주소</text>
+      <text class="svg-s" x="404" y="144" fill="#3a6b4a">수송 경로마다 서로 다른 조합</text>
+      <text class="svg-s" x="40" y="194">하나의 실행 기구와 여러 벌의 주소표. 이 구조가 다양한 수송 경로를 적은 수의 부품으로 운영하게 한다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 공통 기구와 가변 수용체의 분업. 융합 능력과 표적 선택이 분리되어 있다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>분리</th><td>NSF와 SNAP에 결합하는 막 수용체(SNARE)를 소의 뇌에서 친화성 정제로 분리하였다.</td></tr>
+      <tr><th>정체</th><td>분리된 네 가지 주요 단백질은 모두 시냅스 연관 단백질이었으며, 소포 쪽과 원형질막 쪽으로 나뉘어 있었다.</td></tr>
+      <tr><th>일반성</th><td>각각 특정 소포 또는 표적 막에 특이적인 SNARE 유사 단백질이 다수 존재한다.</td></tr>
+      <tr><th>가설</th><td>NSF와 SNAP은 구성적 융합과 조절된 융합에 공통된 보편적 융합 기구의 구성 요소이며, SNARE는 소포-표적 특이성을 보장한다.</td></tr>
+      <tr><th>구조적 함의</th><td>융합의 실행과 표적의 선택이 서로 다른 성분에 분담되어 있다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    SNARE 가설은 이후 20여 년에 걸쳐 검증되고 수정되었다. 세 SNARE 단백질이 NSF와 SNAP 없이도 안정한 복합체를 형성한다는 사실이 밝혀졌고, 그 복합체가 네 가닥의 나선 다발 구조를 이루며 복합체 형성 자체가 두 막을 끌어당기는 에너지를 제공한다는 점이 확립되었다. NSF의 ATP 가수분해는 융합을 일으키는 것이 아니라 융합 후 복합체를 해체하여 재활용하는 역할로 재해석되었다. 인공 리포솜에 SNARE만 재구성해도 융합이 일어난다는 실험이 결정적이었다. 표적 특이성은 SNARE 짝짓기만으로 완전히 설명되지 않으며, Rab GTP 가수분해효소와 결합인자(tethering factor)가 함께 관여한다는 점도 밝혀졌다. 시냅스에서는 시냅토태그민이 칼슘 감지기로 작동하여 융합의 시점을 제어한다. Rothman은 Schekman, Südhof와 함께 2013년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>친화성 정제는 소의 뇌 추출물에서 수행되었다. 뇌 조직에서 출발했으므로 시냅스 단백질이 풍부하게 검출되는 편향이 있을 수 있다.</li>
+    <li>결합 관계의 확인이며, SNARE가 실제로 융합을 매개한다는 기능적 증명은 포함되지 않았다.</li>
+    <li>표적 특이성이 SNARE 짝짓기에 의해 결정된다는 것은 국재 양상과 상동 단백질의 존재에서 추론된 가설이다.</li>
+    <li>복합체 형성이 융합의 어느 단계에 해당하는지, 즉 도킹인지 융합 자체인지 구별되지 않았다.</li>
+    <li>NSF의 ATP 가수분해가 융합을 구동한다는 당시의 해석은 이후 복합체 해체 기능으로 수정되었다.</li>
+    <li>생체 내에서 이 성분들이 실제로 이 순서로 작동하는지는 이후 유전학적·재구성 실험을 기다려야 했다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>공통의 융합 기구만으로는 왜 표적 특이성을 설명할 수 없는지 논리적으로 설명하라.
+      <span class="sub">검토 사항: 같은 부품이 모든 경로에 쓰인다면 구별은 어디에서 오는가.</span></li>
+    <li>이름도 성질도 모르는 단백질을 찾을 때 친화성 정제가 갖는 장점과 한계를 논하라.</li>
+    <li>분리된 단백질들이 소포 쪽과 원형질막 쪽으로 나뉘어 있다는 관찰이 왜 결정적 단서인지 설명하라.
+      <span class="sub">검토 사항: 짝짓기로 특이성을 만드는 구조.</span></li>
+    <li>결합 관계의 확인에서 기능적 역할의 증명으로 넘어가려면 어떤 실험이 필요한가. 설계해 보라.
+      <span class="sub">검토 사항: 재구성 실험과 유전적 제거.</span></li>
+    <li>NSF의 ATP 가수분해가 융합을 구동한다는 해석이 이후 복합체 해체로 수정된 과정을 모형의 수정이라는 관점에서 평가하라.</li>
+    <li>소 뇌 추출물에서 출발한 것이 결과에 어떤 편향을 줄 수 있는가. 다른 조직에서 같은 정제를 했다면 무엇이 나왔을지 추론해 보라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>NSF</dt><dd>N-에틸말레이미드 감수성 융합 단백질. ATP 가수분해효소이다.</dd></div>
+    <div><dt>SNAP</dt><dd>가용성 NSF 부착 단백질. NSF와 막을 매개한다. SNAP-25와는 다른 단백질이다.</dd></div>
+    <div><dt>SNARE</dt><dd>SNAP 수용체. 소포와 표적 막에 존재하는 막 단백질군.</dd></div>
+    <div><dt>시냅토브레빈(VAMP)</dt><dd>시냅스 소포에 위치하는 SNARE. 소포 쪽 성분이다.</dd></div>
+    <div><dt>신택신</dt><dd>원형질막에 위치하는 SNARE.</dd></div>
+    <div><dt>SNAP-25</dt><dd>원형질막에 결합하는 SNARE. 25 kDa 시냅토솜 연관 단백질이다.</dd></div>
+    <div><dt>시냅토태그민</dt><dd>시냅스 소포 단백질. 이후 칼슘 감지기로 밝혀졌다.</dd></div>
+    <div><dt>구성적 융합 / 조절된 융합</dt><dd>항상 일어나는 융합과 신호에 따라 일어나는 융합.</dd></div>
+    <div><dt>20S 입자</dt><dd>SNARE 복합체에 SNAP과 NSF가 결합한 복합체.</dd></div>
+    <div><dt>친화성 정제</dt><dd>알려진 결합 상대를 이용하여 미지의 결합 단백질을 분리하는 방법.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Söllner T, et al. A protein assembly-disassembly pathway in vitro that may correspond to sequential steps of synaptic vesicle docking, activation, and fusion. <em>Cell</em> 1993. <span class="pm">PMID 8221884</span>
+      <span class="note">같은 해에 발표된 조립·해체 경로의 제안.</span></li>
+    <li>Sutton RB, et al. Crystal structure of a SNARE complex involved in synaptic exocytosis at 2.4 Å resolution. <em>Nature</em> 1998. <span class="pm">PMID 9759724</span>
+      <span class="note">네 가닥 나선 다발 구조의 규명.</span></li>
+    <li>Weber T, et al. SNAREpins: minimal machinery for membrane fusion. <em>Cell</em> 1998. <span class="pm">PMID 9529252</span>
+      <span class="note">리포솜 재구성으로 SNARE만으로 융합이 일어남을 보인 연구.</span></li>
+    <li>Fernandez-Chacon R, et al. Synaptotagmin I functions as a calcium regulator of release probability. <em>Nature</em> 2001. <span class="pm">PMID 11242035</span>
+      <span class="note">칼슘 감지기로서의 시냅토태그민.</span></li>
+    <li>Südhof TC, Rothman JE. Membrane fusion: grappling with SNARE and SM proteins. <em>Science</em> 2009. <span class="pm">PMID 19164740</span>
+      <span class="note">융합 기구 전반에 대한 종설.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제32강 (C08-L32)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

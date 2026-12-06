@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L21 · 초파리 체절 형성 돌연변이 선별과 발생 유전학</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제21강 &nbsp;C08-L21</span>
+  </div>
+  <h1>초파리 체절 형성 돌연변이 선별과 발생 유전학</h1>
+  <p class="subtitle">포화 돌연변이 선별로 배아 패턴 형성 유전자를 망라하고, 표현형만으로 조절의 층위를 밝혀낸다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Nüsslein-Volhard C, Wieschaus E.</span>
+      <span class="ttl">Mutations affecting segment number and polarity in Drosophila.</span>
+      <em>Nature</em>. 1980 Oct 30;287(5785):795–801.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/6776413/" target="_blank" rel="noopener">6776413</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/287795a0" target="_blank" rel="noopener">10.1038/287795a0</a></span><span class="tag">1995년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>포화 돌연변이 선별의 개념과, 그것이 가설 주도 접근과 어떻게 다른지 설명한다.</li>
+    <li>배아 치사 돌연변이를 다루기 위해 필요한 유전학적 조작을 서술한다.</li>
+    <li>세 가지 표현형 범주가 어떻게 세 층위의 공간 조직으로 해석되는지 재구성한다.</li>
+    <li>표현형 분류만으로 분자 기작을 추론할 때의 설명력과 한계를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    1970년대 말까지 초파리 발생 유전학은 두 갈래의 자료를 가지고 있었다. 하나는 모계 효과 돌연변이로, 알 전체의 앞뒤 축을 설정하는 모계 인자의 존재를 보여 주었다. 다른 하나는 호메오 유전자로, 특정 체절의 <em>정체성</em>을 바꾸는 변이였다. 그러나 호메오 유전자는 체절의 총수나 크기, 극성을 바꾸지 않는다. 즉 모계 구배에서 최종 체절 패턴에 이르는 중간 단계를 가리키는 유전자가 알려져 있지 않았다.
+  </p>
+  <p>
+    저자들은 이 공백을 메우기 위해 접합자 유전체에 의존하여 체절 패턴을 바꾸는 돌연변이를 체계적으로 찾기로 하였다. 여기서 '체계적'이라는 말은 중요한 의미를 가진다. 특정 유전자를 가정하고 그것을 검정하는 대신, 유전체를 무작위로 변이시킨 뒤 관심 있는 표현형을 보이는 모든 변이를 수집하겠다는 뜻이다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">선별의 난점</div>
+    <p>
+      배아 패턴 형성 유전자의 변이는 대개 배아 단계에서 치사이다. 치사 변이는 동형접합 개체를 키워 유지할 수 없으므로, 이형접합 보인자 계통으로 보존하고 교배하여 생긴 배아에서 표현형을 확인해야 한다. 게다가 판독 대상은 성체의 형태가 아니라 부화하지 못한 유충의 큐티클 패턴이다. 수천 개의 계통에서 이 작업을 반복하려면 관찰 자체가 효율적이어야 했다. 저자들이 두 사람이 동시에 같은 표본을 볼 수 있는 현미경을 사용한 것은 이 때문이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 단순하다.</p>
+  <ol>
+    <li><strong>망라</strong>: 접합자 유전체에서 체절 패턴을 결정하는 유전자는 모두 몇 개인가.</li>
+    <li><strong>분류</strong>: 그 유전자들의 변이 표현형은 어떤 유형으로 나뉘는가.</li>
+    <li><strong>해석</strong>: 표현형의 유형은 발생 과정의 어떤 조직 원리를 반영하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>무작위 돌연변이 유발</strong>: 화학적 돌연변이원으로 유전체 전반에 무작위 변이를 유도하였다. 목표는 관련 유전자 대부분이 적어도 한 번은 변이되도록 하는 포화 수준의 선별이었다.</li>
+    <li><strong>계통 유지</strong>: 배아 치사 변이를 이형접합 상태로 유지하는 교배 체계를 설계하고, 교배 산물에서 동형접합 배아를 얻었다.</li>
+    <li><strong>표현형 판독</strong>: 부화하지 못한 배아의 큐티클 패턴을 현미경으로 관찰하여 체절의 수, 크기, 극성 변화를 기록하였다.</li>
+    <li><strong>관찰 효율화</strong>: 두 사람이 동시에 같은 표본을 관찰할 수 있는 현미경을 사용하여 판정의 일관성과 속도를 확보하였다.</li>
+    <li><strong>상보성 검정</strong>: 얻어진 변이들을 교배하여 같은 유전자좌의 변이인지 구분하고 좌위 수를 확정하였다.</li>
+    <li><strong>분류</strong>: 표현형의 공간적 양상에 따라 변이를 범주로 나누었다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 266" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="체절 패턴 돌연변이의 세 가지 표현형 범주 모식도">
+      <text class="svg-t" x="40" y="24">세 가지 표현형 범주</text>
+
+      <text class="svg-l" x="40" y="58">정상 배아</text>
+      <g>
+        <rect x="190" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="228" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="266" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="304" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="342" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="380" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="418" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="456" y="44" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+      </g>
+      <text class="svg-s" x="506" y="60">앞뒤로 정렬된 체절들</text>
+
+      <text class="svg-l" x="40" y="106">간극(gap) 변이</text>
+      <g>
+        <rect x="190" y="92" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="228" y="92" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="266" y="92" width="110" height="22" fill="#f7f8fa" stroke="#c9847b" stroke-dasharray="4 3"/>
+        <rect x="380" y="92" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="418" y="92" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="456" y="92" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+      </g>
+      <text class="svg-s" x="506" y="108" fill="#8a3a2e">인접한 여러 체절이 통째로 결실</text>
+
+      <text class="svg-l" x="40" y="154">쌍지배(pair-rule) 변이</text>
+      <g>
+        <rect x="190" y="140" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="228" y="140" width="34" height="22" fill="#f7f8fa" stroke="#c9847b" stroke-dasharray="4 3"/>
+        <rect x="266" y="140" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="304" y="140" width="34" height="22" fill="#f7f8fa" stroke="#c9847b" stroke-dasharray="4 3"/>
+        <rect x="342" y="140" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="380" y="140" width="34" height="22" fill="#f7f8fa" stroke="#c9847b" stroke-dasharray="4 3"/>
+        <rect x="418" y="140" width="34" height="22" fill="#dce9f2" stroke="#1d4e6f"/>
+        <rect x="456" y="140" width="34" height="22" fill="#f7f8fa" stroke="#c9847b" stroke-dasharray="4 3"/>
+      </g>
+      <text class="svg-s" x="506" y="156" fill="#8a3a2e">하나 걸러 하나씩 결실</text>
+
+      <text class="svg-l" x="40" y="202">체절극성(segment polarity) 변이</text>
+      <g>
+        <rect x="190" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+        <rect x="228" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+        <rect x="266" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+        <rect x="304" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+        <rect x="342" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+        <rect x="380" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+        <rect x="418" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+        <rect x="456" y="188" width="34" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+      </g>
+      <text class="svg-s" x="506" y="204" fill="#8a5a1a">각 체절 안에서 패턴이 거울상으로 중복</text>
+
+      <text class="svg-s" x="40" y="240">결실의 공간적 주기가 서로 다르다. 범주는 분류의 편의가 아니라 서로 다른 공간 단위를 가리킨다.</text>
+      <text class="svg-s" x="40" y="258">체절극성 변이가 여섯 좌위로 가장 많았다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 세 가지 표현형 범주. 무엇이 사라지는가가 아니라 <em>어떤 주기로</em> 사라지는가가 분류의 기준이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">15개 좌위의 동정</span></div>
+    <dl>
+      <dt>선별</dt>
+      <dd>초파리의 배아 치사 돌연변이를 체계적으로 탐색하여, 변이 시 유충의 체절 패턴이 달라지는 15개 좌위를 동정하였다.</dd>
+      <dt>망라성</dt>
+      <dd>저자들은 이 좌위들이 초파리에서 해당 기능을 하는 유전자의 대부분을 대표할 것이라고 판단하였다. 포화에 가까운 선별이었기 때문이다.</dd>
+      <dt>동정된 좌위</dt>
+      <dd>cubitus interruptus, wingless, gooseberry, hedgehog, fused, patched, paired, even-skipped, odd-skipped, barrel, runt, engrailed, Krüppel, knirps, hunchback.</dd>
+      <dt>해석</dt>
+      <dd>개별 유전자를 하나씩 찾은 것이 아니라 한 기능 범주의 유전자 집합을 거의 완전하게 확보했다는 점이 이 연구의 성격을 규정한다. 완전성에 대한 주장이 가능해야 '이것이 전부'라는 결론을 내릴 수 있다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">세 가지 표현형 범주</span></div>
+    <dl>
+      <dt>체절극성</dt>
+      <dd>각 체절 안에서 패턴이 중복되는 유형이다. 여섯 좌위가 여기에 속한다. 체절의 수는 유지되지만 각 체절의 앞뒤 극성이 교란된다.</dd>
+      <dt>쌍지배</dt>
+      <dd>하나 걸러 하나씩, 즉 교대로 체절 패턴이 결실되는 유형이다. 결실의 주기가 두 체절 길이에 해당한다.</dd>
+      <dt>간극</dt>
+      <dd>인접한 여러 체절이 한꺼번에 결실되는 유형이다. 알 전체 규모의 위치 정보가 교란된 것으로 해석된다.</dd>
+      <dt>해석</dt>
+      <dd>세 범주는 결실의 <em>공간적 주기</em>로 구분된다. 하나는 알 전체, 하나는 두 체절, 하나는 한 체절이다. 표현형의 주기가 그 유전자가 작동하는 공간 단위를 반영한다는 추론이 여기서 나온다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="세 층위의 공간 조직 모식도">
+      <text class="svg-t" x="40" y="24">표현형 범주에서 읽어 낸 세 층위</text>
+
+      <text class="svg-l" x="40" y="60">① 알 전체</text>
+      <rect x="200" y="44" width="420" height="22" rx="11" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="360" y="60" fill="#8a3a2e">하나의 발생 단위</text>
+      <text class="svg-s" x="636" y="60">간극 변이</text>
+
+      <text class="svg-l" x="40" y="112">② 두 체절 길이</text>
+      <g fill="#fbf5ea" stroke="#d9a94c">
+        <rect x="200" y="96" width="104" height="22"/><rect x="306" y="96" width="104" height="22"/>
+        <rect x="412" y="96" width="104" height="22"/><rect x="518" y="96" width="102" height="22"/>
+      </g>
+      <text class="svg-s" x="326" y="112" fill="#8a5a1a">반복 단위</text>
+      <text class="svg-s" x="636" y="112">쌍지배 변이</text>
+
+      <text class="svg-l" x="40" y="164">③ 개별 체절</text>
+      <g fill="#dce9f2" stroke="#1d4e6f">
+        <rect x="200" y="148" width="51" height="22"/><rect x="253" y="148" width="51" height="22"/>
+        <rect x="306" y="148" width="51" height="22"/><rect x="359" y="148" width="51" height="22"/>
+        <rect x="412" y="148" width="51" height="22"/><rect x="465" y="148" width="51" height="22"/>
+        <rect x="518" y="148" width="51" height="22"/><rect x="571" y="148" width="49" height="22"/>
+      </g>
+      <text class="svg-s" x="636" y="164">체절극성 변이</text>
+      <text class="svg-s" x="40" y="200">큰 단위에서 작은 단위로 공간 정보가 단계적으로 세분된다는 모형이 표현형 분류만으로 도출된다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 세 층위의 공간 조직. 표현형의 주기가 조절의 층위에 대응한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">해석</span>
+      <span class="fig-title">세 층위의 공간 조직</span></div>
+    <dl>
+      <dt>결론</dt>
+      <dd>변이 배아의 표현형은 체절 형성 과정에 적어도 세 층위의 공간 조직이 관여함을 시사한다. 알 전체를 하나의 발생 단위로 하는 층위, 두 체절 길이의 반복 단위를 다루는 층위, 개별 체절을 다루는 층위이다.</dd>
+      <dt>순서의 추론</dt>
+      <dd>큰 단위에서 작은 단위로 공간 정보가 단계적으로 세분된다는 모형이 자연스럽게 따라 나온다. 모계 구배가 알 전체의 좌표를 설정하고, 간극 유전자가 영역을 나누며, 쌍지배 유전자가 두 체절 주기를 만들고, 체절극성 유전자가 각 체절 안의 방향을 정한다.</dd>
+      <dt>호메오 유전자와의 관계</dt>
+      <dd>호메오 유전자는 체절의 수나 극성을 바꾸지 않고 정체성만 바꾼다. 따라서 이 위계의 아래쪽, 즉 체절이 이미 형성된 뒤에 작동한다.</dd>
+      <dt>해석</dt>
+      <dd>이 모든 추론이 분자 수준의 정보 없이, 오직 돌연변이 표현형의 공간적 양상만으로 도출되었다는 점이 중요하다. 유전학적 추론이 분자생물학적 검증에 앞설 수 있음을 보여 주는 사례이다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>규모</th><td>접합자 유전체에서 체절 패턴을 결정하는 15개 좌위를 동정하였으며, 이는 해당 기능 유전자의 대부분으로 판단되었다.</td></tr>
+      <tr><th>분류</th><td>변이 표현형은 간극, 쌍지배, 체절극성의 세 범주로 나뉜다. 체절극성이 여섯 좌위로 가장 많았다.</td></tr>
+      <tr><th>해석</th><td>결실의 공간적 주기가 서로 다르다는 사실에서 세 층위의 공간 조직이 추론된다.</td></tr>
+      <tr><th>위계</th><td>큰 단위에서 작은 단위로 공간 정보가 세분되며, 호메오 유전자는 그 아래에서 체절 정체성을 지정한다.</td></tr>
+      <tr><th>방법론</th><td>가설을 검정하는 대신 유전체를 망라적으로 탐색하는 접근이 발생 연구에 도입되었다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문은 발생 유전학의 표준 방법론을 확립하였다. 이후 추가 선별로 유전자 목록이 보완되었고, 동정된 유전자들이 차례로 클로닝되면서 유전학적 위계가 분자 수준에서 확인되었다. 간극 유전자와 쌍지배 유전자는 전사인자였고, 체절극성 유전자 가운데 wingless와 hedgehog는 분비성 신호 분자로 밝혀졌다. 이 두 신호 경로는 척추동물을 포함한 동물계 전반에 보존되어 있으며, 발생뿐 아니라 줄기세포 유지와 암에서도 핵심적 역할을 한다. 포화 선별이라는 전략 자체도 제노피시, 선충, 제브라피시 등으로 확산되었다. Nüsslein-Volhard와 Wieschaus는 Lewis와 함께 1995년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>선별은 접합자 유전체에 의존하는 변이만을 대상으로 한다. 모계 효과 유전자는 이 설계로 포착되지 않는다.</li>
+    <li>큐티클 패턴이라는 단일 지표에 의존하므로, 체절 형성에 관여하더라도 큐티클에 드러나지 않는 유전자는 놓친다.</li>
+    <li>중복된 기능을 가진 유전자쌍은 단일 변이로 표현형이 나타나지 않아 검출되지 않는다.</li>
+    <li>배아 단계 이전에 치사인 변이, 또는 모체에서 공급된 산물로 보완되는 변이는 선별에서 빠진다.</li>
+    <li>표현형 범주에서 도출한 세 층위 모형은 추론이며, 당시에는 분자적 근거가 없었다.</li>
+    <li>'대부분의 유전자를 찾았다'는 주장은 포화도에 대한 통계적 추정에 의존한다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>가설 주도 접근과 포화 선별 접근의 차이를 설명하고, 각각이 적합한 상황을 제시하라.
+      <span class="sub">검토 사항: 무엇을 찾을지 미리 알 수 없는 경우.</span></li>
+    <li>배아 치사 변이를 다루기 위해 어떤 유전학적 장치가 필요한지 설명하라.</li>
+    <li>세 가지 표현형 범주가 '결실의 공간적 주기'로 구분된다는 점이 왜 중요한가. 다른 기준으로 분류했다면 어떤 결론에 이르렀을지 생각해 보라.
+      <span class="sub">검토 사항: 분류 기준이 해석을 어떻게 규정하는가.</span></li>
+    <li>호메오 유전자가 체절의 수와 극성을 바꾸지 않는다는 사실에서 그 작용 시점을 추론하는 논리를 설명하라.
+      <span class="sub">검토 사항: 표현형에 나타나지 않는 것도 정보가 된다.</span></li>
+    <li>기능이 중복된 유전자쌍이 이 선별에서 검출되지 않는 이유를 설명하고, 이를 극복할 전략을 제안하라.</li>
+    <li>분자 정보 없이 표현형만으로 조절의 위계를 추론하는 것이 어디까지 가능한가. 이 논문의 추론 가운데 이후 분자 연구로 수정된 부분이 있는지 조사해 보라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>체절(segment)</dt><dd>곤충 몸을 구성하는 반복 단위.</dd></div>
+    <div><dt>포화 돌연변이 선별</dt><dd>관련 유전자 대부분이 적어도 한 번 변이되도록 설계한 대규모 선별.</dd></div>
+    <div><dt>배아 치사 변이</dt><dd>배아 단계에서 죽는 변이. 이형접합 상태로만 계통을 유지할 수 있다.</dd></div>
+    <div><dt>큐티클 패턴</dt><dd>유충 표피에 형성되는 돌기와 띠의 배열. 체절 구조를 판독하는 지표이다.</dd></div>
+    <div><dt>상보성 검정</dt><dd>두 변이가 같은 유전자좌에 있는지 교배로 판정하는 방법.</dd></div>
+    <div><dt>간극 유전자</dt><dd>변이 시 인접한 여러 체절이 결실되는 유전자군.</dd></div>
+    <div><dt>쌍지배 유전자</dt><dd>변이 시 하나 걸러 하나씩 체절이 결실되는 유전자군.</dd></div>
+    <div><dt>체절극성 유전자</dt><dd>변이 시 각 체절 안의 패턴이 중복되는 유전자군.</dd></div>
+    <div><dt>호메오 유전자</dt><dd>체절의 정체성을 지정하는 유전자. 체절의 수나 극성은 바꾸지 않는다.</dd></div>
+    <div><dt>모계 효과</dt><dd>난자에 축적된 모체 유래 산물에 의해 결정되는 형질.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Lewis EB. A gene complex controlling segmentation in Drosophila. <em>Nature</em> 1978. <span class="pm">PMID 103000</span>
+      <span class="note">호메오 유전자 복합체에 관한 선행 연구.</span></li>
+    <li>Nüsslein-Volhard C, Wieschaus E, Kluding H. Mutations affecting the pattern of the larval cuticle in Drosophila melanogaster. <em>Wilhelm Roux Arch Dev Biol</em> 1984.
+      <span class="note">선별 결과를 염색체별로 상세히 보고한 후속 논문 시리즈.</span></li>
+    <li>Driever W, Nüsslein-Volhard C. A gradient of bicoid protein in Drosophila embryos. <em>Cell</em> 1988. <span class="pm">PMID 3383244</span>
+      <span class="note">모계 구배의 분자적 실체.</span></li>
+    <li>Nüsslein-Volhard C. Gradients that organize embryo development. <em>Sci Am</em> 1996. <span class="pm">PMID 8701296</span>
+      <span class="note">위계 전체에 대한 저자의 개괄.</span></li>
+    <li>Ingham PW, McMahon AP. Hedgehog signaling in animal development: paradigms and principles. <em>Genes Dev</em> 2001. <span class="pm">PMID 11731473</span>
+      <span class="note">체절극성 유전자에서 출발한 신호 경로의 확장.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제21강 (C08-L21)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

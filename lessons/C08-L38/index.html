@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L38 · CAR-T 세포 치료: 만성 림프구성 백혈병</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제38강 &nbsp;C08-L38</span>
+  </div>
+  <h1>CAR-T 세포 치료: 만성 림프구성 백혈병</h1>
+  <p class="subtitle">환자의 T세포에 인공 수용체를 넣어 MHC와 무관하게 종양 항원을 인식하게 한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Porter DL, Levine BL, Kalos M, Bagg A, June CH.</span>
+      <span class="ttl">Chimeric antigen receptor-modified T cells in chronic lymphoid leukemia.</span>
+      <em>N Engl J Med</em>. 2011 Aug 25;365(8):725–733.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/21830940/" target="_blank" rel="noopener">21830940</a></span><span class="tag">DOI <a href="https://doi.org/10.1056/NEJMoa1103849" target="_blank" rel="noopener">10.1056/NEJMoa1103849</a></span><span class="tag">온라인 선공개 2011-08-10</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3387277/" target="_blank" rel="noopener">PMC3387277</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>키메라 항원 수용체의 구성과 그것이 해결하는 면역학적 제약을 설명한다.</li>
+    <li>초기 CAR 임상시험이 실패한 원인과 공동자극 도메인 추가의 근거를 서술한다.</li>
+    <li>체내 증식과 지속이라는 지표가 세포 치료에서 왜 결정적인지 설명한다.</li>
+    <li>증례 보고 형식의 자료에서 도출할 수 있는 결론의 범위를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    T세포는 종양 세포를 인식하여 제거할 수 있지만, 종양 항원에 반응하는 T세포를 분리하고 증폭하는 일이 어렵다. 또한 T세포 수용체는 주조직적합복합체에 제시된 항원만 인식하므로, 종양이 항원 제시를 줄이면 회피가 가능하다.
+  </p>
+  <p>
+    키메라 항원 수용체는 이 두 제약을 우회한다. 항체의 항원 인식 부위와 T세포 활성화 신호 도메인을 하나의 단백질로 결합한 것이다. 유전자 전달로 T세포 표면에 발현시키면, 그 T세포는 주조직적합복합체와 무관하게 세포 표면 항원을 인식하게 된다.
+  </p>
+  <p>
+    그러나 초기 임상시험의 결과는 실망스러웠다. CAR를 발현하는 T세포가 체내에서 거의 증식하지 않았고 빠르게 사라졌으며, 임상적 효과도 미미하였다. 전임상 연구에서 CD3-제타 사슬만 포함한 구성보다 CD137(4-1BB) 공동자극 도메인을 함께 넣은 구성이 항종양 활성과 체내 지속성을 유의하게 높인다는 점이 확인되었다. 제35강에서 본 공동자극의 원리가 여기서 인공 수용체의 설계로 들어온다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">왜 CD19인가</div>
+    <p>
+      표적 항원의 선택은 세포 치료에서 가장 중요한 결정이다. CAR-T 세포는 해당 항원을 발현하는 모든 세포를 공격하므로, 정상 조직에 그 항원이 있으면 그 조직도 파괴된다. CD19는 정상 및 악성 B세포와 B세포 전구체에만 발현이 제한된다. 따라서 CD19를 표적하면 B세포가 모두 사라지지만, B세포 결핍은 면역글로불린 보충으로 관리할 수 있는 상태이다. 치명적이지 않은 부수 피해를 감수할 수 있는 항원을 고른 것이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 보고가 다룬 것은 다음과 같다.</p>
+  <ol>
+    <li><strong>증식</strong>: 공동자극 도메인을 포함한 CAR-T 세포는 체내에서 증식하는가.</li>
+    <li><strong>지속</strong>: 증식한 세포는 얼마나 오래 남아 기능을 유지하는가.</li>
+    <li><strong>효과</strong>: 불응성 백혈병에서 임상적 반응이 나타나는가.</li>
+    <li><strong>독성</strong>: 어떤 이상반응이 발생하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>벡터 설계</strong>: B세포 항원 CD19에 특이성을 가지는 키메라 항원 수용체를 렌티바이러스 벡터로 발현시켰다. 수용체에는 T세포의 공동자극 수용체인 CD137(4-1BB)과 T세포 항원 수용체의 신호 전달 구성 요소인 CD3-제타의 신호 도메인이 결합되어 있다.</li>
+    <li><strong>환자</strong>: 진행된 p53 결손 만성 림프구성 백혈병 환자를 대상으로 하였다. 이 보고는 세 명이 치료받은 소규모 시험 가운데 한 명에 대한 상세 보고이다.</li>
+    <li><strong>투여</strong>: 환자 자신의 T세포를 채취하여 체외에서 형질도입하고 증폭한 뒤 재주입하였다. 투여량은 체중 1 kg당 약 1.5 × 10⁵ 세포로 낮은 수준이었다.</li>
+    <li><strong>추적</strong>: 혈액과 골수에서 CAR 발현 세포의 수와 수용체 발현을 추적하고, CD19 양성 세포의 변화와 면역 반응을 평가하였다.</li>
+    <li><strong>안전성</strong>: 종양 용해 증후군을 비롯한 이상반응을 등급별로 기록하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="키메라 항원 수용체의 구성 모식도">
+      <text class="svg-t" x="40" y="24">키메라 항원 수용체의 구성</text>
+      <line x1="300" y1="50" x2="300" y2="196" stroke="#2c3e50" stroke-width="3.4"/>
+      <text class="svg-s" x="200" y="46">세포 바깥</text><text class="svg-s" x="320" y="46">T세포 안</text>
+
+      <rect x="150" y="62" width="140" height="34" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="162" y="84" fill="#1d4e6f">항체 유래 인식 부위</text>
+      <text class="svg-s" x="46" y="84">CD19에 결합</text>
+      <line x1="140" y1="79" x2="146" y2="79" stroke="#9aa4b0"/>
+
+      <rect x="302" y="110" width="150" height="30" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="320" y="130" fill="#8a5a1a">CD137 (4-1BB)</text>
+      <text class="svg-s" x="466" y="130" fill="#8a5a1a">공동자극 신호</text>
+
+      <rect x="302" y="150" width="150" height="30" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="326" y="170" fill="#8a3a2e">CD3-제타</text>
+      <text class="svg-s" x="466" y="170" fill="#8a3a2e">활성화 신호</text>
+
+      <text class="svg-s" x="40" y="212">항체의 인식 능력과 T세포의 살상 능력을 한 분자로 합친 구조이다. 주조직적합복합체에 의존하지 않는다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> CAR의 구조. 항원 인식부, 공동자극 도메인, 활성화 도메인이 하나의 단백질에 통합되어 있다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">설계</span>
+      <span class="fig-title">수용체와 표적의 선택</span></div>
+    <dl>
+      <dt>수용체</dt>
+      <dd>CD19에 특이적인 항체 유래 인식 부위에 CD137(4-1BB) 공동자극 도메인과 CD3-제타 신호 도메인을 결합한 키메라 수용체를 렌티바이러스로 전달하였다.</dd>
+      <dt>공동자극의 근거</dt>
+      <dd>전임상 모델에서 CD3-제타 단독 구성에 비해 CD137 도메인을 포함한 구성이 항종양 활성과 체내 지속성을 유의하게 높였다. 초기 임상시험의 실패 원인이 체내 증식과 지속의 부족이었기 때문에 이 선택이 중요하다.</dd>
+      <dt>표적</dt>
+      <dd>CD19의 발현은 정상 및 악성 B세포와 B세포 전구체에 국한된다. 따라서 표적 외 조직 손상이 B세포 계열에 한정된다.</dd>
+      <dt>투여량</dt>
+      <dd>체중 1 kg당 약 1.5 × 10⁵ 세포라는 낮은 용량을 투여하였다.</dd>
+      <dt>해석</dt>
+      <dd>낮은 용량으로 시작한 것은 안전성을 고려한 설계이지만, 결과적으로 체내 증식의 크기를 드러내는 데 유리하게 작용하였다. 적게 넣었는데 많이 늘어났다면 증식 자체가 증명된다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="체내 증식과 지속 모식도">
+      <text class="svg-t" x="40" y="24">주입 후의 경과</text>
+      <line x1="110" y1="162" x2="700" y2="162" stroke="#2c3e50" stroke-width="1.6"/>
+      <line x1="110" y1="44" x2="110" y2="162" stroke="#2c3e50" stroke-width="1.6"/>
+      <text class="svg-s" x="24" y="52">CAR-T</text><text class="svg-s" x="34" y="66">세포 수</text>
+      <text class="svg-s" x="104" y="182">주입</text><text class="svg-s" x="630" y="182">6개월</text>
+
+      <polyline points="110,158 160,150 210,96 260,58 320,66 400,82 500,92 620,100"
+                fill="none" stroke="#1d4e6f" stroke-width="2.6"/>
+      <text class="svg-s" x="214" y="48" fill="#1d4e6f">초기 생착 수준의 1,000배 이상으로 증식</text>
+      <line x1="110" y1="158" x2="700" y2="158" stroke="#9aa4b0" stroke-width="1" stroke-dasharray="4 4"/>
+      <text class="svg-s" x="470" y="124" fill="#1d4e6f">혈액과 골수에서 6개월간 높은 수준으로 지속</text>
+      <text class="svg-s" x="40" y="204">세포 치료에서는 투여한 양이 아니라 체내에서 늘어난 양이 효과를 결정한다. 약물과 달리 치료제가 스스로 증식한다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 체내 증식과 지속. 투여량이 아니라 증식 배수가 결정적 지표이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">증식, 지속, 그리고 완전 관해</span></div>
+    <dl>
+      <dt>증식</dt>
+      <dd>재주입된 CAR-T 세포는 체내에서 초기 생착 수준의 1,000배를 넘는 수준으로 증식하였다.</dd>
+      <dt>임상 경과</dt>
+      <dd>종양 용해 증후군이 지연되어 나타났고, 완전 관해에 도달하였다. 이 보고 시점 기준으로 치료 후 10개월째 관해가 유지되고 있었다.</dd>
+      <dt>지속</dt>
+      <dd>조작된 세포는 혈액과 골수에서 6개월간 높은 수준으로 지속되었으며 키메라 항원 수용체를 계속 발현하였다.</dd>
+      <dt>면역 반응</dt>
+      <dd>골수에서 특이적 면역 반응이 검출되었고, CD19를 발현하는 정상 B세포와 백혈병 세포가 함께 소실되었다.</dd>
+      <dt>독성</dt>
+      <dd>종양 용해 증후군 외에 CAR-T 세포와 관련된 3·4등급 독성은 림프구감소증뿐이었다. 저감마글로불린혈증은 예상된 만성 독성이다.</dd>
+      <dt>해석</dt>
+      <dd>종양 용해 증후군이 <em>지연되어</em> 나타났다는 점이 중요하다. 주입 직후가 아니라 세포가 체내에서 증식한 뒤에 대량의 종양 파괴가 일어났음을 뜻한다. 독성의 시점이 기작의 증거가 되는 사례이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 196" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="표적 항원 선택의 결과 모식도">
+      <text class="svg-t" x="40" y="24">CD19를 표적한 결과</text>
+      <rect x="40" y="38" width="220" height="118" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="60" fill="#3a6b4a">의도한 효과</text>
+      <text class="svg-s" x="54" y="86" fill="#3a6b4a">CD19 양성 백혈병 세포 제거</text>
+      <text class="svg-s" x="54" y="110" fill="#3a6b4a">완전 관해</text>
+
+      <rect x="276" y="38" width="220" height="118" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="290" y="60" fill="#8a5a1a">표적 내 부수 효과</text>
+      <text class="svg-s" x="290" y="86" fill="#8a5a1a">정상 B세포도 함께 소실</text>
+      <text class="svg-s" x="290" y="110" fill="#8a5a1a">저감마글로불린혈증</text>
+      <text class="svg-s" x="290" y="134" fill="#8a5a1a">면역글로불린 보충으로 관리 가능</text>
+
+      <rect x="512" y="38" width="212" height="118" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="526" y="60" fill="#8a3a2e">급성 독성</text>
+      <text class="svg-s" x="526" y="86" fill="#8a3a2e">지연성 종양 용해 증후군</text>
+      <text class="svg-s" x="526" y="110" fill="#8a3a2e">림프구감소증</text>
+      <text class="svg-s" x="40" y="186">표적 항원이 정상 조직에도 있을 때, 그 조직의 소실을 감당할 수 있는지가 표적 선택의 기준이 된다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 표적 선택의 결과. 정상 B세포의 소실은 피할 수 없지만 관리 가능한 부작용이다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>설계</th><td>CD19 특이적 인식부에 CD137과 CD3-제타 신호 도메인을 결합한 CAR를 렌티바이러스로 환자 T세포에 도입하였다.</td></tr>
+      <tr><th>증식</th><td>체중 1 kg당 약 1.5 × 10⁵ 세포라는 낮은 용량이 체내에서 1,000배 이상으로 증식하였다.</td></tr>
+      <tr><th>효과</th><td>지연성 종양 용해 증후군과 함께 완전 관해에 도달하였고, 보고 시점에 10개월째 유지되었다.</td></tr>
+      <tr><th>지속</th><td>세포는 6개월간 혈액과 골수에 높은 수준으로 남아 수용체를 계속 발현하였다.</td></tr>
+      <tr><th>독성</th><td>종양 용해 증후군 외의 3·4등급 독성은 림프구감소증이었고, 저감마글로불린혈증은 예상된 만성 독성이다.</td></tr>
+      <tr><th>범위</th><td>단일 환자에 대한 상세 보고이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 보고와 같은 시기에 발표된 동반 논문은 세 명의 환자에 대한 결과를 담았으며, 주입된 CAR 발현 T세포 하나당 평균 1,000개 이상의 백혈병 세포를 제거한 것으로 계산되었다. 이후 CD19 표적 CAR-T 치료는 급성 림프모구성 백혈병과 미만성 거대 B세포 림프종으로 확장되어 2017년부터 여러 제품이 승인되었고, B세포 성숙 항원을 표적하는 제품이 다발골수종에 도입되었다. 동시에 새로운 독성이 드러났다. 대량의 사이토카인 분비로 생기는 사이토카인 방출 증후군과 신경독성이 대표적이며, 인터루킨-6 수용체 항체를 비롯한 관리 방법이 정립되었다. 남은 과제는 고형암으로의 확장이다. 고형암에서는 표적 항원의 특이성이 낮고, 종양 미세환경이 T세포의 침투와 기능을 억제하며, 항원 소실에 의한 재발이 흔하다. 제조 비용과 시간, 그리고 동종 유래 범용 세포 치료의 개발도 현재의 과제이다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>단일 환자에 대한 상세 보고이다. 동반 논문을 포함해도 세 명이며, 효능과 안전성을 일반화할 수 없다.</li>
+    <li>대조군이 없다. 불응성 환자에서의 완전 관해는 드문 사건이지만, 자연 경과와의 비교가 불가능하다.</li>
+    <li>환자는 p53 결손을 동반한 진행된 만성 림프구성 백혈병이었다. 다른 병기와 유전적 배경에서 같은 결과가 나올지는 알 수 없다.</li>
+    <li>추적 기간이 10개월이다. 장기 지속성과 재발 여부, 삽입 돌연변이 위험은 더 긴 관찰이 필요하다.</li>
+    <li>렌티바이러스 전달은 유전체 삽입을 동반한다. 삽입 위치에 따른 장기 위험이 남는다.</li>
+    <li>체외에서 세포를 제조하는 과정이 복잡하고 환자마다 개별적이다. 확장성과 비용은 이 단계에서 평가되지 않았다.</li>
+    <li>CD19 소실에 의한 재발 가능성은 이 보고에서 다루어지지 않았으나 이후 주요 실패 기작으로 밝혀졌다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>키메라 항원 수용체가 우회하는 두 가지 면역학적 제약을 설명하라.
+      <span class="sub">검토 사항: 종양 항원 특이적 T세포의 확보, 주조직적합복합체 의존성.</span></li>
+    <li>초기 CAR 임상시험의 실패 원인을 체내 증식과 지속의 관점에서 설명하고, 공동자극 도메인 추가가 이를 어떻게 해결하는지 논하라.</li>
+    <li>세포 치료에서 '투여량'보다 '체내 증식 배수'가 중요한 이유를 설명하라. 일반 약물과 어떤 점이 다른가.
+      <span class="sub">검토 사항: 치료제가 스스로 증식한다는 성질.</span></li>
+    <li>종양 용해 증후군이 지연되어 나타났다는 관찰이 기작에 대해 무엇을 말해 주는가.
+      <span class="sub">검토 사항: 독성의 시점과 세포 증식의 시간 경과.</span></li>
+    <li>표적 항원을 고를 때 정상 조직의 발현을 어떻게 고려해야 하는가. CD19의 사례를 기준으로 판단 기준을 세워 보라.</li>
+    <li>단일 증례 보고에서 도출할 수 있는 결론과 도출할 수 없는 결론을 구분하라. 그럼에도 이런 보고가 가치를 갖는 조건은 무엇인가.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>키메라 항원 수용체(CAR)</dt><dd>항체의 항원 인식 부위와 T세포 신호 도메인을 결합한 인공 수용체.</dd></div>
+    <div><dt>CD19</dt><dd>정상 및 악성 B세포와 그 전구체에 발현이 제한된 표면 항원.</dd></div>
+    <div><dt>CD137(4-1BB)</dt><dd>T세포의 공동자극 수용체. CAR에 포함되면 지속성과 항종양 활성이 높아진다.</dd></div>
+    <div><dt>CD3-제타</dt><dd>T세포 항원 수용체의 신호 전달 구성 요소.</dd></div>
+    <div><dt>렌티바이러스 벡터</dt><dd>분열하지 않는 세포에도 유전자를 전달하고 유전체에 삽입하는 벡터.</dd></div>
+    <div><dt>자가 세포 치료</dt><dd>환자 자신의 세포를 채취·조작하여 되돌려주는 치료.</dd></div>
+    <div><dt>종양 용해 증후군</dt><dd>대량의 종양 세포가 급격히 파괴되며 생기는 대사 이상.</dd></div>
+    <div><dt>저감마글로불린혈증</dt><dd>면역글로불린이 부족한 상태. B세포 소실의 결과이다.</dd></div>
+    <div><dt>사이토카인 방출 증후군</dt><dd>대량의 사이토카인 분비로 생기는 전신 염증 반응. 이후 주요 독성으로 인식되었다.</dd></div>
+    <div><dt>항원 소실 재발</dt><dd>표적 항원을 잃은 종양 세포가 살아남아 재발하는 현상.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Kalos M, et al. T cells with chimeric antigen receptors have potent antitumor effects and can establish memory in patients with advanced leukemia. <em>Sci Transl Med</em> 2011. <span class="pm">PMID 21832238</span>
+      <span class="note">같은 시험의 세 환자에 대한 동반 보고.</span></li>
+    <li>Grupp SA, et al. Chimeric antigen receptor-modified T cells for acute lymphoid leukemia. <em>N Engl J Med</em> 2013. <span class="pm">PMID 23527958</span>
+      <span class="note">소아 급성 림프모구성 백혈병으로의 확장.</span></li>
+    <li>Maude SL, et al. Tisagenlecleucel in children and young adults with B-cell lymphoblastic leukemia. <em>N Engl J Med</em> 2018. <span class="pm">PMID 29385370</span>
+      <span class="note">승인으로 이어진 다기관 시험.</span></li>
+    <li>Sotillo E, et al. Convergence of acquired mutations and alternative splicing of CD19 enables resistance to CART-19 immunotherapy. <em>Cancer Discov</em> 2015. <span class="pm">PMID 26516065</span>
+      <span class="note">항원 소실에 의한 재발 기작.</span></li>
+    <li>Leach DR, Krummel MF, Allison JP. Enhancement of antitumor immunity by CTLA-4 blockade. <em>Science</em> 1996. <span class="pm">PMID 8596936</span>
+      <span class="note">제35강. 같은 면역 원리의 다른 적용.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제38강 (C08-L38)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

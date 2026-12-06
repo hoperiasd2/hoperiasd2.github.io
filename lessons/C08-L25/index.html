@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L25 · Piezo1/2: 기계적 활성화 양이온 채널</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제25강 &nbsp;C08-L25</span>
+  </div>
+  <h1>Piezo1/2: 기계적 활성화 양이온 채널</h1>
+  <p class="subtitle">힘을 전류로 바꾸는 분자를 찾기 위해, 전류를 보이는 세포주에서 후보 유전자를 하나씩 꺼 본다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Coste B, Mathur J, Schmidt M, Earley TJ, Ranade S, Petrus MJ, Dubin AE, Patapoutian A.</span>
+      <span class="ttl">Piezo1 and Piezo2 are essential components of distinct mechanically activated cation channels.</span>
+      <em>Science</em>. 2010 Oct 1;330(6000):55–60.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/20813920/" target="_blank" rel="noopener">20813920</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.1193270" target="_blank" rel="noopener">10.1126/science.1193270</a></span><span class="tag">온라인 선공개 2010-09-02</span><span class="tag">2021년 노벨생리의학상 연계</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3062430/" target="_blank" rel="noopener">PMC3062430</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>기계 감각의 분자적 실체를 찾는 일이 다른 감각보다 어려웠던 이유를 설명한다.</li>
+    <li>후보 유전자 접근과 무편향 역유전학 선별의 차이를 서술한다.</li>
+    <li>필요성과 충분성을 각각 어떤 실험으로 검정했는지 구분한다.</li>
+    <li>두 Piezo 단백질의 서로 다른 동역학이 생리적 의미에서 무엇을 뜻하는지 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    기계적 자극은 촉각과 통각, 청각, 혈압 조절을 비롯한 많은 생리 과정을 구동한다. 기계적으로 활성화되는 양이온 전류는 여러 세포에서 기록되어 왔으나, 그 전류를 담당하는 분자는 밝혀지지 않았다. 빛은 로돕신, 냄새는 후각 수용체, 온도와 통증 자극의 일부는 TRP 통로가 수용 분자로 동정되어 있었으나 포유류의 기계 감각만은 분자적 실체가 비어 있었다.
+  </p>
+  <p>
+    선충과 초파리에서는 ENaC/DEG와 TRP 계열 유전자가 촉각, 소리, 중력 감지에 관여한다는 결과가 있었다. 그러나 포유류에서 같은 유전자가 같은 역할을 한다는 유전학적 확증은 없었다. 후보 유전자를 하나씩 검정하는 접근은 여러 분자를 제안했지만, 그중 어느 것도 촉각 반응에 필수적임이 입증되지 않았다. 다른 유형의 전혀 새로운 분자일 가능성이 남아 있었고, 그렇다면 후보 목록에 기반한 탐색은 실패할 수밖에 없었다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">선별 설계의 전제</div>
+    <p>
+      저자들의 전략은 단순하다. 먼저 기계적 자극에 안정적으로 큰 전류를 보이는 불멸화 세포주를 찾는다. 그 세포에서 발현되는 유전자 가운데 통로일 가능성이 있는 것들을 추려 후보 목록을 만든다. 후보를 하나씩 억제하면서 전류가 사라지는지 본다. 이 설계가 성립하려면 세포주가 재현성 있게 큰 전류를 보여야 하고, 전류를 세포 하나하나에서 측정할 수 있어야 한다. 즉 선별의 판독이 전기생리 기록 그 자체이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>실험계</strong>: 기계적 활성화 전류를 안정적으로 보이는 세포주는 무엇인가.</li>
+    <li><strong>필요성</strong>: 어떤 유전자를 억제하면 그 전류가 사라지는가.</li>
+    <li><strong>충분성</strong>: 그 유전자를 반응하지 않는 세포에 넣으면 전류가 생기는가.</li>
+    <li><strong>일반성</strong>: 같은 분자가 감각 신경세포의 기계 감각에도 관여하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>세포주 선별</strong>: 기계적 활성화 전류를 보이는 여러 세포주를 비교하여, 빠르게 적응하는 전류를 안정적으로 나타내는 생쥐 신경모세포종 세포주 Neuro2A를 선택하였다.</li>
+    <li><strong>자극과 기록</strong>: 전세포 방식의 패치 클램프 기록 중에 압력으로 세포막을 눌러 전류를 유발하였다. 전도도와 반감 압력 등의 특성을 기존에 보고된 신장 활성화 통로와 비교하였다.</li>
+    <li><strong>후보 선정</strong>: 발현 프로파일링으로 이 세포에서 발현되는 유전자를 조사하고, 막관통 분절을 둘 이상 가지는 등 통로일 가능성이 있는 유전자로 후보를 좁혔다.</li>
+    <li><strong>기능 상실 선별</strong>: 각 후보를 siRNA로 억제하고 기계적 자극에 대한 전류를 측정하였다.</li>
+    <li><strong>기능 획득 검정</strong>: 동정된 유전자의 cDNA를 기계적 전류를 보이지 않는 세포주에 발현시켜 전류가 생기는지 확인하였다.</li>
+    <li><strong>상동 유전자 분석</strong>: 동정된 유전자의 상동 유전자를 찾고 조직 발현 양상을 비교하였다.</li>
+    <li><strong>감각 신경세포 검정</strong>: 배근신경절 신경세포에서 해당 유전자를 억제하고 기계적 전류의 변화를 측정하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 214" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="기능 상실 선별의 흐름 모식도">
+      <text class="svg-t" x="40" y="24">무편향 기능 상실 선별</text>
+      <rect x="34" y="40" width="126" height="56" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="46" y="62" fill="#1d4e6f">세포주 탐색</text>
+      <text class="svg-s" x="46" y="80" fill="#1d4e6f">→ Neuro2A 선택</text>
+      <rect x="180" y="40" width="140" height="56" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="192" y="62">발현 프로파일링</text>
+      <text class="svg-s" x="192" y="80">→ 통로 후보 목록</text>
+      <rect x="340" y="40" width="150" height="56" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="352" y="62" fill="#8a5a1a">후보별 siRNA 억제</text>
+      <text class="svg-s" x="352" y="80" fill="#8a5a1a">+ 압력 자극 전류 측정</text>
+      <rect x="510" y="40" width="214" height="56" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="522" y="62" fill="#3a6b4a">전류가 사라지는 단일 유전자</text>
+      <text class="svg-s" x="522" y="80" fill="#3a6b4a">Fam38A → Piezo1로 명명</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="160" y1="68" x2="172" y2="68"/><polygon points="178,68 168,63 168,73"/>
+        <line x1="320" y1="68" x2="332" y2="68"/><polygon points="338,68 328,63 328,73"/>
+        <line x1="490" y1="68" x2="502" y2="68"/><polygon points="508,68 498,63 498,73"/>
+      </g>
+      <text class="svg-s" x="34" y="130">선별의 판독이 전기생리 기록이라는 점이 이 설계의 특징이다. 세포 하나하나에서 전류를 재야 하므로 대규모 자동화가 어렵다.</text>
+      <text class="svg-s" x="34" y="152">그 대신 판독이 곧 관심 있는 표현형이므로, 간접 지표를 쓸 때 생기는 거짓 양성이 적다.</text>
+      <text class="svg-s" x="34" y="178">Piezo라는 이름은 압력을 뜻하는 그리스어 πίεση(píesi)에서 왔다.</text>
+      <text class="svg-s" x="34" y="200">상동 유전자 Fam38B는 Piezo2로 명명되었다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 선별의 흐름. 후보를 가정하지 않고, 전류를 보이는 세포에서 발현되는 유전자를 하나씩 꺼 보는 방식이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">Piezo1의 동정</span></div>
+    <dl>
+      <dt>실험계</dt>
+      <dd>생쥐 신경모세포종 세포주 Neuro2A에서 빠르게 적응하는 기계적 활성화 내향 전류를 특성화하였다. 전도도와 반감 압력 값은 기존에 보고된 신장 활성화 통로의 성질과 유사하였다.</dd>
+      <dt>후보 선정</dt>
+      <dd>발현 프로파일링으로 후보 유전자 목록을 작성하고, 막관통 분절을 둘 이상 가지는 유전자로 범위를 좁혔다.</dd>
+      <dt>선별</dt>
+      <dd>각 후보를 siRNA로 억제하고 압력 자극에 대한 전류를 전세포 방식으로 측정하였다. 그 결과 단일 유전자 Fam38A를 억제했을 때 전류가 소실되었다.</dd>
+      <dt>명명</dt>
+      <dd>압력을 뜻하는 그리스어에서 따와 이 유전자를 Piezo1로 명명하였다. 상동 유전자 Fam38B는 Piezo2로 명명하였다.</dd>
+      <dt>해석</dt>
+      <dd>후보 유전자 접근이 여러 차례 실패한 뒤에 무편향 선별이 성공했다는 점이 중요하다. 찾으려는 분자가 기존에 알려진 어떤 통로 계열에도 속하지 않았기 때문이다. 가설이 탐색 범위를 제한하면 범위 밖의 답은 보이지 않는다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="필요성과 충분성 검정의 구조 모식도">
+      <text class="svg-t" x="40" y="24">필요성과 충분성</text>
+
+      <rect x="40" y="38" width="330" height="128" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="60">필요성 — 기능 상실</text>
+      <text class="svg-s" x="54" y="86">전류를 보이는 Neuro2A에서</text>
+      <text class="svg-s" x="54" y="106">Piezo1을 억제하면</text>
+      <text class="svg-s" x="54" y="130" fill="#8a3a2e">기계적 전류가 사라진다</text>
+      <text class="svg-s" x="54" y="154" fill="#6a7482">없어서는 안 된다는 것을 보인다</text>
+
+      <rect x="390" y="38" width="334" height="128" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="404" y="60" fill="#3a6b4a">충분성 — 기능 획득</text>
+      <text class="svg-s" x="404" y="86" fill="#3a6b4a">반응하지 않던 세포주에</text>
+      <text class="svg-s" x="404" y="106" fill="#3a6b4a">Piezo1 cDNA를 발현시키면</text>
+      <text class="svg-s" x="404" y="130" fill="#3a6b4a">내재 전류와 같은 동역학의 큰 전류가 생긴다</text>
+      <text class="svg-s" x="404" y="154" fill="#3a6b4a">있으면 생긴다는 것을 보인다</text>
+
+      <text class="svg-s" x="40" y="194">두 방향의 검정이 모두 필요하다. 억제 실험만으로는 그 유전자가 통로 자체인지, 통로의 발현이나 수송에 필요한 보조 인자인지 구별되지 않는다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 필요성과 충분성의 쌍. 기능 상실과 기능 획득을 모두 보여야 구성 요소라는 주장이 성립한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">충분성과 두 가지 전류</span></div>
+    <dl>
+      <dt>기능 획득</dt>
+      <dd>Piezo1의 cDNA를 기계적 전류를 보이지 않던 세포주에 발현시키자, Neuro2A의 내재 반응과 동일한 동역학을 가진 큰 기계 유발 전류가 생겼다.</dd>
+      <dt>Piezo2</dt>
+      <dd>상동 유전자 Piezo2를 과발현시켜도 기계적 활성화 전류가 생겼다. 다만 Piezo1에 의한 전류와 동역학이 서로 달랐다. 즉 두 분자는 서로 다른 두 종류의 전류를 담당한다.</dd>
+      <dt>구조적 특징</dt>
+      <dd>Piezo1과 Piezo2는 막을 여러 번 관통하는 척추동물 단백질이며, 무척추동물, 식물, 원생생물에도 상동 유전자가 존재한다. 기존에 알려진 어떤 이온 통로 계열과도 다른 새로운 계열이다.</dd>
+      <dt>전류의 성질</dt>
+      <dd>생성된 전류는 비선택적이고 전류-전압 관계가 선형이며, 루테늄 레드와 가돌리늄 같은 기계 감응 통로 억제제에 민감하였다.</dd>
+      <dt>감각 신경세포</dt>
+      <dd>배근신경절 신경세포에서 Piezo2를 억제하자 빠르게 적응하는 기계적 전류가 특이적으로 감소하였다.</dd>
+      <dt>해석</dt>
+      <dd>배양 세포주에서 출발한 발견이 일차 감각 신경세포로 연결된 지점이다. 세포주에서만 작동하는 인공물이 아니라 실제 감각 전달 경로의 구성 요소임을 시사한다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>동정</th><td>Neuro2A 세포의 기계적 활성화 전류에 필요한 유전자로 Fam38A를 동정하고 Piezo1로 명명하였다.</td></tr>
+      <tr><th>충분성</th><td>Piezo1 또는 Piezo2를 반응하지 않는 세포에 발현시키면 동역학이 서로 다른 두 종류의 기계 유발 전류가 생긴다.</td></tr>
+      <tr><th>새로운 계열</th><td>두 단백질은 막을 여러 번 관통하는 척추동물 단백질로, 기존의 어떤 통로 계열에도 속하지 않는다.</td></tr>
+      <tr><th>감각</th><td>배근신경절 신경세포에서 Piezo2는 빠르게 적응하는 기계적 전류에 필요하다.</td></tr>
+      <tr><th>결론</th><td>저자들은 Piezo 단백질이 기계적 활성화 양이온 채널의 구성 요소라고 제안하였다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문의 결론은 신중하게 '구성 요소'라는 표현을 썼다. Piezo가 통로 자체인지, 통로 복합체의 일부인지가 아직 확정되지 않았기 때문이다. 이후 정제한 Piezo1을 인공 지질막에 재구성하여 기계적 자극에 반응하는 전류가 생기는 것이 확인되면서 Piezo 자체가 통로임이 입증되었다. 구조 연구에서는 세 개의 날개가 프로펠러처럼 배열되어 막을 휘게 하는 구조가 밝혀졌고, 막의 장력 변화가 이 곡률을 펴면서 통로가 열린다는 모형이 제시되었다. 생리적으로는 Piezo2가 촉각과 고유 수용 감각에, Piezo1이 혈관 발생과 적혈구 부피 조절, 혈압 조절에 관여함이 밝혀졌고, 사람에서는 두 유전자의 변이가 각각 유전성 빈혈과 관절 구축 증후군 등과 연관되었다. Patapoutian은 온도 수용체를 밝힌 Julius와 함께 2021년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>이 논문은 Piezo가 통로 자체인지 통로 복합체의 보조 성분인지 확정하지 않았다. 결론에서 '구성 요소'라는 표현을 쓴 이유이다.</li>
+    <li>선별은 Neuro2A에서 발현되는 유전자 가운데 통로일 가능성이 있다고 판단된 후보로 제한되었다. 목록 밖의 유전자는 검정되지 않았다.</li>
+    <li>siRNA 억제는 불완전하며 비표적 효과를 가질 수 있다. 기능 획득 실험이 이를 보완하지만 완전히 배제하지는 못한다.</li>
+    <li>기계적 자극은 압력으로 세포막을 누르는 인위적 방식이다. 생체 내에서 세포가 받는 힘의 양상과 다를 수 있다.</li>
+    <li>두 Piezo의 동역학이 다른 이유, 즉 적응 속도를 결정하는 분자적 기작은 설명되지 않았다.</li>
+    <li>개체 수준에서 촉각이나 다른 기계 감각에 필요한지는 이 논문에서 검정되지 않았다. 세포 수준의 결과이다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>포유류의 기계 감각 분자가 다른 감각보다 늦게 동정된 이유를 설명하라.
+      <span class="sub">검토 사항: 자극의 성질과 유전학적 선별의 난이도.</span></li>
+    <li>후보 유전자 접근과 무편향 선별의 차이를 설명하고, 각각이 실패하거나 성공하는 조건을 제시하라.</li>
+    <li>기능 상실 실험만으로는 왜 '통로이다'라고 결론할 수 없는지 설명하라. 어떤 대안 설명이 남는가.
+      <span class="sub">검토 사항: 통로의 발현, 수송, 보조 소단위의 가능성.</span></li>
+    <li>선별의 판독이 전기생리 기록이라는 점의 장점과 제약을 논하라.
+      <span class="sub">검토 사항: 처리량과 특이성의 상충.</span></li>
+    <li>Piezo1과 Piezo2의 전류 동역학이 다르다는 사실이 생리적으로 어떤 의미를 가질 수 있는지 추론하라.</li>
+    <li>이 논문이 '구성 요소'라는 조심스러운 표현을 쓴 것은 적절했는가. 결론의 강도를 자료의 강도에 맞추는 문제를 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>기계 전달(mechanotransduction)</dt><dd>기계적 힘을 전기적 또는 화학적 신호로 변환하는 과정.</dd></div>
+    <div><dt>기계적 활성화 전류(MA current)</dt><dd>세포막에 가해진 힘에 의해 생기는 이온 전류.</dd></div>
+    <div><dt>빠른 적응</dt><dd>지속적 자극에도 전류가 빠르게 감소하는 성질.</dd></div>
+    <div><dt>Neuro2A</dt><dd>생쥐 신경모세포종 세포주. 이 연구의 선별 실험계이다.</dd></div>
+    <div><dt>전세포 패치 클램프</dt><dd>세포막을 뚫고 세포 전체의 전류를 기록하는 전기생리 기법.</dd></div>
+    <div><dt>발현 프로파일링</dt><dd>특정 세포에서 발현되는 전사체를 망라적으로 조사하는 방법.</dd></div>
+    <div><dt>siRNA 기능 상실 선별</dt><dd>짧은 간섭 RNA로 유전자를 하나씩 억제하며 표현형을 보는 선별.</dd></div>
+    <div><dt>기능 획득 검정</dt><dd>해당 유전자를 도입하여 표현형이 생기는지 확인하는 실험.</dd></div>
+    <div><dt>배근신경절(DRG)</dt><dd>척수로 들어가는 일차 감각 신경세포의 세포체가 모인 구조.</dd></div>
+    <div><dt>루테늄 레드 · 가돌리늄</dt><dd>여러 기계 감응 통로를 억제하는 물질.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Caterina MJ, et al. The capsaicin receptor: a heat-activated ion channel in the pain pathway. <em>Nature</em> 1997. <span class="pm">PMID 9349813</span>
+      <span class="note">온도·통증 수용체의 동정. 같은 해 노벨상의 다른 축.</span></li>
+    <li>Coste B, et al. Piezo proteins are pore-forming subunits of mechanically activated channels. <em>Nature</em> 2012. <span class="pm">PMID 22343900</span>
+      <span class="note">Piezo가 통로 자체임을 재구성 실험으로 입증.</span></li>
+    <li>Ge J, et al. Architecture of the mammalian mechanosensitive Piezo1 channel. <em>Nature</em> 2015. <span class="pm">PMID 26390154</span>
+      <span class="note">삼중 프로펠러 구조의 규명.</span></li>
+    <li>Ranade SS, et al. Piezo2 is the major transducer of mechanical forces for touch sensation in mice. <em>Nature</em> 2014. <span class="pm">PMID 25471886</span>
+      <span class="note">개체 수준에서 촉각에 필수적임을 보인 연구.</span></li>
+    <li>Woo SH, et al. Piezo2 is required for Merkel-cell mechanotransduction. <em>Nature</em> 2014. <span class="pm">PMID 24717433</span>
+      <span class="note">메르켈 세포 기계 전달에서의 역할.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제25강 (C08-L25)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

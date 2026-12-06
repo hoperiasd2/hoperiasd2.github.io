@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L29 · 미세아교세포(microglia)의 보체 의존적 시냅스 가지치기</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제29강 &nbsp;C08-L29</span>
+  </div>
+  <h1>미세아교세포(microglia)의 보체 의존적 시냅스 가지치기</h1>
+  <p class="subtitle">면역계의 탐식 신호가 발생 중인 뇌에서 덜 활동적인 시냅스를 제거하는 데 쓰인다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Schafer DP, Lehrman EK, Kautzman AG, Koyama R, Mardinly AR, Yamasaki R, Ransohoff RM, Greenberg ME, Barres BA, Stevens B.</span>
+      <span class="ttl">Microglia sculpt postnatal neural circuits in an activity and complement-dependent manner.</span>
+      <em>Neuron</em>. 2012 May 24;74(4):691–705.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/22632727/" target="_blank" rel="noopener">22632727</a></span><span class="tag">DOI <a href="https://doi.org/10.1016/j.neuron.2012.03.026" target="_blank" rel="noopener">10.1016/j.neuron.2012.03.026</a></span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3528177/" target="_blank" rel="noopener">PMC3528177</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>발생기 시냅스 가지치기의 개념과 활동 의존성이라는 원리를 설명한다.</li>
+    <li>망막-시상 경로가 가지치기 연구의 표준 실험계인 이유를 서술한다.</li>
+    <li>탐식의 직접 증거를 얻기 위한 이중 추적자 표지 실험의 설계를 재구성한다.</li>
+    <li>활동 의존성과 분자 기작을 각각 어떤 조작으로 분리하여 검정했는지 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    발생 초기에 형성되는 시냅스의 상당수는 이후 제거된다. 남는 시냅스는 강화되고 사라지는 시냅스는 소멸하는데, 이 선택은 신경 활동에 의존한다. 덜 활동적인 입력이 우선적으로 제거된다는 원리는 여러 체계에서 확인되어 왔다. 그러나 '제거'가 실제로 어떻게 일어나는지, 즉 사라지는 시냅스가 물리적으로 어디로 가는지는 불분명하였다.
+  </p>
+  <p>
+    미세아교세포는 중추신경계에 상주하는 대식세포이며, 손상된 세포를 치우는 역할로 알려져 있었다. 최근 연구들은 건강한 뇌에서도 미세아교세포가 시냅스를 탐색하고 접촉한다는 점을 보여 주었다. 한편 고전적 보체 연쇄의 구성 요소인 C1q와 C3가 미성숙 시냅스에 국재하며 망막-시상 시냅스의 발생기 가지치기에 필요하다는 보고가 있었다. 보체는 본래 면역계에서 제거 대상을 표지하는 체계이다. 그렇다면 보체가 표지하고 미세아교세포가 먹는 구도를 생각할 수 있다. 이 가설은 매력적이었으나 직접적 증거가 없었다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">무엇을 보여야 하는가</div>
+    <p>
+      '미세아교세포가 시냅스를 먹는다'는 주장을 입증하려면 세 가지가 필요하다. 첫째, 시냅스 성분이 미세아교세포 <em>안에</em> 들어 있음을 보여야 한다. 접촉만으로는 부족하다. 둘째, 그 탐식이 신경 활동에 의존함을 보여야 한다. 셋째, 탐식을 매개하는 분자 경로를 특정하고, 그것을 차단했을 때 회로에 결과가 남음을 보여야 한다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>탐식</strong>: 미세아교세포는 발생기에 시냅스 전 성분을 실제로 삼키는가.</li>
+    <li><strong>시기</strong>: 그 일은 가지치기가 가장 활발한 시기에 일어나는가.</li>
+    <li><strong>활동 의존성</strong>: 탐식은 입력의 활동 수준에 따라 달라지는가.</li>
+    <li><strong>분자 기작</strong>: 어떤 신호가 탐식을 매개하는가.</li>
+    <li><strong>결과</strong>: 그 신호를 차단하면 회로 연결에 어떤 변화가 남는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>실험계</strong>: 발생 초기 생쥐의 망막-시상 경로를 사용하였다. 망막 신경절세포의 축삭이 외측슬상핵으로 투사하며, 생후 초기에 대규모 가지치기가 일어난다.</li>
+    <li><strong>이중 추적자 표지</strong>: 좌우 눈에 서로 다른 형광 순행 추적자를 주입하여 두 눈에서 오는 시냅스 전 입력을 색으로 구분하였다.</li>
+    <li><strong>미세아교세포 가시화</strong>: 형광 보고자 생쥐를 이용하여 미세아교세포를 표지하고, 공초점 영상과 표면 재구성으로 세포 내부에 들어온 입력을 정량하였다.</li>
+    <li><strong>전자현미경</strong>: 광학 영상에서 내부로 판정된 구조가 실제로 세포질 안에 있는지 전자현미경으로 확인하였다.</li>
+    <li><strong>활동 조작</strong>: 한쪽 눈의 활동을 억제하고 다른 쪽을 상대적으로 활성화시켜, 활동 수준이 다른 두 입력 사이에서 탐식의 선택성을 비교하였다.</li>
+    <li><strong>유전적 조작</strong>: 보체 성분 C3와 미세아교세포 특이적 수용체 CR3를 각각 결손시킨 생쥐에서 탐식량을 측정하였다.</li>
+    <li><strong>장기 결과 평가</strong>: CR3/C3 신호를 교란한 동물에서 시냅스 연결의 변화가 지속되는지 관찰하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="이중 추적자 탐식 분석의 설계 모식도">
+      <text class="svg-t" x="40" y="24">이중 추적자 탐식 분석</text>
+      <circle cx="90" cy="76" r="22" fill="#dce9f2" stroke="#1d4e6f" stroke-width="1.6"/>
+      <text class="svg-s" x="74" y="80" fill="#1d4e6f">좌안</text>
+      <circle cx="90" cy="146" r="22" fill="#f7dcd9" stroke="#b03a2e" stroke-width="1.6"/>
+      <text class="svg-s" x="74" y="150" fill="#8a3a2e">우안</text>
+      <text class="svg-s" x="48" y="186">서로 다른 형광 추적자 주입</text>
+
+      <g stroke="#1d4e6f" stroke-width="2"><line x1="116" y1="76" x2="250" y2="96"/></g>
+      <g stroke="#b03a2e" stroke-width="2"><line x1="116" y1="146" x2="250" y2="118"/></g>
+      <text class="svg-s" x="140" y="70">순행 수송</text>
+
+      <ellipse cx="380" cy="108" rx="120" ry="66" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <text class="svg-s" x="330" y="56">외측슬상핵</text>
+      <path d="M330,108 q18,-30 44,-18 q28,-14 44,14 q18,26 -8,40 q-30,18 -56,4 q-30,-10 -24,-40 z"
+            fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.6"/>
+      <circle cx="356" cy="106" r="5" fill="#1d4e6f"/>
+      <circle cx="376" cy="120" r="5" fill="#b03a2e"/>
+      <circle cx="396" cy="104" r="5" fill="#1d4e6f"/>
+      <text class="svg-s" x="330" y="166" fill="#3a6b4a">미세아교세포 내부의 추적자</text>
+
+      <rect x="528" y="52" width="196" height="112" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="542" y="74" fill="#1d4e6f">판정의 요건</text>
+      <text class="svg-s" x="542" y="96" fill="#1d4e6f">· 접촉이 아니라 <tspan font-weight="700">내부</tspan>에 있어야 한다</text>
+      <text class="svg-s" x="542" y="118" fill="#1d4e6f">· 표면 재구성으로 삼차원 확인</text>
+      <text class="svg-s" x="542" y="140" fill="#1d4e6f">· 전자현미경으로 세포질 내 위치 검증</text>
+      <text class="svg-s" x="40" y="212">두 눈을 다른 색으로 표지하면, 한 미세아교세포가 어느 쪽 입력을 얼마나 먹었는지 같은 시야에서 비교할 수 있다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 이중 추적자 탐식 분석. 좌우 눈의 입력을 색으로 구분하여 미세아교세포 내부에 들어온 양을 정량한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">미세아교세포는 시냅스 전 입력을 삼킨다</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>좌우 눈에 서로 다른 형광 순행 추적자를 주입하여 두 눈에서 오는 시냅스 전 입력을 구분하고, 형광 보고자로 표지된 미세아교세포 내부를 관찰하였다.</dd>
+      <dt>판정</dt>
+      <dd>공초점 영상의 표면 재구성으로 추적자가 미세아교세포의 세포질 안에 완전히 들어가 있음을 확인하였고, 전자현미경으로도 검증하였다.</dd>
+      <dt>시기</dt>
+      <dd>탐식은 망막-시상 가지치기가 가장 활발한 생후 초기에 관찰되었다.</dd>
+      <dt>해석</dt>
+      <dd>접촉과 탐식은 다르다. 삼차원 재구성과 전자현미경을 함께 쓴 이유는, 겹쳐 보이는 것과 안에 들어 있는 것을 구별해야 하기 때문이다. 영상 기반 주장에서 이 구별은 결정적이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="활동 의존적 선택성과 보체 의존성 모식도">
+      <text class="svg-t" x="40" y="24">두 가지 의존성</text>
+
+      <rect x="40" y="38" width="330" height="128" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="54" y="60" fill="#8a5a1a">활동 의존성</text>
+      <circle cx="90" cy="96" r="14" fill="#dce9f2" stroke="#1d4e6f"/>
+      <text class="svg-s" x="112" y="92">활동이 높은 입력</text>
+      <text class="svg-s" x="112" y="108" fill="#3a6b4a">덜 먹힌다</text>
+      <circle cx="90" cy="138" r="14" fill="#f7dcd9" stroke="#b03a2e"/>
+      <text class="svg-s" x="112" y="134">활동이 낮은 입력</text>
+      <text class="svg-s" x="112" y="150" fill="#8a3a2e">더 많이 먹힌다</text>
+
+      <rect x="390" y="38" width="334" height="128" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="404" y="60" fill="#8a3a2e">보체 의존성</text>
+      <rect x="404" y="76" width="96" height="24" rx="3" fill="#fff" stroke="#c9847b"/>
+      <text class="svg-s" x="432" y="93" fill="#8a3a2e">C3</text>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="502" y1="88" x2="516" y2="88"/><polygon points="522,88 512,83 512,93"/>
+      </g>
+      <rect x="528" y="76" width="96" height="24" rx="3" fill="#fff" stroke="#c9847b"/>
+      <text class="svg-s" x="548" y="93" fill="#8a3a2e">CR3</text>
+      <text class="svg-s" x="404" y="124" fill="#8a3a2e">시냅스를 표지하는 분자와 미세아교세포의</text>
+      <text class="svg-s" x="404" y="142" fill="#8a3a2e">수용체. 둘 중 하나를 없애면 탐식이 감소한다.</text>
+      <text class="svg-s" x="40" y="196">활동이 '무엇을 먹을지'를 정하고, 보체 경로가 '어떻게 먹을지'를 제공한다. 두 층위가 분리되어 검정되었다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 선택의 기준과 실행의 수단. 활동 수준이 표적을 정하고 보체 신호가 탐식을 매개한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">활동 의존성과 CR3/C3 경로</span></div>
+    <dl>
+      <dt>활동 의존성</dt>
+      <dd>두 눈의 활동 수준을 다르게 만들면 미세아교세포는 상대적으로 덜 활동적인 입력을 우선적으로 삼켰다. 탐식의 표적 선택이 신경 활동에 의존한다.</dd>
+      <dt>분자 경로</dt>
+      <dd>탐식은 미세아교세포에 특이적인 탐식 신호 경로인 보체 수용체 3(CR3)과 그 리간드 C3에 의존하였다. 어느 한쪽을 결손시키면 탐식이 감소하였다.</dd>
+      <dt>경로의 성격</dt>
+      <dd>C1q와 C3는 미성숙 시냅스에 국재하며 망막-시상 시냅스의 발생기 가지치기에 필요하다는 점이 선행 연구에서 보고되어 있었다. 이 논문은 그 경로의 실행자가 미세아교세포임을 보인다.</dd>
+      <dt>장기 결과</dt>
+      <dd>미세아교세포 특이적 CR3/C3 신호를 교란하면 시냅스 연결의 결함이 지속적으로 남았다. 일시적 지연이 아니라 회로 구조에 남는 변화이다.</dd>
+      <dt>해석</dt>
+      <dd>면역계에서 제거 대상을 표지하는 데 쓰이던 분자 체계가 발생 중인 뇌에서 시냅스 선별에 쓰인다. 진화가 기존 부품을 새로운 맥락에 전용한 사례로 읽을 수 있다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 196" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="시냅스 가지치기 과정의 통합 모식도">
+      <text class="svg-t" x="40" y="24">제안된 과정</text>
+      <rect x="36" y="42" width="150" height="54" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="48" y="64" fill="#1d4e6f">① 활동 수준의 차이</text>
+      <text class="svg-s" x="48" y="82" fill="#1d4e6f">입력마다 다르다</text>
+      <rect x="208" y="42" width="150" height="54" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="220" y="64" fill="#8a5a1a">② 보체의 침착</text>
+      <text class="svg-s" x="220" y="82" fill="#8a5a1a">덜 활동적인 시냅스에</text>
+      <rect x="380" y="42" width="150" height="54" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="392" y="64" fill="#8a3a2e">③ CR3 인식</text>
+      <text class="svg-s" x="392" y="82" fill="#8a3a2e">미세아교세포의 수용체</text>
+      <rect x="552" y="42" width="172" height="54" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="564" y="64" fill="#3a6b4a">④ 탐식과 제거</text>
+      <text class="svg-s" x="564" y="82" fill="#3a6b4a">회로의 재편</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="186" y1="69" x2="198" y2="69"/><polygon points="204,69 194,64 194,74"/>
+        <line x1="358" y1="69" x2="370" y2="69"/><polygon points="376,69 366,64 366,74"/>
+        <line x1="530" y1="69" x2="542" y2="69"/><polygon points="548,69 538,64 538,74"/>
+      </g>
+      <text class="svg-s" x="40" y="134">이 논문이 직접 보인 것은 ③과 ④, 그리고 ①이 ④에 영향을 준다는 사실이다.</text>
+      <text class="svg-s" x="40" y="156">①에서 ②로 가는 단계, 즉 활동 수준이 어떻게 보체 침착을 결정하는지는 이 논문에서 규명되지 않았다.</text>
+      <text class="svg-s" x="40" y="182">제안된 경로에서 어느 연결이 입증되었고 어느 연결이 추정인지 구분하는 것이 강독의 요점이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 제안된 과정과 입증의 범위. 활동이 보체 침착을 결정하는 단계는 이 논문에서 직접 다루어지지 않았다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>탐식의 증명</th><td>미세아교세포는 망막-시상 가지치기가 가장 활발한 시기에 시냅스 전 입력을 삼킨다. 접촉이 아니라 세포 내부로의 포획이 확인되었다.</td></tr>
+      <tr><th>활동 의존성</th><td>탐식의 표적 선택은 신경 활동에 의존하며, 덜 활동적인 입력이 우선 제거된다.</td></tr>
+      <tr><th>분자 기작</th><td>탐식은 미세아교세포 특이적 CR3/C3 신호에 의존한다.</td></tr>
+      <tr><th>장기 결과</th><td>이 신호를 교란하면 시냅스 연결의 결함이 지속된다.</td></tr>
+      <tr><th>함의</th><td>면역계의 제거 표지 체계가 발생 중인 신경 회로의 선별에 전용된다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문은 미세아교세포를 신경 발생의 능동적 참여자로 자리매김하였다. 이후 보체와 미세아교세포에 의한 시냅스 제거가 성체 뇌의 병적 상태에서도 일어난다는 보고가 이어졌다. 알츠하이머병 모델에서 질병 초기에 보체 의존적 시냅스 소실이 나타나고 C1q를 차단하면 이를 줄일 수 있다는 결과, 조현병의 유전적 위험 요인 가운데 보체 성분 C4의 복제 수 변이가 포함된다는 결과가 대표적이다. 시냅스 가지치기의 과잉 또는 결핍이 신경발달 및 신경퇴행 질환과 연결될 수 있다는 관점이 형성되었다. 한편 미세아교세포가 시냅스 전체를 먹는지 일부를 떼어 먹는지, 제거가 시냅스 소실의 원인인지 결과인지에 대해서는 논쟁이 계속되고 있다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>활동 수준이 어떻게 보체 침착을 결정하는지의 단계는 규명되지 않았다. 활동과 탐식의 연결은 상관과 조작 실험에서 추론된 것이다.</li>
+    <li>미세아교세포가 기능하는 시냅스를 먹는 것인지, 이미 퇴행이 시작된 구조를 치우는 것인지 구별되지 않는다. 즉 제거의 원인인지 결과인지가 열려 있다.</li>
+    <li>탐식량은 고정된 조직의 정지 영상에서 측정된다. 실시간 과정과 속도는 직접 관찰되지 않았다.</li>
+    <li>결과는 발생 초기 망막-시상 경로에 한정된다. 다른 회로와 시기로의 일반화는 별도의 검정이 필요하다.</li>
+    <li>CR3/C3 결손은 전신적 조작이므로 면역계 전반의 변화가 간접적으로 영향을 줄 가능성이 남는다.</li>
+    <li>시냅스 전 입력의 추적자를 지표로 사용하므로, 시냅스 후 구조의 운명은 평가되지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>'접촉'과 '탐식'을 구별하기 위해 어떤 증거가 필요한가. 이 논문이 사용한 방법들을 평가하라.
+      <span class="sub">검토 사항: 광학 해상도의 한계와 삼차원 재구성, 전자현미경의 역할.</span></li>
+    <li>덜 활동적인 입력이 우선 제거된다는 결과에서, 활동이 '보호 신호'인지 '제거 신호의 부재'인지 구별할 수 있는가.</li>
+    <li>면역계의 보체 경로가 신경 발생에 쓰인다는 사실을 진화적 관점에서 해석하라.
+      <span class="sub">검토 사항: 기존 체계의 전용이라는 패턴.</span></li>
+    <li>제거가 시냅스 소실의 원인인지 결과인지를 구별하려면 어떤 실험이 필요한가.
+      <span class="sub">검토 사항: 탐식을 차단했을 때 시냅스가 남는지 다른 방식으로 사라지는지.</span></li>
+    <li>이 기작이 성체 뇌의 질환에서 재활성화된다는 가설을 검정하려면 무엇을 측정해야 하는가.</li>
+    <li>시냅스 가지치기를 치료적으로 조절한다고 할 때 예상되는 어려움을 논하라. 과잉 제거와 제거 부족이 각각 어떤 결과를 낳는지 고려하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>시냅스 가지치기</dt><dd>발생 과정에서 과잉 형성된 시냅스가 선택적으로 제거되는 현상.</dd></div>
+    <div><dt>활동 의존적 경쟁</dt><dd>활동 수준이 높은 입력이 유지되고 낮은 입력이 제거되는 선택 원리.</dd></div>
+    <div><dt>미세아교세포</dt><dd>중추신경계에 상주하는 대식세포 계열 세포.</dd></div>
+    <div><dt>망막-시상 경로</dt><dd>망막 신경절세포에서 외측슬상핵으로 가는 투사. 가지치기 연구의 표준 실험계이다.</dd></div>
+    <div><dt>순행 추적자</dt><dd>세포체에서 축삭 말단 방향으로 수송되는 표지 물질.</dd></div>
+    <div><dt>보체 연쇄</dt><dd>병원체나 손상 세포를 표지하여 제거를 유도하는 면역 단백질 체계.</dd></div>
+    <div><dt>C1q / C3</dt><dd>고전적 보체 연쇄의 구성 요소. 미성숙 시냅스에 국재한다.</dd></div>
+    <div><dt>CR3</dt><dd>보체 수용체 3. 미세아교세포에 발현되며 C3 조각을 인식한다.</dd></div>
+    <div><dt>탐식(engulfment)</dt><dd>세포가 다른 구조를 삼켜 세포질 안으로 들이는 과정.</dd></div>
+    <div><dt>표면 재구성</dt><dd>공초점 영상을 삼차원으로 재구성하여 내부와 외부를 구별하는 분석 방법.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Stevens B, et al. The classical complement cascade mediates CNS synapse elimination. <em>Cell</em> 2007. <span class="pm">PMID 18083105</span>
+      <span class="note">보체가 시냅스 제거에 필요함을 보인 선행 연구.</span></li>
+    <li>Paolicelli RC, et al. Synaptic pruning by microglia is necessary for normal brain development. <em>Science</em> 2011. <span class="pm">PMID 21778362</span>
+      <span class="note">미세아교세포의 가지치기 관여를 보고한 연구.</span></li>
+    <li>Hong S, et al. Complement and microglia mediate early synapse loss in Alzheimer mouse models. <em>Science</em> 2016. <span class="pm">PMID 27033548</span>
+      <span class="note">질환 맥락에서의 보체 의존적 시냅스 소실.</span></li>
+    <li>Sekar A, et al. Schizophrenia risk from complex variation of complement component 4. <em>Nature</em> 2016. <span class="pm">PMID 26814963</span>
+      <span class="note">보체 C4 변이와 조현병 위험.</span></li>
+    <li>Wake H, et al. Resting microglia directly monitor the functional state of synapses in vivo. <em>J Neurosci</em> 2009. <span class="pm">PMID 19339593</span>
+      <span class="note">미세아교세포가 시냅스를 탐색한다는 생체 내 관찰.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제29강 (C08-L29)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

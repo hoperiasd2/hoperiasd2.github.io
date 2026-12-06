@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L24 · Neuropixels: 고밀도 실리콘 프로브 신경활동 기록</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제24강 &nbsp;C08-L24</span>
+  </div>
+  <h1>Neuropixels: 고밀도 실리콘 프로브 신경활동 기록</h1>
+  <p class="subtitle">기록 부위와 신호 처리 회로를 하나의 칩에 집적하여 자유롭게 움직이는 동물에서 수백 개 세포를 동시에 기록한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Jun JJ, Steinmetz NA, Siegle JH, Denman DJ, Bauza M, Barbarits B, et al.; Harris TD.</span>
+      <span class="ttl">Fully integrated silicon probes for high-density recording of neural activity.</span>
+      <em>Nature</em>. 2017 Nov 8;551(7679):232–236.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/29120427/" target="_blank" rel="noopener">29120427</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/nature24636" target="_blank" rel="noopener">10.1038/nature24636</a></span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5955206/" target="_blank" rel="noopener">PMC5955206</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>전기생리 기록과 칼슘 영상의 상충 관계를 시공간 해상도와 포괄 범위의 축으로 설명한다.</li>
+    <li>기록 부위의 밀도와 채널 수가 각각 어떤 문제를 해결하는지 구분한다.</li>
+    <li>신호 처리를 탐침 기저부에 집적한 설계가 해결한 공학적 문제를 서술한다.</li>
+    <li>측정 규모의 확대가 제기하는 분석과 해석의 새로운 과제를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    감각, 운동, 인지 기능은 여러 뇌 영역에 걸친 대규모 신경세포 집단의 협응으로 이루어진다. 이를 관찰하려면 깊은 구조와 얕은 구조를 동시에, 많은 세포를, 높은 시간 해상도로 기록해야 한다. 그러나 기존 수단은 각각 한쪽만 제공하였다.
+  </p>
+  <p>
+    세포외 전극은 공간 해상도와 밀리초 이하의 시간 해상도를 모두 갖추지만, 탐침 하나당 기록되는 신경세포는 수십 개 수준에 머물렀다. 반면 칼슘 영상은 훨씬 넓은 범위를 포괄하지만 개별 스파이크를 신뢰성 있게 구분할 만한 시간 해상도가 없고 국소 전기장 전위를 측정하지 못한다. 제약받지 않는 동물에서 높은 시공간 해상도와 넓은 포괄 범위를 결합한 기술은 존재하지 않았다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">무엇이 병목이었는가</div>
+    <p>
+      기록 부위를 많이 만드는 것 자체는 미세가공으로 가능하다. 진짜 병목은 그 신호를 밖으로 빼내는 일이었다. 기록 부위마다 배선이 필요하고, 미약한 아날로그 신호를 긴 선으로 전송하면 잡음이 섞인다. 선이 많아지면 탐침과 연결부가 무거워져 자유롭게 움직이는 동물에 쓸 수 없다. 따라서 해결해야 할 문제는 전극의 문제가 아니라 <em>신호 경로</em>의 문제였다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 목표는 다음과 같다.</p>
+  <ol>
+    <li><strong>밀도</strong>: 하나의 샨크에 충분히 많은 기록 부위를 배치할 수 있는가.</li>
+    <li><strong>전송</strong>: 그 신호를 잡음 없이 밖으로 내보낼 수 있는가.</li>
+    <li><strong>크기</strong>: 자유롭게 움직이는 동물에 쓸 수 있을 만큼 작고 가벼운가.</li>
+    <li><strong>성능</strong>: 실제로 몇 개의 신경세포를 잘 분리하여 기록할 수 있는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>설계와 제작</strong>: 130 nm CMOS 공정으로 기록 부위와 신호 처리 회로를 하나의 칩에 함께 제작하였다. 세 단계에 걸쳐 설계를 개선하였으며 일곱 가지 설계 목표를 설정하였다.</li>
+    <li><strong>기록 부위</strong>: 길이 10 mm, 단면 70 × 20 µm의 단일 샨크에 960개의 저임피던스 질화타이타늄 부위를 배열하였다.</li>
+    <li><strong>채널 구성</strong>: 384개의 기록 채널이 960개 부위 가운데 어느 것을 읽을지 사용자가 프로그램으로 지정할 수 있게 하였다.</li>
+    <li><strong>기저부 집적</strong>: 6 × 9 mm의 탐침 기저부에서 전압 신호를 여과, 증폭, 다중화, 디지털화하여 디지털 신호로 직접 전송하도록 하였다.</li>
+    <li><strong>검증</strong>: 생쥐와 쥐에 삽입하여 분리된 스파이크 활동의 수를 평가하고, 자유롭게 움직이는 동물에서 여러 뇌 구조의 신경세포 집단을 동시에 기록하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 214" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="기존 기록 방법의 상충 관계 모식도">
+      <text class="svg-t" x="40" y="24">두 가지 요구의 상충</text>
+      <line x1="130" y1="168" x2="700" y2="168" stroke="#2c3e50" stroke-width="1.6"/>
+      <line x1="130" y1="44" x2="130" y2="168" stroke="#2c3e50" stroke-width="1.6"/>
+      <text class="svg-s" x="380" y="190">포괄 범위 (동시 기록 세포 수) →</text>
+      <text class="svg-s" x="34" y="54">시간</text><text class="svg-s" x="34" y="68">해상도</text>
+
+      <ellipse cx="226" cy="74" rx="78" ry="26" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="180" y="72">세포외 전극</text>
+      <text class="svg-s" x="176" y="88">수십 개 / 샨크</text>
+
+      <ellipse cx="520" cy="142" rx="86" ry="26" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="482" y="140">칼슘 영상</text>
+      <text class="svg-s" x="456" y="156">넓지만 스파이크 분해 불가</text>
+
+      <ellipse cx="560" cy="72" rx="90" ry="28" fill="#e6f1e8" stroke="#3a6b4a" stroke-width="1.6"/>
+      <text class="svg-s" x="518" y="70" fill="#3a6b4a">Neuropixels</text>
+      <text class="svg-s" x="500" y="86" fill="#3a6b4a">수백 개 / 탐침, 밀리초 이하</text>
+      <text class="svg-s" x="40" y="208">칼슘 영상은 국소 전기장 전위도 측정하지 못한다. 두 축을 동시에 만족하는 수단이 없다는 것이 출발점이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 기존 방법의 상충 관계. 포괄 범위와 시간 해상도를 동시에 확보하는 것이 이 연구의 목표였다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Neuropixels 탐침의 구조 모식도">
+      <text class="svg-t" x="40" y="24">탐침의 구조</text>
+      <rect x="60" y="44" width="150" height="110" rx="4" fill="#dce9f2" stroke="#1d4e6f" stroke-width="1.6"/>
+      <text class="svg-s" x="84" y="74" fill="#1d4e6f">기저부 6 × 9 mm</text>
+      <text class="svg-s" x="78" y="96" fill="#1d4e6f">여과 · 증폭</text>
+      <text class="svg-s" x="78" y="114" fill="#1d4e6f">다중화 · 디지털화</text>
+      <text class="svg-s" x="78" y="138" fill="#1d4e6f">384 채널</text>
+
+      <rect x="230" y="88" width="420" height="22" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="390" y="80">샨크 길이 10 mm · 단면 70 × 20 µm</text>
+      <g fill="#b03a2e">
+        <rect x="244" y="94" width="5" height="5"/><rect x="254" y="100" width="5" height="5"/>
+        <rect x="264" y="94" width="5" height="5"/><rect x="274" y="100" width="5" height="5"/>
+        <rect x="284" y="94" width="5" height="5"/><rect x="294" y="100" width="5" height="5"/>
+        <rect x="304" y="94" width="5" height="5"/><rect x="314" y="100" width="5" height="5"/>
+        <rect x="324" y="94" width="5" height="5"/><rect x="334" y="100" width="5" height="5"/>
+        <rect x="344" y="94" width="5" height="5"/><rect x="354" y="100" width="5" height="5"/>
+        <rect x="364" y="94" width="5" height="5"/><rect x="374" y="100" width="5" height="5"/>
+        <rect x="384" y="94" width="5" height="5"/><rect x="394" y="100" width="5" height="5"/>
+        <rect x="404" y="94" width="5" height="5"/><rect x="414" y="100" width="5" height="5"/>
+        <rect x="424" y="94" width="5" height="5"/><rect x="434" y="100" width="5" height="5"/>
+        <rect x="444" y="94" width="5" height="5"/><rect x="454" y="100" width="5" height="5"/>
+        <rect x="464" y="94" width="5" height="5"/><rect x="474" y="100" width="5" height="5"/>
+        <rect x="484" y="94" width="5" height="5"/><rect x="494" y="100" width="5" height="5"/>
+        <rect x="504" y="94" width="5" height="5"/><rect x="514" y="100" width="5" height="5"/>
+        <rect x="524" y="94" width="5" height="5"/><rect x="534" y="100" width="5" height="5"/>
+        <rect x="544" y="94" width="5" height="5"/><rect x="554" y="100" width="5" height="5"/>
+        <rect x="564" y="94" width="5" height="5"/><rect x="574" y="100" width="5" height="5"/>
+        <rect x="584" y="94" width="5" height="5"/><rect x="594" y="100" width="5" height="5"/>
+        <rect x="604" y="94" width="5" height="5"/><rect x="614" y="100" width="5" height="5"/>
+        <rect x="624" y="94" width="5" height="5"/><rect x="634" y="100" width="5" height="5"/>
+      </g>
+      <text class="svg-s" x="230" y="128" fill="#8a3a2e">질화타이타늄 기록 부위 960개 — 이 가운데 384개를 선택하여 읽는다</text>
+
+      <line x1="40" y1="152" x2="720" y2="152" stroke="#dfe3e8"/>
+      <text class="svg-s" x="40" y="174">기저부에서 디지털화하므로 탐침 밖으로 나가는 신호는 이미 디지털이다. 전송 과정에서 잡음이 섞이지 않는다.</text>
+      <text class="svg-s" x="40" y="196">배선 수가 줄어 탐침과 연결부가 가벼워지고, 자유롭게 움직이는 동물에 쓸 수 있다.</text>
+      <text class="svg-s" x="40" y="218">기록 부위와 회로를 같은 칩에 만든 것이 설계의 핵심이다. 전극 기술이 아니라 집적 공정의 문제로 재정의한 것이다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 탐침의 구조. 960개 부위 가운데 384개를 프로그램으로 선택하고, 신호 처리는 모두 기저부에서 이루어진다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">설계</span>
+      <span class="fig-title">집적을 통한 문제 재정의</span></div>
+    <dl>
+      <dt>기록 부위</dt>
+      <dd>길이 10 mm, 단면 70 × 20 µm의 단일 샨크에 960개의 저임피던스 질화타이타늄 부위를 배열하였다. 단일 샨크 기준으로 기존 다중 샨크 탐침을 크게 넘어서는 부위 수이다.</dd>
+      <dt>채널 선택</dt>
+      <dd>384개의 기록 채널이 어느 부위를 읽을지 사용자가 프로그램으로 지정할 수 있다. 실험 목적에 따라 깊이 분포를 바꿀 수 있다.</dd>
+      <dt>기저부 집적</dt>
+      <dd>6 × 9 mm 기저부를 샨크와 같은 칩에 제작하고, 여기서 전압 신호를 여과, 증폭, 다중화, 디지털화한다. 탐침에서 나가는 신호는 이미 디지털이므로 전송 중 잡음이 섞이지 않는다.</dd>
+      <dt>공정</dt>
+      <dd>130 nm CMOS 공정을 사용하였다. 반도체 산업의 표준 공정을 이용했다는 점은 대량 생산과 보급 가능성을 뜻한다.</dd>
+      <dt>해석</dt>
+      <dd>문제를 '더 좋은 전극'이 아니라 '신호 경로의 집적'으로 재정의한 것이 이 설계의 요체이다. 아날로그 신호를 멀리 보내지 않으면 잡음 문제가 사라지고, 배선이 줄면 크기 문제도 함께 풀린다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">성능</span>
+      <span class="fig-title">기록 결과</span></div>
+    <dl>
+      <dt>수율</dt>
+      <dd>조밀한 기록 부위와 많은 채널 수의 결합으로, 생쥐와 쥐에 삽입한 탐침 하나당 수백 개 신경세포의 잘 분리된 스파이크 활동이 얻어졌다.</dd>
+      <dt>분리의 원리</dt>
+      <dd>하나의 신경세포에서 나온 스파이크가 인접한 여러 부위에 동시에 기록되므로, 부위별 진폭 분포가 그 세포의 공간적 서명이 된다. 부위가 조밀할수록 서로 다른 세포를 구별하기 쉬워진다.</dd>
+      <dt>범위</dt>
+      <dd>탐침이 작고 기능이 집적되어 있어, 자유롭게 움직이는 동물에서 여러 뇌 구조의 신경세포 집단을 동시에 기록할 수 있었다.</dd>
+      <dt>해석</dt>
+      <dd>여러 영역을 동시에 기록한다는 점이 특히 중요하다. 한 영역씩 따로 기록한 자료로는 영역 간 상호작용을 직접 관찰할 수 없기 때문이다.</dd>
+      <dt>전망</dt>
+      <dd>고성능 전극 기술과 확장 가능한 칩 제작 방법의 결합은 행동 중인 동물에서 뇌 전역의 활동을 기록하는 방향으로 가는 경로를 연다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 186" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="기록 부위 밀도와 스파이크 분리의 관계 모식도">
+      <text class="svg-t" x="40" y="24">왜 밀도가 중요한가</text>
+      <text class="svg-l" x="40" y="54">성긴 배치</text>
+      <line x1="170" y1="40" x2="170" y2="150" stroke="#b9c2cb" stroke-width="8"/>
+      <g fill="#b03a2e">
+        <rect x="166" y="52" width="8" height="8"/><rect x="166" y="100" width="8" height="8"/>
+        <rect x="166" y="140" width="8" height="8"/>
+      </g>
+      <circle cx="212" cy="76" r="13" fill="#dce9f2" stroke="#1d4e6f"/>
+      <circle cx="216" cy="110" r="13" fill="#dce9f2" stroke="#1d4e6f"/>
+      <text class="svg-s" x="240" y="80">두 세포가 비슷한 부위에서만 보이면</text>
+      <text class="svg-s" x="240" y="98">파형만으로 구별하기 어렵다</text>
+
+      <text class="svg-l" x="430" y="54">조밀한 배치</text>
+      <line x1="560" y1="40" x2="560" y2="150" stroke="#b9c2cb" stroke-width="8"/>
+      <g fill="#b03a2e">
+        <rect x="556" y="48" width="8" height="8"/><rect x="556" y="64" width="8" height="8"/>
+        <rect x="556" y="80" width="8" height="8"/><rect x="556" y="96" width="8" height="8"/>
+        <rect x="556" y="112" width="8" height="8"/><rect x="556" y="128" width="8" height="8"/>
+      </g>
+      <circle cx="602" cy="76" r="13" fill="#dce9f2" stroke="#1d4e6f"/>
+      <circle cx="606" cy="110" r="13" fill="#dce9f2" stroke="#1d4e6f"/>
+      <text class="svg-s" x="630" y="80" fill="#3a6b4a">부위별 진폭 분포가</text>
+      <text class="svg-s" x="630" y="98" fill="#3a6b4a">세포마다 달라 구별된다</text>
+      <text class="svg-s" x="40" y="176">밀도는 '더 많이 기록한다'는 문제가 아니라 '제대로 분리한다'는 문제를 해결한다. 채널 수와 밀도는 서로 다른 역할을 한다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 기록 부위 밀도와 스파이크 분리. 하나의 세포가 여러 부위에 남기는 진폭 분포가 공간적 서명이 된다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>구조</th><td>10 mm 단일 샨크에 960개 기록 부위를 배열하고 384 채널로 선택적으로 읽는 실리콘 탐침을 제작하였다.</td></tr>
+      <tr><th>집적</th><td>여과·증폭·다중화·디지털화를 탐침 기저부에서 수행하여 잡음 없는 디지털 전송을 구현하였다.</td></tr>
+      <tr><th>성능</th><td>생쥐와 쥐에서 탐침 하나당 수백 개 신경세포의 잘 분리된 스파이크를 기록하였다.</td></tr>
+      <tr><th>적용</th><td>자유롭게 움직이는 동물에서 여러 뇌 구조를 동시에 기록할 수 있다.</td></tr>
+      <tr><th>성격</th><td>새로운 측정 원리가 아니라 기존 원리의 집적과 규모 확대이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Neuropixels는 빠르게 표준 장비가 되었다. 후속 세대에서는 채널 수와 기록 부위가 더 늘고 여러 샨크를 갖춘 형태가 도입되었으며, 영장류와 사람의 수술 중 기록에도 사용되었다. 동시에 분석의 문제가 새롭게 제기되었다. 수백에서 수천 개 세포의 동시 기록에서 스파이크를 자동으로 분류하는 알고리즘, 탐침의 미세한 이동을 보정하는 방법, 대규모 집단 활동을 저차원 구조로 요약하는 방법이 함께 발전하였다. 여러 실험실의 자료를 표준화하여 공유하는 대규모 협력 연구도 이 기술 위에서 가능해졌다. 측정 규모가 커지면 병목은 측정에서 분석과 해석으로 옮겨 간다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>기록은 침습적이다. 탐침 삽입은 조직 손상과 염증 반응을 일으키며, 장기 기록에서 신호가 저하될 수 있다.</li>
+    <li>샨크가 지나가는 경로의 세포만 기록된다. 공간적 표본은 여전히 탐침의 기하 구조에 의해 제약된다.</li>
+    <li>스파이크 분류는 자동화 알고리즘에 의존하며, 분류 오류는 집단 분석의 결과를 왜곡할 수 있다.</li>
+    <li>기록된 세포의 유형을 알 수 없다. 전기적 특성에서 추정할 수는 있으나 유전적 표지와 결합하지 않으면 확정하기 어렵다.</li>
+    <li>이 논문은 기술 보고이며, 측정 규모의 확대가 어떤 과학적 질문에 답하는지는 다루지 않았다.</li>
+    <li>기록 채널이 늘어도 뇌 전체 신경세포 수에 비하면 여전히 극히 일부의 표본이다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>세포외 전극과 칼슘 영상의 장단점을 시간 해상도, 공간 포괄 범위, 측정 가능한 신호의 종류로 나누어 비교하라.
+      <span class="sub">검토 사항: 국소 전기장 전위의 측정 가능 여부.</span></li>
+    <li>기록 부위의 밀도와 채널 수는 서로 다른 문제를 해결한다. 각각이 무엇을 개선하는지 구분하여 설명하라.</li>
+    <li>아날로그 신호를 멀리 전송할 때 생기는 문제와, 기저부 디지털화가 이를 해결하는 원리를 설명하라.
+      <span class="sub">검토 사항: 잡음의 유입 지점과 배선 수의 관계.</span></li>
+    <li>여러 뇌 영역을 동시에 기록하는 것이 한 영역씩 따로 기록하는 것과 어떻게 다른 결론을 가능하게 하는가.</li>
+    <li>측정 규모가 커지면 병목이 분석으로 옮겨 간다는 명제를 구체적인 예로 설명하라.
+      <span class="sub">검토 사항: 스파이크 분류, 탐침 이동 보정, 차원 축소.</span></li>
+    <li>기술 보고 논문의 가치를 평가하는 기준은 발견 보고와 어떻게 달라야 하는가. 제23강의 광유전학 보고와 비교하여 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>세포외 기록</dt><dd>세포 밖에 놓인 전극으로 주변 신경세포의 활동 전위를 측정하는 방법.</dd></div>
+    <div><dt>샨크</dt><dd>뇌에 삽입되는 탐침의 가늘고 긴 부분.</dd></div>
+    <div><dt>기록 부위(site)</dt><dd>샨크 표면에서 실제로 전압을 측정하는 미세 전극.</dd></div>
+    <div><dt>CMOS</dt><dd>반도체 집적 회로의 표준 제작 공정.</dd></div>
+    <div><dt>다중화</dt><dd>여러 신호를 하나의 전송 경로로 순차적으로 보내는 기법.</dd></div>
+    <div><dt>질화타이타늄</dt><dd>낮은 임피던스를 갖는 전극 재료.</dd></div>
+    <div><dt>국소 전기장 전위(LFP)</dt><dd>주변 신경세포 집단의 느린 전위 변화. 전극으로만 측정할 수 있다.</dd></div>
+    <div><dt>스파이크 분류(spike sorting)</dt><dd>기록된 파형을 세포별로 분리하는 분석 과정.</dd></div>
+    <div><dt>칼슘 영상</dt><dd>칼슘 지시자의 형광 변화로 신경 활동을 간접 측정하는 방법.</dd></div>
+    <div><dt>자유 행동 기록</dt><dd>구속하지 않은 동물에서 수행하는 기록.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Buzsáki G. Large-scale recording of neuronal ensembles. <em>Nat Neurosci</em> 2004. <span class="pm">PMID 15114356</span>
+      <span class="note">대규모 기록의 필요성과 기술적 제약에 관한 선행 논의.</span></li>
+    <li>Stevenson IH, Kording KP. How advances in neural recording affect data analysis. <em>Nat Neurosci</em> 2011. <span class="pm">PMID 21270781</span>
+      <span class="note">기록 규모의 증가와 분석 문제.</span></li>
+    <li>Pachitariu M, et al. Kilosort: realtime spike-sorting for extracellular electrophysiology with hundreds of channels. <em>bioRxiv</em> 2016.
+      <span class="note">고밀도 기록에 대응하는 스파이크 분류 알고리즘.</span></li>
+    <li>Steinmetz NA, et al. Distributed coding of choice, action and engagement across the mouse brain. <em>Nature</em> 2019. <span class="pm">PMID 31776518</span>
+      <span class="note">Neuropixels를 이용한 뇌 전역 수준의 분석.</span></li>
+    <li>Steinmetz NA, et al. Neuropixels 2.0: A miniaturized high-density probe for stable, long-term brain recordings. <em>Science</em> 2021. <span class="pm">PMID 33859006</span>
+      <span class="note">후속 세대 탐침.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제24강 (C08-L24)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

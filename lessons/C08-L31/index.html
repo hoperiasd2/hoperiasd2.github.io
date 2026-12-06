@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L31 · 음성 신경보철: 뇌-컴퓨터 인터페이스로 말 복원</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제31강 &nbsp;C08-L31</span>
+  </div>
+  <h1>음성 신경보철: 뇌-컴퓨터 인터페이스로 말 복원</h1>
+  <p class="subtitle">말을 시도할 때의 피질 스파이크를 음소 확률로 해독하고 언어 모형으로 문장을 복원한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Willett FR, Kunz EM, Fan C, Avansino DT, Wilson GH, Choi EY, et al.; Henderson JM.</span>
+      <span class="ttl">A high-performance speech neuroprosthesis.</span>
+      <em>Nature</em>. 2023 Aug 31;620(7976):1031–1036.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/37612500/" target="_blank" rel="noopener">37612500</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">10.1038/s41586-023-06377-x</a></span><span class="tag">온라인 선공개 2023-08-23</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10468393/" target="_blank" rel="noopener">PMC10468393</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>말을 잃은 환자의 의사소통 수단과 그 속도의 한계를 정리한다.</li>
+    <li>음소 단위 해독과 언어 모형을 결합한 2단계 구조의 논리를 설명한다.</li>
+    <li>단어 오류율과 분당 단어 수라는 두 지표가 각각 무엇을 측정하는지 구분한다.</li>
+    <li>소수의 전극으로 많은 조음 기관의 정보를 얻을 수 있었던 해부학적 전제를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    근위축성 측삭경화증을 비롯한 질환으로 말을 잃으면 의사소통이 심각하게 제한된다. 시선 추적이나 머리 움직임을 이용한 입력 장치가 사용되지만 속도가 느리다. 자연스러운 대화의 속도는 분당 약 160 단어인데, 보조 장치를 이용한 의사소통은 그에 크게 못 미친다.
+  </p>
+  <p>
+    뇌-컴퓨터 인터페이스는 피질 활동을 직접 읽어 이 간극을 메우려는 시도이다. 그러나 음성 해독에서는 그동안의 성과가 제한적이었다. 기존 연구들은 어휘를 제한한 조건에서만 작동하거나 정확도가 충분하지 않아, 큰 어휘에서 제약 없는 문장을 전달하기에는 부족하였다.
+  </p>
+  <p>
+    핵심 질문 가운데 하나는 해부학적인 것이었다. 말소리를 만드는 데는 혀, 입술, 턱, 후두 등 여러 조음 기관이 관여한다. 이들이 운동 피질에서 넓게 분산되어 있다면 작은 전극 배열 몇 개로는 충분한 정보를 얻을 수 없다. 반대로 좁은 영역 안에 공간적으로 뒤섞여 있다면, 소수의 배열로도 정확한 해독이 가능할 것이다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">해독의 단위를 무엇으로 할 것인가</div>
+    <p>
+      단어를 직접 분류하려 하면 어휘가 커질수록 분류 대상이 기하급수적으로 늘어난다. 반면 음소는 수십 개에 불과하다. 따라서 신경 신호에서는 음소 확률만 추정하고, 음소 열을 단어와 문장으로 바꾸는 일은 언어 모형에 맡기는 2단계 구조가 성립한다. 이 구조에서 어휘 크기는 신경 해독기의 부담이 아니라 언어 모형의 부담이 된다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구가 다룬 문제는 다음과 같다.</p>
+  <ol>
+    <li><strong>해부</strong>: 말소리 조음에 관한 정보는 피질에서 어떻게 조직되어 있는가.</li>
+    <li><strong>해독</strong>: 피질 스파이크에서 음소를 어느 정도 정확하게 추정할 수 있는가.</li>
+    <li><strong>어휘</strong>: 제한된 어휘를 넘어 일반 영어 수준의 어휘를 다룰 수 있는가.</li>
+    <li><strong>속도</strong>: 실제 대화에 쓸 만한 속도가 나오는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>참여자</strong>: 근위축성 측삭경화증으로 알아들을 수 있게 말하지 못하는 참여자를 대상으로 하였다.</li>
+    <li><strong>기록</strong>: 네 개의 미세전극 배열을 이식하여 피질 내 스파이크 활동을 기록하였다. 배열의 위치에 따라 정보량이 달랐으며, 6v 영역의 배열에서 가장 풍부한 정보가 얻어졌다.</li>
+    <li><strong>조율 분석</strong>: 개별 전극이 어떤 조음 운동, 음소, 단어에 반응하는지 조율 양상을 분석하였다.</li>
+    <li><strong>해독기</strong>: 순환 신경망을 학습시켜 80 ms 시간 간격마다 각 음소가 발화되고 있을 확률을 출력하도록 하였다.</li>
+    <li><strong>학습 방법</strong>: 현대 음성 인식에서 쓰이는 기계학습 기법을 신경 자료에 맞게 변형하여, 제한된 양의 자료에서도 높은 성능이 나오도록 하였다. 매일의 자료를 이전 날들의 자료와 함께 누적하여 학습시켰다.</li>
+    <li><strong>언어 모형</strong>: 일반 영어에 적합한 125,000 단어 모형과 일상의 간단한 문장에 적합한 50 단어 모형의 두 가지를 사용하였다.</li>
+    <li><strong>평가</strong>: 단어 오류율과 분당 단어 수로 성능을 측정하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="음성 해독의 2단계 구조 모식도">
+      <text class="svg-t" x="40" y="24">해독의 2단계 구조</text>
+      <rect x="34" y="44" width="124" height="60" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="46" y="68" fill="#1d4e6f">미세전극 배열</text>
+      <text class="svg-s" x="46" y="88" fill="#1d4e6f">피질 스파이크</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="160" y1="74" x2="174" y2="74"/><polygon points="180,74 170,69 170,79"/>
+      </g>
+      <rect x="188" y="44" width="150" height="60" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="200" y="68" fill="#8a5a1a">순환 신경망</text>
+      <text class="svg-s" x="200" y="88" fill="#8a5a1a">80 ms마다 음소 확률</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="340" y1="74" x2="354" y2="74"/><polygon points="360,74 350,69 350,79"/>
+      </g>
+      <rect x="368" y="44" width="160" height="60" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="380" y="68" fill="#8a3a2e">언어 모형</text>
+      <text class="svg-s" x="380" y="88" fill="#8a3a2e">음소 열 → 단어·문장</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="530" y1="74" x2="544" y2="74"/><polygon points="550,74 540,69 540,79"/>
+      </g>
+      <rect x="558" y="44" width="166" height="60" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="570" y="68" fill="#3a6b4a">화면에 표시되는 문장</text>
+      <text class="svg-s" x="570" y="88" fill="#3a6b4a">음성 합성으로 출력</text>
+
+      <text class="svg-s" x="34" y="142">음소는 수십 개뿐이므로 신경 해독기의 분류 대상이 어휘 크기와 무관하게 고정된다.</text>
+      <text class="svg-s" x="34" y="164">어휘를 50개에서 125,000개로 늘리는 일은 신경망이 아니라 언어 모형을 바꾸는 일이 된다.</text>
+      <text class="svg-s" x="34" y="190">이 분업이 대규모 어휘 해독을 가능하게 한 구조적 선택이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 2단계 해독 구조. 신경 신호에서는 음소만 추정하고 단어와 문장의 복원은 언어 모형이 담당한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">피질에서의 조음 정보</span></div>
+    <dl>
+      <dt>문제</dt>
+      <dd>말소리 생성과 구강·안면 운동이 운동 피질에서 단일 신경세포 수준에서 어떻게 조직되어 있는지는 알려져 있지 않았다.</dd>
+      <dt>관찰</dt>
+      <dd>6v 영역에 이식한 배열의 개별 전극은 다양한 조음 기관의 운동, 음소, 단어에 폭넓게 조율되어 있었다.</dd>
+      <dt>영역 간 차이</dt>
+      <dd>이 영역의 분류 성능은 음소 39개에 대해 62%, 단어 50개에 대해 94% 수준이었다. 반면 고차 말 산출에 관여한다고 여겨져 온 44번 영역에서는 같은 수준의 정보가 얻어지지 않았다.</dd>
+      <dt>함의</dt>
+      <dd>조음 기관들이 좁은 영역 안에 공간적으로 뒤섞여 있다면, 소수의 미세전극 배열만으로도 정확한 해독이 가능하다. 실제 결과가 이 예측과 일치하였다.</dd>
+      <dt>해석</dt>
+      <dd>공학적 성과의 전제가 해부학적 사실이었다는 점이 중요하다. 정보가 넓게 흩어져 있었다면 같은 장치로는 같은 성능이 나올 수 없다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="성능 지표 비교 모식도">
+      <text class="svg-t" x="40" y="24">두 가지 성능 지표</text>
+
+      <text class="svg-l" x="40" y="58">단어 오류율</text>
+      <text class="svg-s" x="40" y="78">얼마나 정확한가</text>
+      <rect x="230" y="44" width="300" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="44" width="27" height="20" fill="#3a6b4a"/>
+      <text class="svg-s" x="544" y="59" fill="#3a6b4a">50 단어 어휘 — 9.1%</text>
+      <rect x="230" y="72" width="300" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="72" width="71" height="20" fill="#c9847b"/>
+      <text class="svg-s" x="544" y="87" fill="#8a3a2e">125,000 단어 어휘 — 23.8%</text>
+
+      <line x1="40" y1="112" x2="720" y2="112" stroke="#dfe3e8"/>
+
+      <text class="svg-l" x="40" y="142">분당 단어 수</text>
+      <text class="svg-s" x="40" y="162">얼마나 빠른가</text>
+      <rect x="230" y="128" width="300" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="128" width="116" height="20" fill="#1d4e6f"/>
+      <text class="svg-s" x="544" y="143" fill="#1d4e6f">이 연구 — 62 단어/분</text>
+      <rect x="230" y="156" width="300" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="156" width="300" height="20" fill="#9aa4b0"/>
+      <text class="svg-s" x="544" y="171">자연스러운 대화 — 약 160 단어/분</text>
+      <text class="svg-s" x="40" y="202">정확도와 속도는 서로 다른 지표이며 상충할 수 있다. 어휘를 늘리면 오류율이 올라가지만 표현 범위는 넓어진다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 정확도와 속도. 두 지표를 함께 보아야 실제 사용 가능성을 판단할 수 있다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">정확도와 속도</span></div>
+    <dl>
+      <dt>소어휘</dt>
+      <dd>50 단어 어휘에서 단어 오류율 9.1%를 달성하였다. 이전 최고 성능과 비교하여 오류가 약 2.7배 적다.</dd>
+      <dt>대어휘</dt>
+      <dd>125,000 단어 어휘에서 단어 오류율 23.8%를 기록하였다. 대규모 어휘 해독의 첫 성공적 시연이다.</dd>
+      <dt>속도</dt>
+      <dd>해독 속도는 분당 62 단어였다. 어떤 종류의 뇌-컴퓨터 인터페이스와 비교해도 이전 기록의 약 3.4배이며, 자연스러운 대화 속도인 분당 약 160 단어에 접근하기 시작한 수준이다.</dd>
+      <dt>학습 자료</dt>
+      <dd>매일의 자료를 이전 날들의 자료와 함께 누적하여 학습시킴으로써, 제한된 양의 신경 자료에서도 높은 성능을 얻었다.</dd>
+      <dt>해석</dt>
+      <dd>두 지표를 함께 보아야 한다. 오류율이 낮아도 느리면 대화가 되지 않고, 빨라도 오류가 많으면 쓸 수 없다. 어휘 크기를 늘리면 오류율이 올라가지만 표현 가능한 내용의 범위가 달라진다. 어느 쪽이 나은지는 사용 목적에 달려 있다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>장치</th><td>피질 내 미세전극 배열에서 스파이크 활동을 기록하는 음성-문자 변환 뇌-컴퓨터 인터페이스를 구현하였다.</td></tr>
+      <tr><th>해부</th><td>6v 영역의 개별 전극이 다양한 조음 운동, 음소, 단어에 조율되어 있어 소수의 배열로 충분한 정보가 얻어졌다.</td></tr>
+      <tr><th>구조</th><td>순환 신경망이 80 ms마다 음소 확률을 출력하고, 언어 모형이 이를 단어와 문장으로 복원한다.</td></tr>
+      <tr><th>성능</th><td>50 단어 어휘에서 오류율 9.1%, 125,000 단어 어휘에서 23.8%, 속도는 분당 62 단어였다.</td></tr>
+      <tr><th>의의</th><td>제한된 어휘를 넘어 일반 영어 수준의 어휘에서 작동하는 음성 해독의 첫 시연이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 보고 이후 음성 신경보철은 빠르게 개선되었다. 후속 연구에서는 수술 후 짧은 학습만으로 높은 정확도에 도달하고 장기간 성능이 유지되는 사례가 보고되었다. 해독된 문장을 환자의 발병 전 목소리를 모사한 음성으로 합성하여 출력하는 방식도 도입되었다. 남은 과제는 여러 방향에 걸쳐 있다. 침습적 이식의 장기 안전성과 전극의 내구성, 신경 신호의 날마다의 변동에 대한 보정, 사용자가 원할 때만 작동하도록 하는 제어, 그리고 비용과 접근성이다. 윤리적으로는 해독된 내용의 사적 성격, 의도하지 않은 발화의 출력, 신경 자료의 소유와 보호가 논의되고 있다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>참여자 1인의 결과이다. 개인차, 병인, 병기에 따른 일반화 가능성은 평가되지 않았다.</li>
+    <li>해독 대상은 '말하려는 시도'이며, 내적 언어나 생각 자체가 아니다. 참여자가 발화를 시도해야 작동한다.</li>
+    <li>125,000 단어 어휘에서 오류율 23.8%는 네 단어 중 하나 가까이 틀린다는 뜻이다. 실용적 대화에는 추가 개선이 필요하다.</li>
+    <li>성능은 언어 모형에 크게 의존한다. 모형이 흔한 표현을 선호하므로, 드문 단어나 고유명사에서 오류가 커질 수 있다.</li>
+    <li>침습적 수술과 이식이 필요하며, 전극의 장기 안정성과 조직 반응은 이 논문의 범위를 벗어난다.</li>
+    <li>평가는 통제된 실험 환경에서 이루어졌다. 일상적 사용 환경에서의 성능은 다를 수 있다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>단어를 직접 분류하는 방식과 음소를 거쳐 언어 모형으로 복원하는 방식을 비교하라. 어휘 크기가 커질 때 각 방식의 부담이 어떻게 달라지는가.
+      <span class="sub">검토 사항: 분류 대상의 수와 학습 자료의 요구량.</span></li>
+    <li>조음 기관의 피질 표상이 좁은 영역에 뒤섞여 있다는 사실이 왜 이 장치의 전제가 되는지 설명하라.</li>
+    <li>단어 오류율과 분당 단어 수가 각각 무엇을 측정하는지 구분하고, 두 지표가 상충할 수 있는 경우를 제시하라.
+      <span class="sub">검토 사항: 언어 모형의 보정 강도를 높일 때 일어나는 일.</span></li>
+    <li>언어 모형에 대한 의존이 커질 때 생길 수 있는 문제를 논하라.
+      <span class="sub">검토 사항: 모형이 선호하는 표현과 사용자가 말하려던 내용의 불일치.</span></li>
+    <li>'말하려는 시도'를 해독하는 것과 '생각을 읽는 것'은 어떻게 다른가. 이 구별이 윤리적 논의에서 왜 중요한지 설명하라.</li>
+    <li>이 장치를 실제 임상에서 사용하려면 어떤 추가 요건이 필요한가. 기술적 요건과 제도적 요건을 나누어 제시하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>뇌-컴퓨터 인터페이스(BCI)</dt><dd>뇌 활동을 직접 읽어 외부 장치를 제어하거나 정보를 전달하는 체계.</dd></div>
+    <div><dt>음성 신경보철</dt><dd>말을 잃은 사람의 발화 의도를 해독하여 문자나 음성으로 출력하는 장치.</dd></div>
+    <div><dt>근위축성 측삭경화증(ALS)</dt><dd>운동 신경세포가 퇴행하여 근력과 발화 능력을 잃는 질환.</dd></div>
+    <div><dt>미세전극 배열</dt><dd>피질에 삽입하여 다수 신경세포의 스파이크를 기록하는 장치.</dd></div>
+    <div><dt>음소</dt><dd>말소리를 구성하는 최소 단위. 영어에서는 수십 개이다.</dd></div>
+    <div><dt>순환 신경망(RNN)</dt><dd>시계열 자료를 처리하는 신경망 구조.</dd></div>
+    <div><dt>언어 모형</dt><dd>단어 열의 그럴듯함을 평가하여 가장 가능성 높은 문장을 고르는 통계 모형.</dd></div>
+    <div><dt>단어 오류율(WER)</dt><dd>정답 문장과 비교하여 틀린 단어의 비율. 낮을수록 좋다.</dd></div>
+    <div><dt>조율(tuning)</dt><dd>신경세포나 전극이 특정 자극이나 운동에 선택적으로 반응하는 성질.</dd></div>
+    <div><dt>6v 영역</dt><dd>전중심이랑의 복측 부분. 이 연구에서 조음 정보가 풍부하게 얻어진 영역이다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Willett FR, et al. High-performance brain-to-text communication via handwriting. <em>Nature</em> 2021. <span class="pm">PMID 33981047</span>
+      <span class="note">같은 연구진의 필기 해독 연구.</span></li>
+    <li>Moses DA, et al. Neuroprosthesis for decoding speech in a paralyzed person with anarthria. <em>N Engl J Med</em> 2021. <span class="pm">PMID 34260835</span>
+      <span class="note">피질 표면 전극을 이용한 음성 해독.</span></li>
+    <li>Metzger SL, et al. A high-performance neuroprosthesis for speech decoding and avatar control. <em>Nature</em> 2023. <span class="pm">PMID 37612505</span>
+      <span class="note">같은 호에 발표된 독립적 연구.</span></li>
+    <li>Card NS, et al. An accurate and rapidly calibrating speech neuroprosthesis. <em>N Engl J Med</em> 2024. <span class="pm">PMID 39141853</span>
+      <span class="note">짧은 학습으로 높은 정확도에 도달한 후속 연구.</span></li>
+    <li>Jun JJ, et al. Fully integrated silicon probes for high-density recording of neural activity. <em>Nature</em> 2017. <span class="pm">PMID 29120427</span>
+      <span class="note">제24강. 기록 기술의 발전.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제31강 (C08-L31)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

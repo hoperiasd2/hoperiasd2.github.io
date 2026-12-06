@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L34 · 레카네맙(lecanemab): 초기 알츠하이머병 항아밀로이드 치료</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제34강 &nbsp;C08-L34</span>
+  </div>
+  <h1>레카네맙(lecanemab): 초기 알츠하이머병 항아밀로이드 치료</h1>
+  <p class="subtitle">가용성 아밀로이드 베타 원섬유를 표적하는 항체가 아밀로이드를 줄이고 인지 저하를 완만하게 한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">van Dyck CH, Swanson CJ, Aisen P, Bateman RJ, Chen C, Gee M, et al.</span>
+      <span class="ttl">Lecanemab in early Alzheimer's disease.</span>
+      <em>N Engl J Med</em>. 2023 Jan 5;388(1):9–21.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/36449413/" target="_blank" rel="noopener">36449413</a></span><span class="tag">DOI <a href="https://doi.org/10.1056/NEJMoa2212948" target="_blank" rel="noopener">10.1056/NEJMoa2212948</a></span><span class="tag">온라인 선공개 2022-11-29</span><span class="tag">임상시험 Clarity AD · NCT03887455</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>아밀로이드 가설의 내용과 그동안의 임상 실패가 제기한 쟁점을 정리한다.</li>
+    <li>표적을 가용성 원섬유로 좁힌 설계의 근거를 설명한다.</li>
+    <li>CDR-SB를 비롯한 임상 평가 척도의 성격과 '임상적으로 의미 있는 차이'의 문제를 서술한다.</li>
+    <li>통계적 유의성, 효과 크기, 안전성, 비용을 함께 고려하여 치료의 가치를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    알츠하이머병에서 가용성 및 불용성 응집 아밀로이드 베타의 축적이 병리 과정을 개시하거나 촉진할 수 있다는 가설은 오랫동안 연구를 이끌어 왔다. 그러나 아밀로이드를 줄이는 약물들은 임상에서 반복적으로 실패하였다. 실패의 원인으로는 투여 시기가 너무 늦었다는 점, 표적으로 삼은 아밀로이드의 형태가 적절하지 않았다는 점, 그리고 가설 자체가 틀렸을 가능성이 함께 제기되었다.
+  </p>
+  <p>
+    레카네맙은 가용성 아밀로이드 베타 원섬유에 높은 친화도로 결합하는 인간화 IgG1 단일클론항체이다. 플라크를 이루는 불용성 섬유가 아니라 그 이전 단계의 가용성 응집체를 표적으로 삼았다는 점이 설계의 특징이다. 이 중간 형태가 신경독성의 주요 원인이라는 가설에 근거한다.
+  </p>
+  <p>
+    대상 환자군도 중요하다. 이 시험은 경도인지장애 또는 알츠하이머병에 의한 경증 치매 단계의 초기 환자를 대상으로 하였다. 병이 진행된 뒤에는 아밀로이드를 제거해도 이미 일어난 손상을 되돌릴 수 없다는 가정이 깔려 있다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">무엇을 측정할 것인가</div>
+    <p>
+      알츠하이머병 치료제의 평가에서 가장 까다로운 문제는 평가 척도이다. 이 시험의 1차 평가변수인 CDR-SB는 인지와 일상생활 기능을 함께 평가하는 척도로, 0에서 18까지의 범위를 가지며 점수가 높을수록 손상이 크다. 문제는 척도상의 차이가 환자와 가족이 체감하는 차이로 얼마나 번역되는가이다. 통계적으로 유의한 차이와 임상적으로 의미 있는 차이는 다른 문제이며, 이 구분이 이 약물을 둘러싼 논쟁의 중심에 있다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 시험이 검정한 것은 다음과 같다.</p>
+  <ol>
+    <li><strong>표적 관여</strong>: 레카네맙은 실제로 뇌의 아밀로이드 부담을 줄이는가.</li>
+    <li><strong>임상 효과</strong>: 인지와 기능의 저하를 늦추는가.</li>
+    <li><strong>효과 크기</strong>: 늦춘다면 그 정도는 얼마인가.</li>
+    <li><strong>안전성</strong>: 어떤 이상반응이 어느 빈도로 발생하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>설계</strong>: 18개월간의 다기관, 이중맹검, 위약 대조 제3상 시험이다.</li>
+    <li><strong>대상</strong>: 50세에서 90세 사이로, 경도인지장애 또는 알츠하이머병에 의한 경증 치매에 해당하는 초기 환자를 모집하였다. 양전자 단층촬영 또는 뇌척수액 검사로 아밀로이드의 존재가 확인된 경우만 포함하였다.</li>
+    <li><strong>배정과 투여</strong>: 참여자를 1:1로 무작위 배정하여 레카네맙 10 mg/kg을 2주마다 정맥 투여하거나 위약을 투여하였다.</li>
+    <li><strong>1차 평가변수</strong>: 18개월 시점의 CDR-SB 점수 변화를 기저 대비로 측정하였다. 범위는 0에서 18이며 높을수록 손상이 크다.</li>
+    <li><strong>주요 2차 평가변수</strong>: 아밀로이드 양전자 단층촬영상의 부담 변화, ADAS-Cog14 인지 척도, ADCS-MCI-ADL 일상생활 기능 척도 등을 평가하였다.</li>
+    <li><strong>안전성 평가</strong>: 주입 관련 반응과 아밀로이드 관련 영상 이상(ARIA)을 자기공명영상으로 추적하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="CDR-SB 변화의 비교 모식도">
+      <text class="svg-t" x="40" y="24">18개월간 CDR-SB 점수의 변화</text>
+      <line x1="120" y1="176" x2="660" y2="176" stroke="#2c3e50" stroke-width="1.6"/>
+      <line x1="120" y1="48" x2="120" y2="176" stroke="#2c3e50" stroke-width="1.6"/>
+      <text class="svg-s" x="112" y="196">0</text><text class="svg-s" x="620" y="196">18개월</text>
+      <text class="svg-s" x="44" y="56">악화</text>
+      <text class="svg-s" x="46" y="172">기저</text>
+
+      <polyline points="120,176 256,148 392,120 528,96 620,78" fill="none" stroke="#9aa4b0" stroke-width="2.6"/>
+      <text class="svg-s" x="630" y="76">위약 1.66</text>
+      <polyline points="120,176 256,156 392,136 528,118 620,104" fill="none" stroke="#1d4e6f" stroke-width="2.6"/>
+      <text class="svg-s" x="630" y="104" fill="#1d4e6f">레카네맙 1.21</text>
+
+      <line x1="620" y1="78" x2="620" y2="104" stroke="#b03a2e" stroke-width="2"/>
+      <text class="svg-s" x="508" y="130" fill="#8a3a2e">차이 −0.45 (95% CI −0.67 ~ −0.23)</text>
+
+      <text class="svg-s" x="120" y="216">두 군 모두 악화된다. 차이는 '악화 속도의 차이'이며 개선이 아니다. 기저 CDR-SB는 양 군 모두 약 3.2였다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 1차 평가변수의 결과. 치료군도 악화되며, 관찰된 것은 저하 속도의 차이이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">임상 평가변수</span></div>
+    <dl>
+      <dt>참여자</dt>
+      <dd>총 1,795명이 등록되어 898명이 레카네맙군, 897명이 위약군에 배정되었다. 기저 CDR-SB 점수는 양 군 모두 약 3.2였다.</dd>
+      <dt>1차 결과</dt>
+      <dd>18개월 시점의 보정 최소제곱 평균 변화는 레카네맙군 1.21, 위약군 1.66이었다. 차이는 −0.45였으며 95% 신뢰구간은 −0.67에서 −0.23, P 값은 0.001 미만이었다.</dd>
+      <dt>일상생활 기능</dt>
+      <dd>ADCS-MCI-ADL 점수에서도 2.0의 차이가 관찰되었으며 95% 신뢰구간은 1.2에서 2.8, P 값은 0.001 미만이었다.</dd>
+      <dt>해석</dt>
+      <dd>두 군 모두 점수가 올라갔다는 점, 즉 양쪽 다 악화되었다는 점을 먼저 보아야 한다. 레카네맙은 질병을 멈추거나 되돌리지 않고 저하 속도를 늦춘다. 0.45라는 차이가 18개월 동안 누적된 결과라는 점도 함께 고려해야 한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 196" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="표적 관여와 임상 효과의 크기 대비 모식도">
+      <text class="svg-t" x="40" y="24">표적 관여와 임상 효과</text>
+
+      <text class="svg-l" x="40" y="62">아밀로이드 부담</text>
+      <rect x="230" y="48" width="400" height="22" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="48" width="376" height="22" fill="#3a6b4a"/>
+      <text class="svg-s" x="644" y="64" fill="#3a6b4a">−59.1 센틸로이드</text>
+      <text class="svg-s" x="230" y="88">양전자 단층촬영 하위 연구 698명. 표적에는 확실히 작용한다.</text>
+
+      <text class="svg-l" x="40" y="130">임상 저하의 차이</text>
+      <rect x="230" y="116" width="400" height="22" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="230" y="116" width="100" height="22" fill="#9aa4b0"/>
+      <text class="svg-s" x="644" y="132">CDR-SB −0.45 (18점 척도)</text>
+      <text class="svg-s" x="230" y="156">아밀로이드 제거의 정도에 비해 임상적 변화는 완만하다.</text>
+      <text class="svg-s" x="40" y="186">이 대비가 아밀로이드 가설을 둘러싼 논쟁의 핵심이다. 표적은 분명히 줄었는데 임상 효과는 제한적이다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 표적 관여와 임상 효과의 대비. 아밀로이드는 크게 줄지만 임상 척도의 차이는 작다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">아밀로이드 부담과 안전성</span></div>
+    <dl>
+      <dt>아밀로이드</dt>
+      <dd>698명이 참여한 하위 연구에서 레카네맙군은 위약군보다 뇌 아밀로이드 부담이 크게 감소하였다. 차이는 −59.1 센틸로이드였으며 95% 신뢰구간은 −62.6에서 −55.6이었다.</dd>
+      <dt>주입 반응</dt>
+      <dd>주입 관련 반응이 참여자의 26.4%에서 발생하였다.</dd>
+      <dt>ARIA</dt>
+      <dd>부종 또는 삼출을 동반한 아밀로이드 관련 영상 이상이 12.6%에서 관찰되었다. 이 이상은 항아밀로이드 항체 치료에서 공통적으로 보고되는 유형이다.</dd>
+      <dt>결론</dt>
+      <dd>레카네맙은 초기 알츠하이머병에서 아밀로이드 표지를 감소시켰고 18개월 시점에 인지와 기능의 저하가 위약보다 완만하였으나 이상반응을 동반하였다. 저자들은 효능과 안전성을 확정하려면 더 긴 시험이 필요하다고 결론하였다.</dd>
+      <dt>해석</dt>
+      <dd>표적 관여는 분명하다. 문제는 그 정도에 비해 임상적 변화가 완만하다는 점이다. 아밀로이드 제거가 효과를 낸다는 점에서 가설은 지지되지만, 효과의 크기는 가설이 예측하던 수준에 미치지 못한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="평가의 네 축 모식도">
+      <text class="svg-t" x="40" y="24">치료의 가치를 판단하는 네 축</text>
+      <rect x="40" y="38" width="162" height="86" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="60" fill="#3a6b4a">통계적 유의성</text>
+      <text class="svg-s" x="54" y="84" fill="#3a6b4a">P &lt; 0.001</text>
+      <text class="svg-s" x="54" y="106" fill="#3a6b4a">충족됨</text>
+
+      <rect x="214" y="38" width="162" height="86" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="228" y="60" fill="#8a5a1a">효과 크기</text>
+      <text class="svg-s" x="228" y="84" fill="#8a5a1a">18점 척도에서 0.45</text>
+      <text class="svg-s" x="228" y="106" fill="#8a5a1a">논쟁 중</text>
+
+      <rect x="388" y="38" width="162" height="86" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="402" y="60" fill="#8a3a2e">안전성</text>
+      <text class="svg-s" x="402" y="84" fill="#8a3a2e">ARIA 12.6%</text>
+      <text class="svg-s" x="402" y="106" fill="#8a3a2e">감시 필요</text>
+
+      <rect x="562" y="38" width="162" height="86" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="576" y="60">실행 가능성</text>
+      <text class="svg-s" x="576" y="84">2주마다 정맥 투여</text>
+      <text class="svg-s" x="576" y="106">영상 감시와 비용</text>
+
+      <text class="svg-s" x="40" y="162">네 축이 서로 다른 방향을 가리킨다. 하나의 축만 보면 과대평가하거나 과소평가하기 쉽다.</text>
+      <text class="svg-s" x="40" y="184">특히 통계적 유의성과 임상적 의미를 혼동하지 않는 것이 이 자료를 읽는 첫 번째 규칙이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 평가의 네 축. 서로 다른 기준이 서로 다른 결론을 가리킨다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>설계</th><td>1,795명을 대상으로 한 18개월 이중맹검 위약 대조 제3상 시험이다.</td></tr>
+      <tr><th>1차 결과</th><td>CDR-SB 변화는 레카네맙 1.21, 위약 1.66으로 차이는 −0.45였다(P < 0.001).</td></tr>
+      <tr><th>표적 관여</th><td>아밀로이드 양전자 단층촬영에서 −59.1 센틸로이드의 차이가 관찰되었다.</td></tr>
+      <tr><th>기능</th><td>ADCS-MCI-ADL에서 2.0의 차이가 관찰되었다.</td></tr>
+      <tr><th>안전성</th><td>주입 관련 반응 26.4%, 부종·삼출을 동반한 ARIA 12.6%.</td></tr>
+      <tr><th>저자 결론</th><td>아밀로이드를 감소시키고 저하를 완만하게 하였으나 이상반응을 동반하며, 더 긴 시험이 필요하다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    레카네맙은 2023년 7월 미국에서 알츠하이머병의 질병 조절 치료제로는 처음으로 정식 승인을 받았다. 이후 다른 항아밀로이드 항체에서도 유사한 결과가 보고되어, 아밀로이드 제거가 임상 경과에 영향을 준다는 점은 재현되었다. 그러나 논쟁은 계속된다. 효과 크기가 환자와 가족이 체감할 수준인지, ARIA 감시를 위한 반복 영상과 2주마다의 정맥 투여라는 부담을 정당화하는지, APOE ε4 보인자, 특히 동형접합자에서 위험이 더 크다는 점을 어떻게 다룰지가 쟁점이다. 연구 방향은 더 이른 시기의 개입, 즉 증상 발현 전 단계에서의 예방 시험으로 옮겨 가고 있으며, 타우를 비롯한 다른 표적과의 병용도 검토되고 있다. 이 시험은 아밀로이드 가설을 입증한 것도 기각한 것도 아니며, 가설의 적용 범위와 한계를 구체적인 수치로 드러냈다고 보는 편이 정확하다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>관찰 기간이 18개월이다. 신경퇴행성 질환의 경과에 비해 짧으며, 효과가 누적되는지 소실되는지 알 수 없다.</li>
+    <li>CDR-SB에서 0.45의 차이가 환자와 가족이 체감하는 변화에 해당하는지는 논란이 있다. 통계적 유의성과 임상적 의미는 별개이다.</li>
+    <li>ARIA가 발생하면 영상에서 변화가 보이므로 맹검이 깨질 가능성이 있다. 평가에 편향이 들어갈 수 있다.</li>
+    <li>참여자의 인구학적 구성이 실제 환자 인구를 대표하지 않는다. 특정 인종·민족 집단의 대표성이 낮다는 지적이 있다.</li>
+    <li>ARIA 위험은 APOE ε4 보인자, 특히 동형접합자에서 더 높다. 유전형에 따른 위험-이득 균형이 다르다.</li>
+    <li>2주마다의 정맥 투여와 반복적인 자기공명영상 감시가 필요하다. 실행 가능성과 비용은 임상시험 조건과 실제 진료 환경에서 다르다.</li>
+    <li>아밀로이드 제거가 어떤 경로로 임상 효과를 내는지는 설명되지 않는다. 효과의 기작은 여전히 가설 수준이다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>'통계적으로 유의한 차이'와 '임상적으로 의미 있는 차이'를 구분하여 정의하고, 이 시험의 결과를 두 기준으로 각각 평가하라.
+      <span class="sub">검토 사항: 효과 크기, 척도의 범위, 환자 체감.</span></li>
+    <li>두 군 모두 악화되었다는 사실이 결과 해석에서 왜 중요한가.</li>
+    <li>아밀로이드 부담은 크게 감소했는데 임상 차이는 작다는 대비를 어떻게 해석할 수 있는가. 가능한 설명을 세 가지 제시하라.
+      <span class="sub">검토 사항: 개입 시기, 다른 병리 과정의 기여, 아밀로이드의 인과적 역할.</span></li>
+    <li>ARIA 발생이 맹검 유지에 미치는 영향을 설명하고, 이를 완화할 설계를 제안하라.
+      <span class="sub">검토 사항: 영상 판독자와 평가자의 분리.</span></li>
+    <li>APOE ε4 유전형에 따라 위험이 다르다면 치료 결정에 유전자 검사를 포함해야 하는가. 찬반 논거를 모두 제시하라.</li>
+    <li>이 결과가 아밀로이드 가설을 지지한다고 볼 수 있는가, 아니면 그 한계를 보여 준다고 볼 수 있는가. 양쪽 입장을 각각 구성해 보라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>아밀로이드 베타</dt><dd>알츠하이머병에서 뇌에 축적되는 펩타이드. 가용성 응집체와 불용성 플라크의 형태를 가진다.</dd></div>
+    <div><dt>가용성 원섬유(protofibril)</dt><dd>플라크로 응집되기 전 단계의 가용성 중간 응집체.</dd></div>
+    <div><dt>단일클론항체</dt><dd>특정 항원에만 결합하도록 만들어진 항체.</dd></div>
+    <div><dt>CDR-SB</dt><dd>임상 치매 평가 척도의 박스 합계. 0–18 범위이며 높을수록 손상이 크다.</dd></div>
+    <div><dt>ADCS-MCI-ADL</dt><dd>경도인지장애 환자의 일상생활 수행 능력을 평가하는 척도.</dd></div>
+    <div><dt>센틸로이드</dt><dd>아밀로이드 양전자 단층촬영 결과를 표준화한 단위.</dd></div>
+    <div><dt>ARIA</dt><dd>아밀로이드 관련 영상 이상. 부종형(ARIA-E)과 출혈형(ARIA-H)이 있다.</dd></div>
+    <div><dt>APOE ε4</dt><dd>알츠하이머병의 주요 유전적 위험 인자. ARIA 위험과도 연관된다.</dd></div>
+    <div><dt>질병 조절 치료</dt><dd>증상 완화가 아니라 질병의 진행 자체를 늦추는 것을 목표로 하는 치료.</dd></div>
+    <div><dt>보정 최소제곱 평균</dt><dd>공변량을 보정한 뒤 추정한 군별 평균값.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Hardy J, Selkoe DJ. The amyloid hypothesis of Alzheimer's disease: progress and problems on the road to therapeutics. <em>Science</em> 2002. <span class="pm">PMID 12130773</span>
+      <span class="note">아밀로이드 가설의 정리.</span></li>
+    <li>Sims JR, et al. Donanemab in early symptomatic Alzheimer disease: the TRAILBLAZER-ALZ 2 randomized clinical trial. <em>JAMA</em> 2023. <span class="pm">PMID 37459141</span>
+      <span class="note">다른 항아밀로이드 항체의 제3상 결과.</span></li>
+    <li>Honig LS, et al. ARIA in patients treated with lecanemab in early Alzheimer's disease. <em>Alzheimers Res Ther</em> 2024.
+      <span class="note">ARIA의 상세 분석.</span></li>
+    <li>Sperling RA, et al. Amyloid-related imaging abnormalities in amyloid-modifying therapeutic trials. <em>Alzheimers Dement</em> 2011. <span class="pm">PMID 21784348</span>
+      <span class="note">ARIA 개념의 정립.</span></li>
+    <li>Iliff JJ, et al. A paravascular pathway facilitates CSF flow through the brain parenchyma and the clearance of interstitial solutes, including amyloid β. <em>Sci Transl Med</em> 2012. <span class="pm">PMID 22896675</span>
+      <span class="note">제30강. 아밀로이드 제거의 다른 경로.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제34강 (C08-L34)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

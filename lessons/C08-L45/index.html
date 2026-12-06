@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L45 · AlphaFold: 단백질 구조 예측</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제45강 &nbsp;C08-L45</span>
+  </div>
+  <h1>AlphaFold: 단백질 구조 예측</h1>
+  <p class="subtitle">서열에서 원자 수준의 구조를 예측하는 신경망 구조와 CASP14의 결과</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, Tunyasuvunakool K, et al.</span>
+      <span class="ttl">Highly accurate protein structure prediction with AlphaFold.</span>
+      <em>Nature</em>. 2021 Aug 26;596(7873):583–589.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/34265844/" target="_blank" rel="noopener">34265844</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener">10.1038/s41586-021-03819-2</a></span><span class="tag">온라인 선공개 2021-07-15</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/" target="_blank" rel="noopener">PMC8371605</a></span><span class="tag">2024년 노벨화학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>단백질 접힘 문제의 구조 예측 부분이 왜 50년간 미해결로 남았는지 설명한다.</li>
+    <li>물리 기반 접근과 진화 정보 기반 접근의 차이를 서술한다.</li>
+    <li>CASP와 같은 맹검 평가 체계가 방법 비교에 필요한 이유를 설명한다.</li>
+    <li>예측 구조가 실험 구조를 대체할 수 있는 범위와 그 한계를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    단백질은 생명에 필수적이며, 그 구조를 이해하면 기능에 대한 기계론적 이해가 가능해진다. 그러나 구조가 알려진 단백질은 서열이 알려진 수십억 개 단백질의 극히 일부에 불과하다. 구조 결정에는 한 단백질당 수개월에서 수년의 노력이 필요하기 때문이다. 이 간격을 메우려면 계산 방법이 필요하다.
+  </p>
+  <p>
+    아미노산 서열만을 근거로 단백질이 취할 삼차원 구조를 예측하는 문제, 즉 단백질 접힘 문제의 구조 예측 부분은 50년 넘게 중요한 미해결 연구 문제였다.
+  </p>
+  <p>
+    계산 방법은 두 갈래로 발전하였다. 하나는 물리적 상호작용에 초점을 두는 접근으로, 분자간 힘에 대한 이해를 열역학적 또는 동역학적 시뮬레이션에 통합한다. 다른 하나는 진화 정보에 초점을 두는 접근으로, 단백질의 진화 역사에 대한 생물정보학적 분석, 이미 풀린 구조와의 상동성, 그리고 잔기 쌍 사이의 진화적 상관에서 구조의 제약 조건을 끌어낸다.
+  </p>
+  <p>
+    그러나 기존 방법들은 원자 수준의 정확도에 크게 미치지 못하였고, 특히 상동 구조가 없는 경우에 그러하였다. 이 한계가 많은 생물학적 응용에서 예측 구조의 활용도를 제한하였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">CASP라는 평가 체계</div>
+    <p>
+      구조 예측 분야는 2년마다 열리는 CASP(Critical Assessment of protein Structure Prediction)를 통해 방법을 비교한다. 아직 공개되지 않은 실험 구조를 표적으로 삼아, 참가자들은 서열만 받아서 구조를 예측하고 제출한다. 정답은 평가가 끝난 뒤에 공개된다. 예측자가 정답을 미리 알 수 없는 맹검 평가이므로, 자기 데이터로 자기 방법을 평가하는 데서 생기는 편향이 배제된다. 이 논문의 결과는 2020년 5월부터 7월까지 진행된 CASP14에서 얻은 것이며, 완전히 재설계된 모델이 'AlphaFold2'라는 팀명으로 참가하였다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>정확도</strong>: 상동 구조가 없는 경우에도 원자 수준의 정확도에 도달할 수 있는가.</li>
+    <li><strong>구조 설계</strong>: 어떤 신경망 구조가 이 문제에 적합한가.</li>
+    <li><strong>신뢰도</strong>: 예측의 정확도를 모델 자신이 추정할 수 있는가.</li>
+    <li><strong>확장성</strong>: 긴 단백질과 다중 도메인 단백질에도 적용되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>입력</strong>: 표적 서열에 대해 다중서열정렬을 구성하고, 잔기 쌍에 대한 특성과 템플릿 정보를 함께 입력으로 사용하였다.</li>
+    <li><strong>Evoformer</strong>: 네트워크의 본체는 Evoformer라고 명명한 새로운 블록을 48개 반복하여, 처리된 다중서열정렬 표현과 잔기 쌍 표현을 생성한다. 두 표현 사이에 정보가 오가면서 갱신된다.</li>
+    <li><strong>구조 모듈</strong>: 처리된 표현을 받아 각 잔기의 위치와 방향을 직접 출력한다. 새로운 등변 주의 집중 구조를 사용하여 삼차원 좌표를 다룬다.</li>
+    <li><strong>종단간 학습</strong>: 출력 표현과 손실 함수를 새로 설계하여 서열에서 좌표까지 전 과정을 한 번에 학습하였다. 중간 손실을 사용하여 예측을 반복적으로 정련하였다.</li>
+    <li><strong>추가 학습 기법</strong>: 가려진 다중서열정렬 손실로 구조와 함께 학습하고, 자기 증류를 통해 구조가 알려지지 않은 서열에서도 학습하였으며, 정확도에 대한 자기 추정을 출력하도록 하였다.</li>
+    <li><strong>평가</strong>: CASP14에서 맹검 평가를 받았다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="AlphaFold 구조 모식도">
+      <text class="svg-t" x="40" y="24">네트워크의 구성</text>
+
+      <rect x="36" y="44" width="130" height="66" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="48" y="66">입력</text>
+      <text class="svg-s" x="48" y="84" fill="#6a7482">다중서열정렬</text>
+      <text class="svg-s" x="48" y="100" fill="#6a7482">잔기 쌍 특성 · 템플릿</text>
+
+      <rect x="196" y="36" width="230" height="82" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="208" y="58" fill="#1d4e6f">Evoformer (48 블록)</text>
+      <rect x="210" y="68" width="98" height="18" rx="2" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="222" y="81" fill="#1d4e6f">MSA 표현</text>
+      <rect x="318" y="68" width="96" height="18" rx="2" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="334" y="81" fill="#1d4e6f">쌍 표현</text>
+      <g stroke="#1d4e6f" stroke-width="1.2" fill="#1d4e6f">
+        <line x1="308" y1="74" x2="316" y2="74"/><line x1="316" y1="80" x2="308" y2="80"/>
+      </g>
+      <text class="svg-s" x="210" y="106" fill="#1d4e6f">두 표현이 서로 정보를 주고받으며 갱신된다</text>
+
+      <rect x="456" y="44" width="150" height="66" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="468" y="66" fill="#8a5a1a">구조 모듈</text>
+      <text class="svg-s" x="468" y="84" fill="#8a5a1a">등변 주의 집중</text>
+      <text class="svg-s" x="468" y="100" fill="#8a5a1a">잔기 위치와 방향</text>
+
+      <rect x="636" y="44" width="88" height="66" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="650" y="66" fill="#3a6b4a">원자 좌표</text>
+      <text class="svg-s" x="650" y="90" fill="#3a6b4a">+ 신뢰도</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="166" y1="77" x2="182" y2="77"/><polygon points="190,77 178,71 178,83"/>
+        <line x1="426" y1="77" x2="442" y2="77"/><polygon points="450,77 438,71 438,83"/>
+        <line x1="606" y1="77" x2="622" y2="77"/><polygon points="630,77 618,71 618,83"/>
+      </g>
+      <path d="M680,116 q0,40 -340,40 q-320,0 -320,-40" fill="none" stroke="#c9847b" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <text class="svg-s" x="320" y="172" fill="#8a3a2e">재순환: 출력을 입력에 되먹여 반복 정련</text>
+
+      <text class="svg-s" x="36" y="206">서열에서 좌표까지 하나의 미분 가능한 경로로 연결되어 있다. 중간 단계를 따로 학습시키지 않는다.</text>
+      <text class="svg-s" x="36" y="232">진화 정보(어떤 잔기들이 함께 변하는가)와 기하학적 제약(원자가 놓일 수 있는 자리)이 한 구조 안에서 결합된다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> AlphaFold의 구성. 진화 정보 처리와 좌표 생성이 종단간으로 연결된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">CASP14의 정확도</span></div>
+    <dl>
+      <dt>주장</dt>
+      <dd>상동 구조가 알려지지 않은 경우에도 원자 수준의 정확도로 단백질 구조를 일상적으로 예측할 수 있는 최초의 계산 방법을 제시하였다.</dd>
+      <dt>골격 정확도</dt>
+      <dd>AlphaFold 구조의 골격 정확도 중앙값은 0.96 Å r.m.s.d.95였다. 95퍼센트 잔기 범위에서의 Cα 평균제곱근편차를 뜻하며, 95퍼센트 신뢰구간은 0.85–1.16 Å이다. 차순위 방법의 골격 정확도 중앙값은 2.8 Å r.m.s.d.95였다.</dd>
+      <dt>전원자 정확도</dt>
+      <dd>AlphaFold의 전원자 정확도는 1.5 Å r.m.s.d.95였고, 최선의 대안 방법은 3.5 Å r.m.s.d.95였다.</dd>
+      <dt>기준</dt>
+      <dd>비교의 기준으로, 탄소 원자의 폭이 약 1.4 Å이다. 즉 예측 오차가 원자 하나의 크기 수준이다.</dd>
+      <dt>확장성</dt>
+      <dd>정확한 도메인 구조와 도메인 간 배치를 유지하면서 매우 긴 단백질에도 확장되었다. 2,180개 잔기 단백질의 예측이 제시되었다.</dd>
+      <dt>해석</dt>
+      <dd>'원자 하나의 폭'이라는 기준이 중요하다. 구조를 보고 활성 부위의 배치나 리간드 결합 양상을 논하려면 이 정도의 정확도가 필요하다. 접힘 유형을 맞추는 수준과 원자 배치를 맞추는 수준은 실용적으로 전혀 다른 문제이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="정확도 비교">
+      <text class="svg-t" x="40" y="24">CASP14 정확도 (중앙값, r.m.s.d.95)</text>
+
+      <text class="svg-l" x="40" y="66">골격 — AlphaFold</text>
+      <rect x="230" y="52" width="36" height="20" fill="#1d4e6f"/>
+      <text class="svg-s" x="300" y="68" fill="#1d4e6f">0.96 Å</text>
+
+      <text class="svg-l" x="40" y="98">골격 — 차순위 방법</text>
+      <rect x="230" y="84" width="105" height="20" fill="#9aa4b0"/>
+      <text class="svg-s" x="348" y="100" fill="#6a7482">2.8 Å</text>
+
+      <text class="svg-l" x="40" y="138">전원자 — AlphaFold</text>
+      <rect x="230" y="124" width="56" height="20" fill="#d9a94c"/>
+      <text class="svg-s" x="298" y="140" fill="#8a5a1a">1.5 Å</text>
+
+      <text class="svg-l" x="40" y="170">전원자 — 최선의 대안</text>
+      <rect x="230" y="156" width="131" height="20" fill="#9aa4b0"/>
+      <text class="svg-s" x="374" y="172" fill="#6a7482">3.5 Å</text>
+
+      <line x1="282" y1="44" x2="282" y2="186" stroke="#c9847b" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text class="svg-s" x="440" y="44" fill="#8a3a2e">점선: 탄소 원자의 폭 약 1.4 Å</text>
+      <text class="svg-s" x="40" y="206">값이 작을수록 정확하다. 골격 예측의 오차가 원자 하나의 폭보다 작은 수준에 도달하였다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 정확도 비교. 수치의 차이가 응용 가능성의 차이로 이어진다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="예측 구조가 할 수 있는 것과 할 수 없는 것">
+      <text class="svg-t" x="40" y="24">예측 구조의 범위</text>
+
+      <rect x="40" y="38" width="336" height="130" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="60" fill="#3a6b4a">잘 되는 경우</text>
+      <text class="svg-s" x="54" y="84" fill="#3a6b4a">진화적으로 보존된 단일 도메인</text>
+      <text class="svg-s" x="54" y="104" fill="#3a6b4a">다중서열정렬이 깊은 서열</text>
+      <text class="svg-s" x="54" y="124" fill="#3a6b4a">하나의 안정한 접힘 상태</text>
+      <text class="svg-s" x="54" y="148" fill="#3a6b4a">구조 기반 가설 생성, 실험 설계</text>
+
+      <rect x="396" y="38" width="328" height="130" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="410" y="60" fill="#8a3a2e">어려운 경우</text>
+      <text class="svg-s" x="410" y="84" fill="#8a3a2e">본래 무질서 영역</text>
+      <text class="svg-s" x="410" y="104" fill="#8a3a2e">여러 상태를 오가는 단백질</text>
+      <text class="svg-s" x="410" y="124" fill="#8a3a2e">변이의 효과, 리간드 결합 상태</text>
+      <text class="svg-s" x="410" y="148" fill="#8a3a2e">고아 서열, 설계된 서열</text>
+      <text class="svg-s" x="40" y="198">단일 구조를 예측하는 방법이다. 단백질이 기능하는 동안 거치는 여러 상태는 다른 문제이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 적용 범위. 정확도가 높다는 것이 모든 질문에 답한다는 뜻은 아니다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>문제</th><td>아미노산 서열에서 삼차원 구조를 예측하는 문제는 50년 넘게 미해결 상태였다.</td></tr>
+      <tr><th>방법</th><td>다중서열정렬과 잔기 쌍 특성을 함께 처리하는 Evoformer, 등변 주의 집중을 쓰는 구조 모듈, 중간 손실에 의한 반복 정련, 자기 증류, 정확도 자기 추정을 결합하였다.</td></tr>
+      <tr><th>정확도</th><td>CASP14에서 골격 정확도 중앙값 0.96 Å r.m.s.d.95를 기록하였고 차순위 방법은 2.8 Å였다. 전원자 정확도는 1.5 Å 대 3.5 Å였다.</td></tr>
+      <tr><th>기준</th><td>탄소 원자의 폭이 약 1.4 Å이므로 예측 오차가 원자 하나의 크기 수준이다.</td></tr>
+      <tr><th>확장성</th><td>2,180개 잔기 단백질을 포함하여 긴 단백질에도 적용되었다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문과 함께 사람 단백질체의 구조 예측이 공개되었고, 이어서 2억 개 이상의 단백질 구조 예측을 담은 데이터베이스가 구축되었다. 구조 정보의 가용성이 질적으로 달라졌다. 이후의 전개는 세 방향이다. 첫째, 복합체 예측으로의 확장이다. 단백질-단백질 복합체, 그리고 핵산과 리간드를 포함하는 복합체 예측이 뒤따랐다. 둘째, 단백질 설계와의 결합이다. 제46강의 ProteinMPNN과 함께 쓰여, 설계한 서열이 의도한 구조로 접히는지 검증하는 도구로 활용되고 있다. 셋째, 언어 모형 기반 접근이다. 제47강에서 다루는 방법은 다중서열정렬 없이 서열만으로 구조를 예측한다. 한계도 분명하다. 본래 무질서한 영역, 여러 구조 상태를 오가는 단백질, 점돌연변이의 효과 예측에는 적용이 제한된다. 예측은 하나의 정적인 구조를 내놓지만, 단백질은 기능하는 동안 여러 상태를 거친다. Hassabis와 Jumper는 2024년 노벨화학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>단일 구조를 예측한다. 단백질의 구조적 유연성과 여러 상태 사이의 전이는 다루지 않는다.</li>
+    <li>다중서열정렬에 의존하므로 상동 서열이 적은 고아 단백질과 설계된 서열에서는 정확도가 떨어진다.</li>
+    <li>본래 무질서 영역에 대해서는 의미 있는 구조를 내놓지 않는다. 낮은 신뢰도로 표시되지만 해석에 주의가 필요하다.</li>
+    <li>점돌연변이가 구조와 안정성에 미치는 효과를 예측하는 데 그대로 쓸 수 없다. 변이된 서열에 대해서도 야생형과 거의 같은 구조를 내놓는 경향이 있다.</li>
+    <li>리간드, 보조인자, 번역 후 변형, 금속 이온이 결합된 상태를 명시적으로 다루지 않는다.</li>
+    <li>CASP14 표적은 대부분 단일 사슬이다. 복합체 예측은 별도의 개발이 필요하였다.</li>
+    <li>예측이 왜 그렇게 나왔는지 설명하지 않는다. 접힘의 물리적 기작에 대한 이해를 직접 제공하지는 않는다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>물리 기반 접근과 진화 정보 기반 접근의 차이를 설명하고, 각각이 전제하는 가정을 제시하라.
+      <span class="sub">검토 사항: 에너지 최소화와 공진화 상관.</span></li>
+    <li>맹검 평가 체계가 방법 비교에 필요한 이유를 설명하라. 자기 데이터로 자기 방법을 평가할 때 생기는 문제는 무엇인가.</li>
+    <li>'접힘 유형을 맞추는 정확도'와 '원자 배치를 맞추는 정확도'가 실용적으로 어떻게 다른지 설명하라.
+      <span class="sub">검토 사항: 탄소 원자 폭 1.4 Å이라는 기준.</span></li>
+    <li>예측 구조가 실험 구조를 대체할 수 있는 경우와 그럴 수 없는 경우를 구분하라.
+      <span class="sub">검토 사항: 정적 구조와 동적 과정.</span></li>
+    <li>다중서열정렬에 의존하는 방법이 고아 단백질과 설계된 서열에서 약한 이유를 설명하고, 그 한계를 우회하는 접근을 제안하라.</li>
+    <li>구조 예측의 정확도가 높아졌음에도 단백질 접힘의 물리적 기작에 대한 이해가 자동으로 깊어지지는 않는다. 예측과 이해의 관계를 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>단백질 접힘 문제</dt><dd>아미노산 서열에서 삼차원 구조가 어떻게 결정되는지, 그리고 그것을 예측할 수 있는지에 관한 문제.</dd></div>
+    <div><dt>CASP</dt><dd>2년마다 열리는 구조 예측 맹검 평가 대회.</dd></div>
+    <div><dt>다중서열정렬(MSA)</dt><dd>여러 상동 서열을 정렬한 것. 함께 변하는 잔기 쌍에서 구조적 접촉을 추정할 수 있다.</dd></div>
+    <div><dt>r.m.s.d.</dt><dd>평균제곱근편차. 예측 구조와 실험 구조의 원자 위치 차이를 나타낸다.</dd></div>
+    <div><dt>r.m.s.d.95</dt><dd>잔기 범위 95퍼센트에 대해 계산한 평균제곱근편차.</dd></div>
+    <div><dt>Evoformer</dt><dd>다중서열정렬 표현과 잔기 쌍 표현을 교차 갱신하는 신경망 블록.</dd></div>
+    <div><dt>등변 주의 집중</dt><dd>좌표계의 회전과 평행 이동에 대해 일관된 출력을 내는 주의 집중 구조.</dd></div>
+    <div><dt>종단간 학습</dt><dd>입력에서 최종 출력까지 하나의 미분 가능한 경로로 학습하는 방식.</dd></div>
+    <div><dt>자기 증류</dt><dd>모델이 자신의 예측을 학습 자료로 재사용하여 표지가 없는 데이터를 활용하는 기법.</dd></div>
+    <div><dt>본래 무질서 영역</dt><dd>고정된 구조를 갖지 않는 단백질 영역.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Senior AW, et al. Improved protein structure prediction using potentials from deep learning. <em>Nature</em> 2020. <span class="pm">PMID 31942072</span>
+      <span class="note">이전 세대 AlphaFold.</span></li>
+    <li>Baek M, et al. Accurate prediction of protein structures and interactions using a three-track neural network. <em>Science</em> 2021. <span class="pm">PMID 34282049</span>
+      <span class="note">같은 시기의 독립적 방법 RoseTTAFold.</span></li>
+    <li>Tunyasuvunakool K, et al. Highly accurate protein structure prediction for the human proteome. <em>Nature</em> 2021. <span class="pm">PMID 34293799</span>
+      <span class="note">사람 단백질체 전체에 대한 적용.</span></li>
+    <li>Abramson J, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. <em>Nature</em> 2024. <span class="pm">PMID 38718835</span>
+      <span class="note">복합체와 리간드를 포함한 확장.</span></li>
+    <li>Dauparas J, et al. Robust deep learning based protein sequence design using ProteinMPNN. <em>Science</em> 2022. <span class="pm">PMID 36108050</span>
+      <span class="note">제46강. 역방향 문제.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제45강 (C08-L45)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

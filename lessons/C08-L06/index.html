@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L06 · 완전한 인간 유전체(T2T-CHM13) 서열</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제6강 &nbsp;C08-L06</span>
+  </div>
+  <h1>완전한 인간 유전체(T2T-CHM13) 서열</h1>
+  <p class="subtitle">장완독 서열분석과 그래프 기반 조립으로 중심절·동원체 주변·rDNA까지 빈틈없이 완성한 참조 유전체</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Nurk S, Koren S, Rhie A, Rautiainen M, Bzikadze AV, Mikheenko A, Vollger MR, et al.; Telomere-to-Telomere (T2T) Consortium.</span>
+      <span class="ttl">The complete sequence of a human genome.</span>
+      <em>Science</em>. 2022 Apr 1;376(6588):44–53.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/35357919/" target="_blank" rel="noopener">35357919</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.abj6987" target="_blank" rel="noopener">10.1126/science.abj6987</a></span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/" target="_blank" rel="noopener">PMC9186530</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>GRCh38에 남아 있던 미해결 영역의 종류와 그것이 분석에 미치는 영향을 설명한다.</li>
+    <li>완전 포상기태 유래 세포주를 사용한 이유를 조립 난이도의 관점에서 설명한다.</li>
+    <li>HiFi와 나노포어 장완독을 결합한 그래프 기반 조립 전략을 서술한다.</li>
+    <li>추가된 서열의 구성과 그것이 변이 해석에 주는 의미를 평가하고, 단일 유전체 참조의 한계를 논한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    2000년 이후 공개되어 온 인간 참조 유전체는 실질적으로 진정염색질 영역만을 포괄하였다. 현재 참조인 GRCh38에는 151 Mbp에 달하는 미지 서열이 유전체 전반에 분산되어 있었고, 그 대부분은 동원체 주변, 말단소립 인접 영역, 최근에 생긴 분절중복, 증폭된 유전자 배열, 리보솜 DNA 배열에 해당하였다. 이들 영역은 모두 고도로 반복적이다.
+  </p>
+  <p>
+    짧은 읽기 길이로는 반복 단위보다 긴 구간을 가로지를 수 없으므로, 반복 영역은 조립 과정에서 붕괴되거나 잘못 중복된다. 그 결과 참조 유전체에는 구조적 오류가 남고, 해당 영역에 정렬되는 읽기는 거짓 변이를 만들어 낸다. 남은 8%를 해결하려면 반복 단위를 통째로 가로지르는 읽기 길이와, 반복 구조를 명시적으로 다루는 조립 방법이 함께 필요하였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">왜 포상기태 세포주인가</div>
+    <p>
+      일반적인 사람의 세포는 이배체이므로 두 벌의 상동염색체가 서로 다른 서열을 가진다. 조립기는 이 차이를 반복 구조와 구별하기 어렵다. 완전 포상기태는 대개 모계 염색체 세트가 소실되고 부계 세트가 중복되어 생기므로 유전체가 전반적으로 동형접합이다. CHM13hTERT는 46,XX 핵형의 동형접합 세포주로, 반수체에 가까운 단순함을 제공하여 조립 문제를 크게 줄인다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구가 다룬 문제는 다음과 같다.</p>
+  <ol>
+    <li><strong>완성 가능성</strong>: 인간 염색체를 말단소립에서 말단소립까지 빈틈없이 조립할 수 있는가.</li>
+    <li><strong>반복 해결</strong>: 중심절 위성 배열과 rDNA 배열처럼 수 Mbp에 이르는 반복을 어떻게 재구성하는가.</li>
+    <li><strong>정확도 검증</strong>: 참조할 정답이 없는 영역에서 조립의 정확성을 어떻게 입증하는가.</li>
+    <li><strong>추가된 내용</strong>: 새로 얻은 서열에는 무엇이 들어 있으며 기존 참조의 어떤 오류가 교정되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>세포주</strong>: 완전 포상기태 유래 CHM13hTERT를 사용하였다. 동형접합 유전체이므로 상동염색체 간 차이가 조립을 방해하지 않는다.</li>
+    <li><strong>다중 플랫폼 서열분석</strong>: PacBio HiFi 약 30×, 옥스퍼드 나노포어 초장완독 약 120×, PCR-free 일루미나 약 100×, Hi-C 약 70×를 생산하였고, BioNano 광학 지도와 Strand-seq를 보조 자료로 사용하였다.</li>
+    <li><strong>그래프 기반 조립</strong>: 동형중합체 구간을 압축하고 오류를 교정한 HiFi 읽기로 문자열 그래프(string graph)를 구성하였다. 커버리지와 copy 수 추정으로 대부분의 엉킴을 해소하고, 남은 모호한 반복은 나노포어 초장완독으로 결정하였다.</li>
+    <li><strong>특수 영역 처리</strong>: 5개의 rDNA 배열은 별도의 드브루인 그래프 방식으로 다루었고, 6번과 9번 염색체의 위성 중복은 개별적으로 처리하였다. 최종 합의서열은 압축하지 않은 HiFi 읽기로 산출하였다.</li>
+    <li><strong>검증</strong>: 모든 플랫폼의 읽기를 재정렬하여 커버리지 균일성을 확인하고, Strand-seq와 Hi-C로 방향 오류를 점검하였다. 과거에 서열분석된 BAC 클론과 대조하고, 위성 배열은 고차반복(HOR) 구조와 변이 비율로 검사하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="GRCh38과 T2T-CHM13의 염색체 표현 비교 모식도">
+      <text class="svg-t" x="40" y="26">GRCh38</text>
+      <rect x="40" y="40" width="130" height="22" rx="11" fill="#dce9f2" stroke="#8fb3c9"/>
+      <rect x="170" y="40" width="70" height="22" fill="#f2f3f5" stroke="#b9c2cb" stroke-dasharray="4 3"/>
+      <rect x="240" y="40" width="44" height="22" fill="#eceff0" stroke="#b9c2cb" stroke-dasharray="4 3"/>
+      <rect x="284" y="40" width="250" height="22" rx="11" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="178" y="78">중심절 위성 — 미해결</text>
+      <text class="svg-s" x="556" y="55">진정염색질만 완성</text>
+      <text class="svg-s" x="556" y="71">총 151 Mbp 미지 서열</text>
+
+      <text class="svg-t" x="40" y="128">T2T-CHM13</text>
+      <rect x="40" y="142" width="130" height="22" rx="11" fill="#dce9f2" stroke="#8fb3c9"/>
+      <rect x="170" y="142" width="70" height="22" fill="#f7dcd9" stroke="#c9847b"/>
+      <rect x="240" y="142" width="44" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+      <rect x="284" y="142" width="250" height="22" rx="11" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="178" y="180" fill="#8a3a2e">중심절 위성 배열 완성</text>
+      <text class="svg-s" x="556" y="157">말단에서 말단까지 연속</text>
+      <text class="svg-s" x="556" y="173">총 3,054,815,472 bp</text>
+      <text class="svg-s" x="40" y="212">Y를 제외한 모든 염색체(상염색체 및 X)가 빈틈 없이 조립되었으며, 미토콘드리아 유전체 16,569 bp가 별도로 포함된다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 두 참조 유전체의 표현 비교. GRCh38에서 점선으로 표시한 미해결 구간이 T2T-CHM13에서는 실제 서열로 채워졌다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1</span>
+      <span class="fig-title">조립의 규모와 새로 추가된 서열</span></div>
+    <dl>
+      <dt>크기</dt>
+      <dd>핵 유전체 3,054,815,472 bp와 미토콘드리아 유전체 16,569 bp로 구성되며, Y를 제외한 모든 염색체가 빈틈 없이 조립되었다.</dd>
+      <dt>추가분</dt>
+      <dd>GRCh38과 비교할 때 비동기성(non-syntenic) 서열은 약 238 Mbp이며, 그중 약 182 Mbp는 GRCh38에 1차 정렬 자체가 존재하지 않는다.</dd>
+      <dt>구성</dt>
+      <dd>추가 서열의 약 76%는 중심절 위성, 약 19%는 비위성 분절중복, 약 4%는 리보솜 DNA 배열이다.</dd>
+      <dt>유전자</dt>
+      <dd>초안 주석에서 전체 유전자는 63,494개, 단백질 암호화 유전자는 19,969개이다. CHM13에만 존재하는 유전자는 3,604개이며 이 중 140개가 단백질 암호화이다. 비동기성 영역에서 새로 예측된 유전자는 1,956개, 그중 99개가 단백질 암호화로 예측되었다.</dd>
+      <dt>해석</dt>
+      <dd>추가된 서열의 대부분은 단백질을 암호화하지 않는 반복 영역이다. 그러나 이 영역이 비어 있으면 그 주변에 정렬되는 읽기가 왜곡되므로, 유전자 수의 증가보다 정렬 기반 분석의 정확도 개선이 더 큰 의미를 갖는다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="추가된 비동기성 서열 약 238 Mbp의 구성 비율 모식도">
+      <text class="svg-t" x="40" y="28">GRCh38 대비 추가된 비동기성 서열 약 238 Mbp의 구성</text>
+      <rect x="40" y="44" width="513" height="34" fill="#f7dcd9" stroke="#c9847b"/>
+      <rect x="553" y="44" width="128" height="34" fill="#dce9f2" stroke="#8fb3c9"/>
+      <rect x="681" y="44" width="27" height="34" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-l" x="200" y="66" fill="#8a3a2e">중심절 위성 약 76%</text>
+      <text class="svg-s" x="560" y="66" fill="#1d4e6f">분절중복 19%</text>
+      <text class="svg-s" x="620" y="100" fill="#8a5a1a">rDNA 약 4%</text>
+      <line x1="694" y1="80" x2="694" y2="92" stroke="#d9a94c"/>
+      <line x1="694" y1="92" x2="666" y2="92" stroke="#d9a94c"/>
+      <text class="svg-s" x="40" y="128">새로 예측된 유전자 1,956개 가운데 단백질 암호화는 99개이다. 추가분의 대부분은 비암호화 반복 서열이다.</text>
+      <text class="svg-s" x="40" y="148">그럼에도 이 영역의 완성은 인접 영역의 정렬 정확도와 변이 검출에 직접 영향을 준다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 추가된 서열의 구성. 중심절 위성이 대부분을 차지하며, 분절중복과 리보솜 DNA 배열이 뒤를 잇는다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="T2T 조립 전략 흐름 모식도">
+      <rect x="36" y="30" width="120" height="48" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="52" y="50" fill="#1d4e6f">HiFi 약 30×</text>
+      <text class="svg-s" x="46" y="66" fill="#1d4e6f">정확도 높은 읽기</text>
+      <polygon points="168,54 158,49 158,59" fill="#9aa4b0"/>
+      <line x1="156" y1="54" x2="162" y2="54" stroke="#9aa4b0" stroke-width="1.8"/>
+
+      <rect x="176" y="30" width="134" height="48" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="190" y="50">동형중합체 압축 후</text>
+      <text class="svg-s" x="190" y="66">문자열 그래프 구성</text>
+      <polygon points="322,54 312,49 312,59" fill="#9aa4b0"/>
+      <line x1="310" y1="54" x2="316" y2="54" stroke="#9aa4b0" stroke-width="1.8"/>
+
+      <rect x="330" y="30" width="146" height="48" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="344" y="50">커버리지·copy 수로</text>
+      <text class="svg-s" x="344" y="66">대부분의 엉킴 해소</text>
+      <polygon points="488,54 478,49 478,59" fill="#9aa4b0"/>
+      <line x1="476" y1="54" x2="482" y2="54" stroke="#9aa4b0" stroke-width="1.8"/>
+
+      <rect x="496" y="30" width="134" height="48" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="508" y="50" fill="#1d4e6f">나노포어 120×로</text>
+      <text class="svg-s" x="508" y="66" fill="#1d4e6f">모호한 반복 결정</text>
+
+      <rect x="176" y="98" width="300" height="34" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="190" y="119" fill="#8a5a1a">rDNA 5개 배열은 별도 드브루인 그래프로 처리</text>
+      <rect x="496" y="98" width="134" height="34" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="506" y="119" fill="#3a6b4a">비압축 HiFi로 합의</text>
+
+      <line x1="36" y1="152" x2="720" y2="152" stroke="#dfe3e8"/>
+      <text class="svg-l" x="36" y="174">검증</text>
+      <text class="svg-s" x="90" y="174">BAC 647개 중 644개가 99.99% 이상 일치 · Strand-seq와 Hi-C에서 방향 오류 없음</text>
+      <text class="svg-s" x="90" y="194">수동 검수로 대형 오류 4건과 소형 오류 993건 수정 · 최종 합의 정확도 약 10 Mbp당 1오류</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 조립과 검증의 흐름. 정확도가 높은 짧은 장완독과 길이가 긴 초장완독의 상보적 특성을 단계적으로 결합하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 2</span>
+      <span class="fig-title">반복 영역의 해소</span></div>
+    <dl>
+      <dt>그래프 구성</dt>
+      <dd>HiFi 읽기에서 동형중합체 구간을 압축하고 오류를 교정한 뒤 문자열 그래프를 구성하였다. 반복 구조는 그래프의 엉킴으로 나타난다.</dd>
+      <dt>해소 전략</dt>
+      <dd>커버리지와 copy 수 추정으로 대부분의 엉킴을 풀었고, 남은 모호한 구간은 나노포어 초장완독이 반복 전체를 가로지르며 경로를 결정하였다.</dd>
+      <dt>특수 사례</dt>
+      <dd>9번 염색체의 HSat3 중복과 짧은팔말단(acrocentric) 염색체들의 접합부는 개별적으로 다루었다. 5개의 rDNA 배열은 문자열 그래프로는 처리되지 않아 별도의 드브루인 그래프 방식을 적용하였다.</dd>
+      <dt>해석</dt>
+      <dd>두 서열분석 기술의 결합이 핵심이다. HiFi는 염기 수준 정확도를, 나노포어는 반복을 가로지르는 길이를 제공한다. 어느 한쪽만으로는 이 조립이 성립하지 않는다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 3–5</span>
+      <span class="fig-title">검증과 새로 드러난 구조</span></div>
+    <dl>
+      <dt>정확도 검증</dt>
+      <dd>모든 플랫폼의 읽기를 재정렬한 결과 커버리지가 균일하였고 이수성의 징후가 없었다. 과거에 서열분석된 BAC 클론 647개 중 644개가 99.99% 이상의 일치도로 해소되었다. 수동 검수로 대형 오류 4건과 소형 오류 993건을 수정하였으며, 최종 합의서열의 정확도는 약 10 Mbp당 1오류로 추정되었다.</dd>
+      <dt>구조 검증</dt>
+      <dd>Strand-seq와 Hi-C 자료에서 방향이 잘못된 구간은 발견되지 않았다. 위성 배열은 고차반복 구조와 변이 비율을 이용해 별도로 검사하였다.</dd>
+      <dt>짧은팔말단 염색체</dt>
+      <dd>5개 짧은팔말단 염색체의 단완 구조가 처음으로 연속적으로 제시되었다.</dd>
+      <dt>유전자 사례</dt>
+      <dd>FRG1 유사유전자는 GRCh38에서 9개였으나 CHM13에서는 23개가 확인되었다. 안면견갑상완형 근이영양증 연구와 관련된 영역이다.</dd>
+      <dt>해석</dt>
+      <dd>정답이 존재하지 않는 영역의 조립은 직접 비교로 검증할 수 없다. 따라서 서로 독립적인 기술의 일치, 과거 클론과의 대조, 반복 구조의 내적 일관성이라는 세 가지 간접 증거를 중첩시켰다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>완성도</th><td>Y를 제외한 모든 염색체가 말단에서 말단까지 연속적으로 조립되었으며 총 3.055 Gbp이다.</td></tr>
+      <tr><th>추가분</th><td>GRCh38 대비 약 238 Mbp의 비동기성 서열이 추가되었고, 대부분은 중심절 위성과 분절중복이다.</td></tr>
+      <tr><th>방법</th><td>HiFi의 정확도와 나노포어의 길이를 그래프 기반 조립에서 결합한 것이 핵심이다.</td></tr>
+      <tr><th>정확도</th><td>약 10 Mbp당 1오류 수준으로 추정되며, 독립적 기술의 교차 검증으로 뒷받침된다.</td></tr>
+      <tr><th>한계</th><td>Y 염색체가 없고, 단일 개체의 동형접합 유전체라는 점에서 인류 전체를 대표하지 않는다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    T2T-CHM13은 동반 논문들에서 변이 분석의 기준으로 평가되었으며, 이전에 분석이 불가능하던 영역에서 다수의 변이가 새로 검출되는 한편 조립 오류에서 비롯된 거짓 변이가 제거되었다. 이후 Y 염색체의 완성과 다수 개체의 완전 조립이 이어졌고, 단일 참조 서열을 여러 반수체의 그래프로 대체하는 범유전체(pangenome) 참조 작업으로 연결되었다. 참조 유전체가 하나의 서열에서 집단의 구조로 이행하는 전환점에 해당한다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>Y 염색체가 포함되지 않았다. CHM13에는 Y가 없고 동형접합 Y 보유 포상기태는 생존하지 않으므로 별도의 남성 시료가 필요하다.</li>
+    <li>단일 개체에서 유래한 동형접합 유전체이므로 집단 수준의 다양성을 담지 못한다. 특히 중심절 위성처럼 개체 간 변이가 큰 영역에서 대표성이 제한된다.</li>
+    <li>새로 추가된 영역의 주석은 초안 수준이며, 예측된 유전자 대부분은 기능이 검증되지 않았다.</li>
+    <li>조립의 정확도는 직접 비교가 아니라 독립적 기술의 일치와 내적 일관성으로 추정되었다. 반복 영역에서는 체계적 오류가 남을 가능성을 배제할 수 없다.</li>
+    <li>포상기태 유래 세포주는 비정상적 발생 산물이며 장기 배양 과정에서 생긴 변이를 포함할 수 있다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>동형접합 세포주를 사용하면 조립이 쉬워지는 이유를 설명하고, 그 대가로 무엇을 잃는지 논하라.
+      <span class="sub">검토 사항: 이형접합 부위와 반복 구조가 조립기에서 어떻게 혼동되는가.</span></li>
+    <li>HiFi와 나노포어 초장완독은 어떤 점에서 상보적인가. 한쪽만으로 조립을 시도할 때 각각 어떤 실패가 예상되는가.
+      <span class="sub">검토 사항: 읽기 길이와 염기 수준 오류율의 상충 관계.</span></li>
+    <li>추가된 서열의 대부분이 단백질을 암호화하지 않는 반복 영역임에도 이 조립이 임상 유전학에서 의미를 갖는 이유를 설명하라.</li>
+    <li>정답이 없는 영역의 조립 정확도를 어떻게 입증할 수 있는가. 이 논문이 사용한 세 가지 간접 증거를 평가하고 추가로 가능한 검증 전략을 제안하라.
+      <span class="sub">검토 사항: 독립 기술의 일치, 과거 클론과의 대조, 반복 구조의 내적 일관성.</span></li>
+    <li>단일 개체의 완전한 서열과 다수 개체의 범유전체 그래프 중 참조로서 더 적합한 것은 무엇인가. 용도별로 구분하여 논하라.</li>
+    <li>중심절 위성 배열이 완성됨으로써 새로 던질 수 있게 된 생물학적 질문을 세 가지 제시하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>T2T</dt><dd>telomere-to-telomere. 염색체 양 말단소립 사이를 빈틈 없이 조립한 상태.</dd></div>
+    <div><dt>CHM13</dt><dd>완전 포상기태 유래 동형접합 세포주. 46,XX 핵형이다.</dd></div>
+    <div><dt>HiFi 읽기</dt><dd>PacBio의 원형 합의 서열분석으로 얻는 수 kb 길이의 고정확도 장완독.</dd></div>
+    <div><dt>초장완독</dt><dd>옥스퍼드 나노포어로 얻는 수백 kb 이상의 읽기. 정확도는 낮으나 반복을 가로지를 수 있다.</dd></div>
+    <div><dt>문자열 그래프</dt><dd>읽기 간 중첩 관계를 간선으로 표현한 조립 그래프. 반복은 엉킴으로 나타난다.</dd></div>
+    <div><dt>비동기성 서열</dt><dd>기존 참조와 대응 관계를 설정할 수 없는 서열 구간.</dd></div>
+    <div><dt>분절중복</dt><dd>유전체 내에 높은 동일성으로 반복되는 수십 kb 규모의 구간.</dd></div>
+    <div><dt>고차반복(HOR)</dt><dd>중심절 알파위성이 여러 단량체를 묶어 더 큰 단위로 반복되는 구조.</dd></div>
+    <div><dt>짧은팔말단 염색체</dt><dd>동원체가 한쪽 끝에 치우쳐 단완이 매우 짧은 염색체. 사람에서는 5개이다.</dd></div>
+    <div><dt>범유전체</dt><dd>여러 반수체 서열을 그래프로 통합한 참조 구조.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Aganezov S, et al. A complete reference genome improves analysis of human genetic variation. <em>Science</em> 2022. <span class="pm">PMID 35357935</span>
+      <span class="note">동반 논문. 새 참조가 변이 검출에 미치는 영향을 정량하였다.</span></li>
+    <li>Altemose N, et al. Complete genomic and epigenetic maps of human centromeres. <em>Science</em> 2022. <span class="pm">PMID 35357911</span>
+      <span class="note">완성된 중심절 영역의 서열과 후성유전 지도.</span></li>
+    <li>Rhie A, et al. The complete sequence of a human Y chromosome. <em>Nature</em> 2023. <span class="pm">PMID 37612512</span>
+      <span class="note">본 연구에서 빠졌던 Y 염색체의 완성.</span></li>
+    <li>Liao WW, et al. A draft human pangenome reference. <em>Nature</em> 2023. <span class="pm">PMID 37165242</span>
+      <span class="note">단일 서열에서 그래프 기반 참조로의 전환.</span></li>
+    <li>International Human Genome Sequencing Consortium. Initial sequencing and analysis of the human genome. <em>Nature</em> 2001. <span class="pm">PMID 11237011</span>
+      <span class="note">비교 대상이 되는 최초의 초안 유전체.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제6강 (C08-L06)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

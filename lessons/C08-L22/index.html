@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L22 · 내후각피질의 격자세포(grid cell) 공간지도</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제22강 &nbsp;C08-L22</span>
+  </div>
+  <h1>내후각피질의 격자세포(grid cell) 공간지도</h1>
+  <p class="subtitle">하나의 세포가 환경 전체를 덮는 정삼각형 격자의 꼭짓점마다 발화한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Hafting T, Fyhn M, Molden S, Moser MB, Moser EI.</span>
+      <span class="ttl">Microstructure of a spatial map in the entorhinal cortex.</span>
+      <em>Nature</em>. 2005 Aug 11;436(7052):801–806.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/15965463/" target="_blank" rel="noopener">15965463</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/nature03721" target="_blank" rel="noopener">10.1038/nature03721</a></span><span class="tag">온라인 선공개 2005-06-19</span><span class="tag">2014년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>장소세포와 격자세포의 발화 양상 차이를 설명하고 각각이 담는 정보를 구분한다.</li>
+    <li>넓은 환경에서 기록해야 격자 구조가 드러나는 이유를 설명한다.</li>
+    <li>방향, 간격, 위상이라는 세 가지 격자 변수의 의미와 세포 간 관계를 서술한다.</li>
+    <li>외부 지표가 없어도 격자가 유지된다는 관찰이 경로 적분 가설을 어떻게 뒷받침하는지 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    해마의 장소세포는 동물이 환경의 특정 위치에 있을 때만 발화한다. 이 발견 이래 해마는 공간 학습의 중심으로 여겨져 왔다. 그러나 장소세포가 받는 정보가 어디에서 오는지는 분명하지 않았다. 내후각피질은 해마로 들어가는 가장 큰 입력원이므로, 그 신경세포의 공간 발화 특성을 이해하는 일이 중요하였다.
+  </p>
+  <p>
+    초기 연구들은 내후각피질에도 위치에 반응하는 세포가 있지만 해마보다 정밀도가 낮다고 보았다. 그런데 등쪽 꼬리 부분의 내측 내후각피질에서는 위치가 해마에 못지않게 정확하게 표상된다는 보고가 나왔다. 다만 이 영역의 세포는 환경 안에서 <em>여러 개</em>의 발화 영역을 가지는 경우가 많았다. 장소세포가 보통 하나의 영역을 가지는 것과 대조된다. 여러 영역이 무질서하게 흩어져 있는 것인지, 어떤 규칙을 따르는 것인지는 알려지지 않았다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">환경의 크기라는 변수</div>
+    <p>
+      여러 발화 영역의 공간적 규칙성을 보려면 충분히 많은 영역이 한 환경 안에 들어와야 한다. 좁은 상자에서는 한두 개의 영역만 관찰되므로 배열의 규칙을 알 수 없다. 저자들이 한 일은 새로운 기록 기술을 도입한 것이 아니라, 기록 환경을 충분히 넓게 만든 것이었다. 관찰 대상의 크기에 맞추어 관찰 창을 넓히자 숨어 있던 구조가 드러났다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>구조</strong>: 내측 내후각피질 세포의 여러 발화 영역은 규칙적으로 배열되는가.</li>
+    <li><strong>세포 간 관계</strong>: 이웃한 세포들의 발화 양상은 서로 어떤 관계에 있는가.</li>
+    <li><strong>지형적 조직</strong>: 격자의 성질은 기록 위치에 따라 달라지는가.</li>
+    <li><strong>기준</strong>: 이 지도는 외부 지표에 의존하는가, 아니면 자체적으로 유지되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>기록</strong>: 쥐가 자유롭게 돌아다니는 동안 등쪽 꼬리 부분의 내측 내후각피질에서 단일 세포의 활동 전위를 기록하였다.</li>
+    <li><strong>환경 설계</strong>: 공간적 규칙성을 포착할 수 있을 만큼 넓은 울타리를 사용하였다.</li>
+    <li><strong>발화율 지도</strong>: 동물의 궤적과 발화 시점을 겹쳐 위치별 발화율 지도를 작성하고, 자기상관 분석으로 주기성과 대칭성을 정량하였다.</li>
+    <li><strong>동시 기록</strong>: 여러 세포를 동시에 기록하여 세포 간 방향, 간격, 위상의 관계를 비교하였다.</li>
+    <li><strong>기록 위치 비교</strong>: 등쪽에서 배쪽으로 서로 다른 깊이에서 기록하여 격자 성질의 변화를 조사하였다.</li>
+    <li><strong>환경 조작</strong>: 환경의 크기를 바꾸거나 시각 지표를 회전시키고, 지표를 제거한 조건에서 격자가 어떻게 되는지 관찰하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 252" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="장소세포와 격자세포의 발화 양상 비교 모식도">
+      <text class="svg-t" x="40" y="24">장소세포와 격자세포</text>
+      <text class="svg-l" x="40" y="48">해마 장소세포</text>
+      <rect x="40" y="58" width="180" height="150" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <circle cx="112" cy="124" r="20" fill="#dce9f2" stroke="#1d4e6f" stroke-width="1.4"/>
+      <text class="svg-s" x="40" y="228">환경 안에 보통 하나의 발화 영역</text>
+
+      <text class="svg-l" x="280" y="48">내측 내후각피질 격자세포</text>
+      <rect x="280" y="58" width="180" height="150" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <g fill="#f7dcd9" stroke="#b03a2e" stroke-width="1.3">
+        <circle cx="310" cy="80" r="11"/><circle cx="370" cy="80" r="11"/><circle cx="430" cy="80" r="11"/>
+        <circle cx="340" cy="132" r="11"/><circle cx="400" cy="132" r="11"/>
+        <circle cx="310" cy="184" r="11"/><circle cx="370" cy="184" r="11"/><circle cx="430" cy="184" r="11"/>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="0.8" stroke-dasharray="3 3">
+        <line x1="310" y1="80" x2="370" y2="80"/><line x1="370" y1="80" x2="340" y2="132"/>
+        <line x1="340" y1="132" x2="310" y2="80"/><line x1="370" y1="80" x2="400" y2="132"/>
+        <line x1="400" y1="132" x2="430" y2="80"/><line x1="340" y1="132" x2="370" y2="184"/>
+        <line x1="400" y1="132" x2="370" y2="184"/>
+      </g>
+      <text class="svg-s" x="280" y="228">정삼각형 격자의 꼭짓점마다 발화</text>
+
+      <rect x="500" y="58" width="222" height="150" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="514" y="82" fill="#1d4e6f">격자를 규정하는 세 변수</text>
+      <text class="svg-s" x="514" y="108" fill="#1d4e6f">· 방향 — 격자가 기울어진 각도</text>
+      <text class="svg-s" x="514" y="132" fill="#1d4e6f">· 간격 — 꼭짓점 사이의 거리</text>
+      <text class="svg-s" x="514" y="156" fill="#1d4e6f">· 위상 — 꼭짓점의 절대 위치</text>
+      <text class="svg-s" x="514" y="186" fill="#1d4e6f">이웃 세포는 방향과 간격을 공유하고</text>
+      <text class="svg-s" x="514" y="202" fill="#1d4e6f">위상만 서로 다르다</text>
+      <text class="svg-s" x="40" y="246">좁은 환경에서는 한두 개의 꼭짓점만 들어오므로 배열의 규칙이 보이지 않는다. 환경을 넓히자 구조가 드러났다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 장소세포와 격자세포. 격자는 방향, 간격, 위상의 세 변수로 규정되며, 이웃 세포들은 앞의 둘을 공유한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">격자세포의 발견</span></div>
+    <dl>
+      <dt>관찰</dt>
+      <dd>등쪽 꼬리 부분의 내측 내후각피질에는 방향성을 가지고 지형적으로 조직된 공간 지도가 존재하였다.</dd>
+      <dt>격자세포</dt>
+      <dd>그 핵심 단위인 격자세포는 동물의 위치가 환경 표면 전체를 덮는 정삼각형 격자의 어느 꼭짓점과 일치할 때마다 활성화되었다.</dd>
+      <dt>세포 간 관계</dt>
+      <dd>이웃한 세포들의 격자는 방향과 간격을 공유하였고, 꼭짓점의 위치, 즉 위상만 서로 달랐다.</dd>
+      <dt>해석</dt>
+      <dd>한 세포가 여러 위치에서 발화한다는 것은 그 세포가 '어디인가'를 직접 말하지 않는다는 뜻이다. 그러나 위상이 서로 다른 세포들의 집합을 보면 위치가 고유하게 결정된다. 개별 세포가 아니라 집단이 좌표를 표상한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="등쪽에서 배쪽으로의 격자 간격 변화 모식도">
+      <text class="svg-t" x="40" y="24">기록 위치에 따른 격자 간격의 변화</text>
+      <text class="svg-l" x="40" y="54">등쪽(dorsal)</text>
+      <rect x="180" y="40" width="150" height="130" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <g fill="#f7dcd9" stroke="#b03a2e" stroke-width="1.1">
+        <circle cx="200" cy="58" r="6"/><circle cx="230" cy="58" r="6"/><circle cx="260" cy="58" r="6"/>
+        <circle cx="290" cy="58" r="6"/><circle cx="320" cy="58" r="6"/>
+        <circle cx="215" cy="84" r="6"/><circle cx="245" cy="84" r="6"/><circle cx="275" cy="84" r="6"/><circle cx="305" cy="84" r="6"/>
+        <circle cx="200" cy="110" r="6"/><circle cx="230" cy="110" r="6"/><circle cx="260" cy="110" r="6"/>
+        <circle cx="290" cy="110" r="6"/><circle cx="320" cy="110" r="6"/>
+        <circle cx="215" cy="136" r="6"/><circle cx="245" cy="136" r="6"/><circle cx="275" cy="136" r="6"/><circle cx="305" cy="136" r="6"/>
+        <circle cx="200" cy="162" r="6"/><circle cx="230" cy="162" r="6"/><circle cx="260" cy="162" r="6"/>
+        <circle cx="290" cy="162" r="6"/><circle cx="320" cy="162" r="6"/>
+      </g>
+      <text class="svg-s" x="180" y="190">간격이 좁고 발화 영역이 작다</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.8" fill="#9aa4b0">
+        <line x1="356" y1="105" x2="396" y2="105"/><polygon points="402,105 392,100 392,110"/>
+      </g>
+      <text class="svg-s" x="348" y="90">배쪽으로</text>
+
+      <text class="svg-l" x="424" y="54">배쪽(ventral)</text>
+      <rect x="424" y="40" width="200" height="130" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <g fill="#f7dcd9" stroke="#b03a2e" stroke-width="1.3">
+        <circle cx="452" cy="66" r="12"/><circle cx="520" cy="66" r="12"/><circle cx="588" cy="66" r="12"/>
+        <circle cx="486" cy="124" r="12"/><circle cx="554" cy="124" r="12"/>
+      </g>
+      <text class="svg-s" x="424" y="190">간격이 넓고 발화 영역이 크다</text>
+      <text class="svg-s" x="40" y="208">해상도가 서로 다른 좌표계가 축을 따라 나란히 존재한다. 여러 축척의 지도를 겹쳐 놓은 셈이다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 등쪽에서 배쪽으로 갈수록 격자 간격과 발화 영역의 크기가 커진다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">지형적 조직과 지도의 안정성</span></div>
+    <dl>
+      <dt>지형</dt>
+      <dd>개별 발화 영역의 간격과 크기는 등쪽에서 배쪽으로 갈수록 증가하였다. 기록 위치가 격자의 축척을 결정한다.</dd>
+      <dt>지표 의존성</dt>
+      <dd>격자는 환경의 외부 지표에 정렬되었다. 지표를 회전시키면 격자도 함께 회전하였다.</dd>
+      <dt>지표 비의존성</dt>
+      <dd>그러나 외부 지표를 제거해도 격자는 유지되었다.</dd>
+      <dt>해석</dt>
+      <dd>두 관찰을 합치면 격자가 외부 정보로 <em>정렬</em>되지만 외부 정보에 <em>의존</em>하지는 않는다는 결론이 나온다. 지표는 좌표계의 기준점을 정할 뿐, 좌표계 자체는 내부에서 생성된다.</dd>
+      <dt>경로 적분</dt>
+      <dd>좌표계가 내부에서 유지된다면, 동물 자신의 이동에 관한 정보, 즉 속도와 방향을 누적하여 위치를 계산하는 경로 적분이 그 기반일 가능성이 높다. 저자들은 격자세포가 경로 적분에 기반한 일반화된 공간 지도의 일부일 수 있다고 제안하였다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>발견</th><td>내측 내후각피질의 등쪽 꼬리 부분에 정삼각형 격자 형태로 발화하는 격자세포가 존재한다.</td></tr>
+      <tr><th>집단 부호</th><td>이웃 세포들은 방향과 간격을 공유하고 위상만 다르다. 위치는 개별 세포가 아니라 집단이 표상한다.</td></tr>
+      <tr><th>축척</th><td>격자 간격과 발화 영역의 크기는 등쪽에서 배쪽으로 증가한다.</td></tr>
+      <tr><th>기준</th><td>격자는 외부 지표에 정렬되지만 지표가 없어도 유지된다.</td></tr>
+      <tr><th>제안</th><td>격자세포는 경로 적분에 기반한 공간 지도의 구성 요소일 수 있다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    격자세포의 발견 이후 내후각피질에서 머리방향세포, 경계세포, 속도세포가 차례로 보고되어 공간 표상의 구성 요소가 갖추어졌다. 격자세포는 간격이 비슷한 세포들끼리 모듈을 이루며, 모듈 간 간격의 비가 일정하다는 점이 밝혀졌다. 이러한 다중 축척 구조는 넓은 범위의 위치를 적은 수의 세포로 고유하게 표상할 수 있게 한다. 사람에서도 기능적 자기공명영상과 단일 세포 기록으로 격자 유사 신호가 보고되었고, 알츠하이머병의 초기 병변이 내후각피질에서 시작된다는 점과 연결되어 공간 탐색 능력을 조기 지표로 활용하려는 연구가 진행되었다. O'Keefe와 Moser 부부는 2014년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>기록은 등쪽 꼬리 부분의 내측 내후각피질에 집중되어 있다. 다른 영역에서 같은 구조가 나타나는지는 이 논문의 범위를 벗어난다.</li>
+    <li>격자가 어떻게 생성되는지의 신경 회로 기작은 제시되지 않았다. 구조의 기술과 기작의 설명은 별개이다.</li>
+    <li>경로 적분 가설은 지표 제거 실험에서 추론된 것이며, 직접 검증되지 않았다.</li>
+    <li>실험은 평면 환경에서 수행되었다. 3차원 공간이나 복잡한 지형에서의 표상은 다루어지지 않았다.</li>
+    <li>격자세포와 해마 장소세포의 인과 관계는 제시되지 않았다. 입력 관계에서 추정될 뿐이다.</li>
+    <li>기록된 세포 수가 제한적이어서 모듈 구조와 같은 집단 수준의 조직은 이 논문에서 드러나지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>한 세포가 여러 위치에서 발화하는데도 집단으로는 위치를 고유하게 표상할 수 있는 이유를 설명하라.
+      <span class="sub">검토 사항: 위상이 다른 격자들의 조합.</span></li>
+    <li>넓은 환경에서 기록해야 격자 구조가 드러나는 이유를 설명하고, 관찰 규모가 결론을 바꾼 다른 사례를 들어 보라.</li>
+    <li>'외부 지표에 정렬되지만 지표가 없어도 유지된다'는 두 관찰에서 좌표계의 성격을 어떻게 추론하는가.
+      <span class="sub">검토 사항: 기준점의 설정과 좌표계의 생성을 구분하라.</span></li>
+    <li>등쪽에서 배쪽으로 격자 간격이 증가하는 구조가 갖는 계산적 이점을 논하라.
+      <span class="sub">검토 사항: 서로 다른 축척의 주기적 부호를 조합할 때 표상 가능한 범위.</span></li>
+    <li>격자세포가 해마 장소세포에 공간 정보를 제공한다는 가설을 검증하려면 어떤 실험이 필요한가.</li>
+    <li>구조의 기술과 기작의 설명은 어떻게 다른가. 이 논문이 어느 쪽에 해당하는지 평가하고, 기작을 밝히기 위해 필요한 후속 연구를 제안하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>장소세포</dt><dd>해마에서 환경의 특정 위치에 있을 때 발화하는 신경세포.</dd></div>
+    <div><dt>격자세포</dt><dd>정삼각형 격자의 꼭짓점마다 발화하는 내후각피질 신경세포.</dd></div>
+    <div><dt>내후각피질</dt><dd>해마로 들어가는 가장 큰 입력을 제공하는 피질 영역.</dd></div>
+    <div><dt>발화율 지도</dt><dd>위치별 발화 빈도를 색으로 표현한 지도.</dd></div>
+    <div><dt>자기상관 분석</dt><dd>지도를 자기 자신과 겹쳐 가며 주기성과 대칭성을 정량하는 방법.</dd></div>
+    <div><dt>격자 방향</dt><dd>격자 축이 기울어진 각도.</dd></div>
+    <div><dt>격자 간격</dt><dd>인접한 꼭짓점 사이의 거리.</dd></div>
+    <div><dt>격자 위상</dt><dd>격자 꼭짓점의 절대적 위치.</dd></div>
+    <div><dt>경로 적분</dt><dd>자신의 이동 속도와 방향을 누적하여 현재 위치를 계산하는 방식.</dd></div>
+    <div><dt>모듈</dt><dd>간격과 방향이 비슷한 격자세포들의 집단. 후속 연구에서 밝혀졌다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>O'Keefe J, Dostrovsky J. The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat. <em>Brain Res</em> 1971. <span class="pm">PMID 5124915</span>
+      <span class="note">장소세포의 발견.</span></li>
+    <li>Fyhn M, et al. Spatial representation in the entorhinal cortex. <em>Science</em> 2004. <span class="pm">PMID 15333832</span>
+      <span class="note">내후각피질에서 정확한 위치 표상을 보고한 선행 연구.</span></li>
+    <li>Sargolini F, et al. Conjunctive representation of position, direction, and velocity in entorhinal cortex. <em>Science</em> 2006. <span class="pm">PMID 16675704</span>
+      <span class="note">위치·방향·속도의 결합 표상.</span></li>
+    <li>Stensola H, et al. The entorhinal grid map is discretized. <em>Nature</em> 2012. <span class="pm">PMID 23222610</span>
+      <span class="note">격자 모듈 구조의 발견.</span></li>
+    <li>Doeller CF, Barry C, Burgess N. Evidence for grid cells in a human memory network. <em>Nature</em> 2010. <span class="pm">PMID 20090680</span>
+      <span class="note">사람에서의 격자 유사 신호.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제22강 (C08-L22)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

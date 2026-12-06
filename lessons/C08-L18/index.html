@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L18 · p16Ink4a 양성 노화세포 제거와 노화 질환 지연</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제18강 &nbsp;C08-L18</span>
+  </div>
+  <h1>p16Ink4a 양성 노화세포 제거와 노화 질환 지연</h1>
+  <p class="subtitle">노화세포만 골라 죽이는 유전적 장치로 세포 노화와 개체 노화 사이의 인과를 검정한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Baker DJ, Wijshake T, Tchkonia T, LeBrasseur NK, Childs BG, van de Sluis B, Kirkland JL, van Deursen JM.</span>
+      <span class="ttl">Clearance of p16Ink4a-positive senescent cells delays ageing-associated disorders.</span>
+      <em>Nature</em>. 2011 Nov 2;479(7372):232–236.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/22048312/" target="_blank" rel="noopener">22048312</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/nature10600" target="_blank" rel="noopener">10.1038/nature10600</a></span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3468323/" target="_blank" rel="noopener">PMC3468323</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>세포 노화의 정의와 노화세포가 조직에 미치는 영향에 관한 가설을 설명한다.</li>
+    <li>상관 관계에서 인과 관계로 넘어가기 위해 어떤 실험 설계가 필요한지 서술한다.</li>
+    <li>INK-ATTAC 전이유전자의 구성 요소와 각각의 기능을 설명한다.</li>
+    <li>조로증 모델에서 얻은 결과를 정상 노화로 일반화할 때의 제약을 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    세포 노화는 손상이나 스트레스를 받은 세포가 분열을 영구히 멈추면서도 죽지 않고 남아 있는 상태이다. 본래 암 억제 기작으로 이해되어 왔다. 손상된 세포가 증식을 멈추면 종양으로 발전할 가능성이 줄기 때문이다. 그러나 노화세포는 염증성 사이토카인, 단백질 분해효소, 성장인자를 분비하며, 이 분비물이 주변 조직의 구조와 기능을 교란할 수 있다는 가설이 제기되었다.
+  </p>
+  <p>
+    관찰 사실은 분명하였다. 노화세포는 나이가 들수록 여러 조직과 기관에 축적된다. 문제는 이 축적이 노화의 <em>원인</em>인지 <em>결과</em>인지였다. 상관 관계만으로는 구별할 수 없다. 인과를 묻는 올바른 방법은 노화세포만 선택적으로 제거한 뒤 무슨 일이 일어나는지 보는 것이다. 그러려면 노화세포를 식별하고 죽일 수 있는 장치가 필요했다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">설계의 요건</div>
+    <p>
+      이 실험을 하려면 세 가지가 필요하다. 첫째, 노화세포를 표지하는 신뢰할 만한 지표. 저자들은 p16Ink4a를 선택하였다. 둘째, 그 표지가 켜진 세포에서만 작동하는 살상 장치. 셋째, 그 장치를 원하는 시점에 켤 수 있는 스위치. 시점 조절이 가능해야 '평생 제거'와 '노년기 제거'를 구분할 수 있다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>장치</strong>: p16Ink4a 양성 세포만 선택적으로 제거하는 체계를 만들 수 있는가.</li>
+    <li><strong>인과</strong>: 노화세포를 평생 제거하면 노화 관련 병태의 발생이 지연되는가.</li>
+    <li><strong>개입 시점</strong>: 이미 생긴 병태에 대해 뒤늦게 제거해도 효과가 있는가.</li>
+    <li><strong>특이성</strong>: p16Ink4a와 무관한 노화 형질에는 영향이 없는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>표지 선택</strong>: 세포 노화의 생체 표지로 p16Ink4a를 사용하였다. 이 유전자는 노화세포에서 전사가 활성화된다.</li>
+    <li><strong>전이유전자 설계</strong>: p16Ink4a의 전사 조절을 받는 INK-ATTAC 전이유전자를 제작하였다. FKBP가 융합된 카스파제 8이 발현되며, 약물인 AP20187이 FKBP를 이량체화하면 카스파제 8이 활성화되어 해당 세포가 세포자멸사한다. 내부 리보솜 진입 부위에 이어 EGFP를 넣어 양성 세포를 검출하고 분취할 수 있게 하였다.</li>
+    <li><strong>모델 동물</strong>: BubR1 저발현 조로증 생쥐 배경을 사용하였다. 이 생쥐는 지방조직, 골격근, 눈 등 특정 조직에 p16Ink4a 양성 세포를 선택적으로 축적한다.</li>
+    <li><strong>전이유전자 검증</strong>: 여러 계통에서 서혜부 지방조직을 채취하여 GFP 발현을 분석하고, 정량 역전사 중합효소 연쇄반응으로 노화 관련 유전자의 발현을 측정하였다. 골수 세포를 로시글리타존으로 노화시킨 뒤 AP20187 처리에 따른 반응을 확인하였다.</li>
+    <li><strong>제거 실험</strong>: AP20187을 평생 투여한 군과 투여하지 않은 군에서 노화 관련 병태의 발생 시점을 비교하고, 노년기부터 투여한 군에서 진행 정도를 비교하였다.</li>
+    <li><strong>특이성 검정</strong>: p16Ink4a와 무관한 노화 형질이 제거의 영향을 받는지 확인하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="INK-ATTAC 전이유전자의 구성과 작동 원리 모식도">
+      <text class="svg-t" x="40" y="24">INK-ATTAC 전이유전자의 구성</text>
+      <rect x="40" y="38" width="150" height="28" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="52" y="57" fill="#1d4e6f">p16Ink4a 전사 조절부</text>
+      <rect x="190" y="38" width="130" height="28" rx="3" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="204" y="57" fill="#8a3a2e">FKBP–카스파제 8</text>
+      <rect x="320" y="38" width="60" height="28" rx="3" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="334" y="57">IRES</text>
+      <rect x="380" y="38" width="80" height="28" rx="3" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="400" y="57" fill="#3a6b4a">EGFP</text>
+      <text class="svg-s" x="476" y="48">p16Ink4a가 켜진 세포에서만 발현된다.</text>
+      <text class="svg-s" x="476" y="64">EGFP로 검출·분취가 가능하다.</text>
+
+      <line x1="40" y1="86" x2="720" y2="86" stroke="#dfe3e8"/>
+      <text class="svg-t" x="40" y="110">작동 원리</text>
+
+      <circle cx="120" cy="156" r="30" fill="#fbf5ea" stroke="#d9a94c" stroke-width="1.8"/>
+      <text class="svg-s" x="94" y="152" fill="#8a5a1a">노화세포</text>
+      <text class="svg-s" x="92" y="168" fill="#8a5a1a">p16 양성</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="158" y1="156" x2="188" y2="156"/><polygon points="194,156 184,151 184,161"/>
+      </g>
+      <text class="svg-s" x="150" y="128" fill="#b03a2e">AP20187 투여</text>
+      <rect x="206" y="134" width="150" height="44" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="218" y="154" fill="#8a3a2e">FKBP 이량체화 →</text>
+      <text class="svg-s" x="218" y="170" fill="#8a3a2e">카스파제 8 활성화</text>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="362" y1="156" x2="392" y2="156"/><polygon points="398,156 388,151 388,161"/>
+      </g>
+      <rect x="408" y="134" width="130" height="44" rx="4" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="426" y="160">해당 세포만 제거</text>
+      <circle cx="610" cy="156" r="30" fill="#eef4f8" stroke="#8fb3c9" stroke-width="1.8"/>
+      <text class="svg-s" x="580" y="152" fill="#1d4e6f">정상 세포</text>
+      <text class="svg-s" x="578" y="168" fill="#1d4e6f">p16 음성 · 무영향</text>
+      <text class="svg-s" x="40" y="214">약물은 그 자체로 독성이 없고, 전이유전자가 발현된 세포에서만 살상 장치를 조립한다. 표지와 실행과 스위치가 하나의 구조에 통합되어 있다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> INK-ATTAC의 구성과 작동. p16Ink4a가 켜진 세포에서만 발현되는 조건부 자멸 장치이며, 투여 시점으로 제거 시기를 조절할 수 있다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">설계</span>
+      <span class="fig-title">노화세포 선택적 제거 장치</span></div>
+    <dl>
+      <dt>표지</dt>
+      <dd>노화의 생체 표지인 p16Ink4a의 전사 조절을 이용하여, 노화세포에서만 전이유전자가 발현되도록 하였다.</dd>
+      <dt>살상 장치</dt>
+      <dd>FKBP가 융합된 카스파제 8을 발현시키고, 약물 AP20187로 FKBP를 이량체화하면 카스파제 8이 활성화되어 해당 세포가 자멸한다.</dd>
+      <dt>검출</dt>
+      <dd>내부 리보솜 진입 부위에 이어 EGFP를 배치하여 p16Ink4a 양성 세포를 검출하고 분취할 수 있게 하였다.</dd>
+      <dt>검증</dt>
+      <dd>서혜부 지방조직에서 분취한 GFP 양성 세포는 GFP 음성 세포보다 노화 관련 유전자를 높은 수준으로 발현하였다. 골수 세포를 로시글리타존으로 노화시킨 뒤 AP20187을 처리하면 노화 관련 염색이 감소하였다.</dd>
+      <dt>해석</dt>
+      <dd>표지, 실행, 스위치가 하나의 전이유전자에 통합되어 있다는 점이 이 설계의 핵심이다. 약물 투여 시점을 바꾸는 것만으로 서로 다른 개입 전략을 비교할 수 있다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="평생 제거와 노년기 제거의 비교 모식도">
+      <text class="svg-t" x="40" y="24">두 가지 개입 전략</text>
+      <line x1="120" y1="80" x2="680" y2="80" stroke="#2c3e50" stroke-width="1.6"/>
+      <text class="svg-s" x="120" y="100">출생</text><text class="svg-s" x="650" y="100">노년</text>
+
+      <text class="svg-l" x="40" y="64">평생 제거</text>
+      <rect x="120" y="60" width="560" height="14" fill="#3a6b4a" opacity="0.75"/>
+      <text class="svg-s" x="120" y="124" fill="#3a6b4a">지방조직·골격근·눈에서 노화 관련 병태의 발생 시점이 지연되었다.</text>
+
+      <line x1="120" y1="156" x2="680" y2="156" stroke="#2c3e50" stroke-width="1.6"/>
+      <text class="svg-l" x="40" y="150">노년기 제거</text>
+      <rect x="440" y="136" width="240" height="14" fill="#1d4e6f" opacity="0.75"/>
+      <text class="svg-s" x="120" y="180" fill="#1d4e6f">이미 발생한 병태의 진행이 완화되었다. 개입 시점이 늦어도 효과가 있다.</text>
+      <text class="svg-s" x="40" y="204">p16Ink4a와 무관한 노화 형질은 제거의 영향을 받지 않았다. 효과가 이 경로에 특이적임을 뒷받침한다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 개입 시점에 따른 두 실험. 예방적 효과와 치료적 효과를 같은 장치로 구분하여 검정하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">제거의 효과와 그 특이성</span></div>
+    <dl>
+      <dt>모델</dt>
+      <dd>BubR1 저발현 조로증 생쥐는 지방조직, 골격근, 눈 등 p16Ink4a가 노화 관련 병태에 기여하는 조직에 노화세포를 축적한다.</dd>
+      <dt>제거 확인</dt>
+      <dd>AP20187을 투여한 생쥐에서는 해당 조직의 p16Ink4a 양성 노화세포가 감소하였고, 노화 표지 유전자의 발현도 유의하게 감소하였다.</dd>
+      <dt>평생 제거</dt>
+      <dd>p16Ink4a 발현 세포를 평생에 걸쳐 제거하자 이들 조직에서 노화 관련 병태의 발생 시점이 지연되었다.</dd>
+      <dt>노년기 제거</dt>
+      <dd>이미 병태가 생긴 뒤에 제거를 시작한 경우에도 진행이 완화되었다.</dd>
+      <dt>특이성</dt>
+      <dd>p16Ink4a와 무관한 노화 형질은 제거의 영향을 받지 않았다. 관찰된 효과가 이 경로에 특이적임을 뒷받침한다.</dd>
+      <dt>해석</dt>
+      <dd>이 결과는 노화세포의 축적이 단순한 결과가 아니라 병태 형성에 기여하는 원인임을 보여 준다. 다만 그것은 '노화 자체'가 아니라 '특정 조직의 특정 병태'에 관한 결론이다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>장치</th><td>p16Ink4a 전사 조절, 조건부 카스파제 8, 형광 보고자를 통합한 INK-ATTAC 전이유전자로 노화세포를 선택적으로 제거할 수 있다.</td></tr>
+      <tr><th>인과</th><td>노화세포의 제거는 노화 관련 병태의 발생을 지연시킨다. 축적은 결과만이 아니라 원인이기도 하다.</td></tr>
+      <tr><th>시점</th><td>평생 제거는 발생을 지연시키고, 노년기 제거는 진행을 완화한다.</td></tr>
+      <tr><th>특이성</th><td>p16Ink4a와 무관한 형질은 영향을 받지 않는다.</td></tr>
+      <tr><th>범위</th><td>결론은 조로증 모델의 특정 조직과 특정 병태에 관한 것이다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문은 노화세포 제거라는 개입 전략의 타당성을 처음으로 입증하였다. 2016년에는 같은 전이유전자를 자연 노화 생쥐에 적용하여 건강 수명이 연장됨을 보고하였다. 이후 노화세포를 선택적으로 죽이는 약물(세놀리틱스)이 탐색되어 다사티닙과 케르세틴 조합, 나비토클락스 등이 전임상에서 효과를 보였고, 특발성 폐섬유증과 당뇨병성 신질환 등에서 초기 임상 시험이 수행되었다. 한편 노화세포가 상처 치유와 조직 재생, 배아 발생에서 유익한 역할도 한다는 보고가 축적되어, 무차별적 제거가 바람직한지에 대한 논의가 이어지고 있다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>BubR1 저발현 조로증 모델은 정상 노화와 기작이 다르다. 염색체 분리 이상에서 비롯된 가속 노화이므로, 결론을 정상 노화로 직접 일반화할 수 없다.</li>
+    <li>효과가 관찰된 것은 p16Ink4a가 병태에 기여하는 특정 조직에 한정된다. 노화 전반에 대한 결론이 아니다.</li>
+    <li>p16Ink4a는 노화세포의 표지로 널리 쓰이지만 완전히 특이적이지 않다. 일부 정상 세포도 이 유전자를 발현한다.</li>
+    <li>제거된 세포가 모두 유해한 노화세포였는지, 유익한 역할을 하던 세포도 함께 제거되었는지는 구분되지 않았다.</li>
+    <li>이 논문의 결과는 병태 발생 시점에 관한 것이며, 수명 자체에 대한 결론을 제시하지는 않는다.</li>
+    <li>전이유전자와 약물을 사용하는 방식은 사람에게 그대로 적용할 수 없다. 치료적 응용에는 약리적 접근이 별도로 필요하다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>노화세포의 축적이 노화의 원인인지 결과인지를 구별하려면 어떤 실험이 필요한가. 이 논문의 설계가 그 요건을 어떻게 충족하는지 설명하라.
+      <span class="sub">검토 사항: 관찰과 개입의 차이.</span></li>
+    <li>표지(p16Ink4a), 실행(카스파제 8), 스위치(AP20187)를 하나의 전이유전자에 통합한 설계의 이점을 설명하라.</li>
+    <li>평생 제거와 노년기 제거를 모두 수행한 이유는 무엇인가. 두 실험은 서로 다른 어떤 질문에 답하는가.
+      <span class="sub">검토 사항: 예방과 치료의 구분.</span></li>
+    <li>p16Ink4a와 무관한 노화 형질이 영향을 받지 않았다는 결과가 왜 중요한가.
+      <span class="sub">검토 사항: 약물이나 장치의 비특이적 효과를 배제하는 논리.</span></li>
+    <li>조로증 모델에서 얻은 결과를 정상 노화로 일반화할 때의 문제를 구체적으로 논하고, 이를 해결하기 위해 필요한 후속 실험을 제안하라.</li>
+    <li>노화세포가 상처 치유와 조직 재생에서 유익한 역할도 한다면, 치료 전략은 어떻게 설계되어야 하는가. 시기, 조직, 노화세포의 아형을 고려하여 서술하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>세포 노화(senescence)</dt><dd>세포가 분열을 영구히 멈추지만 사멸하지 않고 대사적으로 활성인 상태.</dd></div>
+    <div><dt>p16Ink4a</dt><dd>사이클린 의존성 인산화효소 억제자. 노화세포에서 발현이 증가하여 표지로 사용된다.</dd></div>
+    <div><dt>INK-ATTAC</dt><dd>p16Ink4a 전사 조절하에 조건부 카스파제 8과 EGFP를 발현시키는 전이유전자.</dd></div>
+    <div><dt>FKBP 이량체화</dt><dd>약물로 두 FKBP 단위를 묶어 융합 단백질을 활성화하는 기법.</dd></div>
+    <div><dt>AP20187</dt><dd>FKBP를 이량체화하는 합성 약물. 그 자체로는 독성이 없다.</dd></div>
+    <div><dt>BubR1 저발현 생쥐</dt><dd>유사분열 점검점 단백질의 발현이 낮아 노화 형질이 조기에 나타나는 조로증 모델.</dd></div>
+    <div><dt>노화 연관 분비 표현형</dt><dd>노화세포가 염증성 사이토카인과 분해효소를 분비하는 현상.</dd></div>
+    <div><dt>SA-β-Gal</dt><dd>노화세포에서 활성이 증가하는 β-갈락토시다아제 염색. 노화 표지로 쓰인다.</dd></div>
+    <div><dt>세놀리틱스</dt><dd>노화세포를 선택적으로 제거하는 약물군.</dd></div>
+    <div><dt>건강 수명</dt><dd>질병 없이 기능을 유지하며 사는 기간. 전체 수명과 구별된다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Baker DJ, et al. Naturally occurring p16Ink4a-positive cells shorten healthy lifespan. <em>Nature</em> 2016. <span class="pm">PMID 26840489</span>
+      <span class="note">자연 노화 생쥐로 확장한 후속 연구.</span></li>
+    <li>Baker DJ, et al. BubR1 insufficiency causes early onset of aging-associated phenotypes and infertility in mice. <em>Nat Genet</em> 2004. <span class="pm">PMID 15208629</span>
+      <span class="note">본 연구에서 사용한 조로증 모델의 수립.</span></li>
+    <li>Zhu Y, et al. The Achilles' heel of senescent cells: from transcriptome to senolytic drugs. <em>Aging Cell</em> 2015. <span class="pm">PMID 25754370</span>
+      <span class="note">세놀리틱 약물의 탐색.</span></li>
+    <li>Demaria M, et al. An essential role for senescent cells in optimal wound healing through secretion of PDGF-AA. <em>Dev Cell</em> 2014. <span class="pm">PMID 25499914</span>
+      <span class="note">노화세포의 유익한 역할.</span></li>
+    <li>Ocampo A, et al. In vivo amelioration of age-associated hallmarks by partial reprogramming. <em>Cell</em> 2016. <span class="pm">PMID 27984723</span>
+      <span class="note">제19강. 노화에 대한 다른 개입 전략.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제18강 (C08-L18)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

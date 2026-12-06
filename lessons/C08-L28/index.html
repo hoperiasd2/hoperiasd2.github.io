@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L28 · 기억 흔적(engram) 세포의 광유전학적 활성화와 공포기억 인출</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제28강 &nbsp;C08-L28</span>
+  </div>
+  <h1>기억 흔적(engram) 세포의 광유전학적 활성화와 공포기억 인출</h1>
+  <p class="subtitle">학습 중 활성화된 세포 집단을 표지하고 나중에 인위적으로 켜서 기억이 되살아나는지 본다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Liu X, Ramirez S, Pang PT, Puryear CB, Govindarajan A, Deisseroth K, Tonegawa S.</span>
+      <span class="ttl">Optogenetic stimulation of a hippocampal engram activates fear memory recall.</span>
+      <em>Nature</em>. 2012 Mar 22;484(7394):381–385.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/22441246/" target="_blank" rel="noopener">22441246</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/nature11028" target="_blank" rel="noopener">10.1038/nature11028</a></span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3331914/" target="_blank" rel="noopener">PMC3331914</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>기억 흔적(engram) 개념의 역사적 배경과 그것을 실험적으로 검정하기 어려웠던 이유를 설명한다.</li>
+    <li>활동 의존적 표지 체계의 구성 요소와 시간 창 제어의 원리를 서술한다.</li>
+    <li>필요성 검정과 모방(mimicry) 검정의 논리적 차이를 구분한다.</li>
+    <li>대조 실험들이 각각 어떤 대안 설명을 배제하는지 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    특정 기억이 소수의 신경세포 집단에 부호화된다는 생각은 오래전부터 제기되었고 그 가상의 물리적 흔적을 engram이라 불러 왔다. 그러나 이 개념을 실험적으로 다루기는 어려웠다. 어떤 세포가 특정 기억에 관여하는지 식별할 수 없었고, 식별하더라도 그 세포만 선택적으로 조작할 수단이 없었기 때문이다.
+  </p>
+  <p>
+    병변 연구와 약물 차단은 특정 영역이나 분자가 기억에 <em>필요하다</em>는 것은 보일 수 있었다. 그러나 필요성만으로는 충분하지 않다. 어떤 세포 집단이 기억의 흔적이라고 주장하려면, 그 집단을 직접 활성화했을 때 기억이 인출되는지를 보여야 한다. 저자들의 표현으로는 모방 실험이 필요하다.
+  </p>
+  <p>
+    두 가지 기술이 이 실험을 가능하게 하였다. 하나는 신경 활동에 의해 켜지는 즉시 초기 유전자의 프로모터를 이용한 활동 의존적 표지이고, 다른 하나는 제23강에서 다룬 광유전학이다. 전자는 '학습 중 활동한 세포'를 지정하고, 후자는 '그 세포만 나중에 켜는' 수단을 제공한다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">해마 치상회를 고른 이유</div>
+    <p>
+      표적으로 선택된 해마 치상회는 서로 비슷한 맥락을 구별하는 패턴 분리에 핵심적 역할을 한다고 모형 연구와 실험 연구에서 제시되어 왔다. 맥락 공포 조건화에서 특정 맥락의 표상이 형성되는 자리로 적절한 후보이다. 또한 치상회 과립세포는 활동하는 세포의 비율이 낮아, 표지되는 집단이 비교적 희소하다는 점도 유리하게 작용한다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>표지</strong>: 학습 중 활동한 세포만 선택적으로 표지할 수 있는가.</li>
+    <li><strong>충분성</strong>: 그 세포를 인위적으로 활성화하면 공포 기억이 인출되는가.</li>
+    <li><strong>특이성</strong>: 공포와 무관한 맥락에서 표지된 세포를 켜도 같은 결과가 나오는가.</li>
+    <li><strong>대조</strong>: 공포 조건화를 받지 않은 동물에서는 어떻게 되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>활동 의존적 표지</strong>: c-fos 프로모터가 tTA를 발현하도록 만든 유전자 변형 생쥐를 사용하였다. 치상회에 AAV9-TRE-ChR2-EYFP를 주입하고 광섬유를 삽입하였다.</li>
+    <li><strong>시간 창 제어</strong>: 독시사이클린을 먹이는 동안에는 tTA가 TRE에 결합하지 못하여 표지가 일어나지 않는다. 독시사이클린을 끊은 기간에 학습을 시키면, 그때 활동한 세포에서만 ChR2-EYFP가 발현된다.</li>
+    <li><strong>표지 검증</strong>: 활동 의존적 표지가 실제로 일어나는지, 표지된 세포가 학습 중 활동한 세포와 일치하는지 확인하였다.</li>
+    <li><strong>공포 조건화</strong>: 특정 맥락에서 전기 자극을 주어 맥락 공포 기억을 형성시켰다.</li>
+    <li><strong>광 자극 검정</strong>: 학습한 맥락과 다른 맥락에 동물을 놓고, 빛을 켠 구간과 끈 구간에서 경직 행동의 비율을 비교하였다.</li>
+    <li><strong>대조군</strong>: 공포 조건화를 받지 않고 ChR2를 발현한 생쥐, 그리고 공포와 무관한 맥락에서 표지된 세포를 가진 공포 조건화 생쥐를 대조로 사용하였다.</li>
+    <li><strong>기능 확인</strong>: 빛 자극이 실제로 치상회 신경세포의 발화를 유발하는지 전기생리 기록으로 확인하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="활동 의존적 표지 체계의 구성과 시간 창 제어 모식도">
+      <text class="svg-t" x="40" y="24">활동 의존적 표지의 구성</text>
+      <rect x="40" y="38" width="150" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="56" y="55" fill="#1d4e6f">c-fos 프로모터</text>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="192" y1="51" x2="206" y2="51"/><polygon points="212,51 202,46 202,56"/>
+      </g>
+      <rect x="218" y="38" width="80" height="26" rx="3" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="244" y="55">tTA</text>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="300" y1="51" x2="314" y2="51"/><polygon points="320,51 310,46 310,56"/>
+      </g>
+      <rect x="326" y="38" width="80" height="26" rx="3" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="348" y="55">TRE</text>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="408" y1="51" x2="422" y2="51"/><polygon points="428,51 418,46 418,56"/>
+      </g>
+      <rect x="434" y="38" width="150" height="26" rx="3" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="458" y="55" fill="#3a6b4a">ChR2-EYFP</text>
+      <text class="svg-s" x="600" y="55">활동한 세포에서만 발현</text>
+
+      <line x1="40" y1="86" x2="720" y2="86" stroke="#dfe3e8"/>
+      <text class="svg-t" x="40" y="110">독시사이클린에 의한 시간 창 제어</text>
+      <line x1="120" y1="150" x2="700" y2="150" stroke="#2c3e50" stroke-width="1.4"/>
+      <rect x="120" y="134" width="180" height="16" fill="#b9c2cb"/>
+      <text class="svg-s" x="150" y="128">Dox 투여 — 표지 차단</text>
+      <rect x="300" y="134" width="120" height="16" fill="#b03a2e"/>
+      <text class="svg-s" x="304" y="128" fill="#8a3a2e">Dox 중단 — 표지 창</text>
+      <rect x="420" y="134" width="280" height="16" fill="#b9c2cb"/>
+      <text class="svg-s" x="520" y="128">Dox 재투여 — 표지 종료</text>
+      <line x1="360" y1="150" x2="360" y2="172" stroke="#8a3a2e" stroke-width="1.6"/>
+      <text class="svg-s" x="318" y="188" fill="#8a3a2e">이 시점에 공포 조건화</text>
+      <line x1="560" y1="150" x2="560" y2="172" stroke="#1d4e6f" stroke-width="1.6"/>
+      <text class="svg-s" x="508" y="188" fill="#1d4e6f">다른 맥락에서 빛 자극</text>
+      <text class="svg-s" x="40" y="222">표지되는 세포 집단을 '학습이 일어난 그 시점에 활동한 세포'로 한정하는 것이 이 설계의 핵심이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 활동 의존적 표지와 시간 창 제어. 약물로 표지 가능 기간을 여닫아 특정 경험과 결부된 세포만 표지한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">설계</span>
+      <span class="fig-title">어떤 세포를 어떻게 표지하는가</span></div>
+    <dl>
+      <dt>원리</dt>
+      <dd>c-fos는 신경 활동에 의해 전사가 유도되는 즉시 초기 유전자이다. 그 프로모터로 tTA를 발현시키면, 활동한 세포에서만 tTA가 만들어진다.</dd>
+      <dt>발현 연결</dt>
+      <dd>tTA는 바이러스로 전달한 TRE에 결합하여 ChR2-EYFP의 발현을 유도한다. 즉 '활동했다'는 사실이 '빛에 반응하는 단백질을 가진다'로 번역된다.</dd>
+      <dt>시간 창</dt>
+      <dd>독시사이클린이 있는 동안에는 tTA가 TRE에 결합하지 못한다. 약물을 끊은 기간에만 표지가 일어나므로, 표지 대상을 특정 경험의 시점으로 한정할 수 있다.</dd>
+      <dt>표적</dt>
+      <dd>해마 치상회를 표적으로 하였다. 치상회는 비슷한 맥락을 구별하는 패턴 분리에 핵심적이며, 활동 세포의 비율이 낮아 희소한 집단이 표지된다.</dd>
+      <dt>해석</dt>
+      <dd>이 체계의 요점은 '어떤 세포인가'를 실험자가 미리 정하지 않는다는 데 있다. 세포 유형이나 위치가 아니라 <em>활동 이력</em>으로 집단이 정의된다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="모방 실험의 구조와 대조군 모식도">
+      <text class="svg-t" x="40" y="24">모방 실험과 두 대조군</text>
+
+      <rect x="40" y="38" width="220" height="140" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="60" fill="#3a6b4a">실험군</text>
+      <text class="svg-s" x="54" y="84" fill="#3a6b4a">맥락 A에서 공포 조건화</text>
+      <text class="svg-s" x="54" y="104" fill="#3a6b4a">(그때 활동한 세포를 표지)</text>
+      <text class="svg-s" x="54" y="128" fill="#3a6b4a">맥락 B에서 빛 자극</text>
+      <text class="svg-l" x="54" y="158" fill="#3a6b4a">→ 빛을 켠 동안에만 경직</text>
+
+      <rect x="276" y="38" width="220" height="140" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="290" y="60">대조군 1</text>
+      <text class="svg-s" x="290" y="84">공포 조건화를 받지 않음</text>
+      <text class="svg-s" x="290" y="104">ChR2는 발현되어 있음</text>
+      <text class="svg-s" x="290" y="128">같은 방식으로 빛 자극</text>
+      <text class="svg-l" x="290" y="158" fill="#8a3a2e">→ 경직이 나타나지 않음</text>
+
+      <rect x="512" y="38" width="212" height="140" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="526" y="60">대조군 2</text>
+      <text class="svg-s" x="526" y="84">공포와 무관한 맥락에서</text>
+      <text class="svg-s" x="526" y="104">표지된 세포를 가짐</text>
+      <text class="svg-s" x="526" y="128">다른 맥락에서 공포 조건화됨</text>
+      <text class="svg-l" x="526" y="158" fill="#8a3a2e">→ 경직이 나타나지 않음</text>
+
+      <text class="svg-s" x="40" y="204">대조군 1은 빛 자체의 효과를, 대조군 2는 표지된 세포라면 무엇이든 된다는 가능성을 배제한다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 모방 실험과 두 대조군. 각 대조군이 서로 다른 대안 설명을 차단한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과</span>
+      <span class="fig-title">표지된 세포의 활성화만으로 공포 기억이 인출된다</span></div>
+    <dl>
+      <dt>주 결과</dt>
+      <dd>공포 조건화 중 활동한 치상회 신경세포를 표지한 뒤, 학습한 곳과 다른 맥락에서 그 세포들을 빛으로 재활성화하자 경직 행동이 증가하였다. 경직은 빛을 켠 동안에만 나타났다.</dd>
+      <dt>대조군 1</dt>
+      <dd>공포 조건화를 받지 않았지만 같은 방식으로 ChR2를 발현한 생쥐에서는 빛 자극으로 경직이 유발되지 않았다. 빛 자극 자체나 ChR2 발현 자체의 효과가 아니다.</dd>
+      <dt>대조군 2</dt>
+      <dd>공포와 연합되지 않은 맥락에서 표지된 세포를 가진 생쥐는, 다른 맥락에서 공포 조건화를 받았더라도 빛 자극에 경직을 보이지 않았다. 표지된 세포라면 아무거나 되는 것이 아니라, 그 기억과 결부된 집단이어야 한다.</dd>
+      <dt>기능 확인</dt>
+      <dd>빛 펄스가 치상회 신경세포의 발화를 실제로 유발함을 전기생리 기록으로 확인하였다.</dd>
+      <dt>결론</dt>
+      <dd>기억 흔적에 기여하는 희소하지만 특정한 해마 신경세포 집단의 활성화는 그 기억의 인출에 충분하다.</dd>
+      <dt>해석</dt>
+      <dd>충분성의 입증이 이 논문의 핵심 기여이다. 동시에 저자들은 이 접근이 기억 흔적을 담은 세포 집단을 지도화하는 일반적 방법을 제공한다고 평가하였다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>방법</th><td>c-fos 프로모터 기반 활동 의존적 표지와 광유전학을 결합하여, 특정 학습 중 활동한 세포만 나중에 활성화할 수 있다.</td></tr>
+      <tr><th>주 결과</th><td>공포 조건화 중 활동한 치상회 세포를 재활성화하면 다른 맥락에서도 경직 행동이 나타난다.</td></tr>
+      <tr><th>특이성</th><td>공포와 무관한 맥락에서 표지된 세포를 켜면 경직이 나타나지 않는다. 효과는 맥락 특이적이다.</td></tr>
+      <tr><th>논리</th><td>필요성이 아니라 충분성을 보인 모방 실험이다.</td></tr>
+      <tr><th>확장</th><td>이 접근은 기억 흔적을 담은 세포 집단을 지도화하는 일반적 방법이 될 수 있다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문 이후 기억 흔적 연구는 빠르게 확장되었다. 같은 연구진은 맥락 기억 흔적 세포를 혐오 자극과 인위적으로 연합시켜 실제로 겪지 않은 사건에 대한 공포 반응을 만들어 냈고, 기억상실 상태에서도 흔적 세포를 직접 자극하면 기억이 인출된다는 결과를 보고하였다. 흔적 세포를 억제하여 기억 인출을 막는 실험, 긍정적 기억 흔적을 활성화하여 우울 유사 행동을 완화하는 실험도 수행되었다. 한편 개념적 논쟁도 이어진다. 인위적으로 유발된 행동이 자연적 기억 인출과 같은 과정인지, 표지된 세포 집단이 기억의 '저장소'인지 '접근 경로'인지, c-fos 발현이 기억 관련 활동을 충실히 반영하는지가 주요 쟁점이다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>c-fos 발현은 신경 활동의 간접 지표이며, 학습과 무관한 활동도 표지할 수 있다. 표지 집단과 기억 관련 집단이 완전히 일치하지는 않는다.</li>
+    <li>빛 자극은 표지된 세포를 동시에 강하게 발화시킨다. 자연적 인출에서의 시간적·공간적 발화 양상과 다르다.</li>
+    <li>경직 행동은 공포 반응의 지표이지만, 동물이 '기억을 떠올렸는지'를 직접 알려 주지는 않는다.</li>
+    <li>치상회에 국한된 결과이다. 기억 흔적이 여러 영역에 분산되어 있다면, 이 집단은 전체의 일부에 불과하다.</li>
+    <li>충분성은 보였으나, 이 세포들이 자연적 인출에 필요한지는 이 논문에서 검정되지 않았다.</li>
+    <li>표지의 시간 창을 약물로 여닫는 과정에서 약물 자체의 영향과 창의 정밀도에 제약이 있다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>필요성 검정과 충분성 검정의 논리적 차이를 설명하고, 기억 흔적 가설에 왜 후자가 요구되는지 논하라.
+      <span class="sub">검토 사항: 병변 실험이 보일 수 있는 것과 보일 수 없는 것.</span></li>
+    <li>세포 집단을 '유형이나 위치'가 아니라 '활동 이력'으로 정의하는 접근의 의의를 설명하라.</li>
+    <li>독시사이클린으로 표지 창을 제어하는 설계가 없다면 어떤 문제가 생기는가.
+      <span class="sub">검토 사항: 표지가 계속 일어날 때 누적되는 집단의 성격.</span></li>
+    <li>두 대조군이 각각 어떤 대안 설명을 배제하는지 구분하여 서술하라.
+      <span class="sub">검토 사항: 빛 자극 자체의 효과, 그리고 표지된 세포의 비특이성.</span></li>
+    <li>인위적 활성화로 유발된 경직이 자연적 기억 인출과 같은 과정이라고 말할 수 있는가. 이를 검정하려면 어떤 추가 증거가 필요한가.</li>
+    <li>기억 흔적 세포가 기억의 '저장소'인지 '접근 경로'인지를 구별할 수 있는 실험을 설계해 보라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>기억 흔적(engram)</dt><dd>특정 기억이 물리적으로 저장된 신경 집단 또는 그 변화.</dd></div>
+    <div><dt>c-fos</dt><dd>신경 활동에 의해 전사가 유도되는 즉시 초기 유전자. 활동 표지로 널리 쓰인다.</dd></div>
+    <div><dt>tTA / TRE</dt><dd>테트라사이클린 조절 전사활성자와 그 결합 서열. 약물로 발현을 제어한다.</dd></div>
+    <div><dt>독시사이클린</dt><dd>tTA의 결합을 막아 표지를 차단하는 약물.</dd></div>
+    <div><dt>AAV</dt><dd>아데노 연관 바이러스. 신경세포에 유전자를 전달하는 벡터이다.</dd></div>
+    <div><dt>치상회</dt><dd>해마의 입력부. 비슷한 맥락을 구별하는 패턴 분리에 관여한다.</dd></div>
+    <div><dt>맥락 공포 조건화</dt><dd>특정 환경에서 혐오 자극을 받아 그 환경 자체에 공포 반응을 보이게 되는 학습.</dd></div>
+    <div><dt>경직(freezing)</dt><dd>설치류의 공포 반응 지표. 움직임이 멈춘 상태.</dd></div>
+    <div><dt>모방 실험</dt><dd>자연적 과정을 인위적으로 재현하여 충분성을 보이는 실험.</dd></div>
+    <div><dt>패턴 분리</dt><dd>비슷한 입력을 서로 구별되는 표상으로 바꾸는 계산 기능.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Reijmers LG, et al. Localization of a stable neural correlate of associative memory. <em>Science</em> 2007. <span class="pm">PMID 17761885</span>
+      <span class="note">c-fos 기반 활동 의존적 표지 체계의 수립.</span></li>
+    <li>Boyden ES, et al. Millisecond-timescale, genetically targeted optical control of neural activity. <em>Nat Neurosci</em> 2005. <span class="pm">PMID 16116447</span>
+      <span class="note">제23강. 이 실험을 가능하게 한 광유전학.</span></li>
+    <li>Ramirez S, et al. Creating a false memory in the hippocampus. <em>Science</em> 2013. <span class="pm">PMID 23888038</span>
+      <span class="note">흔적 세포를 혐오 자극과 인위적으로 연합시킨 후속 연구.</span></li>
+    <li>Ryan TJ, et al. Engram cells retain memory under retrograde amnesia. <em>Science</em> 2015. <span class="pm">PMID 26023136</span>
+      <span class="note">기억상실 상태에서의 흔적 세포 활성화.</span></li>
+    <li>Josselyn SA, Tonegawa S. Memory engrams: Recalling the past and imagining the future. <em>Science</em> 2020. <span class="pm">PMID 31896692</span>
+      <span class="note">기억 흔적 연구 전반에 대한 종설.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제28강 (C08-L28)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

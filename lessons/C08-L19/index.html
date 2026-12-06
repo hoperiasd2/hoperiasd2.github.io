@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L19 · 부분 재프로그래밍(OSKM)에 의한 생체 내 노화 표지 완화</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제19강 &nbsp;C08-L19</span>
+  </div>
+  <h1>부분 재프로그래밍(OSKM)에 의한 생체 내 노화 표지 완화</h1>
+  <p class="subtitle">재프로그래밍 인자를 짧게 반복 발현시켜 세포 정체성은 유지한 채 노화 표지만 되돌린다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Ocampo A, Reddy P, Martinez-Redondo P, Platero-Luengo A, Hatanaka F, Hishida T, et al.; Izpisua Belmonte JC.</span>
+      <span class="ttl">In vivo amelioration of age-associated hallmarks by partial reprogramming.</span>
+      <em>Cell</em>. 2016 Dec 15;167(7):1719–1733.e12.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/27984723/" target="_blank" rel="noopener">27984723</a></span><span class="tag">DOI <a href="https://doi.org/10.1016/j.cell.2016.11.052" target="_blank" rel="noopener">10.1016/j.cell.2016.11.052</a></span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/" target="_blank" rel="noopener">PMC5679279</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>노화를 후성유전적 변화의 축적으로 보는 관점과 그 검증 방법을 설명한다.</li>
+    <li>완전 재프로그래밍과 부분 재프로그래밍의 차이를 세포 정체성의 관점에서 구분한다.</li>
+    <li>주기적 발현이라는 투여 설계가 해결하려 한 문제를 서술한다.</li>
+    <li>조로증 모델에서 얻은 수명 연장 결과를 정상 노화로 일반화할 때의 제약을 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    제11강에서 보았듯이 분화된 세포는 네 가지 전사인자의 도입으로 만능 상태로 되돌아갈 수 있다. 이 과정에서 세포의 후성유전적 표지는 배아 상태로 초기화된다. 그런데 체외 연구들은 재프로그래밍 과정에서 <em>세포의 나이</em>를 반영하는 지표들도 함께 되돌아간다는 점을 보여 주었다. 텔로미어 길이, 산화 스트레스, 유전자 발현 양상이 모두 젊은 세포의 값에 가까워진다.
+  </p>
+  <p>
+    여기서 하나의 가설이 도출된다. 노화의 상당 부분이 후성유전적 정보의 교란에서 비롯된다면, 그 정보를 다시 쓰는 과정이 노화를 되돌릴 수 있다. 그러나 생체에서 이를 시험하는 데에는 명백한 장애가 있었다. 재프로그래밍을 끝까지 진행시키면 세포가 정체성을 잃고 만능 상태가 되며, 생체 안에서 이는 기형종 형성과 조직 붕괴를 뜻한다. 따라서 질문은 '되돌릴 수 있는가'가 아니라 '정체성을 잃기 전에 멈출 수 있는가'가 된다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">부분 재프로그래밍이라는 착상</div>
+    <p>
+      재프로그래밍은 한 번에 일어나는 사건이 아니라 여러 단계를 거치는 과정이다. 초기 단계에서는 후성유전적 표지가 변하기 시작하지만 세포 정체성은 아직 유지된다. 만약 그 지점에서 인자 발현을 끊고, 일정 기간을 둔 뒤 다시 짧게 켜는 일을 반복하면, 정체성 상실 없이 후성유전적 재편만을 누적시킬 수 있다. 이것이 주기적 발현이라는 설계의 논리이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>체외 검증</strong>: 짧은 OSKM 발현이 세포 정체성을 잃지 않으면서 노화 표지를 되돌리는가.</li>
+    <li><strong>필요 조건</strong>: 네 인자가 모두 필요한가, 하나만으로도 충분한가.</li>
+    <li><strong>생체 적용</strong>: 조로증 생쥐에서 주기적 발현이 노화 형질과 수명에 영향을 주는가.</li>
+    <li><strong>정상 노화</strong>: 늙은 야생형 생쥐에서도 효과가 있는가.</li>
+    <li><strong>지속성</strong>: 효과는 얼마나 유지되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>유전적 도구</strong>: 독시사이클린으로 유도되는 OSKM 전이유전자 체계를 사용하였다. 역테트라사이클린 전사활성자가 독시사이클린 존재하에 네 인자를 동시에 발현시킨다.</li>
+    <li><strong>체외 검증</strong>: 조로증 생쥐와 사람에서 얻은 세포에 OSKM을 일시적으로 발현시키고, 노화 관련 분자·세포 지표와 세포 정체성 표지를 함께 측정하였다.</li>
+    <li><strong>인자 수 비교</strong>: 네 인자를 모두 유도한 경우와 단일 인자만 유도한 경우의 효과를 비교하였다.</li>
+    <li><strong>조로증 모델</strong>: LAKI 조로증 생쥐 배경에 유도성 OSKM 전이유전자를 도입한 LAKI 4F 생쥐를 제작하였다.</li>
+    <li><strong>주기적 투여</strong>: 독시사이클린을 2일 투여하고 5일 중단하는 주기를 반복하였다. 체중, 생존, 장기의 육안 및 조직 소견을 비교하였다.</li>
+    <li><strong>정상 노화 적용</strong>: 늙은 야생형 생쥐에서 대사 질환 회복과 근육 손상 회복, 췌장과 근육의 재생 능력을 평가하였다.</li>
+    <li><strong>지속성 평가</strong>: 유도를 중단한 뒤 조로증 관련 형질이 다시 나타나는 시점을 관찰하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="완전 재프로그래밍과 부분 재프로그래밍의 비교 모식도">
+      <text class="svg-t" x="40" y="24">재프로그래밍의 진행 정도와 결과</text>
+      <line x1="60" y1="96" x2="700" y2="96" stroke="#2c3e50" stroke-width="2"/>
+      <polygon points="708,96 696,90 696,102" fill="#2c3e50"/>
+      <text class="svg-s" x="60" y="118">체세포 상태</text>
+      <text class="svg-s" x="600" y="118">만능 상태</text>
+
+      <rect x="60" y="76" width="240" height="14" fill="#e6f1e8"/>
+      <rect x="300" y="76" width="200" height="14" fill="#fbf5ea"/>
+      <rect x="500" y="76" width="200" height="14" fill="#f7dcd9"/>
+      <text class="svg-s" x="84" y="66" fill="#3a6b4a">후성유전적 표지 변화 시작</text>
+      <text class="svg-s" x="330" y="66" fill="#8a5a1a">정체성 흔들림</text>
+      <text class="svg-s" x="540" y="66" fill="#8a3a2e">정체성 상실</text>
+
+      <line x1="300" y1="130" x2="300" y2="96" stroke="#3a6b4a" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <text class="svg-s" x="180" y="148" fill="#3a6b4a">여기서 멈추면: 부분 재프로그래밍</text>
+      <text class="svg-s" x="180" y="166" fill="#3a6b4a">노화 표지는 되돌아가고 정체성은 유지된다</text>
+      <line x1="620" y1="130" x2="620" y2="96" stroke="#b03a2e" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <text class="svg-s" x="470" y="148" fill="#8a3a2e">끝까지 가면: 생체 내 기형종</text>
+      <text class="svg-s" x="470" y="166" fill="#8a3a2e">조직 구조의 붕괴</text>
+
+      <rect x="60" y="186" width="640" height="34" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="76" y="208" fill="#1d4e6f">주기적 발현(2일 투여 / 5일 중단)은 경계를 넘지 않으면서 재편을 누적시키기 위한 설계이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 재프로그래밍의 진행 정도와 결과. 생체 적용의 관건은 효과가 나타나되 정체성을 잃지 않는 구간에 머무르는 것이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">체외 검증</span>
+      <span class="fig-title">짧은 발현으로 노화 지표가 되돌아간다</span></div>
+    <dl>
+      <dt>관찰</dt>
+      <dd>생쥐와 사람에서 얻은 세포에 네 인자를 일시적으로 발현시키자 노화와 연관된 특징들이 되돌아갔으며, 세포 정체성은 유지되었다.</dd>
+      <dt>핵막 구조</dt>
+      <dd>조로증 모델 세포에서는 핵막 구조가 개선되었다. 이 모델에서 핵막 이상은 조기 노화의 주요 원인으로 지목되는 결함이다.</dd>
+      <dt>인자 수</dt>
+      <dd>같은 효과는 단일 인자를 유도했을 때는 관찰되지 않았다. 네 인자의 조합이 필요하였다.</dd>
+      <dt>해석</dt>
+      <dd>노화 지표의 역전이 '세포가 젊어진 것'인지 '지표만 변한 것'인지는 이 수준에서 구분하기 어렵다. 그러나 정체성 표지가 유지된다는 점은 적어도 세포가 탈분화하지 않았음을 보여 준다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="주기적 독시사이클린 투여 설계와 결과 모식도">
+      <text class="svg-t" x="40" y="24">주기적 투여 설계 (2일 ON / 5일 OFF)</text>
+      <line x1="60" y1="86" x2="700" y2="86" stroke="#2c3e50" stroke-width="1.4"/>
+      <g fill="#b03a2e">
+        <rect x="60" y="66" width="26" height="20"/><rect x="151" y="66" width="26" height="20"/>
+        <rect x="242" y="66" width="26" height="20"/><rect x="333" y="66" width="26" height="20"/>
+        <rect x="424" y="66" width="26" height="20"/><rect x="515" y="66" width="26" height="20"/>
+        <rect x="606" y="66" width="26" height="20"/>
+      </g>
+      <text class="svg-s" x="60" y="106" fill="#8a3a2e">투여</text>
+      <text class="svg-s" x="100" y="106">중단</text>
+      <text class="svg-s" x="60" y="52">1주</text><text class="svg-s" x="333" y="52">4주</text><text class="svg-s" x="606" y="52">7주</text>
+
+      <line x1="40" y1="128" x2="720" y2="128" stroke="#dfe3e8"/>
+      <text class="svg-t" x="40" y="152">LAKI 4F 조로증 생쥐에서의 결과</text>
+      <text class="svg-s" x="40" y="174">· 생존 곡선이 유의하게 개선되었다 (로그순위 검정)</text>
+      <text class="svg-s" x="40" y="194">· 체중 변화, 장기의 육안 및 조직 소견에서 조로증 관련 병변이 완화되었다</text>
+      <text class="svg-s" x="400" y="174">· 유도를 멈추면 약 8일 뒤부터 형질이 서서히 되돌아왔다</text>
+      <text class="svg-s" x="400" y="194">· 즉 효과는 지속적 변화가 아니라 가역적 상태이다</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 주기적 투여 설계와 조로증 모델에서의 결과. 효과가 가역적이라는 점은 기작 해석에 중요한 단서이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">생체 적용</span>
+      <span class="fig-title">조로증 모델에서의 수명과 형질</span></div>
+    <dl>
+      <dt>모델</dt>
+      <dd>LAKI 조로증 생쥐에 유도성 OSKM 전이유전자를 넣은 LAKI 4F 생쥐를 사용하였다.</dd>
+      <dt>투여</dt>
+      <dd>독시사이클린을 2일 투여하고 5일 중단하는 주기를 반복하였다.</dd>
+      <dt>생존</dt>
+      <dd>주기적으로 유도한 LAKI 4F 생쥐는 대조군에 비해 생존이 유의하게 개선되었다.</dd>
+      <dt>형질</dt>
+      <dd>체중 변화와 장기의 육안 및 조직 소견에서 조로증 관련 병변이 완화되었다.</dd>
+      <dt>가역성</dt>
+      <dd>유도를 중단하면 약 8일 뒤부터 조로증 관련 형질이 서서히 되돌아왔다.</dd>
+      <dt>해석</dt>
+      <dd>효과가 가역적이라는 사실은 중요한 단서이다. 영구적 재편이 아니라 지속적 개입이 필요한 상태 변화임을 뜻하며, 동시에 효과의 원인이 세포 교체가 아닐 가능성을 시사한다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">정상 노화</span>
+      <span class="fig-title">늙은 야생형 생쥐에서의 효과</span></div>
+    <dl>
+      <dt>대사</dt>
+      <dd>늙은 야생형 생쥐에서 OSKM의 생체 내 발현은 대사 질환으로부터의 회복을 개선하였다.</dd>
+      <dt>재생</dt>
+      <dd>근육 손상으로부터의 회복이 개선되었고, 췌장과 근육의 재생 능력이 향상되었다.</dd>
+      <dt>해석</dt>
+      <dd>조로증 모델에서의 결과가 그 모델에 특수한 것이 아님을 보이는 데 이 실험의 의의가 있다. 다만 여기서 측정된 것은 수명이 아니라 재생 능력과 회복이다.</dd>
+      <dt>결론</dt>
+      <dd>저자들은 재프로그래밍 과정의 후성유전적 재편이 노화 형질을 완화한다는 점에서, 후성유전적 교란이 포유류 노화의 한 동인일 수 있다고 해석하였다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>설계</th><td>짧은 주기적 OSKM 발현으로 세포 정체성을 유지한 채 후성유전적 재편만을 유도할 수 있다.</td></tr>
+      <tr><th>체외</th><td>생쥐와 사람 세포에서 노화 관련 지표가 되돌아갔으며, 네 인자의 조합이 필요하였다.</td></tr>
+      <tr><th>조로증 모델</th><td>LAKI 4F 생쥐에서 생존이 개선되고 조로증 관련 병변이 완화되었다.</td></tr>
+      <tr><th>정상 노화</th><td>늙은 야생형 생쥐에서 대사 질환 회복과 근육·췌장 재생이 개선되었다.</td></tr>
+      <tr><th>성격</th><td>효과는 가역적이며, 유도를 멈추면 약 8일 뒤부터 형질이 되돌아왔다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문은 노화를 되돌릴 수 있는 대상으로 다루는 연구 흐름의 출발점이 되었다. 이후 c-Myc을 제외한 세 인자(OSK) 조합, 아데노 연관 바이러스를 이용한 유전자 전달, 조직 특이적 유도 등 더 안전한 방식이 탐색되었다. 시신경 손상 모델에서 OSK 발현이 축삭 재생과 시력 회복을 유도한다는 보고가 이어졌고, 후성유전적 시계를 지표로 삼아 재프로그래밍의 효과를 정량하는 연구도 수행되었다. 동시에 종양 형성 위험, 조직별 반응의 차이, 효과가 세포 수준의 회춘인지 조직 수준의 회복력 개선인지에 대한 논쟁이 계속되고 있다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>주된 수명 결과는 조로증 모델에서 얻은 것이다. 이 모델의 조기 사망은 핵막 결함이라는 특정 원인에서 비롯되므로, 정상 노화의 수명 연장과 같은 것으로 볼 수 없다.</li>
+    <li>늙은 야생형 생쥐에서 측정된 것은 재생과 회복 능력이며 수명이 아니다.</li>
+    <li>효과가 가역적이라는 점은 지속적 개입이 필요함을 뜻한다. 장기간 반복 유도의 안전성은 평가되지 않았다.</li>
+    <li>OSKM에는 발암유전자인 c-Myc이 포함되어 있고, 재프로그래밍 자체가 종양 형성과 연결될 수 있다. 투여 주기를 벗어나면 위험이 따른다.</li>
+    <li>노화 표지의 역전이 기능적 회춘과 같은지는 확정되지 않았다. 지표의 변화와 기능의 개선은 구별되어야 한다.</li>
+    <li>유도성 전이유전자 체계는 사람에게 적용할 수 없다. 치료적 응용에는 전달 방법이 별도로 필요하다.</li>
+    <li>어떤 세포가 효과를 매개하는지, 조직 내 모든 세포가 반응하는지는 규명되지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>완전 재프로그래밍과 부분 재프로그래밍의 차이를 세포 정체성의 관점에서 설명하고, 생체 적용에서 왜 이 구분이 결정적인지 논하라.
+      <span class="sub">검토 사항: 만능 상태가 된 세포가 조직 안에서 어떻게 되는가.</span></li>
+    <li>2일 투여 5일 중단이라는 주기 설계가 해결하려 한 문제는 무엇인가. 연속 투여와 비교하여 설명하라.</li>
+    <li>유도를 멈추면 약 8일 뒤부터 형질이 되돌아온다는 관찰에서 기작에 대해 무엇을 추론할 수 있는가.
+      <span class="sub">검토 사항: 세포 교체에 의한 효과라면 가역성이 어떻게 나타날지.</span></li>
+    <li>'노화 표지의 역전'과 '기능적 회춘'을 구별하는 기준을 제시하고, 이 논문이 어느 쪽을 보였는지 평가하라.
+      <span class="sub">검토 사항: 지표의 변화가 반드시 기능 개선을 뜻하는가.</span></li>
+    <li>조로증 모델의 수명 연장을 정상 노화의 수명 연장으로 일반화할 수 없는 이유를 구체적으로 설명하라.</li>
+    <li>제18강의 노화세포 제거와 본 강의의 부분 재프로그래밍은 서로 다른 전제에서 출발한다. 두 전략이 가정하는 노화의 원인을 각각 서술하고 비교하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>OSKM</dt><dd>Oct4, Sox2, Klf4, c-Myc. 재프로그래밍을 유도하는 네 전사인자.</dd></div>
+    <div><dt>부분 재프로그래밍</dt><dd>만능 상태에 이르기 전에 중단하여 세포 정체성을 유지하는 재프로그래밍.</dd></div>
+    <div><dt>주기적 발현</dt><dd>짧은 유도와 중단을 반복하는 투여 설계.</dd></div>
+    <div><dt>독시사이클린 유도계</dt><dd>역테트라사이클린 전사활성자를 이용하여 약물로 전이유전자 발현을 켜고 끄는 체계.</dd></div>
+    <div><dt>LAKI 생쥐</dt><dd>라민 A 관련 변이를 가진 조로증 모델 생쥐.</dd></div>
+    <div><dt>조로증(HGPS)</dt><dd>핵막 단백질 이상으로 노화 형질이 조기에 나타나는 질환.</dd></div>
+    <div><dt>후성유전적 표지</dt><dd>DNA 메틸화와 히스톤 변형 등 서열 변화 없이 유전자 발현을 규정하는 표지.</dd></div>
+    <div><dt>세포 정체성</dt><dd>특정 세포 유형을 규정하는 유전자 발현 양상.</dd></div>
+    <div><dt>기형종</dt><dd>세 배엽에서 유래한 조직이 섞인 종양. 만능 세포가 생체에서 만드는 구조이다.</dd></div>
+    <div><dt>후성유전적 시계</dt><dd>DNA 메틸화 양상으로 생물학적 나이를 추정하는 지표.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Takahashi K, Yamanaka S. Induction of pluripotent stem cells from mouse embryonic and adult fibroblast cultures by defined factors. <em>Cell</em> 2006. <span class="pm">PMID 16904174</span>
+      <span class="note">제11강. 재프로그래밍 인자의 동정.</span></li>
+    <li>Lu Y, et al. Reprogramming to recover youthful epigenetic information and restore vision. <em>Nature</em> 2020. <span class="pm">PMID 33268865</span>
+      <span class="note">OSK 삼인자와 시신경 재생.</span></li>
+    <li>Abad M, et al. Reprogramming in vivo produces teratomas and iPS cells with totipotency features. <em>Nature</em> 2013. <span class="pm">PMID 24025773</span>
+      <span class="note">생체 내 완전 재프로그래밍의 결과.</span></li>
+    <li>Horvath S. DNA methylation age of human tissues and cell types. <em>Genome Biol</em> 2013. <span class="pm">PMID 24138928</span>
+      <span class="note">후성유전적 시계.</span></li>
+    <li>Baker DJ, et al. Clearance of p16Ink4a-positive senescent cells delays ageing-associated disorders. <em>Nature</em> 2011. <span class="pm">PMID 22048312</span>
+      <span class="note">제18강. 노화에 대한 다른 개입 전략.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제19강 (C08-L19)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

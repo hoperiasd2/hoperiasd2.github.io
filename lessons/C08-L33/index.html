@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L33 · 초파리 중추신경계 커넥톰</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제33강 &nbsp;C08-L33</span>
+  </div>
+  <h1>초파리 중추신경계 커넥톰</h1>
+  <p class="subtitle">약 2만 5천 개 신경세포와 2천만 개 시냅스를 전자현미경으로 조밀하게 재구성한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Scheffer LK, Xu CS, Januszewski M, Lu Z, Takemura S, Hayworth KJ, Huang GB, et al.; Plaza SM.</span>
+      <span class="ttl">A connectome and analysis of the adult Drosophila central brain.</span>
+      <em>eLife</em>. 2020 Sep 7;9:e57443.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/32880371/" target="_blank" rel="noopener">32880371</a></span><span class="tag">DOI <a href="https://doi.org/10.7554/eLife.57443" target="_blank" rel="noopener">10.7554/eLife.57443</a></span><span class="tag">전문 <a href="https://elifesciences.org/articles/57443" target="_blank" rel="noopener">eLife 공개</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>부분적 회로 지도와 조밀한 커넥톰의 차이를 설명하고, 후자가 가능하게 하는 질문을 제시한다.</li>
+    <li>대용량 전자현미경 재구성의 공정 단계와 각 단계의 병목을 서술한다.</li>
+    <li>초파리 뇌를 대상으로 삼은 이유를 규모와 행동 복잡성의 균형에서 설명한다.</li>
+    <li>구조 자료가 기능 이해로 이어지기 위해 무엇이 더 필요한지 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    신경 회로가 어떻게 작동하는지 이해하려면 어떤 세포가 어떤 세포에 연결되어 있는지를 알아야 한다. 그러나 지금까지의 연결 지도는 대부분 뇌의 작은 영역에 국한되어 있었다. 저자들의 비유를 빌리면, 소설을 이해하려는데 몇 개의 고립된 문단만 볼 수 있는 상황과 같다.
+  </p>
+  <p>
+    초파리는 이 문제를 다루기에 적절한 규모를 가진다. 뇌 전체의 신경세포는 약 10만 개로, 사람의 860억 개에 비하면 매우 적다. 그럼에도 항법, 구애, 학습을 비롯한 복잡한 행동을 수행한다. 수십 년의 연구로 뇌의 어느 부분이 어떤 행동을 담당하는지는 상당히 알려져 있으나, 정확히 어떻게 그 일을 하는지는 불분명한 경우가 많다.
+  </p>
+  <p>
+    조밀한 재구성은 선택된 세포만 추적하는 방식과 다르다. 지정한 부피 안의 모든 신경세포와 모든 화학 시냅스를 빠짐없이 복원한다. 그래야 '이 세포에 들어오는 입력이 전부 무엇인가'와 같은 질문에 답할 수 있다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">무엇이 어려운가</div>
+    <p>
+      조밀한 재구성의 어려움은 어느 한 단계에 있지 않다. 시료 준비, 대용량 영상 획득, 영상 정렬, 세포 분할, 시냅스 검출, 교정에 이르는 전 공정이 같은 규모를 감당해야 한다. 한 단계라도 뒤처지면 전체가 막힌다. 이 논문이 10년 가까운 기술 축적의 결과로 평가되는 이유이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구가 수행한 일은 다음과 같다.</p>
+  <ol>
+    <li><strong>규모</strong>: 중추신경계의 상당 부분을 조밀하게 재구성할 수 있는가.</li>
+    <li><strong>방법</strong>: 그 규모를 감당할 공정을 어떻게 구성하는가.</li>
+    <li><strong>분류</strong>: 재구성된 신경세포를 어떤 기준으로 유형화할 것인가.</li>
+    <li><strong>활용</strong>: 자료를 다른 연구자가 쓸 수 있게 하려면 무엇이 필요한가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>대상 영역</strong>: 초파리 중추뇌의 한쪽 절반에 해당하는 영역을 대상으로 하였다. 좌우 대칭을 가정하면 중추뇌의 모든 회로를 포함하며, 중앙선 구조도 함께 들어간다.</li>
+    <li><strong>시료와 영상</strong>: 뇌를 8 nm 두께의 매우 얇은 절편으로 나누어 전자현미경으로 촬영하였다. 전체 부피는 13개의 슬랩으로 나누어 처리하였다.</li>
+    <li><strong>공정 개선</strong>: 이러한 대용량 자료를 준비, 촬영, 정렬, 분할, 시냅스 검출, 교정하는 절차를 새로 개발하거나 개선하였다.</li>
+    <li><strong>시냅스 검출</strong>: 초파리의 시냅스는 하나의 전시냅스 구조에 여러 후시냅스가 붙는 다수성 구조이다. 전시냅스의 T-bar와 후시냅스 밀도를 각각 검출하였다.</li>
+    <li><strong>세포 유형 정의</strong>: 재구성된 신경세포를 형태와 연결 양상에 따라 유형으로 분류하고, 기존에 알려지지 않은 유형을 다수 새로 정의하였다.</li>
+    <li><strong>구획 정밀화</strong>: 연결 자료에 기반하여 계산적 구획의 경계를 다듬었다.</li>
+    <li><strong>공개와 접근</strong>: 자료를 공개하고 접근을 단순화하는 소프트웨어를 제공하였으며, 분석으로 정의된 신경세포를 유전적 시약과 연결하는 절차를 함께 제시하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="조밀 재구성의 공정 단계 모식도">
+      <text class="svg-t" x="40" y="24">조밀 재구성의 공정</text>
+      <g font-size="9">
+      <rect x="34" y="44" width="96" height="50" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="52" y="66" fill="#1d4e6f">① 시료 준비</text>
+      <text class="svg-s" x="46" y="84" fill="#1d4e6f">염색과 포매</text>
+      <rect x="146" y="44" width="96" height="50" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="164" y="66">② 영상 획득</text>
+      <text class="svg-s" x="160" y="84">8 nm 절편</text>
+      <rect x="258" y="44" width="96" height="50" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="276" y="66">③ 정렬</text>
+      <text class="svg-s" x="268" y="84">13개 슬랩</text>
+      <rect x="370" y="44" width="96" height="50" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="388" y="66" fill="#8a5a1a">④ 분할</text>
+      <text class="svg-s" x="378" y="84" fill="#8a5a1a">세포 경계</text>
+      <rect x="482" y="44" width="110" height="50" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="500" y="66" fill="#8a3a2e">⑤ 시냅스 검출</text>
+      <text class="svg-s" x="494" y="84" fill="#8a3a2e">T-bar와 PSD</text>
+      <rect x="608" y="44" width="116" height="50" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="626" y="66" fill="#3a6b4a">⑥ 교정</text>
+      <text class="svg-s" x="620" y="84" fill="#3a6b4a">사람에 의한 검수</text>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="130" y1="69" x2="140" y2="69"/><polygon points="146,69 136,64 136,74"/>
+        <line x1="242" y1="69" x2="252" y2="69"/><polygon points="258,69 248,64 248,74"/>
+        <line x1="354" y1="69" x2="364" y2="69"/><polygon points="370,69 360,64 360,74"/>
+        <line x1="466" y1="69" x2="476" y2="69"/><polygon points="476,69 466,64 466,74"/>
+        <line x1="592" y1="69" x2="602" y2="69"/><polygon points="608,69 598,64 598,74"/>
+      </g>
+      <text class="svg-s" x="34" y="130">어느 한 단계라도 규모를 감당하지 못하면 전체가 막힌다. 이 논문의 기여 가운데 상당 부분이 공정 자체의 개선이다.</text>
+      <text class="svg-s" x="34" y="152">특히 ④ 분할과 ⑥ 교정은 자동화와 사람의 노동이 맞물리는 지점이며, 비용의 대부분이 여기에 든다.</text>
+      <text class="svg-s" x="34" y="178">검출된 후시냅스 밀도는 6,400만 개, 전시냅스 T-bar는 950만 개였다.</text>
+      <text class="svg-s" x="34" y="200">하나의 T-bar에 여러 후시냅스가 대응하는 다수성 시냅스 구조 때문이다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 조밀 재구성의 공정. 여섯 단계가 모두 같은 규모를 감당해야 한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">재구성의 규모</span></div>
+    <dl>
+      <dt>대상</dt>
+      <dd>초파리 중추뇌의 한쪽 절반에 해당하는 영역을 대상으로 하였다. 좌우 대칭을 가정하면 중추뇌의 모든 회로를 포함하며 중앙선 구조도 들어간다.</dd>
+      <dt>규모</dt>
+      <dd>이 영역은 약 25,000개의 신경세포와 약 2,000만 개의 연결을 포함한다. 발표 시점 기준으로 가장 큰 조밀 재구성이었다.</dd>
+      <dt>영상</dt>
+      <dd>뇌를 8 nm 두께의 절편으로 나누어 전자현미경으로 촬영하고, 13개의 슬랩으로 나누어 정렬하였다.</dd>
+      <dt>시냅스</dt>
+      <dd>전체 부피에서 후시냅스 밀도 6,400만 개와 전시냅스 T-bar 950만 개를 검출하였다. 초파리의 시냅스가 하나의 T-bar에 여러 후시냅스가 붙는 다수성 구조이기 때문에 두 수치가 크게 다르다.</dd>
+      <dt>해석</dt>
+      <dd>'약 2만 5천 개 신경세포'라는 표현은 단순화된 요약이다. 재구성의 완전성은 영역마다 다르며, 일부 신경세포는 부피 경계에서 잘려 있다. 규모를 말할 때 완전성의 정의를 함께 보아야 한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="부분 지도와 조밀 재구성의 차이 모식도">
+      <text class="svg-t" x="40" y="24">부분 지도와 조밀 재구성</text>
+
+      <rect x="40" y="38" width="330" height="128" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="54" y="60">선택적 추적</text>
+      <g stroke="#1d4e6f" stroke-width="1.8" fill="none">
+        <path d="M70,96 q40,-20 80,6 q40,24 90,-6"/>
+        <path d="M70,130 q50,22 110,-4"/>
+      </g>
+      <text class="svg-s" x="54" y="156" fill="#8a3a2e">'이 세포의 입력이 전부인가'에 답할 수 없다</text>
+
+      <rect x="390" y="38" width="334" height="128" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="404" y="60" fill="#3a6b4a">조밀 재구성</text>
+      <g stroke="#3a6b4a" stroke-width="1.2" fill="none" opacity="0.8">
+        <path d="M420,92 q40,-18 80,4 q40,22 90,-6"/>
+        <path d="M420,104 q50,18 110,-2 q40,-14 80,8"/>
+        <path d="M420,118 q36,20 76,0 q44,-22 94,10"/>
+        <path d="M420,132 q60,-16 120,6 q40,16 70,-8"/>
+        <path d="M420,146 q44,14 88,-6 q50,-20 94,12"/>
+      </g>
+      <text class="svg-s" x="404" y="160" fill="#3a6b4a">정해진 부피 안의 모든 세포와 시냅스를 복원한다</text>
+      <text class="svg-s" x="40" y="194">조밀함은 양의 문제가 아니라 질문의 종류를 바꾼다. 빠진 것이 없어야 '전부'에 관한 진술이 가능해진다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 선택적 추적과 조밀 재구성의 차이. 완전성이 확보되어야 부정 형태의 진술이 성립한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">세포 유형과 회로</span></div>
+    <dl>
+      <dt>세포 유형</dt>
+      <dd>재구성된 신경세포를 형태와 연결 양상에 따라 유형으로 정의하고, 세포 사례와 유형에 대한 포괄적 도감을 제공하였다. 상당수는 새로 정의된 유형이다.</dd>
+      <dt>구획 정밀화</dt>
+      <dd>연결 자료를 이용하여 계산적 구획의 경계를 다듬었다. 기존에 광학 염색으로 그어진 경계가 연결 구조와 어긋나는 부분이 수정되었다.</dd>
+      <dt>회로 제시</dt>
+      <dd>중추뇌 대부분에 대해 신경세포와 그들 사이의 화학 시냅스로 이루어진 상세 회로를 제시하였다.</dd>
+      <dt>특정 기능</dt>
+      <dd>이 커넥톰을 이용하여 초파리의 특정 행동을 지원하는 회로에 대한 추가적 통찰을 얻었다.</dd>
+      <dt>해석</dt>
+      <dd>세포 유형의 정의가 형태에서 연결로 옮겨 간다는 점이 방법론적으로 중요하다. 같은 형태라도 연결 상대가 다르면 다른 유형일 수 있고, 그 반대도 가능하다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 3</span>
+      <span class="fig-title">공개와 접근성</span></div>
+    <dl>
+      <dt>자료 공개</dt>
+      <dd>재구성 결과를 공개하고 접근을 단순화하여, 회로에 관한 질문에 답하는 데 필요한 노력을 줄였다.</dd>
+      <dt>유전적 연결</dt>
+      <dd>분석으로 정의된 신경세포를 유전적 시약과 연결하는 절차를 함께 제공하였다. 이것이 없으면 구조 자료와 기능 실험이 연결되지 않는다.</dd>
+      <dt>의의</dt>
+      <dd>커넥톰은 그 자체로 결론을 주지 않는다. 다른 연구자가 자신의 질문을 가지고 조회할 수 있을 때 비로소 자원이 된다. 따라서 자료 공개와 도구 제공은 부수적 작업이 아니라 결과의 일부이다.</dd>
+      <dt>해석</dt>
+      <dd>대규모 자료 생산 연구에서는 '무엇을 발견했는가'만큼 '무엇을 가능하게 했는가'가 평가 기준이 된다. 이 점에서 이 논문은 발견 논문이 아니라 자원 논문으로 읽어야 한다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>규모</th><td>초파리 중추뇌의 한쪽 절반에서 약 25,000개 신경세포와 약 2,000만 개 연결을 조밀하게 재구성하였다.</td></tr>
+      <tr><th>방법</th><td>시료 준비부터 교정까지의 전 공정을 대용량 자료에 맞게 새로 개발하거나 개선하였다.</td></tr>
+      <tr><th>분류</th><td>형태와 연결에 기반하여 세포 유형을 정의하고 다수의 새로운 유형을 제시하였다.</td></tr>
+      <tr><th>구획</th><td>연결 자료로 계산적 구획의 경계를 정밀화하였다.</td></tr>
+      <tr><th>자원</th><td>자료를 공개하고 접근 도구와 유전적 시약 연결 절차를 함께 제공하였다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 작업 이후 초파리 커넥톰은 계속 확장되었다. 유충 전뇌의 완전한 커넥톰, 성체 뇌 전체의 커넥톰, 복부 신경삭의 커넥톰이 차례로 발표되었고, 신경세포의 신경전달물질 종류를 영상에서 예측하는 방법이 결합되어 연결의 부호까지 추정할 수 있게 되었다. 커넥톰을 기반으로 회로의 활동을 시뮬레이션하여 행동을 예측하고 실험으로 검증하는 연구도 수행되었다. 한편 구조 자료의 한계도 분명해졌다. 시냅스의 강도와 가소성, 신경조절물질에 의한 상태 변화, 전기적 시냅스는 전자현미경 영상만으로는 알 수 없다. 커넥톰은 회로의 배선도이지 회로의 동작 설명이 아니라는 인식이 함께 자리잡았다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>단일 개체의 뇌에서 얻은 자료이다. 개체 간 변이와 성별, 경험에 따른 차이는 반영되지 않는다.</li>
+    <li>좌우 대칭을 가정하여 한쪽 절반만 재구성하였다. 실제 비대칭이 존재한다면 놓치게 된다.</li>
+    <li>부피 경계에서 잘린 신경세포가 있으므로 재구성의 완전성은 영역마다 다르다.</li>
+    <li>화학 시냅스만 검출된다. 전기적 시냅스와 신경조절물질의 확산성 작용은 포함되지 않는다.</li>
+    <li>시냅스의 존재는 알 수 있으나 강도와 가소성은 알 수 없다. 연결의 유무와 기능적 영향력은 다른 문제이다.</li>
+    <li>자동 분할과 시냅스 검출에는 오류율이 있으며, 사람에 의한 교정에도 한계가 있다. 희귀한 연결일수록 오류의 영향이 크다.</li>
+    <li>구조는 가능한 정보 흐름의 집합을 알려 줄 뿐, 실제로 어떤 경로가 쓰이는지는 알려 주지 않는다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>선택적 추적과 조밀 재구성이 각각 답할 수 있는 질문의 유형을 구분하라.
+      <span class="sub">검토 사항: '전부'나 '없음'에 관한 진술은 완전성을 전제한다.</span></li>
+    <li>초파리가 커넥톰 연구의 대상으로 적절한 이유를 규모와 행동 복잡성의 균형에서 설명하라.</li>
+    <li>세포 유형을 형태가 아니라 연결 양상으로 정의할 때 생기는 장점과 문제를 논하라.
+      <span class="sub">검토 사항: 같은 형태, 다른 연결의 경우.</span></li>
+    <li>커넥톰에서 알 수 없는 정보를 세 가지 이상 제시하고, 각각을 얻으려면 어떤 측정이 필요한지 설명하라.
+      <span class="sub">검토 사항: 시냅스 강도, 신경전달물질 종류, 상태 의존적 조절.</span></li>
+    <li>자료 공개와 도구 제공을 '결과의 일부'로 보아야 하는 이유를 논하라. 자원 논문의 평가 기준은 발견 논문과 어떻게 달라야 하는가.</li>
+    <li>커넥톰을 이용하여 특정 행동의 회로 기작을 설명하려 할 때, 구조 자료만으로 할 수 있는 추론과 할 수 없는 추론을 구분하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>커넥톰</dt><dd>신경계의 신경세포와 그들 사이 연결을 망라한 지도.</dd></div>
+    <div><dt>조밀 재구성</dt><dd>지정한 부피 안의 모든 세포와 시냅스를 빠짐없이 복원하는 방식.</dd></div>
+    <div><dt>hemibrain</dt><dd>이 연구에서 재구성한 초파리 중추뇌의 한쪽 절반 영역.</dd></div>
+    <div><dt>전자현미경 연속 절편</dt><dd>얇은 절편을 연속 촬영하여 3차원 구조를 복원하는 방법.</dd></div>
+    <div><dt>분할(segmentation)</dt><dd>영상에서 개별 세포의 경계를 나누는 과정.</dd></div>
+    <div><dt>T-bar</dt><dd>초파리 전시냅스의 특징적 구조. 시냅스 검출의 지표이다.</dd></div>
+    <div><dt>후시냅스 밀도(PSD)</dt><dd>시냅스 후막의 전자밀도가 높은 영역.</dd></div>
+    <div><dt>다수성 시냅스</dt><dd>하나의 전시냅스 구조에 여러 후시냅스가 대응하는 구조.</dd></div>
+    <div><dt>세포 유형</dt><dd>형태와 연결 양상에 따라 정의되는 신경세포의 범주.</dd></div>
+    <div><dt>유전적 시약</dt><dd>특정 세포 집단을 표지하거나 조작할 수 있는 계통과 구조물.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>White JG, et al. The structure of the nervous system of the nematode Caenorhabditis elegans. <em>Philos Trans R Soc Lond B</em> 1986. <span class="pm">PMID 22462104</span>
+      <span class="note">최초의 완전한 커넥톰.</span></li>
+    <li>Takemura SY, et al. A visual motion detection circuit suggested by Drosophila connectomics. <em>Nature</em> 2013. <span class="pm">PMID 23925240</span>
+      <span class="note">부분 커넥톰으로 회로 가설을 제시한 선행 연구.</span></li>
+    <li>Winding M, et al. The connectome of an insect brain. <em>Science</em> 2023. <span class="pm">PMID 36893230</span>
+      <span class="note">초파리 유충 전뇌의 완전한 커넥톰.</span></li>
+    <li>Dorkenwald S, et al. Neuronal wiring diagram of an adult brain. <em>Nature</em> 2024. <span class="pm">PMID 39358518</span>
+      <span class="note">성체 초파리 뇌 전체의 커넥톰.</span></li>
+    <li>Jun JJ, et al. Fully integrated silicon probes for high-density recording of neural activity. <em>Nature</em> 2017. <span class="pm">PMID 29120427</span>
+      <span class="note">제24강. 구조가 아니라 활동을 대규모로 측정하는 접근.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제33강 (C08-L33)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

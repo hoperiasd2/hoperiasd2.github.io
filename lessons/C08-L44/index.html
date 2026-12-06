@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L44 · 장내 미생물군집과 PD-1 차단 치료의 효과</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제44강 &nbsp;C08-L44</span>
+  </div>
+  <h1>장내 미생물군집과 PD-1 차단 치료의 효과</h1>
+  <p class="subtitle">항생제 사용이 면역관문억제제의 효과를 떨어뜨리고, 분변 이식으로 그 인과를 검정한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Routy B, Le Chatelier E, Derosa L, Duong CPM, Alou MT, Daillère R, et al.</span>
+      <span class="ttl">Gut microbiome influences efficacy of PD-1-based immunotherapy against epithelial tumors.</span>
+      <em>Science</em>. 2018 Jan 5;359(6371):91–97.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/29097494/" target="_blank" rel="noopener">29097494</a></span><span class="tag">DOI <a href="https://doi.org/10.1126/science.aan3706" target="_blank" rel="noopener">10.1126/science.aan3706</a></span><span class="tag">온라인 선공개 2017-11-02</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>면역관문억제제의 반응률 편차를 설명하는 요인들을 구분한다.</li>
+    <li>임상 관찰과 동물 이식 실험을 결합하는 연구 설계의 논리를 서술한다.</li>
+    <li>단독 균주 보충 실험이 군집 이식 실험보다 강한 결론을 주는 이유를 설명한다.</li>
+    <li>미생물군집과 치료 반응의 연관을 임상에 적용할 때의 제약을 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    PD-1/PD-L1 축을 표적하는 면역관문억제제는 상당한 소수의 암 환자에서 지속적인 임상 반응을 유도한다. 제35강의 CTLA-4 차단에서 시작된 이 치료 전략이 여러 암종으로 확장되었으나, 반응하는 환자와 반응하지 않는 환자의 차이는 충분히 설명되지 않았다.
+  </p>
+  <p>
+    PD-L1 발현, 종양 돌연변이 부담, 종양 내 T세포 침윤 등이 예측 인자로 제시되었으나 어느 것도 완전하지 않다. PD-L1 음성 환자가 강한 반응을 보이는 경우가 있고, PD-L1 양성 종양이 모두 치료 이득을 얻는 것도 아니다.
+  </p>
+  <p>
+    제43강에서 본 바와 같이 장내 미생물군집이 숙주의 대사에 영향을 준다면, 면역 반응에도 영향을 줄 수 있다. 전임상 생쥐 모델에서 유리한 미생물군집을 가진 개체가 그렇지 않은 개체보다 항-PD-L1 치료에 훨씬 잘 반응한다는 점이 보고되어 있었다.
+  </p>
+  <p>
+    항생제는 장내 미생물군집을 광범위하게 교란한다. 암 환자는 감염 관리를 위해 항생제를 자주 투여받으므로, 항생제 사용과 치료 반응의 관계를 조사하면 미생물군집의 기여를 간접적으로 평가할 수 있다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">환자 관찰과 동물 실험을 잇는 설계</div>
+    <p>
+      환자에서 관찰된 연관은 교란 변수로 설명될 수 있다. 항생제를 쓴 환자는 감염이 있었던 환자이고, 감염이 있었던 환자는 전신 상태가 나빴을 수 있다. 반응군과 비반응군의 미생물군집이 다르다는 관찰도 종양 부담이나 치료 이력의 차이를 반영할 수 있다. 이 연구는 환자 분변을 무균 또는 항생제 처리 생쥐에 이식하여 미생물군집만을 옮긴 뒤 치료 반응을 측정하였다. 환자의 다른 모든 조건을 제거하고 미생물군집만 남긴 설계이다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>임상 연관</strong>: 항생제 사용이 면역관문억제제의 효과를 떨어뜨리는가.</li>
+    <li><strong>인과</strong>: 환자 미생물군집을 옮기면 치료 반응도 함께 옮겨지는가.</li>
+    <li><strong>구성원</strong>: 어떤 세균이 반응과 연관되는가.</li>
+    <li><strong>기작</strong>: 그 세균은 어떤 경로로 치료 반응을 높이는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>환자 코호트</strong>: 진행성 상피성 종양 환자에서 면역관문억제제 치료 전후의 항생제 사용과 임상 경과를 분석하였다. 폐, 신장, 방광의 진행성 암이 포함되었다.</li>
+    <li><strong>메타유전체 분석</strong>: 진단 시점의 환자 분변 시료를 메타유전체 분석하여 조성을 임상 반응과 비교하였다.</li>
+    <li><strong>분변 미생물군집 이식</strong>: 면역관문억제제에 반응한 환자와 반응하지 않은 환자의 분변을 각각 무균 또는 항생제 처리 생쥐에 이식하고, PD-1 차단 치료의 항종양 효과를 비교하였다.</li>
+    <li><strong>단독 균주 보충</strong>: 비반응자 분변을 이식한 생쥐에 특정 균주를 경구 투여하여 효과가 회복되는지 검정하였다.</li>
+    <li><strong>기작 분석</strong>: 사이토카인 의존성과 종양 내 T세포 아집단의 동원을 측정하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="임상 관찰에서 인과 검정으로 가는 연구 설계">
+      <text class="svg-t" x="40" y="24">세 단계의 논증</text>
+
+      <rect x="36" y="42" width="214" height="104" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="50" y="64" fill="#1d4e6f">① 임상 관찰</text>
+      <text class="svg-s" x="50" y="88" fill="#1d4e6f">항생제 사용 환자에서</text>
+      <text class="svg-s" x="50" y="106" fill="#1d4e6f">치료 이득 감소</text>
+      <text class="svg-s" x="50" y="132" fill="#6a7482">교란 변수 가능</text>
+
+      <rect x="272" y="42" width="214" height="104" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="286" y="64" fill="#8a5a1a">② 분변 이식</text>
+      <text class="svg-s" x="286" y="88" fill="#8a5a1a">반응자 분변 → 효과 개선</text>
+      <text class="svg-s" x="286" y="106" fill="#8a5a1a">비반응자 분변 → 개선 없음</text>
+      <text class="svg-s" x="286" y="132" fill="#8a5a1a">군집 전체를 옮긴다</text>
+
+      <rect x="508" y="42" width="216" height="104" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="522" y="64" fill="#3a6b4a">③ 단독 균주 보충</text>
+      <text class="svg-s" x="522" y="88" fill="#3a6b4a">A. muciniphila 경구 투여로</text>
+      <text class="svg-s" x="522" y="106" fill="#3a6b4a">효과 회복</text>
+      <text class="svg-s" x="522" y="132" fill="#3a6b4a">특정 구성원을 지목한다</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="250" y1="94" x2="262" y2="94"/><polygon points="270,94 258,88 258,100"/>
+        <line x1="486" y1="94" x2="498" y2="94"/><polygon points="506,94 494,88 494,100"/>
+      </g>
+      <text class="svg-s" x="36" y="184">단계마다 결론이 강해진다. 관찰은 연관을, 군집 이식은 인과를, 단독 보충은 책임 있는 구성원을 보인다.</text>
+      <text class="svg-s" x="36" y="212">제43강에서 군집 이식까지 간 설계가 여기서 한 단계 더 나아간다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 세 단계의 논증. 뒤로 갈수록 주장의 범위가 좁아지고 강도가 높아진다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">항생제와 분변 이식</span></div>
+    <dl>
+      <dt>배경</dt>
+      <dd>PD-1/PD-L1 축을 표적하는 면역관문억제제는 상당한 소수의 암 환자에서 지속적인 임상 반응을 유도한다.</dd>
+      <dt>주장</dt>
+      <dd>면역관문억제제에 대한 일차 저항성은 비정상적인 장내 미생물군집 조성에 귀속될 수 있다.</dd>
+      <dt>임상 관찰</dt>
+      <dd>항생제는 진행성 암 환자에서 면역관문억제제의 임상적 이득을 저해하였다.</dd>
+      <dt>이식 실험</dt>
+      <dd>면역관문억제제에 반응한 암 환자의 분변 미생물군집을 무균 또는 항생제 처리 생쥐에 이식하면 PD-1 차단의 항종양 효과가 개선되었으나, 반응하지 않은 환자의 분변을 이식한 경우에는 그렇지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>환자에서 관찰된 연관이 이식 실험으로 재현된다는 점이 핵심이다. 환자의 영양 상태, 종양 부담, 치료 이력 같은 교란 변수는 이식 과정에서 전달되지 않는다. 옮겨진 것은 미생물군집뿐이므로, 치료 반응의 차이도 미생물군집에 귀속된다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">Akkermansia muciniphila와 기작</span></div>
+    <dl>
+      <dt>조성 분석</dt>
+      <dd>진단 시점 환자 분변 시료의 메타유전체 분석에서, 면역관문억제제에 대한 임상 반응과 <em>Akkermansia muciniphila</em>의 상대적 존재비 사이에 상관이 확인되었다.</dd>
+      <dt>회복 실험</dt>
+      <dd>비반응자 분변으로 이식한 뒤 <em>A. muciniphila</em>를 경구 보충하면 PD-1 차단의 효과가 회복되었다.</dd>
+      <dt>기작</dt>
+      <dd>이 회복은 인터루킨-12 의존적이었으며, 생쥐 종양 조직으로 CCR9⁺CXCR3⁺CD4⁺ T림프구의 동원이 증가하는 것을 통해 이루어졌다.</dd>
+      <dt>해석</dt>
+      <dd>케모카인 수용체 조합이 지목되었다는 점에 의미가 있다. CCR9는 장으로의 이동과 관련된 수용체이다. 장에서 교육된 T세포가 종양으로 이동한다는 경로를 시사하므로, 장내 세균이 왜 먼 곳의 종양에 영향을 주는지에 대한 설명이 된다.</dd>
+      <dt>범위</dt>
+      <dd>상관과 회복 실험이 함께 제시되었으나, 이 균주가 반응을 결정하는 유일한 인자라는 뜻은 아니다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="장에서 종양으로 이어지는 경로 모식도">
+      <text class="svg-t" x="40" y="24">장내 세균이 먼 종양에 영향을 주는 경로</text>
+
+      <rect x="36" y="46" width="150" height="56" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="60" y="68" fill="#3a6b4a">장내 A. muciniphila</text>
+      <text class="svg-s" x="78" y="86" fill="#3a6b4a">점막 상주</text>
+
+      <rect x="226" y="46" width="150" height="56" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="266" y="68" fill="#8a5a1a">인터루킨-12</text>
+      <text class="svg-s" x="246" y="86" fill="#8a5a1a">의존적 신호</text>
+
+      <rect x="416" y="46" width="166" height="56" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="428" y="68" fill="#1d4e6f">CCR9⁺CXCR3⁺CD4⁺</text>
+      <text class="svg-s" x="462" y="86" fill="#1d4e6f">T림프구</text>
+
+      <rect x="622" y="46" width="102" height="56" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="652" y="68" fill="#8a3a2e">종양 조직</text>
+      <text class="svg-s" x="646" y="86" fill="#8a3a2e">동원 증가</text>
+
+      <g stroke="#9aa4b0" stroke-width="1.5" fill="#9aa4b0">
+        <line x1="186" y1="74" x2="206" y2="74"/><polygon points="216,74 204,68 204,80"/>
+        <line x1="376" y1="74" x2="396" y2="74"/><polygon points="406,74 394,68 394,80"/>
+        <line x1="582" y1="74" x2="602" y2="74"/><polygon points="612,74 600,68 600,80"/>
+      </g>
+      <text class="svg-s" x="36" y="146">CCR9는 장으로의 이동과 관련된 케모카인 수용체이다. 장에서 교육된 T세포가 종양으로 간다는 경로를 시사한다.</text>
+      <text class="svg-s" x="36" y="172">면역 반응은 전신적이다. 한 곳에서 일어난 자극이 다른 곳의 반응을 바꿀 수 있다.</text>
+      <text class="svg-s" x="36" y="202">PD-1 차단은 T세포의 억제를 풀지만, 풀어 줄 T세포가 종양에 와 있어야 효과가 난다.</text>
+      <text class="svg-s" x="36" y="226">미생물군집은 그 '공급' 쪽에 작용한다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 추정된 경로. 장에서 종양으로 T세포가 동원되는 과정이 치료 효과를 매개한다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="임상 적용에서의 제약">
+      <text class="svg-t" x="40" y="24">임상 적용에서 고려할 점</text>
+
+      <rect x="40" y="38" width="336" height="124" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="54" y="60" fill="#3a6b4a">시사점</text>
+      <text class="svg-s" x="54" y="84" fill="#3a6b4a">면역치료 전 불필요한 항생제를 피한다</text>
+      <text class="svg-s" x="54" y="106" fill="#3a6b4a">미생물군집 조성을 반응 예측에 활용한다</text>
+      <text class="svg-s" x="54" y="128" fill="#3a6b4a">보충 또는 이식으로 조성을 바꾼다</text>
+
+      <rect x="396" y="38" width="328" height="124" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="410" y="60" fill="#8a3a2e">제약</text>
+      <text class="svg-s" x="410" y="84" fill="#8a3a2e">감염 치료를 미룰 수는 없다</text>
+      <text class="svg-s" x="410" y="106" fill="#8a3a2e">코호트 간 조성 지표의 재현성 문제</text>
+      <text class="svg-s" x="410" y="128" fill="#8a3a2e">식이·지역·인종에 따른 차이</text>
+      <text class="svg-s" x="40" y="196">관찰된 연관에서 치료 지침으로 넘어가려면 전향적 무작위 시험이 필요하다. 상관의 재현성부터 확인되어야 한다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 임상 적용의 시사점과 제약. 연관의 발견과 지침의 수립 사이에는 간격이 있다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>주장</th><td>면역관문억제제에 대한 일차 저항성은 비정상적인 장내 미생물군집 조성에 귀속될 수 있다.</td></tr>
+      <tr><th>임상</th><td>항생제는 진행성 암 환자에서 면역관문억제제의 임상적 이득을 저해하였다.</td></tr>
+      <tr><th>이식</th><td>반응자 분변 이식은 생쥐에서 PD-1 차단의 항종양 효과를 개선하였고, 비반응자 분변은 그렇지 않았다.</td></tr>
+      <tr><th>구성원</th><td>진단 시점 분변의 메타유전체 분석에서 임상 반응과 <em>A. muciniphila</em>의 상대적 존재비가 상관되었다.</td></tr>
+      <tr><th>기작</th><td><em>A. muciniphila</em> 경구 보충은 인터루킨-12 의존적으로, CCR9⁺CXCR3⁺CD4⁺ T림프구의 종양 내 동원을 증가시켜 효과를 회복시켰다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    같은 시기에 흑색종 환자를 대상으로 한 두 편의 연구가 함께 발표되었다. 항-PD-1 치료에 반응하는 흑색종 환자는 장내 미생물군집의 다양성이 더 높고 Clostridiales와 Ruminococcaceae가 더 많으며 Bacteroidales가 더 적다는 보고, 그리고 반응자 분변을 무균 생쥐에 이식하면 종양 조절이 개선된다는 보고가 그것이다. 세 연구가 각기 다른 암종과 코호트에서 같은 방향의 결론에 도달하였으나, 지목된 세균 분류군은 서로 달랐다. 이후 분변 미생물군집 이식을 항-PD-1 치료에 병용하는 1상 시험이 수행되어 일부 불응 환자에서 반응이 유도된다는 결과가 보고되었다. 그러나 어떤 조성이 유리한지에 대한 합의는 아직 없고, 코호트마다 다른 분류군이 지목되는 상황이 이어지고 있다. 식이, 지역, 숙주 유전형에 따른 차이가 원인으로 제시된다. 임상적으로 가장 확실하게 받아들여진 함의는 면역치료 시기에 불필요한 항생제 사용을 피해야 한다는 점이다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>항생제 사용과 치료 반응의 연관은 관찰 연구이다. 항생제를 필요로 한 환자는 전신 상태가 달랐을 가능성이 있다.</li>
+    <li>분변 이식 생쥐 모델의 종양은 이식 종양이며, 사람의 자연 발생 종양과 미세환경이 다르다.</li>
+    <li><em>A. muciniphila</em>와 반응의 상관은 코호트 수준의 연관이며, 이 균주가 없는 반응자와 있는 비반응자가 존재한다.</li>
+    <li>단독 균주 보충으로 효과가 회복되었다는 결과는 충분성을 보이지만, 그 균주가 필요하다는 증명은 아니다.</li>
+    <li>인터루킨-12 의존성과 T세포 동원은 생쥐에서 확인된 기작이며, 사람에서의 검증은 별도의 문제이다.</li>
+    <li>지목된 분류군이 다른 코호트에서 재현되지 않는 경우가 많다. 식이와 지역의 차이가 원인으로 제시된다.</li>
+    <li>미생물군집을 조작하여 치료 반응을 개선한다는 전략은 이 논문 시점에 임상적으로 검증되지 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>항생제 사용과 치료 반응의 연관을 관찰한 임상 자료만으로 인과를 주장할 수 없는 이유를 설명하라.
+      <span class="sub">검토 사항: 항생제를 필요로 한 환자의 특성.</span></li>
+    <li>분변 이식 실험이 환자 관찰의 어떤 교란 변수를 제거하는지 구체적으로 제시하라.</li>
+    <li>군집 전체를 이식하는 실험과 단독 균주를 보충하는 실험이 각각 무엇을 증명하는지 구분하라.
+      <span class="sub">검토 사항: 충분조건과 필요조건, 그리고 책임 있는 구성원의 특정.</span></li>
+    <li>CCR9⁺ T세포가 지목되었다는 점이 장과 종양을 잇는 경로에 대해 무엇을 시사하는가.
+      <span class="sub">검토 사항: 케모카인 수용체와 조직 귀소성.</span></li>
+    <li>여러 연구가 같은 방향의 결론에 도달하면서도 서로 다른 세균 분류군을 지목하였다. 이 불일치를 어떻게 해석해야 하는가.</li>
+    <li>면역치료 중 감염이 발생한 환자에게 항생제를 쓸 것인가. 이 연구의 결과를 임상 결정에 적용할 때의 한계를 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>면역관문억제제(ICI)</dt><dd>PD-1, PD-L1, CTLA-4 등 억제 수용체를 차단하는 항체 치료제.</dd></div>
+    <div><dt>PD-1</dt><dd>T세포의 억제 수용체. 리간드 PD-L1과 결합하면 T세포 기능이 억제된다.</dd></div>
+    <div><dt>일차 저항성</dt><dd>치료에 처음부터 반응하지 않는 상태.</dd></div>
+    <div><dt>분변 미생물군집 이식(FMT)</dt><dd>공여자의 분변 미생물군집을 수용자에게 옮기는 처치.</dd></div>
+    <div><dt>Akkermansia muciniphila</dt><dd>장 점막의 뮤신을 분해하며 서식하는 세균.</dd></div>
+    <div><dt>인터루킨-12</dt><dd>Th1 반응을 유도하는 사이토카인.</dd></div>
+    <div><dt>CCR9</dt><dd>장으로의 림프구 이동과 관련된 케모카인 수용체.</dd></div>
+    <div><dt>CXCR3</dt><dd>염증 부위로의 림프구 이동과 관련된 케모카인 수용체.</dd></div>
+    <div><dt>무균 생쥐</dt><dd>미생물을 보유하지 않은 상태로 사육된 생쥐.</dd></div>
+    <div><dt>조직 귀소성</dt><dd>림프구가 특정 조직으로 이동하는 성질.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Gopalakrishnan V, et al. Gut microbiome modulates response to anti-PD-1 immunotherapy in melanoma patients. <em>Science</em> 2018. <span class="pm">PMID 29097493</span>
+      <span class="note">흑색종 환자를 대상으로 한 동시 발표 연구.</span></li>
+    <li>Matson V, et al. The commensal microbiome is associated with anti-PD-1 efficacy in metastatic melanoma patients. <em>Science</em> 2018. <span class="pm">PMID 29302014</span>
+      <span class="note">같은 시기의 세 번째 독립 연구.</span></li>
+    <li>Sivan A, et al. Commensal Bifidobacterium promotes antitumor immunity and facilitates anti-PD-L1 efficacy. <em>Science</em> 2015. <span class="pm">PMID 26541606</span>
+      <span class="note">전임상 모델에서의 선행 관찰.</span></li>
+    <li>Baruch EN, et al. Fecal microbiota transplant promotes response in immunotherapy-refractory melanoma patients. <em>Science</em> 2021. <span class="pm">PMID 33303685</span>
+      <span class="note">분변 이식을 병용한 임상시험.</span></li>
+    <li>Turnbaugh PJ, et al. An obesity-associated gut microbiome with increased capacity for energy harvest. <em>Nature</em> 2006. <span class="pm">PMID 17183312</span>
+      <span class="note">제43강. 미생물군집 이식 설계의 선례.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제44강 (C08-L44)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

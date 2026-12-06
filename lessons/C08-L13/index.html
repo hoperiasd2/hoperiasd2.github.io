@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L13 · 대뇌 오가노이드와 소두증 모델</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제13강 &nbsp;C08-L13</span>
+  </div>
+  <h1>대뇌 오가노이드와 소두증 모델</h1>
+  <p class="subtitle">다능성 줄기세포가 자기조직화한 3차원 뇌 조직으로 생쥐에서 재현되지 않던 인간 질환을 다룬다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Lancaster MA, Renner M, Martin CA, Wenzel D, Bicknell LS, Hurles ME, Homfray T, Penninger JM, Jackson AP, Knoblich JA.</span>
+      <span class="ttl">Cerebral organoids model human brain development and microcephaly.</span>
+      <em>Nature</em>. 2013 Sep 19;501(7467):373–379.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/23995685/" target="_blank" rel="noopener">23995685</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/nature12517" target="_blank" rel="noopener">10.1038/nature12517</a></span><span class="tag">온라인 선공개 2013-08-28</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3817409/" target="_blank" rel="noopener">PMC3817409</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>생쥐 모델로 인간 대뇌 발생과 그 질환을 연구할 때의 한계를 구체적으로 설명한다.</li>
+    <li>대뇌 오가노이드의 제작 절차와 각 단계에서 사용한 물리적 조건의 목적을 서술한다.</li>
+    <li>외방사형 교세포(oRG)와 내부 섬유층이 왜 인간 피질 발생의 지표가 되는지 설명한다.</li>
+    <li>환자 유래 오가노이드가 제시한 소두증의 기작 가설과 그 근거의 강도를 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    포유류 뇌 발생은 신경상피가 확장되어 방사형 교세포를 만드는 데에서 시작한다. 이 세포들은 뇌실대(VZ)의 정단면에서 분열하며 신경세포를 공급한다. 사람의 대뇌 피질은 다른 포유류에 비해 크게 확장되어 있으며, 그 확장에는 뇌실하대가 내부 섬유층에 의해 내측과 외측으로 나뉘고 외측 뇌실하대에 외방사형 교세포(oRG)가 다수 존재하는 구조가 관여한다고 여겨진다. 생쥐에는 이 구조가 거의 발달하지 않는다.
+  </p>
+  <p>
+    선천성 소두증은 대뇌가 작게 형성되는 질환으로 CDK5RAP2를 비롯한 여러 유전자의 변이와 연관된다. 그러나 해당 유전자를 결손시킨 생쥐는 사람에서 보이는 정도의 표현형을 재현하지 못하였다. 종 사이의 차이가 질환 모델링을 가로막은 셈이다. 제12강의 장 오가노이드가 보여 준 자기조직화 원리를 다능성 줄기세포와 신경 조직에 적용할 수 있다면, 사람 세포에서 직접 발생 과정을 관찰할 수 있다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">무엇을 해결하려 했는가</div>
+    <p>
+      기존의 신경 분화 배양은 대개 2차원이거나 특정 영역의 세포를 유도하는 데 초점이 있었다. 저자들이 시도한 것은 특정 세포형을 만드는 것이 아니라, 뇌라는 조직 전체의 구획 구조가 스스로 생기도록 두는 것이었다. 따라서 분화 인자로 운명을 지정하기보다, 조직이 커질 수 있는 물리적 조건을 제공하는 데 설계의 무게가 실린다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>이 연구의 질문은 다음과 같다.</p>
+  <ol>
+    <li><strong>형성</strong>: 사람 다능성 줄기세포에서 3차원 뇌 조직을 자기조직화시킬 수 있는가.</li>
+    <li><strong>구획</strong>: 그 조직에 서로 구별되는 뇌 영역이 생기는가.</li>
+    <li><strong>인간 특이성</strong>: 사람 피질 발생에 특유한 전구세포 구조가 재현되는가.</li>
+    <li><strong>질환</strong>: 생쥐에서 재현되지 않던 소두증을 환자 세포로 모델링할 수 있는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>조직 형성</strong>: 사람 다능성 줄기세포에서 배아체를 만들고 신경외배엽으로 유도한 뒤, 조직 조각을 마트리젤 방울 안에 넣어 3차원 성장의 지지체를 제공하였다.</li>
+    <li><strong>배양 조건</strong>: 마트리젤 방울을 회전 생물반응기로 옮겨 영양분 흡수를 높였다. 이 조건에서 신경 정체성의 출현에 8–10일이 걸렸다.</li>
+    <li><strong>구조 분석</strong>: 면역조직화학으로 영역 표지와 전구세포 표지를 확인하고, 뇌실대·뇌실하대·내부 섬유층의 층 구조를 관찰하였다.</li>
+    <li><strong>기능 확인</strong>: 현미경 관찰과 전기생리 기록으로 신경세포의 성숙을 확인하였다.</li>
+    <li><strong>질환 모델</strong>: 소두증 환자에서 유래한 유도만능줄기세포로 오가노이드를 만들었다. 환자는 양친에게서 각각 물려받은 복합 이형접합 넌센스 변이를 CDK5RAP2에 가지고 있었으며, 면역블롯에서 단백질이 검출되지 않았다.</li>
+    <li><strong>기작 검증</strong>: RNA 간섭으로 CDK5RAP2를 억제하여 표현형을 재현하고, BrdU 펄스-추적으로 전구세포가 분열을 유지하는지 신경세포로 빠져나가는지를 비교하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="대뇌 오가노이드 제작 절차 모식도">
+      <g font-size="9">
+      <rect x="34" y="44" width="110" height="52" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="46" y="66" fill="#1d4e6f">사람 다능성</text>
+      <text class="svg-s" x="46" y="82" fill="#1d4e6f">줄기세포</text>
+      <rect x="162" y="44" width="110" height="52" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="174" y="66">배아체 형성</text>
+      <text class="svg-s" x="174" y="82">→ 신경외배엽</text>
+      <rect x="290" y="44" width="124" height="52" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="302" y="66" fill="#8a5a1a">마트리젤 방울에</text>
+      <text class="svg-s" x="302" y="82" fill="#8a5a1a">포매 — 3차원 지지체</text>
+      <rect x="432" y="44" width="124" height="52" rx="4" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="444" y="66" fill="#8a3a2e">회전 생물반응기</text>
+      <text class="svg-s" x="444" y="82" fill="#8a3a2e">영양 흡수 개선</text>
+      <rect x="574" y="44" width="150" height="52" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="586" y="66" fill="#3a6b4a">8–10일: 신경 정체성</text>
+      <text class="svg-s" x="586" y="82" fill="#3a6b4a">15–20일: 신경상피 확장</text>
+      </g>
+      <g stroke="#9aa4b0" stroke-width="1.6" fill="#9aa4b0">
+        <line x1="144" y1="70" x2="154" y2="70"/><polygon points="160,70 150,65 150,75"/>
+        <line x1="272" y1="70" x2="282" y2="70"/><polygon points="288,70 278,65 278,75"/>
+        <line x1="414" y1="70" x2="424" y2="70"/><polygon points="430,70 420,65 420,75"/>
+        <line x1="556" y1="70" x2="566" y2="70"/><polygon points="572,70 562,65 562,75"/>
+      </g>
+      <text class="svg-s" x="34" y="130">분화 인자로 특정 영역을 지정하지 않는다. 제공한 것은 3차원 지지체와 영양 공급이라는 물리적 조건뿐이다.</text>
+      <text class="svg-s" x="34" y="152">조직은 약 2개월에 지름 4 mm 수준의 최대 크기에 이른다.</text>
+      <text class="svg-s" x="34" y="174">그 이상 커지지 않는 이유는 혈관이 없어 내부로 영양과 산소가 전달되지 않기 때문이다.</text>
+      <text class="svg-s" x="34" y="196">이 제약은 이 배양계의 근본적 한계로 남는다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 대뇌 오가노이드의 제작. 운명 지정이 아니라 성장 조건의 제공이 설계의 중심이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1–2</span>
+      <span class="fig-title">조직의 형성과 영역 구획</span></div>
+    <dl>
+      <dt>형성</dt>
+      <dd>마트리젤에 포매한 신경외배엽을 회전 생물반응기에서 배양하자 신경 정체성이 8–10일 만에 나타났고, 15–20일에는 크고 연속적인 신경상피와 액체로 찬 공동이 형성되었다.</dd>
+      <dt>크기</dt>
+      <dd>조직은 약 2개월에 지름 4 mm 수준의 최대 크기에 도달하였다.</dd>
+      <dt>구획</dt>
+      <dd>하나의 오가노이드 안에 서로 구별되는 여러 뇌 영역의 정체성이 개별 구역으로 조직되었다. 이 구역들은 독립적으로 존재하는 것이 아니라 서로 영향을 주고받았다.</dd>
+      <dt>해석</dt>
+      <dd>영역 정체성을 외부에서 지정하지 않았는데도 구획이 생긴다는 점이 핵심이다. 다만 구획의 배치는 생체 뇌처럼 일정하지 않고 오가노이드마다 달라진다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 222" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="사람 피질 전구세포 영역 구조 모식도">
+      <text class="svg-t" x="40" y="24">피질 전구세포 영역의 층 구조</text>
+      <rect x="60" y="40" width="300" height="26" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="150" y="57" fill="#1d4e6f">뇌실대 (VZ) — 방사형 교세포</text>
+      <rect x="60" y="66" width="300" height="20" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="140" y="81">내부 뇌실하대 (ISVZ)</text>
+      <rect x="60" y="86" width="300" height="14" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="136" y="97" fill="#8a5a1a">내부 섬유층 (IFL)</text>
+      <rect x="60" y="100" width="300" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="110" y="119" fill="#8a3a2e">외부 뇌실하대 (OSVZ) — 외방사형 교세포(oRG) 다수</text>
+      <rect x="60" y="130" width="300" height="26" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="146" y="147" fill="#3a6b4a">피질판 — 성숙 신경세포</text>
+      <text class="svg-s" x="60" y="176">내강 쪽 ←</text><text class="svg-s" x="306" y="176">→ 표면 쪽</text>
+
+      <rect x="400" y="40" width="324" height="116" rx="4" fill="#fbfcfd" stroke="#b9c2cb"/>
+      <text class="svg-s" x="414" y="62">사람 피질이 크게 확장된 배경으로 지목되는 구조이다.</text>
+      <text class="svg-s" x="414" y="84">생쥐에서는 내부 섬유층과 외부 뇌실하대가</text>
+      <text class="svg-s" x="414" y="102">거의 발달하지 않는다.</text>
+      <text class="svg-s" x="414" y="126">오가노이드에서 이 구조와 상당수의 oRG가</text>
+      <text class="svg-s" x="414" y="144">관찰되었다는 점이 모델의 타당성을 뒷받침한다.</text>
+      <text class="svg-s" x="40" y="206">따라서 이 배양계는 '뇌와 비슷한 무언가'가 아니라 '사람 피질 발생의 특정 측면'을 재현하는 모델로 평가된다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 사람 피질 전구세포 영역의 층 구조. 내부 섬유층에 의한 뇌실하대의 분할과 외방사형 교세포의 존재가 인간 특이적 지표이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 3–5</span>
+      <span class="fig-title">인간 피질 발생의 재현</span></div>
+    <dl>
+      <dt>층 구조</dt>
+      <dd>대뇌 피질 영역은 초기 단계의 발생 중인 사람 뇌와 유사한 조직화를 보였다. 뇌실하대는 내부 섬유층에 의해 내측과 외측으로 나뉘었다.</dd>
+      <dt>전구세포</dt>
+      <dd>외부 뇌실하대에 상당한 수의 외방사형 교세포 집단이 존재하였다. 이 집단은 사람 피질 확장의 핵심 요소로 지목되어 온 것으로, 생쥐에서는 거의 발달하지 않는다.</dd>
+      <dt>신경세포</dt>
+      <dd>전구세포 영역에서 성숙한 피질 신경세포 아형이 생성되었고, 현미경 관찰과 전기생리 기록으로 기능적 성숙이 확인되었다.</dd>
+      <dt>해석</dt>
+      <dd>이 결과는 오가노이드가 단순히 신경세포 덩어리가 아니라 인간 피질 발생의 특징적 구조를 재현함을 뜻한다. 질환 모델로 사용하려면 이 단계의 검증이 선행되어야 한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="소두증 환자 오가노이드의 조기 분화 모식도">
+      <text class="svg-t" x="40" y="24">대조군과 환자 유래 오가노이드의 차이</text>
+
+      <text class="svg-l" x="40" y="58">대조군</text>
+      <rect x="130" y="44" width="240" height="24" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="196" y="61" fill="#1d4e6f">넓은 뇌실대 — 전구세포 증식 유지</text>
+      <rect x="370" y="44" width="110" height="24" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="396" y="61" fill="#3a6b4a">신경세포</text>
+      <text class="svg-s" x="494" y="61">큰 액체 충만 피질 영역이 형성된다</text>
+
+      <text class="svg-l" x="40" y="110">환자 (CDK5RAP2 결손)</text>
+      <rect x="130" y="96" width="96" height="24" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="146" y="113" fill="#1d4e6f">좁은 뇌실대</text>
+      <rect x="226" y="96" width="254" height="24" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="298" y="113" fill="#3a6b4a">신경세포로 조기 이탈</text>
+      <text class="svg-s" x="494" y="113" fill="#8a3a2e">바깥쪽 성장은 늘지만 전구세포 풀이 고갈된다</text>
+
+      <line x1="40" y1="140" x2="720" y2="140" stroke="#dfe3e8"/>
+      <text class="svg-s" x="40" y="162">BrdU 펄스-추적에서 환자 오가노이드는 신경 정체성을 가진 BrdU 양성 세포의 비율이 높고 뇌실대에 남은 비율이 낮았다.</text>
+      <text class="svg-s" x="40" y="182">전구세포가 증식을 지속하지 못하고 너무 일찍 분화로 빠져나가면, 최종적으로 만들어지는 신경세포의 총수가 줄어든다.</text>
+      <text class="svg-s" x="40" y="202">이것이 작은 뇌라는 표현형과 연결되는 기작 가설이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 소두증 모델에서 관찰된 조기 신경 분화. 전구세포 풀의 조기 소진이 최종 신경세포 수의 감소로 이어진다는 가설을 제시한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 6</span>
+      <span class="fig-title">환자 유래 오가노이드에 의한 소두증 모델링</span></div>
+    <dl>
+      <dt>환자</dt>
+      <dd>소두증 환자는 양친에게서 각각 물려받은 복합 이형접합 넌센스 변이를 CDK5RAP2에 가지고 있었으며, 환자 세포 용해물의 면역블롯에서 CDK5RAP2 단백질이 검출되지 않았다.</dd>
+      <dt>형태</dt>
+      <dd>분화 6, 11, 15, 22일째 관찰에서 대조군은 크고 액체로 찬 피질 영역을 형성한 반면, 환자 유래 오가노이드는 바깥쪽으로의 성장이 증가하는 양상을 보였다.</dd>
+      <dt>세포 동태</dt>
+      <dd>BrdU 펄스-추적에서 환자 오가노이드는 신경 정체성을 가진 BrdU 양성 세포의 비율이 높고 뇌실대에 남아 있는 비율이 낮았다. 즉 전구세포가 증식을 유지하지 못하고 조기에 신경세포로 분화하였다.</dd>
+      <dt>검증</dt>
+      <dd>RNA 간섭으로 CDK5RAP2를 억제하여 같은 표현형을 재현하였다.</dd>
+      <dt>해석</dt>
+      <dd>조기 분화로 전구세포 풀이 일찍 소진되면 최종적으로 생성되는 신경세포의 총수가 줄어든다. 이는 작은 뇌라는 표현형을 설명할 수 있는 기작이며, 생쥐 모델에서 포착되지 않던 측면이다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>형성</th><td>사람 다능성 줄기세포에서 3차원 뇌 조직을 자기조직화시킬 수 있으며, 약 2개월에 지름 4 mm에 이른다.</td></tr>
+      <tr><th>구획</th><td>하나의 오가노이드 안에 서로 구별되면서 상호작용하는 여러 뇌 영역이 형성된다.</td></tr>
+      <tr><th>인간 특이성</th><td>내부 섬유층에 의한 뇌실하대 분할과 외방사형 교세포 집단이 재현된다.</td></tr>
+      <tr><th>질환 모델</th><td>CDK5RAP2 결손 환자 유래 오가노이드에서 전구세포의 조기 신경 분화가 관찰되었다.</td></tr>
+      <tr><th>의의</th><td>생쥐에서 재현되지 않던 인간 질환을 사람 세포에서 다룰 수 있는 경로가 열렸다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이후 대뇌 오가노이드는 지카 바이러스 감염에 의한 소두증, 자폐 스펙트럼 관련 변이, 신경발생 질환 연구에 널리 사용되었다. 영역 정체성을 의도적으로 유도한 유도형 오가노이드와, 서로 다른 영역을 융합한 조립체(assembloid)가 개발되어 영역 간 신경세포 이동과 회로 형성을 다룰 수 있게 되었다. 혈관화와 장기 배양, 변이성 감소가 계속되는 과제이며, 오가노이드의 의식 가능성을 둘러싼 윤리적 논의도 함께 제기되었다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>혈관이 없어 조직 내부로 산소와 영양이 전달되지 않는다. 이 때문에 크기가 제한되고 내부에 괴사가 생긴다.</li>
+    <li>영역의 배치가 오가노이드마다 달라 재현성이 낮다. 정량 비교를 위해서는 다수의 오가노이드를 분석해야 한다.</li>
+    <li>면역세포, 혈관, 미세아교세포가 없고 감각 입력도 없으므로 회로 수준의 기능을 다루기 어렵다.</li>
+    <li>발생 단계는 초기 태아기에 해당하며, 후기 피질 성숙과 수초화는 재현되지 않는다.</li>
+    <li>환자 유래 세포와 대조군 세포는 유전적 배경 전체가 다르다. 등유전자 대조군이 아니므로 관찰된 차이를 전적으로 해당 변이의 결과로 단정하기 어렵다. RNA 간섭 재현이 이 약점을 일부 보완한다.</li>
+    <li>조기 분화와 작은 뇌의 연결은 가설이며, 생체 내 인과를 직접 증명하지는 않았다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>생쥐에서 CDK5RAP2 결손이 사람과 같은 정도의 표현형을 내지 않는 이유를 피질 전구세포 구조의 종간 차이로 설명하라.
+      <span class="sub">검토 사항: 외부 뇌실하대와 외방사형 교세포의 유무.</span></li>
+    <li>특정 영역의 세포를 유도하는 분화 프로토콜과 자기조직화에 맡기는 방식은 각각 어떤 질문에 적합한가.</li>
+    <li>환자 유래 세포와 대조군 세포의 유전적 배경이 다르다는 문제를 해결할 실험 설계를 제안하라.
+      <span class="sub">검토 사항: 유전체 편집으로 변이만 교정하거나 도입한 등유전자 세포주.</span></li>
+    <li>오가노이드의 크기가 4 mm에서 멈추는 물리적 이유를 설명하고, 이를 극복하기 위한 접근을 제시하라.</li>
+    <li>전구세포의 조기 분화가 작은 뇌로 이어진다는 가설을 검증하려면 어떤 측정이 추가로 필요한가.
+      <span class="sub">검토 사항: 전구세포 분열 양식의 변화와 최종 신경세포 수의 정량.</span></li>
+    <li>제12강의 장 오가노이드와 본 강의의 대뇌 오가노이드를 비교하라. 출발 세포, 외부에서 제공한 신호, 자기조직화의 정도가 각각 어떻게 다른가.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>대뇌 오가노이드</dt><dd>다능성 줄기세포에서 자기조직화로 형성된 3차원 뇌 유사 조직.</dd></div>
+    <div><dt>신경상피</dt><dd>신경계의 출발이 되는 상피 구조. 확장하여 방사형 교세포를 만든다.</dd></div>
+    <div><dt>방사형 교세포(RG)</dt><dd>뇌실대의 정단면에서 분열하며 신경세포를 공급하는 전구세포.</dd></div>
+    <div><dt>외방사형 교세포(oRG)</dt><dd>외부 뇌실하대에 위치하는 전구세포. 사람 피질 확장과 연관된다.</dd></div>
+    <div><dt>뇌실대(VZ) / 뇌실하대(SVZ)</dt><dd>전구세포가 위치하는 두 층. 사람에서는 뇌실하대가 내측과 외측으로 나뉜다.</dd></div>
+    <div><dt>내부 섬유층(IFL)</dt><dd>뇌실하대를 내측과 외측으로 분할하는 층. 생쥐에서는 거의 발달하지 않는다.</dd></div>
+    <div><dt>CDK5RAP2</dt><dd>중심체 관련 단백질. 변이 시 선천성 소두증을 일으킨다.</dd></div>
+    <div><dt>복합 이형접합</dt><dd>한 유전자의 두 대립유전자에 서로 다른 변이를 가진 상태.</dd></div>
+    <div><dt>BrdU 펄스-추적</dt><dd>분열 중인 세포를 표지한 뒤 시간이 지난 후의 운명을 추적하는 방법.</dd></div>
+    <div><dt>회전 생물반응기</dt><dd>배양액을 순환시켜 조직 내부로의 물질 전달을 개선하는 장치.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Sato T, et al. Single Lgr5 stem cells build crypt-villus structures in vitro without a mesenchymal niche. <em>Nature</em> 2009. <span class="pm">PMID 19329995</span>
+      <span class="note">제12강. 성체 줄기세포 오가노이드.</span></li>
+    <li>Eiraku M, et al. Self-organized formation of polarized cortical tissues from ESCs and its active manipulation by extrinsic signals. <em>Cell Stem Cell</em> 2008. <span class="pm">PMID 18983967</span>
+      <span class="note">피질 조직의 자기조직화를 보인 선행 연구.</span></li>
+    <li>Hansen DV, et al. Neurogenic radial glia in the outer subventricular zone of human neocortex. <em>Nature</em> 2010. <span class="pm">PMID 20154730</span>
+      <span class="note">외방사형 교세포의 동정.</span></li>
+    <li>Qian X, et al. Brain-region-specific organoids using mini-bioreactors for modeling ZIKV exposure. <em>Cell</em> 2016. <span class="pm">PMID 27118425</span>
+      <span class="note">영역 특이적 오가노이드와 지카 바이러스 모델.</span></li>
+    <li>Birey F, et al. Assembly of functionally integrated human forebrain spheroids. <em>Nature</em> 2017. <span class="pm">PMID 28445465</span>
+      <span class="note">서로 다른 영역을 융합한 조립체.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제13강 (C08-L13)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>
