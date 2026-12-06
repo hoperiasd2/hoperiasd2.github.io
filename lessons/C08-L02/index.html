@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L02 · 염기편집(Base editing): 이중가닥 절단 없는 표적 염기 교정</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제2강 &nbsp;C08-L02</span>
+  </div>
+  <h1>염기편집(Base editing): 이중가닥 절단 없는 표적 염기 교정</h1>
+  <p class="subtitle">dCas9에 시티딘 탈아미노효소를 융합하여 C:G 염기쌍을 T:A로 직접 전환하는 편집기의 설계</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Komor AC, Kim YB, Packer MS, Zuris JA, Liu DR.</span>
+      <span class="ttl">Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage.</span>
+      <em>Nature</em>. 2016 May 19;533(7603):420–4.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/27096365/" target="_blank" rel="noopener">27096365</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/nature17946" target="_blank" rel="noopener">10.1038/nature17946</a></span><span class="tag">온라인 선공개 2016-04-20</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4873371/" target="_blank" rel="noopener">PMC4873371</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>Cas9 절단과 상동지정수선에 의존하는 점돌연변이 교정의 한계를 설명한다.</li>
+    <li>BE1에서 BE2, BE3로 이어지는 설계 변경의 논리와 각 단계에서 해결한 문제를 서술한다.</li>
+    <li>편집 창(activity window)의 개념, 링커 길이 의존성, 위치 의존성을 설명한다.</li>
+    <li>염기편집의 산물 순도와 적용 범위의 제약을 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    Cas9 뉴클레아제는 표적 부위에 이중가닥 절단을 생성하며, 세포는 이를 주로 비상동말단연결(NHEJ)로 수선한다. 그 결과 산물은 삽입·결실(indel)의 혼합물이 된다. 특정 염기를 다른 염기로 치환하려면 공여 DNA를 주형으로 하는 상동지정수선(HDR)이 필요하지만, HDR은 분열 세포에서만 효율적으로 작동하고 NHEJ와 경쟁하므로 전환 효율이 낮다.
+  </p>
+  <p>
+    한편 사람에게서 보고된 병원성 변이의 상당 부분은 단일 염기 치환이다. 따라서 이중가닥 절단과 공여 DNA 없이 표적 염기를 직접 화학적으로 전환하는 방법이 있다면 점돌연변이 교정의 효율과 산물 순도를 모두 개선할 수 있다. 저자들은 dCas9이 표적 부위에서 국소적으로 가닥을 분리하며 만드는 단일가닥 영역이 시티딘 탈아미노효소의 기질이 될 수 있다는 점에 착안하였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">화학적 전제</div>
+    <p>
+      시토신의 탈아미노화는 우라실을 생성하며, 우라실은 복제 과정에서 티민과 같은 염기쌍 거동을 보인다. 따라서 C:G 염기쌍은 복제를 거쳐 T:A로 전환될 수 있다. 그러나 세포는 유전체 내 우라실을 우라실 DNA 글리코실화효소(UNG)로 인식하여 염기절제수선으로 되돌린다. 편집을 고정하려면 이 수선 경로를 제어해야 한다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>저자들은 다음 세 가지 문제를 순차적으로 해결하였다.</p>
+  <ol>
+    <li><strong>표적화</strong>: dCas9이 노출시키는 단일가닥에서 표적 시토신을 선택적으로 탈아미노화할 수 있는가.</li>
+    <li><strong>수선 억제</strong>: 생성된 우라실이 염기절제수선으로 복구되는 것을 어떻게 막는가.</li>
+    <li><strong>수선 방향 유도</strong>: U:G 불일치의 수선이 편집된 가닥을 주형으로 삼도록 어떻게 유도하는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>융합 단백질 설계 및 링커 최적화</strong>: 래트 시티딘 탈아미노효소 rAPOBEC1을 dCas9의 N말단에 서로 다른 길이의 링커로 연결하고, 탈아미노화가 일어나는 위치의 수를 비교하였다.</li>
+    <li><strong>시험관 염기편집 분석</strong>: 정제 단백질, sgRNA, 표적 DNA를 반응시킨 뒤 고효율 염기서열분석으로 각 위치의 C→T 전환율을 정량하였다.</li>
+    <li><strong>서열 문맥 및 위치 스캔</strong>: 표적 시토신의 주변 서열과 protospacer 내 위치를 변화시키며 편집 효율을 측정하였다.</li>
+    <li><strong>세포 내 편집</strong>: 네 종의 형질전환 인간·마우스 세포주에서 유전체 표적의 편집률과 삽입·결실 생성률을 측정하였다.</li>
+    <li><strong>수선 경로 조작</strong>: UGI 융합으로 염기절제수선을 억제하고, Cas9 nickase 전환으로 비편집 가닥을 절단하여 불일치 수선의 방향을 유도하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="염기편집의 화학 반응과 수선 경로 모식도">
+      <rect x="54" y="52" width="124" height="54" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-t" x="96" y="78">C : G</text>
+      <text class="svg-s" x="74" y="96">표적 염기쌍</text>
+
+      <line x1="186" y1="79" x2="296" y2="79" stroke="#9aa4b0" stroke-width="1.8"/>
+      <polygon points="302,79 292,74 292,84" fill="#9aa4b0"/>
+      <text class="svg-l" x="188" y="66" fill="#b03a2e">rAPOBEC1 탈아미노화</text>
+      <text class="svg-s" x="196" y="98">단일가닥 영역에서만</text>
+
+      <rect x="310" y="52" width="124" height="54" rx="4" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-t" x="352" y="78">U : G</text>
+      <text class="svg-s" x="326" y="96">불일치 중간체</text>
+
+      <line x1="442" y1="79" x2="552" y2="79" stroke="#9aa4b0" stroke-width="1.8"/>
+      <polygon points="558,79 548,74 548,84" fill="#9aa4b0"/>
+      <text class="svg-l" x="444" y="66" fill="#1d4e6f">복제 및 불일치 수선</text>
+
+      <rect x="566" y="52" width="124" height="54" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-t" x="608" y="78">T : A</text>
+      <text class="svg-s" x="582" y="96">편집 고정</text>
+
+      <path d="M372,110 L372,158" stroke="#b03a2e" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <polygon points="372,164 367,154 377,154" fill="#b03a2e"/>
+      <rect x="310" y="168" width="124" height="44" rx="4" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-l" x="338" y="195">C : G 복귀</text>
+      <text class="svg-l" x="446" y="182" fill="#b03a2e">UNG → 염기절제수선</text>
+      <line x1="358" y1="134" x2="386" y2="134" stroke="#b03a2e" stroke-width="2.6"/>
+      <line x1="365" y1="124" x2="379" y2="144" stroke="#b03a2e" stroke-width="2.6"/>
+      <text class="svg-l" x="446" y="200" fill="#1d4e6f">UGI 융합으로 이 경로를 억제</text>
+      <text class="svg-s" x="54" y="152">탈아미노화 자체는 가역적이지 않으나, 세포의 수선 경로가 편집을 되돌린다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 염기편집의 화학 반응과 경쟁하는 수선 경로. rAPOBEC1이 단일가닥 영역의 시토신을 우라실로 전환하면 U:G 불일치가 생기며, UNG가 우라실을 제거하면 원래 염기쌍으로 복귀한다. UGI는 이 경로를 억제한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1</span>
+      <span class="fig-title">염기편집 전략과 BE1의 설계</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>dCas9이 표적에 결합하여 국소적으로 가닥을 분리하면, 밀려난 가닥은 단일가닥 상태가 된다. 이중가닥 DNA에는 작용하지 못하고 단일가닥만을 기질로 하는 rAPOBEC1을 dCas9에 융합하여 이 영역의 시토신을 선택적으로 탈아미노화하도록 설계하였다.</dd>
+      <dt>링커 최적화</dt>
+      <dd>링커 길이를 3개에서 21개 아미노산으로 늘리면 탈아미노화가 가능한 위치의 수가 약 3 nt에서 6 nt로 증가하였다. 16잔기 XTEN 링커가 효율과 정밀도 사이에서 균형을 보였으며, 이 구성의 편집 창은 약 5 nt였다.</dd>
+      <dt>명명</dt>
+      <dd>rAPOBEC1–XTEN–dCas9 구성을 BE1로 명명하였다.</dd>
+      <dt>해석</dt>
+      <dd>표적 특이성은 sgRNA가, 화학 반응의 국소화는 단일가닥 기질 선호성과 링커 길이가 함께 결정한다. 편집 창은 설계의 부산물이 아니라 조절 가능한 변수이다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="protospacer 내 편집 창 위치 모식도">
+      <text class="svg-s" x="40" y="42">protospacer 1 → 20 (PAM 쪽이 오른쪽)</text>
+      <g>
+        <rect x="40" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="68" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="96" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="124" y="52" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="152" y="52" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="180" y="52" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="208" y="52" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="236" y="52" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="264" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="292" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="320" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="348" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="376" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="404" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="432" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="460" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="488" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="516" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="544" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="572" y="52" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="604" y="52" width="76" height="30" fill="#fdf2dc" stroke="#d9a94c"/>
+        <text class="svg-l" x="612" y="72" fill="#8a5a1a">PAM 21–23</text>
+      </g>
+      <text class="svg-s" x="44" y="100">1</text><text class="svg-s" x="128" y="100">4</text>
+      <text class="svg-s" x="240" y="100">8</text><text class="svg-s" x="572" y="100">20</text>
+      <path d="M124,106 L124,116 L262,116 L262,106" fill="none" stroke="#b03a2e" stroke-width="1.5"/>
+      <text class="svg-l" x="124" y="134" fill="#b03a2e">편집 창 약 5 nt (위치 4–8) — 이 구간의 모든 C가 전환 대상이 된다</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 편집 창의 위치. PAM을 21–23 위치로 셀 때 전환이 일어나는 구간은 protospacer 4–8번 위치이며, 이 구간에 있는 모든 시토신이 기질이 된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 2</span>
+      <span class="fig-title">서열 문맥과 위치에 따른 편집 효율</span></div>
+    <dl>
+      <dt>실험</dt>
+      <dd>표적 시토신 주변 염기를 치환한 기질과, 시토신의 위치를 달리한 기질을 사용하여 시험관에서 C→T 전환율을 측정하였다.</dd>
+      <dt>결과</dt>
+      <dd>편집 효율은 표적 시토신의 위치에 강하게 의존하였으며, 주변 서열 문맥에 따라서도 차이를 보였다. 편집 창 바깥의 시토신은 거의 전환되지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>표적 C를 편집 창 안에 배치할 수 있는 PAM이 존재해야 편집이 가능하다는 설계 제약이 여기서 도출된다. 동시에 창 안에 다른 C가 있으면 함께 전환되므로, 표적 선정 단계에서 창 내부의 서열을 확인해야 한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="BE1, BE2, BE3 도메인 구성 비교 모식도">
+      <text class="svg-t" x="40" y="30">BE1</text>
+      <rect x="92" y="14" width="104" height="26" rx="3" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="104" y="31" fill="#8a3a2e">rAPOBEC1</text>
+      <rect x="196" y="14" width="52" height="26" rx="3" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="206" y="31">XTEN</text>
+      <rect x="248" y="14" width="118" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="276" y="31" fill="#1d4e6f">dCas9</text>
+      <text class="svg-s" x="386" y="31">시험관 효율은 높으나 세포 내 효율은 낮다</text>
+
+      <text class="svg-t" x="40" y="92">BE2</text>
+      <rect x="92" y="76" width="104" height="26" rx="3" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="104" y="93" fill="#8a3a2e">rAPOBEC1</text>
+      <rect x="196" y="76" width="52" height="26" rx="3" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="206" y="93">XTEN</text>
+      <rect x="248" y="76" width="118" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="276" y="93" fill="#1d4e6f">dCas9</text>
+      <rect x="366" y="76" width="54" height="26" rx="3" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="382" y="93" fill="#3a6b4a">UGI</text>
+      <text class="svg-s" x="434" y="93">염기절제수선 억제 — BE1 대비 약 3배 향상</text>
+
+      <text class="svg-t" x="40" y="154">BE3</text>
+      <rect x="92" y="138" width="104" height="26" rx="3" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="104" y="155" fill="#8a3a2e">rAPOBEC1</text>
+      <rect x="196" y="138" width="52" height="26" rx="3" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="206" y="155">XTEN</text>
+      <rect x="248" y="138" width="118" height="26" rx="3" fill="#cfe0ec" stroke="#5f8fae"/>
+      <text class="svg-s" x="262" y="155" fill="#1d4e6f">Cas9 nickase</text>
+      <rect x="366" y="138" width="54" height="26" rx="3" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="382" y="155" fill="#3a6b4a">UGI</text>
+      <text class="svg-s" x="434" y="155">비편집 가닥 절단 — BE2 대비 약 5배 향상</text>
+      <text class="svg-s" x="92" y="188">BE3의 nickase는 D10A 변이체로, 편집되지 않은 가닥(G 보유 가닥)만을 절단한다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 세대별 염기편집기의 도메인 구성. 두 차례의 설계 변경은 모두 화학 반응이 아니라 세포의 DNA 수선 반응을 제어하기 위한 것이다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 3–4</span>
+      <span class="fig-title">세포 내 편집: UGI 융합과 nickase 전환의 효과</span></div>
+    <dl>
+      <dt>문제</dt>
+      <dd>BE1은 시험관에서 효율적이었으나 세포 내 유전체 표적에서는 효율이 크게 낮았다. 생성된 우라실이 UNG에 의해 제거되어 원래 서열로 복구되기 때문이다.</dd>
+      <dt>BE2</dt>
+      <dd>우라실 글리코실화효소 억제제(UGI)를 융합하여 염기절제수선을 차단하였다. 편집 효율은 BE1 대비 약 3배 증가하였다.</dd>
+      <dt>BE3</dt>
+      <dd>dCas9을 Cas9 nickase로 되돌려 편집되지 않은 가닥에 단일가닥 절단을 도입하였다. 세포는 절단된 가닥을 새로 합성하면서 편집된 가닥을 주형으로 사용하므로 U:G 불일치가 T:A 방향으로 해소된다. 편집 효율은 BE2 대비 약 5배 증가하였다.</dd>
+      <dt>성능</dt>
+      <dd>네 종의 형질전환 인간·마우스 세포주에서 총 세포 DNA의 약 15–75%가 영구적으로 교정되었으며, 삽입·결실 생성률은 통상 1% 이하였다.</dd>
+      <dt>해석</dt>
+      <dd>BE2와 BE3의 개선은 모두 효소 화학이 아니라 세포의 수선 경로 선택을 조작하여 얻어졌다. 편집기 설계에서 수선 경로가 1차 변수임을 보여준다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>설계 원리</th><td>dCas9이 노출시킨 단일가닥에서 rAPOBEC1이 시토신을 우라실로 전환하고, 복제와 수선을 거쳐 C:G가 T:A로 고정된다.</td></tr>
+      <tr><th>수선 제어</th><td>UGI는 UNG에 의한 우라실 제거를 억제하고, nickase는 비편집 가닥을 절단하여 불일치 수선이 편집 가닥을 주형으로 삼도록 유도한다.</td></tr>
+      <tr><th>성능</th><td>네 종의 세포주에서 총 세포 DNA의 약 15–75%가 교정되었고 삽입·결실은 통상 1% 이하였다.</td></tr>
+      <tr><th>제약</th><td>편집 창 내 모든 시토신이 전환 대상이며, 적용 가능한 표적은 PAM의 위치에 의해 제한된다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    본 연구 이후 아데닌 염기편집기(ABE)가 개발되어 A:T를 G:C로 전환하는 경로가 추가되었고, 염기편집기는 동물, 식물, 미생물로 확장되었다. 또한 BE4 등 후속 설계에서 UGI를 2개 결합하거나 Gam 단백질을 추가하여 산물 순도를 높이는 개선이 이루어졌다. 이중가닥 절단 없이 편집한다는 설계 원칙은 삽입·결실까지 처리할 수 있는 프라임 편집으로 이어진다(제3강).
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>편집 창 안에 표적이 아닌 시토신이 존재하면 함께 전환되는 방관자 편집(bystander editing)이 발생한다.</li>
+    <li>본 연구의 편집기는 C:G를 T:A로 전환하는 한 방향만 수행한다. 12종의 염기 치환 가운데 일부만 다룰 수 있다.</li>
+    <li>표적 시토신을 4–8 위치에 배치할 수 있는 PAM이 없는 좌위에는 적용하기 어렵다.</li>
+    <li>sgRNA와 무관하게 일어나는 탈아미노화나 RNA 수준의 오프타깃은 본 연구에서 평가되지 않았으며, 이후 연구에서 보고되었다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>BE1이 시험관에서는 효율적이지만 세포 내에서는 효율이 낮았던 이유를 수선 경로의 관점에서 설명하라.</li>
+    <li>BE3에서 비편집 가닥에 단일가닥 절단을 도입하면 편집 효율이 증가하는 기작을 설명하라.
+      <span class="sub">검토 사항: 불일치 수선이 어느 가닥을 주형으로 선택하는지를 결정하는 신호.</span></li>
+    <li>편집 창이 약 5 nt라는 점은 장점인가 제약인가. 두 측면을 모두 제시하라.
+      <span class="sub">검토 사항: 표적 선정의 자유도, 방관자 편집, 창 길이를 조절하는 설계 변수.</span></li>
+    <li>염기편집은 이중가닥 절단을 만들지 않으므로 삽입·결실이 적다. 그럼에도 산물 순도를 평가할 때 삽입·결실 이외에 어떤 지표를 함께 보아야 하는지 제시하라.</li>
+    <li>A:T를 G:C로 전환하는 편집기를 설계한다고 할 때, 시티딘 탈아미노효소를 그대로 사용할 수 없는 이유를 설명하고 대안적 전략을 제안하라.
+      <span class="sub">검토 사항: 자연계에 DNA 아데닌 탈아미노효소가 존재하는지 여부.</span></li>
+    <li>제1강의 Cas9 절단 기반 편집과 본 강의의 염기편집을 표적 범위, 효율, 산물 순도, 전달 측면에서 비교하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>rAPOBEC1</dt><dd>래트 유래 시티딘 탈아미노효소. 단일가닥 DNA를 기질로 하여 시토신을 우라실로 전환한다.</dd></div>
+    <div><dt>dCas9</dt><dd>D10A와 H840A 변이로 두 촉매 도메인이 모두 불활성화된 Cas9. 절단 없이 표적에 결합한다.</dd></div>
+    <div><dt>Cas9 nickase</dt><dd>한쪽 촉매 도메인만 불활성화된 Cas9. 한 가닥만 절단한다. BE3에서는 D10A 형태가 사용된다.</dd></div>
+    <div><dt>UGI</dt><dd>우라실 글리코실화효소 억제제. 바이러스 유래 단백질로 UNG의 작용을 차단한다.</dd></div>
+    <div><dt>UNG</dt><dd>우라실 DNA 글리코실화효소. 유전체 내 우라실을 제거하여 염기절제수선을 개시한다.</dd></div>
+    <div><dt>염기절제수선(BER)</dt><dd>손상된 염기를 제거하고 재합성하는 수선 경로.</dd></div>
+    <div><dt>편집 창</dt><dd>탈아미노화가 일어나는 protospacer 내 구간. 본 연구의 구성에서는 위치 4–8의 약 5 nt이다.</dd></div>
+    <div><dt>XTEN 링커</dt><dd>유연한 펩타이드 링커. 길이에 따라 편집 창의 폭이 달라진다.</dd></div>
+    <div><dt>방관자 편집</dt><dd>표적 이외에 편집 창 안에 있는 염기가 함께 전환되는 현상.</dd></div>
+    <div><dt>산물 순도</dt><dd>의도한 편집 산물이 전체 산물에서 차지하는 비율. 삽입·결실과 비의도 전환이 순도를 낮춘다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Nishida K, et al. Targeted nucleotide editing using hybrid prokaryotic and vertebrate adaptive immune systems. <em>Science</em> 2016. <span class="pm">PMID 27492474</span>
+      <span class="note">칠성장어 유래 PmCDA1을 사용한 독립적인 염기편집기 보고.</span></li>
+    <li>Komor AC, et al. Improved base excision repair inhibition and bacteriophage Mu Gam protein yields C:G-to-T:A base editors with higher efficiency and product purity. <em>Sci Adv</em> 2017. <span class="pm">PMID 28875174</span>
+      <span class="note">BE4 설계. 산물 순도 개선의 논리.</span></li>
+    <li>Gaudelli NM, et al. Programmable base editing of A•T to G•C in genomic DNA without DNA cleavage. <em>Nature</em> 2017. <span class="pm">PMID 29160308</span>
+      <span class="note">아데닌 염기편집기(ABE). 단백질 진화로 DNA 기질 탈아미노효소를 새로 만든 사례.</span></li>
+    <li>Rees HA, Liu DR. Base editing: precision chemistry on the genome and transcriptome of living cells. <em>Nat Rev Genet</em> 2018. <span class="pm">PMID 30323312</span>
+      <span class="note">염기편집 전반의 종설.</span></li>
+    <li>Anzalone AV, et al. Search-and-replace genome editing without double-strand breaks or donor DNA. <em>Nature</em> 2019. <span class="pm">PMID 31634902</span>
+      <span class="note">제3강에서 다루는 프라임 편집.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제2강 (C08-L02)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L03 · 프라임 편집(Prime editing): 검색-교체식 유전체 편집</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제3강 &nbsp;C08-L03</span>
+  </div>
+  <h1>프라임 편집(Prime editing): 검색-교체식 유전체 편집</h1>
+  <p class="subtitle">Cas9 nickase에 역전사효소를 융합하고 편집 정보를 가이드 RNA에 담아 직접 기록하는 방법</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Anzalone AV, Randolph PB, Davis JR, Sousa AA, Koblan LW, Levy JM, Chen PJ, Wilson C, Newby GA, Raguram A, Liu DR.</span>
+      <span class="ttl">Search-and-replace genome editing without double-strand breaks or donor DNA.</span>
+      <em>Nature</em>. 2019 Dec;576(7785):149–157.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/31634902/" target="_blank" rel="noopener">31634902</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/s41586-019-1711-4" target="_blank" rel="noopener">10.1038/s41586-019-1711-4</a></span><span class="tag">온라인 선공개 2019-10-21</span><span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6907074/" target="_blank" rel="noopener">PMC6907074</a></span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>pegRNA의 구성 요소(스페이서, 스캐폴드, 역전사 주형, PBS)와 각 요소의 기능을 설명한다.</li>
+    <li>프라임 편집의 반응 단계를 절단부터 수선까지 순서대로 서술한다.</li>
+    <li>PE1, PE2, PE3, PE3b의 차이와 각 단계에서 개선한 지표를 구분한다.</li>
+    <li>프라임 편집, 염기편집, HDR의 적용 범위와 부산물을 비교하여 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    Cas9 뉴클레아제는 이중가닥 절단을 만들어 삽입·결실의 혼합물을 생성하고, 공여 DNA를 이용한 상동지정수선은 효율이 낮다. 염기편집은 이중가닥 절단 없이 점돌연변이를 교정하지만, 전환 방향이 제한되고 삽입이나 결실은 다룰 수 없다(제2강).
+  </p>
+  <p>
+    ClinVar에 등재된 병원성 변이를 유형별로 분류하면 치환뿐 아니라 짧은 삽입과 결실이 상당한 비중을 차지한다. 따라서 임의의 치환, 삽입, 결실을 이중가닥 절단과 공여 DNA 없이 도입할 수 있는 방법이 요구되었다. 저자들은 표적 부위에 생긴 단일가닥 절단의 3′-OH 말단이 역전사의 프라이머로 작동할 수 있다는 점에 착안하였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">설계의 착상</div>
+    <p>
+      가이드 RNA가 표적의 위치만 지정하는 것이 아니라 편집할 서열 자체를 담고 있다면, 역전사효소가 그 정보를 DNA로 직접 기록할 수 있다. 즉 표적 검색(search)과 치환 정보(replace)를 하나의 RNA에 통합하는 구성이다. 공여 DNA가 필요 없고, 이중가닥 절단도 생기지 않는다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>저자들은 다음 순서로 설계를 검증하고 개선하였다.</p>
+  <ol>
+    <li><strong>원리 검증</strong>: 단일가닥 절단의 3′ 말단이 pegRNA를 주형으로 역전사를 개시할 수 있는가.</li>
+    <li><strong>효소 개선</strong>: 역전사효소를 개량하면 세포 내 편집 효율이 증가하는가.</li>
+    <li><strong>수선 유도</strong>: 생성된 이형이중가닥에서 편집된 가닥이 보존되도록 유도할 수 있는가.</li>
+    <li><strong>적용 범위</strong>: 모든 유형의 치환, 삽입, 결실을 도입할 수 있는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>pegRNA 설계</strong>: 표준 sgRNA의 3′ 말단에 역전사 주형(RT template)과 프라이머 결합 부위(PBS)를 추가하여 편집 정보를 포함시켰다.</li>
+    <li><strong>시험관 및 효모 검증</strong>: 정제 성분과 효모 세포를 이용하여 역전사 기반 편집의 원리를 먼저 확인하였다.</li>
+    <li><strong>역전사효소 공학</strong>: M-MLV 역전사효소에 열안정성·가공성·기질 친화도를 높이는 변이를 조합하여 변이체를 비교하였다.</li>
+    <li><strong>pegRNA 구조 최적화</strong>: PBS 길이와 역전사 주형 길이를 좌위별로 변화시키며 편집 효율을 측정하였다.</li>
+    <li><strong>세포 내 편집</strong>: HEK293T를 비롯한 여러 인간 세포주와 분열하지 않는 1차 마우스 피질 뉴런에서 편집률과 삽입·결실 생성률을 측정하였다.</li>
+    <li><strong>오프타깃 평가</strong>: Cas9 뉴클레아제에서 알려진 오프타깃 부위를 대상으로 편집 빈도를 비교하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 268" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="pegRNA 구조와 프라임 편집 반응 단계 모식도">
+      <text class="svg-t" x="40" y="26">pegRNA의 구성</text>
+      <rect x="40" y="36" width="150" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="56" y="53" fill="#1d4e6f">스페이서 (표적 지정)</text>
+      <rect x="190" y="36" width="120" height="26" rx="3" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="214" y="53" fill="#1d4e6f">스캐폴드</text>
+      <rect x="310" y="36" width="150" height="26" rx="3" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="330" y="53" fill="#8a3a2e">역전사 주형 (편집 정보)</text>
+      <rect x="460" y="36" width="120" height="26" rx="3" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="482" y="53" fill="#8a5a1a">PBS</text>
+      <text class="svg-s" x="590" y="53">3′</text>
+
+      <line x1="40" y1="84" x2="720" y2="84" stroke="#dfe3e8" stroke-width="1"/>
+
+      <text class="svg-l" x="40" y="108">①</text>
+      <text class="svg-s" x="62" y="108">Cas9 nickase(H840A)가 PAM 보유 가닥에 단일가닥 절단을 도입한다.</text>
+      <text class="svg-l" x="40" y="132">②</text>
+      <text class="svg-s" x="62" y="132">절단으로 노출된 3′ 말단이 pegRNA의 PBS와 염기쌍을 형성한다.</text>
+      <text class="svg-l" x="40" y="156">③</text>
+      <text class="svg-s" x="62" y="156">역전사효소가 역전사 주형을 읽어 편집 서열을 포함한 DNA를 합성한다.</text>
+      <text class="svg-l" x="40" y="180">④</text>
+      <text class="svg-s" x="62" y="180">편집 서열을 가진 3′ flap과 기존 서열의 5′ flap이 경쟁하며, 5′ flap이 제거되면 편집이 통합된다.</text>
+      <text class="svg-l" x="40" y="204">⑤</text>
+      <text class="svg-s" x="62" y="204">남은 이형이중가닥(heteroduplex)이 수선되면서 편집이 양쪽 가닥에 고정된다.</text>
+
+      <rect x="40" y="220" width="680" height="34" rx="3" fill="#fbf5ea" stroke="#ecdfc6"/>
+      <text class="svg-s" x="56" y="241">④와 ⑤의 경쟁 구도가 효율을 결정한다. PE3는 ⑤ 단계에 개입하여 비편집 가닥을 절단한다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> pegRNA의 구성과 프라임 편집의 반응 단계. 편집 정보는 공여 DNA가 아니라 가이드 RNA 안에 들어 있으며, 역전사효소가 이를 DNA로 기록한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1</span>
+      <span class="fig-title">원리 검증: 시험관과 효모에서의 프라임 편집</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>Cas9 nickase에 M-MLV 역전사효소를 융합하고, 표준 sgRNA를 확장한 pegRNA를 사용하였다. pegRNA는 표적 위치와 도입할 서열을 동시에 지정한다.</dd>
+      <dt>확인</dt>
+      <dd>단일가닥 절단으로 노출된 3′-OH 말단이 PBS와 결합하여 역전사를 개시하고, 편집 서열을 포함한 DNA 가닥이 합성됨을 시험관과 효모에서 확인하였다.</dd>
+      <dt>해석</dt>
+      <dd>공여 DNA 없이 임의의 서열을 표적 부위에 기록할 수 있다는 점이 확인되었다. 이후 과제는 효율과 산물 순도의 개선으로 옮겨간다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">PE1 → PE2</span>
+      <span class="fig-title">역전사효소 공학에 의한 효율 개선</span></div>
+    <dl>
+      <dt>PE1</dt>
+      <dd>야생형 M-MLV 역전사효소를 사용한 1세대 구성. 여러 좌위에서 편집이 가능하였으나 효율은 대체로 5% 이하로 낮았다.</dd>
+      <dt>변이 탐색</dt>
+      <dd>열안정성, 가공성, DNA:RNA 이형이중가닥 결합을 높이는 변이들을 조합하여 19종의 변이체를 비교하였다. D200N, L603W, T330P의 조합(M3)은 다섯 좌위 평균 약 6.8배의 효율 증가를 보였다.</dd>
+      <dt>PE2</dt>
+      <dd>M3에 T306K와 W313F를 추가한 오중변이 역전사효소를 Cas9 H840A nickase에 융합한 구성이다. 삽입과 결실에서도 PE1보다 효율이 높았으며, HEK3 좌위에 24 bp FLAG 태그를 삽입하는 반응에서 4.5%의 효율을 보여 PE1 대비 약 15배 개선되었다.</dd>
+      <dt>해석</dt>
+      <dd>표적 인식 부분은 그대로 두고 합성 효소만 개량하여 효율을 높였다. 프라임 편집의 속도 결정 단계가 역전사 과정에 있음을 시사한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="PE1 PE2 PE3 PE3b 구성 비교 모식도">
+      <text class="svg-t" x="40" y="28">PE1</text>
+      <rect x="110" y="12" width="150" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="124" y="29" fill="#1d4e6f">Cas9 nickase (H840A)</text>
+      <rect x="260" y="12" width="150" height="26" rx="3" fill="#f7dcd9" stroke="#c9847b"/>
+      <text class="svg-s" x="276" y="29" fill="#8a3a2e">야생형 M-MLV RT</text>
+      <text class="svg-s" x="424" y="29">효율 대체로 5% 이하</text>
+
+      <text class="svg-t" x="40" y="74">PE2</text>
+      <rect x="110" y="58" width="150" height="26" rx="3" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="124" y="75" fill="#1d4e6f">Cas9 nickase (H840A)</text>
+      <rect x="260" y="58" width="150" height="26" rx="3" fill="#f3c9c2" stroke="#b56b5e"/>
+      <text class="svg-s" x="272" y="75" fill="#8a3a2e">개량 RT (오중변이)</text>
+      <text class="svg-s" x="424" y="75">합성 효율 개선</text>
+
+      <text class="svg-t" x="40" y="120">PE3</text>
+      <rect x="110" y="104" width="300" height="26" rx="3" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="150" y="121" fill="#1d4e6f">PE2 + 비편집 가닥을 절단하는 보조 sgRNA</text>
+      <text class="svg-s" x="424" y="121">HEK293T에서 통상 20–50%, 삽입·결실 1–10%</text>
+
+      <text class="svg-t" x="40" y="166">PE3b</text>
+      <rect x="110" y="150" width="300" height="26" rx="3" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="130" y="167" fill="#3a6b4a">편집된 서열에만 결합하는 보조 sgRNA 사용</text>
+      <text class="svg-s" x="424" y="167">두 절단의 시차로 삽입·결실 감소</text>
+      <text class="svg-s" x="110" y="196">PE3는 ⑤ 단계의 가닥 선택을 편집 쪽으로 유도하지만, 두 가닥을 동시에 절단하면 삽입·결실이 늘어난다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 세대별 프라임 편집기의 구성. PE2까지는 단백질 공학, PE3부터는 세포의 수선 반응을 유도하는 전략이 추가된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">PE3 / PE3b</span>
+      <span class="fig-title">비편집 가닥 절단에 의한 효율 증가와 부산물 제어</span></div>
+    <dl>
+      <dt>PE3</dt>
+      <dd>편집된 가닥의 반대편, 즉 비편집 가닥에 단일가닥 절단을 도입하는 보조 sgRNA를 추가하였다. 세포가 절단된 가닥을 재합성할 때 편집된 가닥을 주형으로 사용하므로 편집이 고정된다. HEK293T에서 편집률은 통상 20–50%였고 삽입·결실은 1–10% 수준이었다.</dd>
+      <dt>PE3b</dt>
+      <dd>보조 sgRNA가 편집이 완료된 서열에만 결합하도록 설계하여, 두 가닥의 절단이 동시에 존재하는 시간을 줄였다. 삽입·결실 생성률이 감소하였다.</dd>
+      <dt>해석</dt>
+      <dd>효율과 산물 순도는 상충 관계에 있으며, 두 절단의 시간적 순서를 설계 변수로 사용할 수 있다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">적용 범위</span>
+      <span class="fig-title">편집 유형, 세포 종류, 오프타깃</span></div>
+    <dl>
+      <dt>편집 유형</dt>
+      <dd>인간 세포에서 175건 이상의 편집을 수행하였으며, 12종의 점돌연변이 전부와 표적 삽입 및 결실을 공여 DNA 없이 도입하였다.</dd>
+      <dt>질환 모델</dt>
+      <dd>겸상적혈구병의 원인 변이와 테이-삭스병의 삽입 변이를 각각 교정 및 도입하는 편집을 인간 세포에서 수행하였다.</dd>
+      <dt>세포 범위</dt>
+      <dd>분열하지 않는 1차 마우스 피질 뉴런에서도 편집이 확인되었다. 상동지정수선과 달리 세포 주기에 의존하지 않는다.</dd>
+      <dt>오프타깃</dt>
+      <dd>Cas9 뉴클레아제에서 알려진 오프타깃 부위에서 프라임 편집의 편집 빈도는 훨씬 낮았다. 표적 부위가 스페이서, PBS, 역전사 주형의 세 단계에서 각각 확인되어야 편집이 완성되기 때문이다.</dd>
+      <dt>해석</dt>
+      <dd>표적 인식이 다단계로 중복되어 있다는 점이 특이성의 구조적 근거이다. 같은 이유로 pegRNA 설계가 복잡해지고 좌위별 최적화가 필요하다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>구성</th><td>Cas9 H840A nickase에 개량 M-MLV 역전사효소를 융합하고, 편집 정보를 담은 pegRNA로 표적과 서열을 동시에 지정한다.</td></tr>
+      <tr><th>적용 범위</th><td>12종의 점돌연변이 전부와 짧은 삽입·결실을 이중가닥 절단과 공여 DNA 없이 도입할 수 있다.</td></tr>
+      <tr><th>성능</th><td>PE3 기준으로 HEK293T에서 통상 20–50%의 편집률과 1–10%의 삽입·결실을 보였다.</td></tr>
+      <tr><th>특이성</th><td>표적 인식이 스페이서, PBS, 역전사 주형의 세 단계에 분산되어 있어 알려진 Cas9 오프타깃 부위에서의 편집이 낮았다.</td></tr>
+      <tr><th>남은 과제</th><td>좌위별 pegRNA 최적화, 긴 서열의 삽입, 전달 방법, 조직 내 효율.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    프라임 편집은 이후 pegRNA 안정화(epegRNA), 불일치 수선 억제를 결합한 PE4·PE5, 긴 서열 삽입을 위한 재조합효소 결합 전략 등으로 확장되었다. 염기편집이 특정 전환에 대해 높은 효율을 보이는 반면 프라임 편집은 적용 범위가 넓다는 상호 보완적 관계가 형성되었다(제2강).
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>편집 효율이 좌위와 세포주에 따라 크게 달라지며, PBS와 역전사 주형의 길이를 좌위마다 최적화해야 한다.</li>
+    <li>PE3는 효율을 높이는 대신 삽입·결실을 증가시킨다. 효율과 산물 순도를 동시에 최적화하기 어렵다.</li>
+    <li>본 연구의 삽입·결실 범위는 수십 염기 수준이며, 유전자 크기의 삽입은 다루지 못한다.</li>
+    <li>단백질과 pegRNA의 크기가 커서 바이러스 벡터를 이용한 생체 내 전달이 제약된다.</li>
+    <li>대부분의 실험이 배양 세포주에서 수행되었고, 생체 내 효율과 장기 안전성은 본 연구의 범위를 벗어난다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>pegRNA에서 PBS 길이와 역전사 주형 길이는 각각 어떤 단계에 영향을 주는지 구분하여 설명하라.
+      <span class="sub">검토 사항: PBS는 프라이머 결합의 안정성, 역전사 주형은 합성될 서열과 flap의 길이를 결정한다.</span></li>
+    <li>프라임 편집이 Cas9 뉴클레아제보다 알려진 오프타깃 부위에서 편집 빈도가 낮은 이유를 표적 인식 단계의 수로 설명하라.</li>
+    <li>PE3에서 보조 절단이 효율을 높이는 동시에 삽입·결실을 늘리는 이유를 설명하고, PE3b가 이를 완화하는 원리를 기술하라.
+      <span class="sub">검토 사항: 두 단일가닥 절단이 동시에 존재할 때 생기는 결과.</span></li>
+    <li>동일한 점돌연변이를 교정한다고 할 때 염기편집과 프라임 편집 중 무엇을 선택할지 판단하는 기준을 제시하라.</li>
+    <li>분열하지 않는 뉴런에서도 편집이 가능하다는 결과가 치료 적용에서 갖는 의미를 논하라.
+      <span class="sub">검토 사항: 상동지정수선의 세포 주기 의존성.</span></li>
+    <li>프라임 편집의 효율이 좌위마다 다른 원인으로 생각할 수 있는 요인을 염색질 구조, 서열 문맥, 수선 경로의 측면에서 각각 제시하고, 이를 검증할 실험을 설계하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>pegRNA</dt><dd>prime editing guide RNA. 스페이서, 스캐폴드, 역전사 주형, PBS로 구성된다.</dd></div>
+    <div><dt>PBS</dt><dd>primer binding site. 절단으로 노출된 3′ 말단과 염기쌍을 형성하여 역전사를 개시시키는 구간.</dd></div>
+    <div><dt>역전사 주형</dt><dd>도입할 편집 서열을 담고 있으며 역전사효소가 읽어 DNA로 합성하는 구간.</dd></div>
+    <div><dt>M-MLV RT</dt><dd>몰로니 마우스 백혈병 바이러스 유래 역전사효소. 본 연구에서 오중변이체로 개량되었다.</dd></div>
+    <div><dt>3′ flap / 5′ flap</dt><dd>역전사로 새로 합성된 가닥과 기존 가닥이 각각 형성하는 단일가닥 돌출부.</dd></div>
+    <div><dt>이형이중가닥</dt><dd>두 가닥의 서열이 일치하지 않는 상태. 수선 결과에 따라 편집이 고정되거나 소실된다.</dd></div>
+    <div><dt>PE1 / PE2</dt><dd>역전사효소의 종류로 구분되는 1세대와 2세대 프라임 편집기.</dd></div>
+    <div><dt>PE3 / PE3b</dt><dd>비편집 가닥을 절단하는 보조 sgRNA를 추가한 구성. PE3b는 편집된 서열에만 결합한다.</dd></div>
+    <div><dt>검색-교체</dt><dd>표적 검색과 서열 교체 정보를 하나의 가이드 RNA에 통합한 설계를 가리키는 표현.</dd></div>
+    <div><dt>ClinVar</dt><dd>사람의 유전 변이와 임상적 의미를 정리한 공개 데이터베이스.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Komor AC, et al. Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage. <em>Nature</em> 2016. <span class="pm">PMID 27096365</span>
+      <span class="note">제2강의 염기편집. 비교 대상이 되는 선행 기술.</span></li>
+    <li>Chen PJ, et al. Enhanced prime editing systems by manipulating cellular determinants of editing outcomes. <em>Cell</em> 2021. <span class="pm">PMID 34653350</span>
+      <span class="note">불일치 수선 억제를 결합한 PE4·PE5.</span></li>
+    <li>Nelson JW, et al. Engineered pegRNAs improve prime editing efficiency. <em>Nat Biotechnol</em> 2022. <span class="pm">PMID 34608327</span>
+      <span class="note">pegRNA 3′ 말단 안정화(epegRNA).</span></li>
+    <li>Anzalone AV, et al. Programmable deletion, replacement, integration and inversion of large DNA sequences with twin prime editing. <em>Nat Biotechnol</em> 2022. <span class="pm">PMID 34887556</span>
+      <span class="note">긴 서열을 다루기 위한 확장.</span></li>
+    <li>Jinek M, et al. A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. <em>Science</em> 2012. <span class="pm">PMID 22745249</span>
+      <span class="note">제1강. Cas9 절단 기작의 기초.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제3강 (C08-L03)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L05 · lin-4와 최초의 miRNA 발견</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제5강 &nbsp;C08-L05</span>
+  </div>
+  <h1>lin-4와 최초의 miRNA 발견</h1>
+  <p class="subtitle">단백질을 암호화하지 않는 유전자가 22 염기 RNA를 만들어 표적 mRNA의 3′UTR에 결합한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Lee RC, Feinbaum RL, Ambros V.</span>
+      <span class="ttl">The C. elegans heterochronic gene lin-4 encodes small RNAs with antisense complementarity to lin-14.</span>
+      <em>Cell</em>. 1993 Dec 3;75(5):843–54.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/8252621/" target="_blank" rel="noopener">8252621</a></span><span class="tag">DOI <a href="https://doi.org/10.1016/0092-8674(93)90529-y" target="_blank" rel="noopener">10.1016/0092-8674(93)90529-y</a></span><span class="tag">2024년 노벨생리의학상 연계</span><span class="tag">동반 논문 Wightman et al. PMID 8252622</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>이시성(heterochronic) 돌연변이 분석이 발달 시간 조절 유전자를 어떻게 정의하는지 설명한다.</li>
+    <li>lin-4가 단백질을 암호화하지 않는다는 결론이 어떤 세 가지 독립적 근거에서 나왔는지 서술한다.</li>
+    <li>lin-4L과 lin-4S의 관계, 그리고 lin-14 3′UTR 반복 요소와의 불완전 상보성을 설명한다.</li>
+    <li>불완전 상보 결합에 근거한 조절 모형의 설명력과 당시 검증되지 않은 부분을 구분하여 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    선충의 발달은 네 번의 유충기(L1–L4)를 거치며, 각 시기마다 세포 계보가 정해진 순서로 진행된다. 이시성 유전자는 이 순서의 <em>시점</em>을 조절한다. lin-4 기능 상실 돌연변이체에서는 L1기에 고유한 세포 계보 양상이 이후 시기에 반복되며, lin-14 기능획득 돌연변이체도 같은 표현형을 보인다. 반대로 lin-14 결손 돌연변이체는 lin-4 돌연변이체와 반대 표현형을 보이고 lin-4에 대해 완전히 상위성을 가진다.
+  </p>
+  <p>
+    이 유전학적 관계는 lin-4가 lin-14의 음성 조절자임을 뜻한다. LIN-14 단백질은 정상적으로 L1기에 높고 이후 감소하지만, lin-4 돌연변이체에서는 발달 후기까지 비정상적으로 높게 유지된다. 한편 lin-14 기능획득 돌연변이는 대부분 3′UTR에 위치하는 것으로 지도화되어 있었다. 즉 조절은 전사 수준이 아니라 3′UTR을 매개로 한 전사 후 단계에서 일어날 가능성이 높았다. 남은 질문은 lin-4가 만드는 산물이 무엇인가였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">무엇을 기대하고 있었는가</div>
+    <p>
+      당시의 표준적 기대는 lin-4가 전사인자나 RNA 결합 단백질을 암호화하리라는 것이었다. 유전자를 클로닝하여 열린 해독틀을 찾고 단백질을 동정하는 것이 통상적 경로였다. 이 논문의 결과가 예상 밖이었던 이유는, 클로닝과 서열분석을 모두 수행했는데도 암호화되는 단백질이 존재하지 않았다는 데 있다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>저자들은 다음 순서로 접근하였다.</p>
+  <ol>
+    <li><strong>위치 확정</strong>: lin-4 활성을 담당하는 최소 DNA 구간은 어디인가.</li>
+    <li><strong>산물의 정체</strong>: 그 구간은 단백질을 암호화하는가.</li>
+    <li><strong>전사체 동정</strong>: 그 구간에서 어떤 RNA가 만들어지는가.</li>
+    <li><strong>작용 방식</strong>: 그 RNA는 lin-14와 어떤 분자적 관계를 갖는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>유전적 지도화와 형질전환 구제</strong>: lin-4를 LGII의 bli-3와 dpy-10 사이로 지도화하고, 코스미드와 하위 클론을 선충에 도입하여 lin-4(e912) 표현형이 구제되는 최소 단편을 좁혔다.</li>
+    <li><strong>결실 대립유전자 분석</strong>: 결실 대립유전자 e972의 DNA를 서던 분석하여 해당 구간이 소실되었음을 확인하고 lin-4가 단일 copy 유전자임을 확인하였다.</li>
+    <li><strong>종간 서열 비교</strong>: C. elegans, C. briggsae, C. remanei, C. vulgaris 네 종의 lin-4 영역 서열을 정렬하여 보존 블록과 해독틀을 조사하였다.</li>
+    <li><strong>해독틀 파괴 변이</strong>: 구제 단편에 종결코돈 도입, 개시코돈 치환, 염기 삽입에 의한 해독틀 이동을 각각 도입하고 구제 능력을 시험하였다.</li>
+    <li><strong>전사체 검출과 말단 지도화</strong>: 노던 분석과 RNase 보호 분석으로 RNA를 검출하고, 프라이머 연장과 S1 지도화로 5′·3′ 말단을 결정하였다.</li>
+    <li><strong>상보성 분석</strong>: lin-4 서열과 lin-14 3′UTR의 반복 요소를 정렬하고, 종간 보존된 상보성만을 추출하여 이중가닥 형성 가능성을 평가하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="lin-4 좌위의 구제 단편과 두 전사체 구조 모식도">
+      <text class="svg-t" x="40" y="26">구제 단편의 축소</text>
+      <rect x="40" y="38" width="560" height="18" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="610" y="52">코스미드 영역</text>
+      <rect x="150" y="62" width="300" height="18" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="460" y="76">3.2 kb 하위 클론</text>
+      <rect x="236" y="86" width="128" height="18" fill="#b03a2e"/>
+      <text class="svg-s" x="374" y="100" fill="#8a3a2e">693 bp SalI 단편 — 양쪽 방향 모두 구제</text>
+
+      <line x1="40" y1="118" x2="720" y2="118" stroke="#dfe3e8"/>
+      <text class="svg-t" x="40" y="142">693 bp 안의 구조</text>
+
+      <rect x="40" y="152" width="400" height="22" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <rect x="92" y="152" width="58" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+      <rect x="236" y="152" width="58" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="96" y="167" fill="#8a5a1a">보존 블록 1</text>
+      <text class="svg-s" x="240" y="167" fill="#8a5a1a">보존 블록 2</text>
+      <text class="svg-s" x="452" y="167">두 블록 모두 lin-14에 상보적이다. 보존된 해독틀은 없다.</text>
+
+      <line x1="92" y1="186" x2="250" y2="186" stroke="#1d4e6f" stroke-width="3.4"/>
+      <text class="svg-s" x="258" y="190" fill="#1d4e6f">lin-4L 약 61 nt (513번 T ~ 573번 C)</text>
+      <line x1="92" y1="206" x2="148" y2="206" stroke="#b03a2e" stroke-width="3.4"/>
+      <text class="svg-s" x="258" y="210" fill="#8a3a2e">lin-4S 약 22 nt — 5′ 말단이 lin-4L과 동일하며 매우 풍부하다</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> lin-4 좌위의 구제 단편과 두 전사체. 최소 구제 단편은 693 bp이며 삽입 방향에 무관하게 작동한다. 이 안에 두 개의 보존 블록이 있고, 그 영역에서 61 염기와 22 염기의 두 RNA가 만들어진다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1–2</span>
+      <span class="fig-title">최소 구제 단편의 확정</span></div>
+    <dl>
+      <dt>지도화</dt>
+      <dd>lin-4는 LGII의 bli-3와 dpy-10 사이에 위치하였다. 코스미드에서 하위 클론으로 좁혀 3.2 kb 단편이 lin-4(e912)를 구제함을 확인하였다.</dd>
+      <dt>최소 단편</dt>
+      <dd>최종적으로 693 bp SalI 단편이 구제 활성을 보였으며, 삽입 방향에 관계없이 작동하였다.</dd>
+      <dt>단일 copy</dt>
+      <dd>결실 대립유전자 e972의 DNA에서는 해당 탐침의 신호가 약해지고 이동하여 결실이 확인되었다. lin-4는 단일 copy 유전자이다.</dd>
+      <dt>해석</dt>
+      <dd>구제 활성이 693 bp에 들어 있고 방향에 무관하다는 점은, 이 단편이 자체 프로모터를 포함한 완결된 전사 단위임을 시사한다. 단백질 암호화 유전자로는 매우 작은 크기이다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 3</span>
+      <span class="fig-title">lin-4는 단백질을 암호화하지 않는다</span></div>
+    <dl>
+      <dt>종간 비교</dt>
+      <dd>네 종의 lin-4 영역 서열은 높은 보존성을 보였으나, 보존된 해독틀은 존재하지 않았다. 또한 보존 영역에서 단백질 암호 서열의 특징인 세 번째 자리 축퇴성이 관찰되지 않았다.</dd>
+      <dt>해독틀 파괴</dt>
+      <dd>53번과 111번 위치에 종결코돈을 도입하고, 546번의 ATG를 ACG로 바꾸고, 90번과 259번에 염기 삽입으로 해독틀을 이동시켰다. 이 모든 변이 구조물이 여전히 lin-4(e912)를 구제하였다.</dd>
+      <dt>cDNA 탐색</dt>
+      <dd>해당 영역에서 단백질 암호화 전사체는 발견되지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>세 가지 독립적 근거가 같은 방향을 가리킨다. 서열 보존의 양상, 변이 구조물의 구제 능력, cDNA의 부재이다. 기능 단위는 단백질이 아니라 RNA 자체이다.</dd>
+      <dt>점돌연변이</dt>
+      <dd>기능 상실 점돌연변이 대립유전자(ma161)는 693 bp 구간에서 발견된 유일한 변화로, 517번 염기의 C→T 전환이었다. 이 염기는 두 전사체의 5′ 쪽 다섯 번째 뉴클레오타이드이자 lin-14 상보 블록 안에 위치한다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 5–7</span>
+      <span class="fig-title">두 개의 작은 RNA: lin-4L과 lin-4S</span></div>
+    <dl>
+      <dt>검출</dt>
+      <dd>노던 분석과 RNase 보호 분석에서 두 종류의 작은 RNA가 검출되었다. 야생형과 구제된 계통에서는 존재하였고 결실 대립유전자 e972에서는 검출되지 않았다.</dd>
+      <dt>크기</dt>
+      <dd>긴 쪽(lin-4L)은 약 61 염기, 짧은 쪽(lin-4S)은 약 22 염기였다. lin-4L은 야생형에서 거의 검출되지 않고 구제 계통에서 증가하였으며, lin-4S는 매우 풍부하였다.</dd>
+      <dt>말단 지도화</dt>
+      <dd>프라이머 연장과 S1 지도화 결과 lin-4L의 5′ 말단은 513번 T, 3′ 말단은 573번 C로 결정되었다. lin-4S는 동일한 5′ 말단에서 시작하며 lin-4L의 처음 22 염기와 일치한다. S1 자료에서는 lin-4S 양 말단에 1–2 염기의 불확실성이 남는다.</dd>
+      <dt>구조 예측</dt>
+      <dd>lin-4L에 대한 2차 구조 예측에서는 lin-14 상보 염기 대부분이 줄기 구조 안에 묻히는 형태가 제시되었다. lin-4S는 말단이 확정되지 않아 구조 예측이 제시되지 않았다.</dd>
+      <dt>해석</dt>
+      <dd>두 RNA의 5′ 말단이 같고 짧은 쪽이 긴 쪽의 일부라는 관계는 전구체와 성숙체의 관계를 시사한다. 다만 이 논문에서 가공(processing) 경로가 직접 증명되지는 않았다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 248" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="lin-4 RNA와 lin-14 3prime UTR 반복 요소의 불완전 상보 결합 모식도">
+      <text class="svg-t" x="40" y="24">lin-14 mRNA의 구조</text>
+      <rect x="40" y="36" width="150" height="22" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="78" y="52" fill="#1d4e6f">암호화 영역</text>
+      <rect x="190" y="36" width="440" height="22" fill="#f7f8fa" stroke="#b9c2cb"/>
+      <text class="svg-s" x="196" y="52">3′UTR</text>
+      <g fill="#fbf5ea" stroke="#d9a94c">
+        <rect x="226" y="40" width="36" height="14"/><rect x="278" y="40" width="36" height="14"/>
+        <rect x="330" y="40" width="36" height="14"/><rect x="382" y="40" width="36" height="14"/>
+        <rect x="434" y="40" width="36" height="14"/><rect x="486" y="40" width="36" height="14"/>
+        <rect x="538" y="40" width="36" height="14"/>
+      </g>
+      <text class="svg-s" x="226" y="76" fill="#8a5a1a">lin-4에 상보적인 반복 요소 7개 (C. briggsae와 보존)</text>
+
+      <line x1="40" y1="96" x2="720" y2="96" stroke="#dfe3e8"/>
+      <text class="svg-t" x="40" y="122">하나의 요소에서 일어나는 결합</text>
+
+      <text class="svg-s" x="40" y="150">lin-14 3′UTR</text>
+      <line x1="170" y1="146" x2="560" y2="146" stroke="#1d4e6f" stroke-width="2.6"/>
+      <text class="svg-s" x="40" y="196">lin-4 RNA</text>
+      <line x1="170" y1="192" x2="560" y2="192" stroke="#b03a2e" stroke-width="2.6"/>
+      <g stroke="#9aa4b0" stroke-width="1.2">
+        <line x1="182" y1="149" x2="182" y2="189"/><line x1="196" y1="149" x2="196" y2="189"/>
+        <line x1="210" y1="149" x2="210" y2="189"/><line x1="224" y1="149" x2="224" y2="189"/>
+        <line x1="238" y1="149" x2="238" y2="189"/><line x1="252" y1="149" x2="252" y2="189"/>
+        <line x1="266" y1="149" x2="266" y2="189"/><line x1="280" y1="149" x2="280" y2="189"/>
+        <line x1="294" y1="149" x2="294" y2="189"/><line x1="308" y1="149" x2="308" y2="189"/>
+      </g>
+      <path d="M322,146 q22,-16 44,0" fill="none" stroke="#1d4e6f" stroke-width="2.2"/>
+      <path d="M322,192 q22,16 44,0" fill="none" stroke="#b03a2e" stroke-width="2.2"/>
+      <text class="svg-s" x="314" y="128" fill="#6a7482">bulge</text>
+      <g stroke="#9aa4b0" stroke-width="1.2">
+        <line x1="380" y1="149" x2="380" y2="189"/><line x1="394" y1="149" x2="394" y2="189"/>
+        <line x1="408" y1="149" x2="408" y2="189"/><line x1="422" y1="149" x2="422" y2="189"/>
+        <line x1="436" y1="149" x2="436" y2="189"/>
+      </g>
+      <path d="M450,146 q30,-18 60,0" fill="none" stroke="#1d4e6f" stroke-width="2.2"/>
+      <path d="M450,192 q30,18 60,0" fill="none" stroke="#b03a2e" stroke-width="2.2"/>
+      <g stroke="#9aa4b0" stroke-width="1.2">
+        <line x1="524" y1="149" x2="524" y2="189"/><line x1="538" y1="149" x2="538" y2="189"/>
+        <line x1="552" y1="149" x2="552" y2="189"/>
+      </g>
+      <text class="svg-s" x="40" y="224">완전한 이중가닥이 아니라 불일치와 돌출부를 포함하며, 연속 상보 구간은 최대 10 염기이다.</text>
+      <text class="svg-s" x="40" y="240">lin-4 쪽의 보존된 비상보 5 염기(5′ACCUC)는 예측 이중가닥에서 바깥으로 밀려난다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> lin-4 RNA와 lin-14 3′UTR 반복 요소의 불완전 상보 결합. 7개 요소는 서로 조금씩 다르며, 내부에 길이와 서열이 다양한 비상보 구간을 포함한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 8–9</span>
+      <span class="fig-title">lin-14 3′UTR 반복 요소와의 불완전 상보성</span></div>
+    <dl>
+      <dt>상보 블록</dt>
+      <dd>lin-4 서열에는 lin-14 3′UTR의 반복 요소에 상보적인 두 블록이 있다. 첫 블록은 두 전사체의 5′ 말단에, 둘째 블록은 lin-4L 내부이자 lin-4S의 3′ 말단 부근에 위치한다.</dd>
+      <dt>요소의 수</dt>
+      <dd>lin-14 3′UTR에는 이 반복 요소가 7개 존재하며, C. elegans와 C. briggsae 사이에서 보존되어 있다.</dd>
+      <dt>결합의 성격</dt>
+      <dd>상보성은 완전하지 않다. 결실된 염기와 비상보 염기가 섞여 있으며, 연속 상보 구간은 최대 10 염기이다. lin-4 쪽의 보존된 비상보 5 염기(5′ACCUC)는 예측 이중가닥 바깥으로 밀려난다.</dd>
+      <dt>모형</dt>
+      <dd>저자들은 lin-4 RNA가 lin-14 mRNA의 3′UTR에 염기쌍으로 결합하여 번역을 음성 조절한다는 모형을 제시하였다.</dd>
+      <dt>동반 논문</dt>
+      <dd>같은 호에 실린 동반 논문은 lin-14 3′UTR이 lin-4 의존적 시간 조절에 필요충분하며, 그 안에 lin-4에 상보적인 7개 요소가 있음을 보고하였다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>유전자 산물</th><td>lin-4는 단백질이 아니라 약 22 염기와 약 61 염기의 작은 RNA를 만든다. 짧은 쪽은 긴 쪽의 5′ 부분과 일치한다.</td></tr>
+      <tr><th>작용 방식</th><td>lin-4 RNA는 lin-14 mRNA 3′UTR의 7개 반복 요소에 불완전하게 상보적으로 결합한다.</td></tr>
+      <tr><th>조절 수준</th><td>조절은 전사가 아니라 3′UTR을 매개로 한 전사 후 단계에서 일어난다.</td></tr>
+      <tr><th>결합의 특성</th><td>완전한 이중가닥이 아니라 돌출부와 불일치를 포함하며, 연속 상보 구간은 최대 10 염기이다.</td></tr>
+      <tr><th>당시 미해결</th><td>가공 경로, 결합 이후의 분자적 결과, 다른 생물에서의 일반성은 확인되지 않았다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    발표 당시 lin-4는 선충의 발달 시계에 특유한 예외로 받아들여졌다. 2000년에 두 번째 이시성 작은 RNA인 let-7이 보고되고 그것이 여러 동물종에서 보존되어 있음이 확인되면서 상황이 바뀌었고, 이어 다수의 작은 조절 RNA가 동정되어 microRNA라는 범주가 성립하였다. 현재 miRNA는 사람 유전체에서 수백 종이 알려져 있으며 대부분의 단백질 암호화 유전자가 그 조절 대상으로 추정된다. 불완전 상보 결합이라는 이 논문의 관찰은 miRNA 표적 예측에서 seed 영역 개념으로 이어졌다. Ambros와 Ruvkun은 2024년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>lin-4L에서 lin-4S가 생성되는 가공 경로가 직접 증명되지 않았다. 두 RNA의 관계는 말단 일치에서 추론된 것이다.</li>
+    <li>결합 이후 번역이 어떻게 억제되는지, mRNA가 분해되는지 여부는 밝혀지지 않았다. 제시된 것은 결합 모형까지이다.</li>
+    <li>lin-4 RNA와 lin-14 mRNA의 직접 결합이 생체 내에서 관찰된 것은 아니며, 서열 상보성과 유전학적 관계에서 추론되었다.</li>
+    <li>결과는 선충의 한 유전자 쌍에 국한되며, 일반적 조절 기작인지는 이 논문에서 판단할 수 없었다.</li>
+    <li>lin-4S의 말단에 1–2 염기의 불확실성이 남아 있어 2차 구조 예측이 제시되지 못하였다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>lin-4가 단백질을 암호화하지 않는다는 결론을 뒷받침한 세 가지 근거를 들고, 각각이 단독으로는 왜 불충분한지 설명하라.
+      <span class="sub">검토 사항: 보존된 해독틀의 부재, 해독틀 파괴 변이의 구제, cDNA의 부재.</span></li>
+    <li>구제 단편이 삽입 방향에 무관하게 작동한다는 관찰에서 무엇을 추론할 수 있는가.</li>
+    <li>기능 상실 점돌연변이가 두 전사체의 5′ 쪽 다섯 번째 염기이자 lin-14 상보 블록 안에 있다는 사실은 모형을 어떻게 뒷받침하는가.
+      <span class="sub">검토 사항: 이후 miRNA 연구에서 seed 영역이라 불리게 되는 위치와 비교하라.</span></li>
+    <li>lin-4와 lin-14의 결합이 완전한 상보가 아니라는 점은 조절 체계에 어떤 결과를 가져오는가. 장점과 단점을 모두 제시하라.
+      <span class="sub">검토 사항: 하나의 조절 RNA가 가질 수 있는 표적의 수, 그리고 표적 예측의 난이도.</span></li>
+    <li>3′UTR에 동일한 요소가 7개 반복되어 있는 구조의 기능적 의미를 가설로 제시하고, 이를 검증할 실험을 설계하라.</li>
+    <li>제4강의 RNA 간섭과 본 강의의 lin-4는 모두 작은 RNA에 의한 유전자 억제이다. 두 체계의 상보성 정도, 표적 부위, 결과를 비교하고 공통 기구가 존재할 가능성을 논하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>이시성 유전자</dt><dd>발달 사건의 시점을 조절하는 유전자. 돌연변이 시 세포 계보의 순서가 반복되거나 생략된다.</dd></div>
+    <div><dt>lin-4L / lin-4S</dt><dd>lin-4 좌위에서 만들어지는 약 61 염기와 약 22 염기의 RNA. 5′ 말단이 동일하다.</dd></div>
+    <div><dt>3′UTR</dt><dd>mRNA의 번역 종결 이후 비번역 영역. 전사 후 조절 신호가 집중되는 부위이다.</dd></div>
+    <div><dt>상위성(epistasis)</dt><dd>두 돌연변이를 함께 가질 때 한쪽 표현형만 나타나는 관계. 경로상의 순서를 추론하는 근거가 된다.</dd></div>
+    <div><dt>형질전환 구제</dt><dd>클로닝한 DNA를 도입하여 돌연변이 표현형을 정상으로 되돌리는 실험. 유전자의 위치 확정에 사용된다.</dd></div>
+    <div><dt>RNase 보호 분석</dt><dd>표지 탐침과 혼성화한 뒤 단일가닥을 분해하여 전사체의 존재와 길이를 확인하는 방법.</dd></div>
+    <div><dt>프라이머 연장 / S1 지도화</dt><dd>전사체의 5′ 및 3′ 말단 위치를 염기 수준에서 결정하는 방법.</dd></div>
+    <div><dt>돌출부(bulge)</dt><dd>이중가닥에서 짝을 이루지 못하고 밀려난 염기 구간.</dd></div>
+    <div><dt>seed 영역</dt><dd>miRNA 5′ 쪽의 짧은 구간으로 표적 인식에 결정적인 부분. 본 논문 이후에 정립된 개념이다.</dd></div>
+    <div><dt>microRNA</dt><dd>약 22 염기의 내재성 조절 RNA. lin-4가 최초의 사례이다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Wightman B, Ha I, Ruvkun G. Posttranscriptional regulation of the heterochronic gene lin-14 by lin-4 mediates temporal pattern formation in C. elegans. <em>Cell</em> 1993. <span class="pm">PMID 8252622</span>
+      <span class="note">동반 논문. lin-14 3′UTR이 시간 조절에 필요충분하며 7개 상보 요소를 포함함을 보였다.</span></li>
+    <li>Reinhart BJ, et al. The 21-nucleotide let-7 RNA regulates developmental timing in Caenorhabditis elegans. <em>Nature</em> 2000. <span class="pm">PMID 10706289</span>
+      <span class="note">두 번째 이시성 작은 RNA.</span></li>
+    <li>Pasquinelli AE, et al. Conservation of the sequence and temporal expression of let-7 heterochronic regulatory RNA. <em>Nature</em> 2000. <span class="pm">PMID 11081512</span>
+      <span class="note">let-7의 종간 보존. 작은 RNA가 일반적 조절자라는 인식의 전환점.</span></li>
+    <li>Lagos-Quintana M, et al. Identification of novel genes coding for small expressed RNAs. <em>Science</em> 2001. <span class="pm">PMID 11679670</span>
+      <span class="note">다수의 microRNA 동정.</span></li>
+    <li>Fire A, et al. Potent and specific genetic interference by double-stranded RNA in Caenorhabditis elegans. <em>Nature</em> 1998. <span class="pm">PMID 9486653</span>
+      <span class="note">제4강. 외래 이중가닥 RNA에 의한 침묵.</span></li>
+    <li>Bartel DP. MicroRNAs: target recognition and regulatory functions. <em>Cell</em> 2009. <span class="pm">PMID 19167326</span>
+      <span class="note">표적 인식 규칙에 관한 종설.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제5강 (C08-L05)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

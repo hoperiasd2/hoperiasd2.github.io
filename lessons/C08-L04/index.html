@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L04 · RNA 간섭: 이중가닥 RNA에 의한 유전자 침묵</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제4강 &nbsp;C08-L04</span>
+  </div>
+  <h1>RNA 간섭: 이중가닥 RNA에 의한 유전자 침묵</h1>
+  <p class="subtitle">이중가닥 RNA가 단일가닥보다 강력하게, 소량으로, 자손에게까지 유전자 발현을 억제한다</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Fire A, Xu S, Montgomery MK, Kostas SA, Driver SE, Mello CC.</span>
+      <span class="ttl">Potent and specific genetic interference by double-stranded RNA in Caenorhabditis elegans.</span>
+      <em>Nature</em>. 1998 Feb 19;391(6669):806–11.
+    </p>
+    <div class="cite-meta"><span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/9486653/" target="_blank" rel="noopener">9486653</a></span><span class="tag">DOI <a href="https://doi.org/10.1038/35888" target="_blank" rel="noopener">10.1038/35888</a></span><span class="tag">2006년 노벨생리의학상 연계</span></div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+  <ul>
+    <li>단일가닥 안티센스 RNA 가설로 설명되지 않는 관찰이 무엇이었는지 서술한다.</li>
+    <li>이중가닥 RNA의 효력을 단일가닥과 비교한 용량-반응 실험의 설계와 결과를 설명한다.</li>
+    <li>간섭의 표적이 성숙 mRNA임을 보인 논리(인트론·프로모터 대조군)를 재구성한다.</li>
+    <li>소량의 분자로 전신·유전적 효과가 나타난다는 관찰에서 촉매 또는 증폭 기작을 추론하는 과정을 평가한다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    1990년대 중반까지 세포에 RNA를 도입하여 내재 유전자의 기능을 저해하는 실험은 여러 생물종에서 보고되어 있었다. 표준적인 설명은 안티센스 모델이었다. 즉 주입된 RNA가 표적 mRNA와 염기쌍을 형성하여 번역이나 안정성을 방해한다는 것이다.
+  </p>
+  <p>
+    그러나 선충에서는 이 모델로 설명되지 않는 관찰이 누적되어 있었다. 안티센스 RNA뿐 아니라 <strong>센스 RNA를 주입해도 억제가 일어났고</strong>, 효과의 크기가 실험마다 일정하지 않았다. 안티센스 모델이 옳다면 센스 가닥은 표적 mRNA와 염기쌍을 형성할 수 없으므로 효과가 없어야 한다. 저자들은 간섭을 일으키는 실체가 무엇인지, 즉 RNA의 구조와 전달 조건이 효력을 어떻게 결정하는지를 다시 물었다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">실험계의 선택</div>
+    <p>
+      표적으로 선택된 unc-22는 근육의 미세섬유 단백질을 암호화하며, 풍부하게 발현되지만 생존에 필수적이지는 않다. mRNA는 가로무늬근 세포당 수천 copy 수준으로 존재한다. 또한 활성 감소 정도와 표현형 사이의 관계가 이미 정량적으로 알려져 있었다. 부분적 기능 상실은 경련(twitching), 완전 상실은 더 심한 운동 장애로 나타난다. 따라서 표현형의 강도를 억제 정도의 눈금으로 사용할 수 있다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>저자들은 다음 질문을 차례로 검증하였다.</p>
+  <ol>
+    <li><strong>구조 요구성</strong>: 간섭을 일으키는 것은 단일가닥 RNA인가, 이중가닥 RNA인가.</li>
+    <li><strong>용량</strong>: 효과를 내는 데 필요한 분자 수는 몇 개인가. 화학량론적 결합으로 설명되는가.</li>
+    <li><strong>표적</strong>: 간섭은 DNA 수준인가 RNA 수준인가. RNA라면 성숙 mRNA인가 전구체인가.</li>
+    <li><strong>전달</strong>: 주입 부위에 국한되는가, 다른 조직과 자손에게도 전달되는가.</li>
+  </ol>
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+  <ul>
+    <li><strong>미세주입과 표현형 정량</strong>: 성체 선충의 생식소 또는 체강에 RNA를 주입하고, 주입 개체와 그 자손에서 표현형의 발생 빈도와 강도를 집계하였다.</li>
+    <li><strong>가닥 구조의 분리</strong>: unc-22의 742 염기 구간에 대응하는 센스 RNA와 안티센스 RNA를 각각 정제하고, 두 가닥을 혼성화한 이중가닥 시료와 효력을 비교하였다.</li>
+    <li><strong>용량-반응 분석</strong>: 주입 분자 수를 단계적으로 낮추며 효과가 유지되는 하한을 측정하였다.</li>
+    <li><strong>표적 부위 대조군</strong>: 프로모터 영역, 인트론 영역, 비관련 서열에 대응하는 이중가닥 RNA를 각각 주입하여 효과를 비교하였다.</li>
+    <li><strong>mRNA 직접 측정</strong>: 생식소와 초기 배아에 풍부한 mex-3 전사체를 표적으로 삼아 in situ 혼성화로 내재 mRNA의 잔존 여부를 관찰하였다.</li>
+    <li><strong>주입 부위 변경</strong>: 생식소 한쪽 팔, 머리 또는 꼬리 체강 등 서로 다른 부위에 주입하고 자손 전체의 표현형을 비교하였다.</li>
+    <li><strong>다른 유전자에서의 재현</strong>: unc-54, fem-1, hlh-1 및 gfp·lacZ 리포터를 대상으로 동일한 비교를 반복하였다.</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+  <figure>
+    <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="센스, 안티센스, 이중가닥 RNA의 간섭 효력 비교 모식도">
+      <text class="svg-t" x="40" y="26">unc-22 742 nt 구간에 대응하는 RNA 주입</text>
+      <text class="svg-s" x="40" y="44">막대 길이는 경련 표현형을 보인 자손의 비율을 개념적으로 나타낸다.</text>
+
+      <text class="svg-l" x="40" y="80">센스 단일가닥</text>
+      <rect x="180" y="66" width="440" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="180" y="66" width="12" height="20" fill="#b9c2cb"/>
+      <text class="svg-s" x="630" y="81">약 1%</text>
+
+      <text class="svg-l" x="40" y="118">안티센스 단일가닥</text>
+      <rect x="180" y="104" width="440" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="180" y="104" width="48" height="20" fill="#9aa4b0"/>
+      <text class="svg-s" x="630" y="119">약 11%</text>
+
+      <text class="svg-l" x="40" y="156">이중가닥</text>
+      <rect x="180" y="142" width="440" height="20" fill="#f2f3f5" stroke="#dfe3e8"/>
+      <rect x="180" y="142" width="432" height="20" fill="#b03a2e"/>
+      <text class="svg-s" x="630" y="157">거의 전부</text>
+
+      <text class="svg-s" x="180" y="186">단일가닥은 생식소당 3.6 × 10⁶ 분자라는 최고 용량에서만 위와 같은 수준을 보였다.</text>
+      <text class="svg-s" x="180" y="204">이중가닥은 가닥당 약 6 × 10⁴ 분자라는 최저 용량에서도 평균 100마리의 자손에서 경련을 일으켰다.</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> 가닥 구조에 따른 간섭 효력의 차이. 단일가닥은 최고 용량에서만 제한적 효과를 보인 반면, 이중가닥은 두 자릿수 낮은 용량에서 강한 효과를 나타냈다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 1</span>
+      <span class="fig-title">이중가닥 RNA가 단일가닥보다 훨씬 강력하다</span></div>
+    <dl>
+      <dt>실험</dt>
+      <dd>unc-22의 742 염기 구간에 대응하는 센스 RNA와 안티센스 RNA를 각각 정제하여 주입하고, 두 가닥을 섞어 만든 이중가닥과 비교하였다.</dd>
+      <dt>결과</dt>
+      <dd>정제된 단일가닥은 매우 높은 용량에서만 미미한 억제를 보였다. 생식소당 3.6 × 10⁶ 분자라는 최고 용량에서 센스는 자손의 약 1%, 안티센스는 약 11%에서만 경련을 유발하였다. 반면 이중가닥 혼합물은 가닥당 약 6 × 10⁴ 분자라는 최저 용량에서도 평균 100마리의 자손에서 경련을 일으켰다.</dd>
+      <dt>특이성</dt>
+      <dd>이중가닥 RNA로 유도된 표현형은 unc-22 기능 상실 돌연변이체와 구별되지 않았으며, 비관련 서열의 이중가닥 RNA는 효과가 없었다.</dd>
+      <dt>해석</dt>
+      <dd>효력의 차이가 수십 배 이상이므로, 기존 실험에서 관찰된 단일가닥의 효과는 시료에 미량 혼입된 이중가닥에서 비롯되었을 가능성이 높다. 안티센스 모델은 기각된다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 222" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="표적 부위에 따른 간섭 효과 비교 모식도">
+      <text class="svg-t" x="40" y="26">유전자 구조와 표적 구간</text>
+      <rect x="40" y="40" width="96" height="22" fill="#f2f3f5" stroke="#b9c2cb"/>
+      <text class="svg-s" x="58" y="56">프로모터</text>
+      <rect x="136" y="40" width="104" height="22" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="168" y="56" fill="#1d4e6f">엑손</text>
+      <rect x="240" y="40" width="72" height="22" fill="#fbf5ea" stroke="#d9a94c"/>
+      <text class="svg-s" x="256" y="56" fill="#8a5a1a">인트론</text>
+      <rect x="312" y="40" width="104" height="22" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-s" x="344" y="56" fill="#1d4e6f">엑손</text>
+      <text class="svg-s" x="430" y="56">전사 → 스플라이싱 → 성숙 mRNA</text>
+
+      <line x1="40" y1="82" x2="720" y2="82" stroke="#dfe3e8"/>
+      <text class="svg-l" x="40" y="108">dsRNA 표적 구간</text>
+      <text class="svg-l" x="430" y="108">자손의 표현형</text>
+
+      <text class="svg-s" x="40" y="134">엑손 (성숙 mRNA에 존재)</text>
+      <rect x="430" y="120" width="130" height="18" fill="#b03a2e"/>
+      <text class="svg-s" x="572" y="134" fill="#8a3a2e">강한 억제</text>
+
+      <text class="svg-s" x="40" y="162">인트론</text>
+      <rect x="430" y="148" width="8" height="18" fill="#b9c2cb"/>
+      <text class="svg-s" x="572" y="162">효과 없음</text>
+
+      <text class="svg-s" x="40" y="190">프로모터</text>
+      <rect x="430" y="176" width="8" height="18" fill="#b9c2cb"/>
+      <text class="svg-s" x="572" y="190">효과 없음</text>
+
+      <text class="svg-s" x="40" y="214">간섭의 표적은 유전자나 1차 전사체가 아니라 스플라이싱이 끝난 성숙 mRNA이다.</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 표적 구간에 따른 효과. 인트론과 프로모터에 대응하는 이중가닥 RNA는 효과가 없었고, 엑손 구간만이 억제를 일으켰다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 2</span>
+      <span class="fig-title">간섭의 표적은 성숙 mRNA이며, 전사체가 실제로 감소한다</span></div>
+    <dl>
+      <dt>부위 대조군</dt>
+      <dd>프로모터 영역이나 인트론 영역에 대응하는 이중가닥 RNA를 주입하면 효과가 나타나지 않았다. 효과는 성숙 mRNA에 포함되는 구간에 대응할 때만 관찰되었다.</dd>
+      <dt>mRNA 측정</dt>
+      <dd>표현형이 아니라 전사체 자체를 보기 위해, 생식소와 초기 배아에 풍부하여 in situ 혼성화가 용이한 mex-3를 표적으로 삼았다. mex-3 이중가닥 RNA를 주입한 개체의 배아에서는 내재 mex-3 mRNA가 검출되지 않았다. 반면 정제된 안티센스 RNA를 주입한 경우에는 상당량의 내재 mRNA가 남아 있었다.</dd>
+      <dt>해석</dt>
+      <dd>간섭은 전사 수준의 억제가 아니라 세포질에서 성숙 mRNA를 표적으로 하는 전사 후 기작이다. 번역 저해가 아니라 전사체의 소실이 일어난다는 점이 표현형과 독립적으로 확인되었다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 212" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="주입 부위와 자손 전달, 분자 수 희석 모식도">
+      <text class="svg-t" x="40" y="26">주입 부위와 효과 범위</text>
+      <ellipse cx="150" cy="86" rx="100" ry="40" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="104" y="76">성체 선충</text>
+      <circle cx="112" cy="98" r="7" fill="#b03a2e"/>
+      <text class="svg-s" x="126" y="102">생식소 주입</text>
+      <circle cx="206" cy="66" r="7" fill="#1d4e6f"/>
+      <text class="svg-s" x="166" y="56">체강(머리·꼬리) 주입</text>
+
+      <line x1="256" y1="86" x2="316" y2="86" stroke="#9aa4b0" stroke-width="1.8"/>
+      <polygon points="322,86 312,81 312,91" fill="#9aa4b0"/>
+
+      <rect x="336" y="56" width="330" height="60" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="352" y="80" fill="#3a6b4a">두 경우 모두 자손 전체에서 특이적 억제가 관찰되었다.</text>
+      <text class="svg-s" x="352" y="100" fill="#3a6b4a">주입하지 않은 쪽 생식소에서 나온 자손도 포함된다.</text>
+
+      <line x1="40" y1="140" x2="720" y2="140" stroke="#dfe3e8"/>
+      <text class="svg-t" x="40" y="166">희석 계산</text>
+      <text class="svg-s" x="40" y="186">unc-22의 발현은 약 500세포기 배아에서 시작된다. 이 시점이면 주입된 분자는 세포당 많아야 수 개 수준으로 희석된다.</text>
+      <text class="svg-s" x="40" y="204">세포당 수천 copy인 표적 mRNA를 화학량론적으로 결합하여 제거하는 것은 불가능하다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 전신 전달과 희석의 논증. 주입 부위와 무관하게 자손 전체가 영향을 받으며, 발현이 시작되는 시점의 분자 수는 표적 mRNA 수보다 훨씬 적다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">핵심 결과 3</span>
+      <span class="fig-title">소량으로 충분하며, 효과는 조직과 세대를 넘어 전달된다</span></div>
+    <dl>
+      <dt>용량의 하한</dt>
+      <dd>이중가닥 RNA는 매우 낮은 용량에서도 효과를 유지하였다. unc-22의 발현이 시작되는 약 500세포기 배아에서 주입 분자는 세포당 많아야 수 개로 희석된다.</dd>
+      <dt>화학량론의 배제</dt>
+      <dd>표적 mRNA가 가로무늬근 세포당 수천 copy로 존재하므로, 주입된 소수의 분자가 1:1 결합으로 이를 제거할 수는 없다. 따라서 간섭 과정에 촉매적 단계나 증폭 단계가 있다고 추론된다.</dd>
+      <dt>전신성</dt>
+      <dd>생식소 한쪽 팔에 주입해도, 머리나 꼬리의 체강에 주입해도 자손 전체에서 특이적 억제가 나타났다. 주입하지 않은 생식소에서 나온 자손도 영향을 받았다.</dd>
+      <dt>유전성</dt>
+      <dd>효과는 주입 개체뿐 아니라 자손에서도 관찰되었다. 주입 개체 자신의 표현형은 자손보다 약한 경우가 많았다.</dd>
+      <dt>일반성</dt>
+      <dd>unc-54, fem-1, hlh-1 및 gfp·lacZ 리포터에서도 이중가닥 RNA만이 억제를 일으켰다.</dd>
+      <dt>해석</dt>
+      <dd>전신 전달과 세대 간 전달은 간섭 신호가 세포 사이를 이동할 수 있음을 뜻한다. 이후 이 수송에 관여하는 유전자(sid 계열)와 증폭에 관여하는 RNA 의존 RNA 중합효소가 동정되었다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>구조 요구성</th><td>간섭을 일으키는 실체는 이중가닥 RNA이며, 정제된 단일가닥의 효과는 미미하다.</td></tr>
+      <tr><th>표적</th><td>효과는 성숙 mRNA에 대응하는 구간에서만 나타나고, 내재 전사체가 실제로 소실된다. 전사 후 기작이다.</td></tr>
+      <tr><th>화학량론</th><td>세포당 수 개 수준의 분자로 수천 copy의 mRNA가 제거되므로 촉매 또는 증폭 단계가 존재한다.</td></tr>
+      <tr><th>전달</th><td>효과는 주입 부위를 넘어 전신으로, 그리고 자손 세대로 전달된다.</td></tr>
+      <tr><th>명명</th><td>저자들은 이 현상을 RNA 간섭(RNA interference, RNAi)으로 명명하였다.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    이 논문은 기작을 직접 규명하지 않았으나, 기작이 갖추어야 할 조건을 실험적으로 좁혔다. 이후 긴 이중가닥 RNA가 약 21–23 염기의 작은 간섭 RNA(siRNA)로 절단되고, Dicer와 Argonaute를 포함하는 복합체가 상보적 mRNA를 절단한다는 분자 기작이 밝혀졌다. RNAi는 유전자 기능 연구의 표준 도구가 되었고, siRNA 기반 치료제로도 이어졌다. 또한 이 경로는 세포가 본래 가지고 있던 작은 RNA 조절계의 일부이며, 그 발견의 출발점이 제5강의 lin-4이다. Fire와 Mello는 2006년 노벨생리의학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+  <ol>
+    <li>기작을 직접 규명하지 않았다. 촉매·증폭 단계의 존재는 용량 논증에서 추론된 것이며, 관여 분자는 동정되지 않았다.</li>
+    <li>표현형 집계가 주요 판독 지표이며, 전사체의 직접 측정은 mex-3 한 사례에 국한된다.</li>
+    <li>억제의 정도가 완전한 결손과 동일한지, 즉 null에 준하는지는 유전자마다 다르며 정량적으로 확립되지 않았다.</li>
+    <li>선충은 간섭 신호의 전신 수송 능력이 특히 발달한 생물이다. 전신성과 유전성이 다른 종에도 일반화되는지는 이 논문의 범위를 벗어난다.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>센스 단일가닥 RNA 주입으로도 억제가 관찰된다는 기존 보고를 이 논문의 결과로 어떻게 설명할 수 있는가.
+      <span class="sub">검토 사항: 시험관 전사로 만든 RNA 시료에 혼입될 수 있는 것.</span></li>
+    <li>인트론과 프로모터 구간의 이중가닥 RNA가 효과가 없다는 결과로부터 간섭이 일어나는 세포 내 위치를 추론하라.</li>
+    <li>세포당 수 개의 분자로 수천 copy의 mRNA가 제거된다는 관찰에서 가능한 두 가지 설명(촉매, 증폭)을 구분하고, 이를 실험적으로 구별할 방법을 제안하라.
+      <span class="sub">검토 사항: 표적 서열 바깥으로 간섭이 번지는지 여부를 보는 실험.</span></li>
+    <li>효과가 자손에게 전달된다는 관찰은 어떤 분자가 생식세포를 통해 전달된다는 뜻인가. 이를 검증하기 위한 실험을 설계하라.</li>
+    <li>표현형 집계를 억제 정도의 지표로 사용할 때의 장점과 한계를 unc-22를 예로 들어 설명하라.</li>
+    <li>RNAi를 유전자 기능 연구의 도구로 사용할 때, 유전자 결손 돌연변이체 분석과 비교하여 어떤 해석상의 주의가 필요한가.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>RNA 간섭(RNAi)</dt><dd>이중가닥 RNA에 의해 상보적 서열의 mRNA가 특이적으로 소실되는 현상.</dd></div>
+    <div><dt>안티센스 모델</dt><dd>주입된 단일가닥 RNA가 표적 mRNA와 염기쌍을 형성하여 발현을 막는다는 설명. 본 논문으로 기각되었다.</dd></div>
+    <div><dt>unc-22</dt><dd>근육 미세섬유 단백질을 암호화하는 유전자. 부분적 기능 상실은 경련 표현형으로 나타난다.</dd></div>
+    <div><dt>mex-3</dt><dd>생식소와 초기 배아에 풍부한 전사체. in situ 혼성화로 mRNA 수준을 직접 관찰하기 위해 선택되었다.</dd></div>
+    <div><dt>화학량론적 억제</dt><dd>억제 분자와 표적 분자가 1:1로 결합하여 작용한다는 모형.</dd></div>
+    <div><dt>촉매적·증폭적 기작</dt><dd>소수의 분자가 반복적으로 작용하거나 중간체가 증식하여 효과가 확대되는 기작.</dd></div>
+    <div><dt>전신 RNAi</dt><dd>주입 부위를 넘어 다른 조직으로 간섭 신호가 전달되는 현상.</dd></div>
+    <div><dt>in situ 혼성화</dt><dd>조직 내에서 특정 전사체의 위치와 양을 표지 탐침으로 관찰하는 방법.</dd></div>
+    <div><dt>siRNA</dt><dd>긴 이중가닥 RNA가 절단되어 생기는 약 21–23 염기의 작은 간섭 RNA. 본 논문 이후에 동정되었다.</dd></div>
+    <div><dt>전사 후 유전자 침묵</dt><dd>전사가 아니라 전사체 단계에서 발현이 억제되는 현상.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Lee RC, Feinbaum RL, Ambros V. The C. elegans heterochronic gene lin-4 encodes small RNAs with antisense complementarity to lin-14. <em>Cell</em> 1993. <span class="pm">PMID 8252621</span>
+      <span class="note">제5강. 세포가 본래 가진 작은 RNA 조절계.</span></li>
+    <li>Timmons L, Fire A. Specific interference by ingested dsRNA. <em>Nature</em> 1998. <span class="pm">PMID 9804418</span>
+      <span class="note">먹이로 공급한 이중가닥 RNA에 의한 간섭. 대규모 스크리닝의 기반이 되었다.</span></li>
+    <li>Hamilton AJ, Baulcombe DC. A species of small antisense RNA in posttranscriptional gene silencing in plants. <em>Science</em> 1999. <span class="pm">PMID 10542148</span>
+      <span class="note">식물에서 관찰된 약 25 염기의 작은 RNA.</span></li>
+    <li>Elbashir SM, et al. Duplexes of 21-nucleotide RNAs mediate RNA interference in cultured mammalian cells. <em>Nature</em> 2001. <span class="pm">PMID 11373684</span>
+      <span class="note">포유류 배양세포에서의 siRNA 적용.</span></li>
+    <li>Bernstein E, et al. Role for a bidentate ribonuclease in the initiation step of RNA interference. <em>Nature</em> 2001. <span class="pm">PMID 11201747</span>
+      <span class="note">Dicer의 동정.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제4강 (C08-L04)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>

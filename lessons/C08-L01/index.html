@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C08-L01 · CRISPR-Cas9: 프로그램 가능한 이중가닥 RNA 유도 DNA 절단효소</title>
+<style>
+  :root{
+    --ink:#161c26; --ink-2:#3d4756; --ink-3:#6a7482;
+    --rule:#dfe3e8; --rule-2:#eef0f3;
+    --accent:#1d4e6f; --accent-soft:#eef4f8;
+    --warm:#8a5a1a; --warm-soft:#fbf5ea;
+    --crit:#6b2f3a; --crit-soft:#fbeff1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",
+      -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:10.9pt; line-height:1.72;
+    word-break:keep-all; overflow-wrap:break-word;
+    font-feature-settings:"tnum";
+  }
+  .sheet{
+    max-width:860px; margin:28px auto; background:#fff;
+    padding:0 0 56px; box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.06);
+  }
+  .pad{padding:0 54px}
+
+  header{border-top:5px solid var(--accent); padding:26px 54px 22px; border-bottom:1px solid var(--rule)}
+  .crumb{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:8.6pt; letter-spacing:.06em; color:var(--ink-3);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .crumb .code{background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; border-radius:3px; letter-spacing:.08em}
+  .crumb .sep{color:#c3c9d1}
+  h1{margin:0 0 6px; font-size:19.5pt; line-height:1.38; letter-spacing:-.018em; font-weight:700}
+  .subtitle{margin:0; font-size:10.2pt; color:var(--ink-3)}
+
+  .cite-card{margin:22px 0 0; border:1px solid var(--rule); border-left:3px solid var(--accent); background:#fcfdfe; padding:14px 18px}
+  .cite-label{font-size:8.4pt; font-weight:700; letter-spacing:.11em; color:var(--accent); text-transform:uppercase; margin-bottom:6px}
+  .cite-card p{margin:0; font-size:10.3pt; line-height:1.6}
+  .cite-card .authors{font-weight:600}
+  .cite-card .ttl{font-style:italic}
+  .cite-meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:8.9pt; color:var(--ink-3)}
+  .tag{border:1px solid var(--rule); border-radius:999px; padding:1px 9px; background:#fff}
+  .tag a{color:var(--accent); text-decoration:none}
+  .tag a:hover{text-decoration:underline}
+
+  section{margin-top:34px}
+  h2{font-size:12.6pt; margin:0 0 12px; padding-bottom:7px; border-bottom:1.5px solid var(--ink);
+     letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  h2 .num{font-size:9.4pt; color:var(--accent); font-weight:700; letter-spacing:.06em; flex:none}
+  h3{font-size:10.9pt; margin:20px 0 7px}
+  p{margin:0 0 11px}
+  ul,ol{margin:0 0 11px; padding-left:20px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  .sci{font-style:italic}
+
+  .goals{background:var(--accent-soft); border:1px solid #d6e3ec; padding:16px 20px 12px}
+  .goals ul{margin:0; padding-left:18px}
+  .goals li{margin-bottom:6px}
+
+  .box{margin:16px 0; padding:13px 17px; border:1px solid var(--rule); background:#fcfcfd}
+  .box .bt{font-size:8.6pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+  .box--method{background:var(--warm-soft); border-color:#ecdfc6}
+  .box--method .bt{color:var(--warm)}
+  .box--key{background:var(--accent-soft); border-color:#d6e3ec}
+  .box--key .bt{color:var(--accent)}
+  .box--crit{background:var(--crit-soft); border-color:#eed6da}
+  .box--crit .bt{color:var(--crit)}
+
+  /* 모식도 */
+  figure{margin:18px 0; border:1px solid var(--rule); background:#fff; padding:14px 16px 11px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{margin-top:9px; padding-top:8px; border-top:1px solid var(--rule-2);
+             font-size:9.3pt; color:var(--ink-2); line-height:1.6}
+  figcaption b{color:var(--ink); font-weight:700}
+  .svg-l{font:600 10px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#3d4756}
+  .svg-s{font:500 9px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#6a7482}
+  .svg-t{font:700 10.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; fill:#161c26}
+
+  .fig{margin:0 0 14px; border:1px solid var(--rule); border-top:2px solid var(--accent); padding:14px 18px 12px}
+  .fig-head{display:flex; gap:11px; align-items:baseline; margin-bottom:9px}
+  .fig-badge{flex:none; background:var(--accent); color:#fff; font-size:8.4pt; font-weight:700;
+             letter-spacing:.07em; padding:3px 9px; border-radius:3px; white-space:nowrap}
+  .fig-title{font-size:10.9pt; font-weight:700; line-height:1.45}
+  .fig dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 12px; font-size:10.2pt}
+  .fig dt{font-weight:700; color:var(--ink-3); font-size:8.9pt; letter-spacing:.02em; padding-top:3px}
+  .fig dd{margin:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:10pt}
+  caption{caption-side:top; text-align:left; font-size:9pt; color:var(--ink-3); padding-bottom:6px}
+  th,td{border:1px solid var(--rule); padding:7px 10px; vertical-align:top; text-align:left}
+  thead th{background:#f3f6f8; font-size:9.3pt; font-weight:700}
+  tbody th{background:#fbfcfd; font-weight:600; width:27%}
+
+  .qs{counter-reset:q; list-style:none; padding:0; margin:0}
+  .qs li{counter-increment:q; position:relative; padding:11px 0 11px 42px; border-bottom:1px dotted var(--rule); margin:0}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"Q" counter(q); position:absolute; left:0; top:11px; font-size:9pt; font-weight:700; color:var(--accent)}
+  .qs .sub{display:block; font-size:9.3pt; color:var(--ink-3); margin-top:3px}
+
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:0 26px}
+  .gloss div{padding:8px 0; border-bottom:1px solid var(--rule-2)}
+  .gloss dt{font-weight:700; font-size:10.2pt; margin-bottom:2px}
+  .gloss dd{margin:0; font-size:9.7pt; color:var(--ink-2); line-height:1.6}
+
+  .refs{list-style:none; padding:0; margin:0; font-size:9.9pt}
+  .refs li{padding:8px 0 8px 26px; border-bottom:1px solid var(--rule-2); position:relative; line-height:1.6}
+  .refs li:last-child{border-bottom:none}
+  .refs li::before{content:"\25B8"; position:absolute; left:4px; color:var(--accent); font-size:9pt}
+  .refs .pm{color:var(--ink-3); font-size:9.1pt; white-space:nowrap}
+  .refs .note{display:block; font-size:9.3pt; color:var(--ink-3)}
+
+  .srcnote{margin-top:26px; padding:11px 15px; background:#f7f8fa; border:1px solid var(--rule-2);
+           font-size:9pt; color:var(--ink-3); line-height:1.6}
+  footer{margin-top:28px; padding:16px 54px 0; border-top:1px solid var(--rule);
+         font-size:8.8pt; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px}
+
+  @media (max-width:720px){
+    .sheet{margin:0; box-shadow:none}
+    .pad,header,footer{padding-left:22px; padding-right:22px}
+    .gloss{grid-template-columns:1fr}
+    .fig dl{grid-template-columns:1fr; gap:2px}
+    .fig dt{padding-top:7px}
+  }
+  @media print{
+    @page{size:A4; margin:16mm 15mm}
+    body{background:#fff; font-size:10pt; line-height:1.6}
+    .sheet{margin:0; max-width:none; box-shadow:none; padding-bottom:0}
+    .pad,header,footer{padding-left:0; padding-right:0}
+    header{padding-top:0}
+    section{margin-top:22px}
+    h2{break-after:avoid}
+    .fig,.box,.goals,table,.qs li,figure{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="crumb">
+    <span class="code">C08</span><span>첨단융합생명과학</span>
+    <span class="sep">·</span><span>논문강독 50편</span>
+    <span class="sep">·</span><span>제1강 &nbsp;C08-L01</span>
+  </div>
+  <h1>CRISPR-Cas9: 프로그램 가능한 이중가닥 RNA 유도 DNA 절단효소</h1>
+  <p class="subtitle"><span class="sci">Streptococcus pyogenes</span> Cas9의 RNA 의존적 이중가닥 DNA 절단 기작과 단일 가이드 RNA 설계</p>
+
+  <div class="cite-card">
+    <div class="cite-label">원 논문</div>
+    <p>
+      <span class="authors">Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna JA, Charpentier E.</span>
+      <span class="ttl">A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity.</span>
+      <em>Science</em>. 2012 Aug 17;337(6096):816–21.
+    </p>
+    <div class="cite-meta">
+      <span class="tag">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/22745249/" target="_blank" rel="noopener">22745249</a></span>
+      <span class="tag">DOI <a href="https://doi.org/10.1126/science.1225829" target="_blank" rel="noopener">10.1126/science.1225829</a></span>
+      <span class="tag">온라인 선공개 2012-06-28</span>
+      <span class="tag">전문 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6286148/" target="_blank" rel="noopener">PMC6286148</a></span>
+    </div>
+  </div>
+</header>
+
+<div class="pad">
+
+<section>
+  <h2><span class="num">00</span>학습 목표</h2>
+  <div class="goals">
+    <ul>
+      <li>Cas9에 의한 이중가닥 DNA 절단이 crRNA와 tracrRNA를 모두 요구한다는 결론의 실험적 근거를 설명한다.</li>
+      <li>HNH 도메인과 RuvC 유사 도메인의 가닥 특이적 절단 기능, 그리고 이를 규명한 변이체 실험을 서술한다.</li>
+      <li>PAM과 seed 서열의 기능을 구분하고 각각이 표적 인식과 절단에 기여하는 방식을 설명한다.</li>
+      <li>단일 키메라 RNA의 구성 원리와 본 연구의 실험적 범위 및 한계를 평가한다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>배경</h2>
+  <p>
+    CRISPR(clustered regularly interspaced short palindromic repeats)/Cas 좌위는 세균과 고세균의 획득면역 체계를 구성하며,
+    짧은 RNA를 이용하여 침입한 바이러스 및 플라스미드 DNA를 서열 특이적으로 인식하고 분해한다.
+    CRISPR 시스템은 cas 유전자 구성과 간섭 복합체의 형태에 따라 여러 유형으로 분류되는데,
+    이 중 II형 시스템은 간섭 단계에서 Cas9 단일 단백질만을 요구하는 것으로 추정되어 왔다.
+  </p>
+  <p>
+    본 연구 이전까지 확립된 사실은 다음 두 가지였다. 첫째, II형 시스템에서 비암호화 RNA인 tracrRNA가
+    RNase III와 함께 pre-crRNA의 성숙을 매개한다. 둘째, 표적 서열(protospacer)에 인접한 짧은 모티프인
+    PAM(protospacer adjacent motif)이 표적 선택에 관여한다.
+    그러나 정제된 Cas9이 단독으로 이중가닥 DNA를 절단하는지, 절단에 필요한 RNA 성분의 최소 구성이 무엇인지,
+    표적 특이성을 임의의 서열로 치환할 수 있는지는 생화학적으로 검증되지 않은 상태였다.
+  </p>
+  <div class="box box--key">
+    <div class="bt">연구 맥락</div>
+    <p>
+      본 연구가 수행되던 시기의 표적 유전체 편집에는 ZFN과 TALEN이 사용되었다.
+      두 방법 모두 표적 서열이 달라지면 DNA 결합 단백질을 새로 설계하고 제작해야 했으며,
+      이 과정이 처리량을 제한하는 주요 요인이었다.
+      표적 특이성이 단백질이 아니라 교체 가능한 RNA에 의해 결정되는 절단효소가 존재한다면,
+      표적 변경은 짧은 가이드 서열의 치환으로 대체될 수 있다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>핵심 질문과 실험 전략</h2>
+  <p>저자들은 다음 세 가지 질문을 순차적으로 검증하였다.</p>
+  <ol>
+    <li><strong>성분 요구성</strong>: Cas9과 어떤 RNA가 존재할 때 이중가닥 DNA 절단이 일어나는가.</li>
+    <li><strong>절단 기작</strong>: 절단은 어느 위치에서 일어나며, 어느 촉매 도메인이 어느 가닥을 절단하는가.</li>
+    <li><strong>인식 규칙</strong>: 서열 특이성의 허용 범위는 어디까지이며, 가이드 서열 치환으로 표적을 변경할 수 있는가.</li>
+  </ol>
+
+  <div class="box box--method">
+    <div class="bt">방법 요약</div>
+    <ul>
+      <li><strong>재조합 Cas9 정제 및 시험관 절단 분석</strong>: <span class="sci">S. pyogenes</span> Cas9을 정제하여
+        원형 또는 선형 플라스미드와 짧은 이중가닥 올리고를 기질로 사용하였다.
+        반응 성분을 개별적으로 제거하여 각 성분의 필요성을 확인하였다.</li>
+      <li><strong>절단 산물의 서열분석 및 크기 비교</strong>: 절단 위치를 염기 수준에서 결정하였다.</li>
+      <li><strong>활성부위 점돌연변이</strong>: HNH 및 RuvC 유사 도메인의 촉매 잔기를 각각 치환하고,
+        원형 플라스미드가 선형으로 전환되는지 열린 원형으로 전환되는지를 지표로 가닥별 절단을 판별하였다.</li>
+      <li><strong>절단형 RNA 및 불일치 시리즈</strong>: tracrRNA와 crRNA의 길이를 단계적으로 줄여 최소 요소를 결정하고,
+        protospacer에 불일치를 도입하여 허용 범위를 측정하였다.
+        세균 내 플라스미드 유지 분석을 생체 내 대조 실험으로 사용하였다.</li>
+      <li><strong>EMSA</strong>: 촉매 불활성 Cas9(D10A/H840A)을 사용하여 결합과 절단을 분리하여 측정하였다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>결과</h2>
+
+  <figure>
+    <svg viewBox="0 0 760 316" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Cas9-가이드RNA-표적DNA 복합체와 절단 위치 모식도">
+      <ellipse cx="482" cy="140" rx="238" ry="96" fill="#eef4f8" stroke="#c7d8e4" stroke-dasharray="5 4"/>
+      <text class="svg-t" x="256" y="104">Cas9</text>
+
+      <!-- 비상보 가닥 (R-loop로 밀려난 상태) -->
+      <path d="M50,118 L300,118 L316,80 L606,80 L622,118 L712,118" fill="none" stroke="#2c3e50" stroke-width="2.6"/>
+      <text class="svg-s" x="50" y="109">5′</text>
+      <text class="svg-s" x="700" y="109">3′</text>
+      <text class="svg-l" x="380" y="70">비상보 가닥 (protospacer)</text>
+
+      <!-- 상보 가닥 -->
+      <line x1="50" y1="162" x2="712" y2="162" stroke="#2c3e50" stroke-width="2.6"/>
+      <text class="svg-s" x="50" y="178">3′</text>
+      <text class="svg-s" x="700" y="178">5′</text>
+      <text class="svg-l" x="92" y="184">상보 가닥 (표적 가닥)</text>
+
+      <!-- 가이드 RNA -->
+      <line x1="314" y1="144" x2="620" y2="144" stroke="#b03a2e" stroke-width="3"/>
+      <g stroke="#c0795f" stroke-width="1.1">
+        <line x1="322" y1="147" x2="322" y2="159"/><line x1="354" y1="147" x2="354" y2="159"/>
+        <line x1="386" y1="147" x2="386" y2="159"/><line x1="418" y1="147" x2="418" y2="159"/>
+        <line x1="450" y1="147" x2="450" y2="159"/><line x1="482" y1="147" x2="482" y2="159"/>
+        <line x1="514" y1="147" x2="514" y2="159"/><line x1="546" y1="147" x2="546" y2="159"/>
+        <line x1="578" y1="147" x2="578" y2="159"/><line x1="610" y1="147" x2="610" y2="159"/>
+      </g>
+      <text class="svg-l" x="314" y="136" fill="#b03a2e">가이드 RNA 20 nt (crRNA 유래)</text>
+
+      <!-- PAM -->
+      <rect x="624" y="104" width="54" height="26" fill="#fdf2dc" stroke="#d9a94c"/>
+      <text class="svg-l" x="637" y="122" fill="#8a5a1a">NGG</text>
+      <text class="svg-s" x="630" y="98">PAM</text>
+
+      <!-- HNH 절단 -->
+      <line x1="574" y1="150" x2="574" y2="176" stroke="#b03a2e" stroke-width="2" stroke-dasharray="4 3"/>
+      <polygon points="574,178 570,170 578,170" fill="#b03a2e"/>
+      <text class="svg-l" x="470" y="200" fill="#b03a2e">HNH → 상보 가닥, PAM 상류 3 bp</text>
+
+      <!-- RuvC 절단 -->
+      <line x1="494" y1="56" x2="494" y2="76" stroke="#b03a2e" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="574" y1="56" x2="574" y2="76" stroke="#b03a2e" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="494" y1="56" x2="574" y2="56" stroke="#b03a2e" stroke-width="1.6"/>
+      <text class="svg-l" x="396" y="48" fill="#b03a2e">RuvC → 비상보 가닥 (PAM 상류 3–8 bp)</text>
+
+      <!-- seed -->
+      <path d="M414,222 L414,232 L622,232 L622,222" fill="none" stroke="#1d4e6f" stroke-width="1.6"/>
+      <text class="svg-l" x="414" y="250" fill="#1d4e6f">seed 영역: PAM 근접 연속 13 bp 필요</text>
+      <path d="M314,222 L314,232 L410,232 L410,222" fill="none" stroke="#6a7482" stroke-width="1.6"/>
+      <text class="svg-l" x="150" y="250" fill="#6a7482">5′ 원위부: 연속 6 nt까지 불일치 허용</text>
+      
+      
+
+      <text class="svg-s" x="150" y="284">절단 산물은 평활단이며, 비상보 가닥은 내부절단 후 3′→5′ 엑소뉴클레아제로 정리된다</text>
+    </svg>
+    <figcaption><b>모식도 1.</b> Cas9–이중 RNA–표적 DNA 복합체의 구성과 절단 위치.
+      가이드 RNA가 상보 가닥과 염기쌍을 형성하고 비상보 가닥이 밀려난 R-loop 구조에서,
+      HNH 도메인은 상보 가닥을 PAM 상류 3 bp 지점에서, RuvC 유사 도메인은 비상보 가닥을 PAM 상류 3–8 bp 범위에서 절단한다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 1</span>
+      <span class="fig-title">Cas9은 두 개의 RNA에 의해 유도되는 DNA 절단효소이다</span></div>
+    <dl>
+      <dt>실험</dt>
+      <dd>정제 Cas9을 crRNA-sp2와 함께, tracrRNA의 유무를 달리하여 원형 및 선형 플라스미드(1A),
+        짧은 이중가닥 DNA(1B)에 작용시켰다. 절단 산물은 서열분석(1C)과 크기 표지자 비교(1D)로 확인하였다.</dd>
+      <dt>결과</dt>
+      <dd>crRNA 단독으로는 절단이 일어나지 않았으며, tracrRNA를 첨가한 조건에서만 절단이 관찰되었다.
+        표적과 상보적이지 않은 crRNA-sp1은 절단을 지지하지 못하였다.
+        반응에는 Mg²⁺와 crRNA의 상보 서열이 모두 요구되었다.</dd>
+      <dt>절단 위치</dt>
+      <dd>플라스미드 기질에서 산물은 평활단이었고, 절단은 PAM 상류 3 bp 지점에서 일어났다.
+        상보 가닥은 해당 지점에서 절단되었고, 비상보 가닥은 상류 3–8 bp의 한 곳 이상에서 먼저 내부절단된 뒤
+        3′→5′ 엑소뉴클레아제 활성에 의해 정리되었다.</dd>
+      <dt>동역학</dt>
+      <dd>단일회전 절단 속도는 0.3–1 min⁻¹이었으며, Cas9은 다중회전 효소로 작동하였다.</dd>
+      <dt>해석</dt>
+      <dd>성분 제거 실험을 통해 tracrRNA가 절단 반응의 필수 성분임이 확인되었다.
+        산물이 평활단이라는 점은 이후 비상동말단연결 및 상동지정수선을 이용한 편집 전략의 전제가 되었다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 186" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Cas9 변이체에 따른 플라스미드 위상 변화 모식도">
+      <g fill="none" stroke="#2c3e50" stroke-width="2.2">
+        <circle cx="92" cy="74" r="34"/><circle cx="92" cy="74" r="26"/>
+      </g>
+      <text class="svg-l" x="48" y="132">초나선 원형</text>
+      <text class="svg-s" x="62" y="148">기질 플라스미드</text>
+
+      <path d="M150,74 L196,74" stroke="#9aa4b0" stroke-width="1.6"/>
+      <polygon points="200,74 192,70 192,78" fill="#9aa4b0"/>
+
+      <g stroke="#1d4e6f" stroke-width="2.6">
+        <line x1="222" y1="66" x2="332" y2="66"/><line x1="222" y1="82" x2="332" y2="82"/>
+      </g>
+      <text class="svg-l" x="226" y="132">선형 DNA</text>
+      <text class="svg-s" x="226" y="148">야생형 Cas9 — 양쪽 가닥 절단</text>
+
+      <g fill="none" stroke="#2c3e50" stroke-width="2.2">
+        <circle cx="462" cy="74" r="34"/>
+        <circle cx="462" cy="74" r="26" stroke-dasharray="150 14" transform="rotate(-20 462 74)"/>
+      </g>
+      <circle cx="488" cy="74" r="3.4" fill="#b03a2e"/>
+      <text class="svg-l" x="406" y="132">열린 원형 (nick)</text>
+      <text class="svg-s" x="394" y="148">HNH 변이체 — 상보 가닥 절단 소실</text>
+
+      <g fill="none" stroke="#2c3e50" stroke-width="2.2">
+        <circle cx="648" cy="74" r="34" stroke-dasharray="196 16" transform="rotate(-20 648 74)"/>
+        <circle cx="648" cy="74" r="26"/>
+      </g>
+      <circle cx="682" cy="74" r="3.4" fill="#b03a2e"/>
+      <text class="svg-l" x="592" y="132">열린 원형 (nick)</text>
+      <text class="svg-s" x="568" y="148">RuvC 변이체 — 비상보 가닥 절단 소실</text>
+    </svg>
+    <figcaption><b>모식도 2.</b> 플라스미드 위상을 지표로 한 가닥별 절단 판별.
+      야생형은 두 가닥을 모두 절단하여 선형 산물을 만들지만, 어느 한 촉매 도메인이 불활성화된 변이체는
+      한 가닥만 절단하여 열린 원형(nicked) 산물을 만든다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 2</span>
+      <span class="fig-title">두 뉴클레아제 도메인이 각각 다른 가닥을 절단한다</span></div>
+    <dl>
+      <dt>실험</dt>
+      <dd>HNH 또는 RuvC 유사 도메인의 촉매 잔기를 불활성화한 Cas9 변이체를
+        플라스미드(2A) 및 방사성 표지 이중가닥 DNA(2B)에 적용하였다.</dd>
+      <dt>결과</dt>
+      <dd>야생형은 플라스미드를 선형으로 전환시켰으나, 각 변이체는 열린 원형 산물만을 생성하였다.
+        따라서 HNH 도메인은 상보 가닥을, RuvC 유사 도메인은 비상보 가닥을 절단한다.</dd>
+      <dt>관련 변이</dt>
+      <dd>두 활성부위를 동시에 불활성화한 D10A/H840A 이중변이체는 절단 능력 없이 결합만 하는 탐침으로
+        Fig. 4C에서 사용되었다.</dd>
+      <dt>해석</dt>
+      <dd>원형 플라스미드의 위상 변화를 지표로 사용함으로써 두 촉매 도메인과 두 가닥의 대응 관계를
+        단일 실험계에서 판별하였다. D10A/H840A 변이체는 이후 dCas9 기반 전사조절, 염기편집,
+        프라임 편집의 골격으로 사용된다(제2강, 제3강).</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 168" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="가이드 RNA 위치별 불일치 허용도 모식도">
+      <text class="svg-s" x="40" y="46">5′ 원위부</text>
+      <text class="svg-s" x="610" y="46">PAM 근접부</text>
+      <g>
+        <rect x="40" y="56" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="68" y="56" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="96" y="56" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="124" y="56" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="152" y="56" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="180" y="56" width="26" height="30" fill="#edf0f2" stroke="#b9c2cb"/>
+        <rect x="208" y="56" width="26" height="30" fill="#fbf5ea" stroke="#d9c08c"/>
+        <rect x="236" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="264" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="292" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="320" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="348" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="376" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="404" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="432" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="460" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="488" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="516" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="544" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="572" y="56" width="26" height="30" fill="#f7dcd9" stroke="#c9847b"/>
+        <rect x="604" y="56" width="52" height="30" fill="#fdf2dc" stroke="#d9a94c"/>
+        <text class="svg-l" x="617" y="76" fill="#8a5a1a">NGG</text>
+      </g>
+      <path d="M40,96 L40,106 L206,106 L206,96" fill="none" stroke="#6a7482" stroke-width="1.5"/>
+      <text class="svg-l" x="40" y="124" fill="#6a7482">연속 6 nt까지 불일치 허용</text>
+      <path d="M236,96 L236,106 L598,106 L598,96" fill="none" stroke="#b03a2e" stroke-width="1.5"/>
+      <text class="svg-l" x="236" y="124" fill="#b03a2e">seed 영역 — 절단에 연속 13 bp 염기쌍 필요</text>
+      <text class="svg-s" x="40" y="150">가이드 20 nt의 각 위치. 불일치 허용도는 위치에 따라 비대칭적이다.</text>
+    </svg>
+    <figcaption><b>모식도 3.</b> 가이드 RNA 위치별 불일치 허용도.
+      PAM 근접부의 불일치는 절단을 소실시키는 반면, 5′ 원위부의 불일치는 연속 6 nt까지 허용된다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 3</span>
+      <span class="fig-title">최소 RNA 요소와 seed 서열</span></div>
+    <dl>
+      <dt>tracrRNA</dt>
+      <dd>뉴클레오타이드 23–48 영역만을 유지한 절단형 tracrRNA도 견고한 절단을 지지하였다(3A, 3C).</dd>
+      <dt>crRNA</dt>
+      <dd>3′ 말단 10 nt의 제거는 허용되었으나, 5′ 말단에서 10 nt를 제거하면 절단이 소실되었다(3B, 3C).</dd>
+      <dt>특이성 지도</dt>
+      <dd>protospacer에 단일 치환을 도입하여 생체 내 플라스미드 유지와 시험관 절단을 평가한 결과(3D),
+        PAM에 인접한 위치의 돌연변이는 허용되지 않았고 5′ 쪽 돌연변이는 허용되었다.</dd>
+      <dt>불일치 스캔</dt>
+      <dd>불일치 수를 달리한 플라스미드를 절단한 뒤 XmnI로 처리하여 1880 bp 및 800 bp 단편으로 판독하였다(3E).
+        절단에는 PAM 근접 연속 13 bp 이상의 염기쌍이 필요하였으며, 5′ 쪽 연속 6개까지의 불일치는 허용되었다.</dd>
+      <dt>해석</dt>
+      <dd>20 nt 가이드 전체가 특이성에 균등하게 기여하지 않음을 보여준다.
+        PAM 근접부와 5′ 원위부의 불일치 허용도 차이는 이후 오프타깃 평가와 가이드 RNA 설계의 기준 자료가 되었다.</dd>
+    </dl>
+  </div>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 4</span>
+      <span class="fig-title">PAM 요구성</span></div>
+    <dl>
+      <dt>결과</dt>
+      <dd><span class="sci">S. pyogenes</span> Cas9의 PAM은 NGG이며, GG는 세균 내 플라스미드 제거와 시험관 절단 모두에 필수적이었다.
+        두 번째 표적(protospacer 4)에서도 두 G가 모두 요구되었다(4B).</dd>
+      <dt>가닥 특이성</dt>
+      <dd>PAM 돌연변이를 상보 가닥, 비상보 가닥, 양쪽에 각각 도입한 이중가닥 기질 실험(4A)에서
+        절단은 비상보 가닥의 PAM 돌연변이에 가장 민감하였다.
+        반면 단일가닥 표적의 절단은 PAM 변이의 영향을 받지 않았다.</dd>
+      <dt>결합 측정</dt>
+      <dd>촉매 불활성 Cas9(D10A/H840A)을 사용한 EMSA에서 어느 쪽 G를 치환하여도 결합이 크게 감소하였다(4C).</dd>
+      <dt>해석</dt>
+      <dd>PAM은 절단 단계가 아니라 표적 인식 및 결합 단계에서 요구된다.
+        단일가닥 표적에서 PAM 의존성이 관찰되지 않는다는 점은, PAM이 이중가닥의 국소적 해리와
+        RNA–DNA 염기쌍 형성의 개시에 관여함을 시사한다.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 760 196" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="이중 RNA에서 단일 키메라 RNA로의 설계 변환 모식도">
+      <text class="svg-t" x="40" y="28">이중 RNA</text>
+      <rect x="40" y="42" width="150" height="26" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-l" x="56" y="59" fill="#1d4e6f">가이드 20 nt</text>
+      <rect x="190" y="42" width="110" height="26" rx="4" fill="#eef4f8" stroke="#8fb3c9"/>
+      <text class="svg-s" x="206" y="59" fill="#1d4e6f">crRNA 반복서열</text>
+      <g stroke="#9aa4b0" stroke-width="1.1">
+        <line x1="204" y1="70" x2="204" y2="92"/><line x1="226" y1="70" x2="226" y2="92"/>
+        <line x1="248" y1="70" x2="248" y2="92"/><line x1="270" y1="70" x2="270" y2="92"/>
+        <line x1="292" y1="70" x2="292" y2="92"/>
+      </g>
+      <rect x="190" y="94" width="110" height="26" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="202" y="111" fill="#3a6b4a">역반복서열</text>
+      <rect x="300" y="94" width="92" height="26" rx="4" fill="#f2f8f3" stroke="#8fb79a"/>
+      <text class="svg-s" x="312" y="111" fill="#3a6b4a">줄기고리</text>
+      <text class="svg-s" x="40" y="140">crRNA (파랑) · tracrRNA (초록)</text>
+      <text class="svg-s" x="40" y="156">두 분자가 염기쌍을 형성해야 절단이 일어난다</text>
+
+      <path d="M408,80 L448,80" stroke="#9aa4b0" stroke-width="1.8"/>
+      <polygon points="454,80 444,75 444,85" fill="#9aa4b0"/>
+      <text class="svg-s" x="400" y="102">융합</text>
+
+      <text class="svg-t" x="476" y="28">단일 키메라 RNA (sgRNA)</text>
+      <rect x="476" y="42" width="118" height="26" rx="4" fill="#dce9f2" stroke="#8fb3c9"/>
+      <text class="svg-l" x="488" y="59" fill="#1d4e6f">가이드 20 nt</text>
+      <rect x="594" y="42" width="62" height="26" rx="4" fill="#fdf2dc" stroke="#d9a94c"/>
+      <text class="svg-s" x="602" y="59" fill="#8a5a1a">GAAA</text>
+      <rect x="656" y="42" width="64" height="26" rx="4" fill="#e6f1e8" stroke="#8fb79a"/>
+      <text class="svg-s" x="662" y="59" fill="#3a6b4a">골격</text>
+      <text class="svg-s" x="476" y="140">crRNA 3′ 말단과 tracrRNA 5′ 말단을</text>
+      <text class="svg-s" x="476" y="156">GAAA 테트라루프로 연결한 단일 분자</text>
+      <text class="svg-s" x="476" y="172">가이드 서열만 치환하면 표적이 변경된다</text>
+    </svg>
+    <figcaption><b>모식도 4.</b> 이중 RNA 구성에서 단일 키메라 RNA로의 설계 변환.
+      염기쌍을 형성하던 두 RNA를 테트라루프로 연결하여 하나의 전사 단위로 축약하였다.</figcaption>
+  </figure>
+
+  <div class="fig">
+    <div class="fig-head"><span class="fig-badge">Fig. 5</span>
+      <span class="fig-title">단일 키메라 RNA에 의한 서열 특이적 절단</span></div>
+    <dl>
+      <dt>설계</dt>
+      <dd>crRNA의 3′ 말단과 tracrRNA의 5′ 말단을 GAAA 테트라루프로 융합하여 단일 RNA로 구성하였다.</dd>
+      <dt>결과</dt>
+      <dd>긴 키메라 RNA는 이중 RNA와 유사한 수준으로 절단을 유도하였고 절단 위치도 동일하였다.
+        짧은 키메라 RNA는 효율이 낮았으며, 저자들은 염기쌍 형성 영역을 넘어가는 뉴클레오타이드의 결손을 원인으로 해석하였다.</dd>
+      <dt>표적 치환</dt>
+      <dd>GFP 유전자의 한 구간을 표적하는 5종의 키메라 RNA를 설계하였으며,
+        모두 GFP 함유 플라스미드를 예측된 위치에서 절단하였다.</dd>
+      <dt>해석</dt>
+      <dd>키메라 RNA 구성은 발현 카세트를 하나로 줄이고 가이드 서열의 치환만으로 표적 변경을 가능하게 한다.
+        이 구성은 이후 sgRNA라는 명칭으로 표준화되었다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>결론</h2>
+  <table>
+    <caption>본 연구가 확정한 내용과 남긴 과제</caption>
+    <thead><tr><th style="width:30%">층위</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>생화학</th>
+        <td>Cas9은 crRNA:tracrRNA 이중 RNA에 유도되어 Mg²⁺ 의존적으로 이중가닥 DNA를 평활 절단하는 다중회전 효소이며,
+          HNH 및 RuvC 유사 도메인이 각각 한 가닥을 담당한다.</td></tr>
+      <tr><th>인식 규칙</th>
+        <td>NGG PAM이 결합 단계에서 요구되며, PAM 근접 연속 13 bp가 특이성의 핵심 구간이다.</td></tr>
+      <tr><th>공학적 결과</th>
+        <td>두 RNA를 단일 키메라로 구성할 수 있고, 가이드 서열의 치환으로 표적을 변경할 수 있다.</td></tr>
+      <tr><th>남은 과제</th>
+        <td>진핵세포 염색질 환경에서의 접근성, 유전체 규모의 특이성, 전달 방법, 수선 결과의 제어.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    본 연구와 같은 해에 Gasiunas 등이 독립적으로 Cas9–crRNA 리보핵단백질 복합체의 서열 특이적 DNA 절단을 보고하였다.
+    이듬해에는 인간 세포에서의 RNA 유도 유전체 편집이 여러 연구진에 의해 보고되었다.
+    촉매 불활성 Cas9은 전사 조절, 염기편집, 프라임 편집으로 확장되었으며(제2강, 제3강),
+    겸상적혈구병과 β-지중해빈혈에 대한 임상 적용으로 이어졌다(제10강).
+    Doudna와 Charpentier는 2020년 노벨화학상을 수상하였다.
+  </p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>한계</h2>
+  <div class="box box--crit">
+    <div class="bt">강독 시 검토할 사항</div>
+    <ol>
+      <li>핵심 실험은 정제된 성분과 벌거벗은 DNA, 또는 세균 내 플라스미드를 대상으로 수행되었다.
+        뉴클레오솜 구조와 수선 경로가 작동하는 진핵세포 유전체에서 동일한 규칙이 성립하는지는 본 연구의 범위를 벗어난다.</li>
+      <li>GFP 표적 실험은 플라스미드 절단이며, 유전체 좌위의 편집을 보인 것은 아니다.</li>
+      <li>연속 13 bp 규칙과 5′ 불일치 6개 허용은 오프타깃 발생 가능성을 시사하지만,
+        이후 연구에서 실제 오프타깃 양상은 seed 규칙만으로 예측되지 않는 것으로 보고되었다.</li>
+      <li>비상보 가닥의 절단은 3–8 bp 범위에서 일어난 뒤 엑소뉴클레아제로 정리되므로,
+        산물 말단은 균일하지 않다. 이 점은 수선 결과의 다양성과 연결하여 검토할 필요가 있다.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>토론 질문</h2>
+  <ol class="qs">
+    <li>crRNA 단독으로는 절단이 일어나지 않는 이유를 설명하라.
+      tracrRNA의 pre-crRNA 성숙에서의 역할과 절단 복합체에서의 구조적 역할을 구분하여 기술하라.</li>
+    <li>가이드는 20 nt이나 특이성의 핵심 구간은 PAM 근접 13 bp이다.
+      이 비대칭이 가이드 RNA 설계와 오프타깃 예측에 주는 함의를 논하라.
+      <span class="sub">검토 사항: 서열 유사도 검색만으로 오프타깃을 예측할 때 발생하는 오류 유형.</span></li>
+    <li>PAM 돌연변이가 비상보 가닥에서 더 큰 영향을 주는 이유를 R-loop 형성 과정으로 설명하라.
+      단일가닥 표적에서 PAM 의존성이 사라지는 관찰이 이 설명을 어떻게 뒷받침하는지 기술하라.</li>
+    <li>두 RNA를 단일 분자로 융합한 설계가 기술적 전환점으로 평가되는 근거를 제시하라.
+      <span class="sub">검토 사항: 발현 카세트 수, 전달 벡터의 적재 용량, 가이드 라이브러리 제작.</span></li>
+    <li>D10A/H840A Cas9은 절단하지 못하나 표적에 결합한다. 이 성질만을 이용한 분자도구를 하나 설계하고
+      표적, 융합할 효과기 도메인, 판독 방법을 명시하라.</li>
+    <li>같은 해에 독립적으로 보고된 Gasiunas 등의 연구와 본 연구를 비교하고,
+      각 연구가 추가로 확정한 내용을 정리하라.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>핵심 용어</h2>
+  <dl class="gloss">
+    <div><dt>crRNA</dt><dd>CRISPR 좌위에서 전사·성숙된 가이드 RNA. 5′ 쪽 약 20 nt가 표적 서열과 염기쌍을 형성한다.</dd></div>
+    <div><dt>tracrRNA</dt><dd>trans-활성화 비암호화 RNA. pre-crRNA 성숙에 관여하며 절단 복합체 형성에 필수적이다.</dd></div>
+    <div><dt>sgRNA</dt><dd>crRNA와 tracrRNA를 루프로 연결한 단일 가이드 RNA. 본 연구에서 원형이 제시되었다.</dd></div>
+    <div><dt>protospacer / PAM</dt><dd>표적 DNA 쪽 서열이 protospacer이며, 그에 인접한 짧은 모티프가 PAM이다(본 연구에서는 NGG).</dd></div>
+    <div><dt>seed 서열</dt><dd>PAM 근접 영역의 염기쌍 구간. 불일치가 거의 허용되지 않으며 절단에 연속 13 bp 이상이 요구된다.</dd></div>
+    <div><dt>HNH / RuvC 유사 도메인</dt><dd>Cas9의 두 뉴클레아제 활성부위. 각각 상보 가닥과 비상보 가닥을 절단한다.</dd></div>
+    <div><dt>평활단 DSB</dt><dd>돌출부가 없는 이중가닥 절단. PAM 상류 3 bp 지점에서 생성된다.</dd></div>
+    <div><dt>다중회전 효소</dt><dd>기질을 절단한 뒤 해리되어 다음 기질에 다시 작용할 수 있는 효소.</dd></div>
+    <div><dt>EMSA</dt><dd>전기영동 이동성 변화 분석. 촉매 불활성 단백질을 사용하여 결합을 절단과 분리해 측정한다.</dd></div>
+    <div><dt>R-loop</dt><dd>가이드 RNA가 표적 가닥과 염기쌍을 형성하고 비표적 가닥이 밀려난 구조.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="num">08</span>함께 읽을 논문</h2>
+  <ol class="refs">
+    <li>Deltcheva E, et al. CRISPR RNA maturation by trans-encoded small RNA and host factor RNase III.
+      <em>Nature</em> 2011. <span class="pm">PMID 21455174</span>
+      <span class="note">tracrRNA의 발견을 보고한 선행 연구.</span></li>
+    <li>Gasiunas G, et al. Cas9–crRNA ribonucleoprotein complex mediates specific DNA cleavage for adaptive immunity in bacteria.
+      <em>PNAS</em> 2012. <span class="pm">PMID 22949671</span>
+      <span class="note">같은 해에 독립적으로 보고된 생화학적 연구.</span></li>
+    <li>Jinek M, et al. RNA-programmed genome editing in human cells.
+      <em>eLife</em> 2013. <span class="pm">PMID 23386978</span>
+      <span class="note">인간 세포에서의 적용. 가이드 RNA 3′ 연장이 생체 내 활성을 높인다는 관찰을 포함한다.</span></li>
+    <li>Cong L, et al. Multiplex genome engineering using CRISPR/Cas systems.
+      <em>Science</em> 2013. <span class="pm">PMID 23287718</span></li>
+    <li>Mali P, et al. RNA-guided human genome engineering via Cas9.
+      <em>Science</em> 2013. <span class="pm">PMID 23287722</span></li>
+    <li>Nishimasu H, et al. Crystal structure of Cas9 in complex with guide RNA and target DNA.
+      <em>Cell</em> 2014. <span class="pm">PMID 24529477</span>
+      <span class="note">PAM 인식과 seed 영역의 구조적 근거.</span></li>
+  </ol>
+</section>
+
+<p class="srcnote">
+  본 자료의 모식도는 원 논문의 결과를 바탕으로 새로 작성한 것이며, 원 논문의 그림을 복제한 것이 아니다.
+  원 그림은 위 DOI 및 PMC 링크에서 확인할 수 있다.
+</p>
+
+</div>
+
+<footer>
+  <span>C08 첨단융합생명과학 · 논문강독 50편 · 제1강 (C08-L01)</span>
+  <span>고학년·석사 수준 강독 자료</span>
+</footer>
+
+</div>
+</body>
+</html>
