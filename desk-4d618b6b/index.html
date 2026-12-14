@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk</title>
+<style>
+  :root{
+    --bg:#0b0f16; --panel:#121823; --line:#1f2937; --line2:#2a3545;
+    --txt:#e6edf6; --dim:#8b9bb4; --faint:#5a6a80; --acc:#4aa3ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+    font-size:14px; line-height:1.55}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:900px; margin:0 auto; padding:40px 20px 70px}
+  header{border-bottom:1px solid var(--line2); padding-bottom:16px; margin-bottom:26px}
+  h1{margin:0 0 5px; font-size:20px; letter-spacing:-.3px}
+  .sub{color:var(--dim); font-size:12.5px}
+  .tag{display:inline-block; font-size:10.5px; letter-spacing:.4px; color:var(--faint);
+    border:1px solid var(--line2); border-radius:999px; padding:1px 8px; margin-left:8px; vertical-align:2px}
+
+  h2{font-size:12px; color:var(--faint); letter-spacing:.5px; margin:30px 0 10px; font-weight:500}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:11px}
+  .card{display:block; background:var(--panel); border:1px solid var(--line); border-radius:9px;
+    padding:15px 17px; transition:border-color .12s, background .12s}
+  .card:hover{border-color:#3a557d; background:#141d2b}
+  .card h3{margin:0 0 4px; font-size:14.5px; letter-spacing:-.2px}
+  .card p{margin:0; color:var(--dim); font-size:12.5px}
+  .card .meta{margin-top:9px; color:var(--faint); font-size:11px; display:flex; gap:10px; flex-wrap:wrap}
+  .card .meta b{color:var(--dim); font-weight:500}
+  .card.soon{opacity:.45; border-style:dashed; cursor:default}
+  .card.soon:hover{border-color:var(--line); background:var(--panel)}
+
+  footer{margin-top:44px; padding-top:16px; border-top:1px solid var(--line); color:var(--faint); font-size:11.5px}
+  footer p{margin:5px 0}
+  code{background:#182130; padding:1px 5px; border-radius:4px; font-size:11px; color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Desk <span class="tag">UNLISTED</span></h1>
+  <div class="sub">김진태 · 한양대학교 의과대학 생화학분자생물학교실. 작업용 보드 모음입니다.</div>
+</header>
+
+<h2>연구비·과제</h2>
+<div class="grid">
+  <a class="card" href="grants-2027/">
+    <h3>2027 기초연구사업 보드</h3>
+    <p>과기정통부 개인기초·집단연구, 교육부, 복지부 보건의료 R&amp;D, 국가전략연구를 한 페이지에. MRC 단과대학 점유 전광판 포함.</p>
+    <div class="meta"><span>탭 <b>6</b></span><span>최종 <b>2026-11-25</b></span></div>
+  </a>
+  <div class="card soon">
+    <h3>추가 예정</h3>
+    <p>다음 보드가 들어올 자리입니다.</p>
+  </div>
+</div>
+
+<footer>
+  <p>이 페이지는 메인 사이트(<code>hoperiasd2.github.io</code>)에서 링크되지 않습니다. 검색엔진 수집을 막는 <code>noindex</code> 태그가 각 페이지에 들어 있습니다.</p>
+  <p>공개 저장소에 올라가므로 접근 제한은 없습니다. 주소를 아는 사람은 누구나 열 수 있습니다.</p>
+</footer>
+
+</div>
+</body>
+</html>

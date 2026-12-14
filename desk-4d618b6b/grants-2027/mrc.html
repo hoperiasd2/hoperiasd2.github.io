@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRC 단과대학 점유 전광판</title>
+<style>
+  :root{
+    --bg:#0b0f16; --panel:#121823; --line:#1f2937; --line2:#2a3545;
+    --txt:#e6edf6; --dim:#8b9bb4; --faint:#5a6a80;
+    --med:#4aa3ff; --den:#2dd4bf; --kor:#8bd450; --pha:#ffab4d;
+    --hot:#ff5a4a; --warm:#ff9f43; --cool:#4aa3ff; --cold:#5b6b88;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+    font-size:14px; line-height:1.5;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:28px 20px 60px}
+  header{border-bottom:1px solid var(--line2); padding-bottom:18px; margin-bottom:22px}
+  h1{margin:0 0 6px; font-size:22px; letter-spacing:-.3px}
+  .sub{color:var(--dim); font-size:13px}
+
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:20px 0 28px}
+  .tile{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px}
+  .tile .n{font-size:28px; font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-1px}
+  .tile .l{color:var(--dim); font-size:12px; margin-top:2px}
+  .tile.a .n{color:var(--hot)} .tile.b .n{color:var(--den)} .tile.c .n{color:var(--pha)}
+
+  h2{font-size:15px; margin:34px 0 4px; letter-spacing:-.2px}
+  .note{color:var(--faint); font-size:12px; margin:0 0 14px}
+
+  .legend{display:flex; flex-wrap:wrap; gap:14px; margin:0 0 12px; font-size:12px; color:var(--dim)}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .sw{width:11px; height:11px; border-radius:2px; display:inline-block}
+
+  .filters{display:flex; gap:6px; margin:0 0 14px; flex-wrap:wrap}
+  .filters button{
+    background:var(--panel); border:1px solid var(--line2); color:var(--dim);
+    padding:5px 12px; border-radius:999px; font-size:12px; cursor:pointer; font-family:inherit;
+  }
+  .filters button.on{background:#1d2a3d; border-color:#3a557d; color:#cfe2ff}
+
+  /* gantt */
+  .gantt{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px 16px; overflow-x:auto}
+  .grid{min-width:860px}
+  .axis{display:grid; grid-template-columns:150px 1fr; align-items:end; margin-bottom:6px}
+  .years{display:grid; grid-template-columns:repeat(20,1fr); font-size:10px; color:var(--faint); font-variant-numeric:tabular-nums}
+  .years div{text-align:left; border-left:1px solid var(--line); padding-left:2px}
+  .years div.mark{color:#ffd166; border-left-color:#5c4a1e}
+  .row{display:grid; grid-template-columns:150px 1fr; align-items:center; height:24px}
+  .row:hover{background:#161e2b}
+  .name{font-size:12px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:8px}
+  .row.active .name{color:var(--txt)}
+  .track{position:relative; height:24px; display:grid; grid-template-columns:repeat(20,1fr)}
+  .track i{border-left:1px solid #19202c; display:block}
+  .bar{position:absolute; top:6px; height:12px; border-radius:3px; font-size:0}
+  .bar.past{opacity:.33}
+  .nowline{position:absolute; top:0; bottom:0; width:0; border-left:1px dashed #ffd166; z-index:3}
+
+  /* hot-cold */
+  .hc{display:grid; grid-template-columns:repeat(auto-fill,minmax(188px,1fr)); gap:9px}
+  .card{border-radius:8px; padding:11px 12px; border:1px solid transparent; background:var(--panel)}
+  .card .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+  .card .u{font-size:13px; font-weight:600}
+  .card .g{font-size:11px; font-variant-numeric:tabular-nums; padding:1px 6px; border-radius:999px}
+  .card .c{color:var(--faint); font-size:11px; margin-top:5px; line-height:1.35}
+  .h0{background:#2a1512; border-color:#7a2e23} .h0 .g{background:#7a2e23; color:#ffd9d3}
+  .h1{background:#271a10; border-color:#7a5321} .h1 .g{background:#7a5321; color:#ffe6c4}
+  .h2{background:#17202e; border-color:#2f4a6e} .h2 .g{background:#2f4a6e; color:#cfe2ff}
+  .h3{background:#151922; border-color:#333e52} .h3 .g{background:#333e52; color:#b9c6d9}
+
+
+  .quad{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px}
+  .q{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:13px 15px}
+  .q.hot{border-color:#7a2e23; background:#1b1210}
+  .q h3{margin:0 0 2px; font-size:13px; font-weight:600}
+  .q .meta{color:var(--faint); font-size:11px; margin-bottom:9px}
+  .q .cnt{float:right; font-size:21px; font-weight:650; font-variant-numeric:tabular-nums; line-height:1; color:var(--dim)}
+  .q.hot .cnt{color:var(--hot)}
+  .q ul{margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:5px}
+  .q li{font-size:11.5px; padding:2px 8px; border-radius:999px; background:#1b2330; color:var(--dim); white-space:nowrap}
+  .q.hot li{background:#311b17; color:#ffcfc6}
+  .q li b{font-weight:600; color:var(--txt)}
+  .q.hot li b{color:#fff}
+  .q li s{text-decoration:none; opacity:.55; font-variant-numeric:tabular-nums}
+  @media(max-width:720px){.quad{grid-template-columns:1fr}}
+
+  .to{color:#ff6b5a !important}
+  .row.to27 .name{color:#ff6b5a; font-weight:600}
+  .row.to27 .name::before{content:"\25CF "; font-size:9px; color:#ff6b5a}
+  .q li.to27{background:#3a1713; color:#ffb3a8; border:1px solid #8a3328}
+  .q li.to27 b{color:#ff8575}
+  .card.to27{box-shadow:inset 3px 0 0 #ff5a4a}
+  .card.to27 .u{color:#ff8575}
+  tr.to27 td{color:#ff8575}
+
+  .row.nomrc .name::before{content:"\25CB "; font-size:9px}
+  .noneTag{position:absolute; left:2%; top:4px; font-size:10.5px; color:#8a4a42; letter-spacing:.2px}
+  .track{position:relative}
+
+  .hcHead{font-size:12px; color:var(--dim); margin:14px 0 8px; display:flex; align-items:baseline; gap:8px; border-top:1px solid var(--line); padding-top:12px}
+  .hcHead:first-child{border-top:none; padding-top:0; margin-top:0}
+  .hcHead span{color:var(--faint); font-size:11px; font-variant-numeric:tabular-nums}
+  .hcGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(188px,1fr)); gap:9px}
+
+  .years div{cursor:pointer; min-height:16px; padding:2px 0 2px 2px; border-radius:3px 3px 0 0}
+  .years div:hover{background:#1c2636; color:var(--txt)}
+  .years div.pin{background:#3a2f12; color:#ffd166}
+  .track i.band{background:rgba(255,209,102,.10)}
+  .bar.dim{opacity:.10}
+  .bar.hit{outline:1px solid #ffd166; box-shadow:0 0 0 2px rgba(255,209,102,.22)}
+  .bar.past.hit{opacity:.92}
+  #yearOut{font-size:12px; color:var(--dim); min-height:34px; margin:10px 2px 0; line-height:1.45}
+  #yearOut b{color:#ffd166}
+  #yearOut i{font-style:normal; color:var(--faint)}
+  table{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px}
+  th,td{text-align:left; padding:7px 10px; border-bottom:1px solid var(--line)}
+  th{color:var(--faint); font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:.4px}
+  td.num{font-variant-numeric:tabular-nums; color:var(--dim)}
+  .pill{display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px}
+  .p-med{background:#143055; color:#9ccaff} .p-den{background:#0e3b37; color:#8ff0e3}
+  .p-kor{background:#1d3312; color:#c3f09a} .p-pha{background:#3a2710; color:#ffd7a1}
+
+  footer{margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--faint); font-size:11.5px}
+  footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MRC 단과대학 점유 전광판</h1>
+  <div class="sub">2014~2026년 선정 MRC 64개의 단과대학별 점유 상태. 기준 시점은 2026년 8월, 대상은 2027년 FRC-M 신규과제</div>
+</header>
+
+<div class="tiles">
+  <div class="tile a"><div class="n" id="t-active">0</div><div class="l">수행 중 (신청 불가)</div></div>
+  <div class="tile b"><div class="n" id="t-free">0</div><div class="l">비어 있음 (신청 가능)</div></div>
+  <div class="tile c"><div class="n">4</div><div class="l">2027 신규 자리</div></div>
+  <div class="tile"><div class="n" id="t-none" style="color:#8a4a42">0</div><div class="l">MRC 이력 없는 단과대학</div></div>
+  <div class="tile"><div class="n" id="t-to27" style="color:#ff6b5a">0</div><div class="l">2027 자리에 지원 가능</div></div>
+  <div class="tile"><div class="n">3 : 1</div><div class="l">기초·응용의학 : 치의학</div></div>
+</div>
+
+<h2>점유 타임라인</h2>
+<p class="note">막대 하나가 센터 1개(7년)입니다. 흐린 막대는 종료분, 진한 막대는 수행 중. 의·치·한·약 순으로 묶고 각 묶음 안에서는 종료가 늦은 곳부터 배열해, 아래로 갈수록 자리가 빨리 비는 순서가 됩니다. 의·치·한 각 묶음 끝에는 2014년 이후 MRC 이력이 없는 단과대학을 막대 없이 가나다순으로 붙였습니다. 약학대학 37곳은 한국약학교육협의회 회원교 기준입니다. 노란 점선은 2026년 8월. 연도 눈금을 누르면 그 해 선정분만 남깁니다. 공백은 2027년 신규과제 기준으로, 직전 센터가 2027년에 끝나면 0년입니다.</p>
+<div class="filters" id="filters">
+  <button class="on" data-f="all">전체</button>
+  <button data-f="med">의학</button>
+  <button data-f="den">치의학</button>
+  <button data-f="kor">한의학</button>
+  <button data-f="pha">약학</button>
+  <button data-f="free">비어 있는 곳만</button>
+</div>
+<div class="legend">
+  <span><i class="sw" style="background:var(--med)"></i>의</span>
+  <span><i class="sw" style="background:var(--den)"></i>치</span>
+  <span><i class="sw" style="background:var(--kor)"></i>한</span>
+  <span><i class="sw" style="background:var(--pha)"></i>약</span>
+  <span style="color:#ff6b5a">● 2027년 자리가 있는 분야이면서 신청 가능</span>
+  <span style="color:#8a4a42">○ 2014년 이후 MRC 이력 없음</span>
+</div>
+<div class="gantt"><div class="grid">
+  <div class="axis"><div></div><div class="years" id="years"></div></div>
+  <div id="rows"></div>
+</div></div>
+<div id="yearOut"></div>
+
+<h2>사분면</h2>
+<p class="note">세로는 의과대학과 그 밖(치·한·약), 가로는 2027년에 곧바로 재선정을 시도하는 그룹(공백 0년)과 공백이 생긴 그룹입니다. 괄호 안은 공백 연수. 붉은 항목이 2027년에 실제로 뽑힐 수 있는 곳입니다.</p>
+<div class="quad" id="quad"></div>
+
+<h2>핫-콜드 차트</h2>
+<p class="note">이력이 있으면서 비어 있는 단과대학 21곳만, 수도권과 비수도권으로 나눠 공백 길이순으로 배열했습니다. MRC 이력이 없는 단과대학은 공백을 셀 수 없어 여기서 뺐습니다. 단과대학 소재지 기준이라 울산대 의대는 서울 송파 소재로 수도권에 넣었습니다. 공백이 짧을수록 연구진과 전용공간이 그대로 살아 있어 재신청 준비가 앞섭니다.</p>
+<div class="legend">
+  <span><i class="sw" style="background:#7a2e23"></i>공백 0~1년 · HOT</span>
+  <span><i class="sw" style="background:#7a5321"></i>2년</span>
+  <span><i class="sw" style="background:#2f4a6e"></i>3~4년</span>
+  <span><i class="sw" style="background:#333e52"></i>5년 이상 · COLD</span>
+</div>
+<div id="hc"></div>
+
+<h2>2027년 자리를 다투는 조합</h2>
+<table id="race"></table>
+
+<h2>연도별 선정 수 대조</h2>
+<p class="note">보드에 올린 센터를 선정연도별로 센 값과 공고·보도자료상의 선정 수를 맞춰 본 것입니다.</p>
+<table id="verify"></table>
+
+<h2>연도별 분야 배정</h2>
+<table id="alloc"></table>
+
+<footer>
+  <p>판정 기준은 "연구개시일 기준 해당 단과대학에 MRC가 없을 것"이며, 선정연도 + 7년으로 종료 시점을 계산했습니다.</p>
+  <p>단과대학이 겹쳐 보이던 세 건은 모두 서로 다른 단과대학이었습니다. 경북대 혈관-장기 상호작용 제어(이유미)는 약학대학, 이화여대 섬유화질환 제어(이윤실)는 약학대학, 성균관대 에피지놈 다이나믹스 제어(한정환)는 약학대학입니다. 2025년 전남대 심혈관 리모델링 질환 혁신 제어 의과학연구센터는 의과대학입니다.</p>
+  <p>모집단은 의대 40곳(차의과학대 의학전문대학원 포함), 치대 11곳, 한의대 12곳, 약대 37곳입니다. 2014년 이후 선정된 MRC 64개를 모두 올렸습니다. 2013년 이전 선정분은 2020년 7월 이전에 끝나 첫 표에서 빠졌고 여기에도 넣지 않았습니다. 성균관대 약대의 직전 센터인 에피지놈 제어(2010~2017)와 아주대·가톨릭대의 2000년대 센터도 축 범위 밖입니다. 2027년 경쟁에는 이런 신규 진입이 매년 섞입니다.</p>
+</footer>
+
+</div>
+
+<script>
+const Y0=2014, Y1=2033, N=Y1-Y0+1, NOW=2026+7/12, CYCLE=2027;
+
+const D=[
+ ["서울대 의대","med",[2018,2026]],
+ ["연세대 의대","med",[2018,2025]],
+ ["성균관대 의대","med",[2016,2024]],
+ ["전남대 의대","med",[2018,2025]],
+ ["경북대 의대","med",[2014,2021]],
+ ["인하대 의대","med",[2014,2021]],
+ ["조선대 의대","med",[2015,2022]],
+ ["영남대 의대","med",[2015,2022]],
+ ["부산대 의전원","med",[2015,2022]],
+ ["경상대 의대","med",[2015,2023]],
+ ["충남대 의대","med",[2017,2024]],
+ ["가톨릭대 의대","med",[2019,2026]],
+ ["아주대 의대","med",[2019,2026]],
+ ["인제대 의대","med",[2018,2025]],
+ ["충북대 의대","med",[2020]],
+ ["이화여대 의대","med",[2020]],
+ ["울산대 의대","med",[2019]],
+ ["한양대 의대","med",[2017]],
+ ["전북대 의대","med",[2017]],
+ ["건국대 의전원","med",[2016]],
+ ["동아대 의대","med",[2016]],
+ ["계명대 의대","med",[2014]],
+ ["연세대 치대","den",[2016,2024]],
+ ["서울대 치전원","den",[2018]],
+ ["부산대 치전원","den",[2018]],
+ ["전남대 치전원","den",[2019]],
+ ["경북대 치대","den",[2017]],
+ ["부산대 한의전","kor",[2014,2026]],
+ ["경희대 한의대","kor",[2020]],
+ ["대구한의대","kor",[2018]],
+ ["원광대 한의대","kor",[2017]],
+ ["충북대 약대","pha",[2017,2025]],
+ ["한양대 ERICA 약대","pha",[2023]],
+ ["경북대 약대","pha",[2020]],
+ ["성균관대 약대","pha",[2019]],
+ ["서울대 약대","pha",[2018]],
+ ["동국대 약대","pha",[2018]],
+ ["이화여대 약대","pha",[2018]],
+ ["경희대 약대","pha",[2017]],
+ ["가천대 의대","med",[2021]],
+ ["순천향대 의대","med",[2023]],
+ ["고려대 의대","med",[2023]],
+ ["연세대 미래캠퍼스 의대","med",[2024]],
+ ["단국대 치대","den",[2021]],
+ ["조선대 치대","den",[2023]],
+ ["동신대 한의대","kor",[2022]],
+ ["숙명여대 약대","pha",[2022]],
+ ["가톨릭관동대 의대","nomrc",[]],
+ ["강원대 의대","nomrc",[]],
+ ["건양대 의대","nomrc",[]],
+ ["경희대 의대","nomrc",[]],
+ ["고신대 의대","nomrc",[]],
+ ["단국대 의대","nomrc",[]],
+ ["대구가톨릭대 의대","nomrc",[]],
+ ["동국대 의대","nomrc",[]],
+ ["원광대 의대","nomrc",[]],
+ ["을지대 의대","nomrc",[]],
+ ["제주대 의대","nomrc",[]],
+ ["중앙대 의대","nomrc",[]],
+ ["차의과학대 의대","nomrc",[]],
+ ["한림대 의대","nomrc",[]],
+ ["강릉원주대 치대","nomrc_den",[]],
+ ["경희대 치대","nomrc_den",[]],
+ ["원광대 치대","nomrc_den",[]],
+ ["전북대 치대","nomrc_den",[]],
+ ["가천대 한의대","nomrc_kor",[]],
+ ["대전대 한의대","nomrc_kor",[]],
+ ["동국대 한의대","nomrc_kor",[]],
+ ["동의대 한의대","nomrc_kor",[]],
+ ["상지대 한의대","nomrc_kor",[]],
+ ["세명대 한의대","nomrc_kor",[]],
+ ["우석대 한의대","nomrc_kor",[]],
+ ["가천대 약대","nomrc_pha",[]],
+ ["가톨릭대 약대","nomrc_pha",[]],
+ ["강원대 약대","nomrc_pha",[]],
+ ["경상대 약대","nomrc_pha",[]],
+ ["경성대 약대","nomrc_pha",[]],
+ ["계명대 약대","nomrc_pha",[]],
+ ["고려대 약대","nomrc_pha",[]],
+ ["단국대 약대","nomrc_pha",[]],
+ ["대구가톨릭대 약대","nomrc_pha",[]],
+ ["덕성여대 약대","nomrc_pha",[]],
+ ["동덕여대 약대","nomrc_pha",[]],
+ ["목포대 약대","nomrc_pha",[]],
+ ["부산대 약대","nomrc_pha",[]],
+ ["삼육대 약대","nomrc_pha",[]],
+ ["순천대 약대","nomrc_pha",[]],
+ ["아주대 약대","nomrc_pha",[]],
+ ["연세대 약대","nomrc_pha",[]],
+ ["영남대 약대","nomrc_pha",[]],
+ ["우석대 약대","nomrc_pha",[]],
+ ["원광대 약대","nomrc_pha",[]],
+ ["인제대 약대","nomrc_pha",[]],
+ ["전남대 약대","nomrc_pha",[]],
+ ["전북대 약대","nomrc_pha",[]],
+ ["제주대 약대","nomrc_pha",[]],
+ ["조선대 약대","nomrc_pha",[]],
+ ["중앙대 약대","nomrc_pha",[]],
+ ["차의과학대 약대","nomrc_pha",[]],
+ ["충남대 약대","nomrc_pha",[]],
+];
+
+const CAPITAL=new Set(["이화여대 의대","울산대 의대","한양대 의대","서울대 치전원","경희대 한의대","성균관대 약대","서울대 약대","동국대 약대","이화여대 약대","경희대 약대"]);
+const COL={med:"var(--med)",den:"var(--den)",kor:"var(--kor)",pha:"var(--pha)"};
+const KOR={med:"의",den:"치",kor:"한",pha:"약"};
+
+D.forEach(d=>{
+  d.none=d[2].length===0;
+  d.end=d.none?null:Math.max(...d[2])+7;
+  d.active=d.none?false:d.end>CYCLE;
+  d.gap=d.none?null:Math.max(0,CYCLE-d.end);
+  d.to27=!d.active&&["med","den","nomrc","nomrc_den"].includes(d[1]);
+  d.cap=CAPITAL.has(d[0]);
+});
+
+const ORD={med:0,nomrc:0.5,den:1,nomrc_den:1.5,kor:2,nomrc_kor:2.5,pha:3,nomrc_pha:3.5};
+D.sort((a,b)=>ORD[a[1]]-ORD[b[1]] || (a.none?a[0].localeCompare(b[0],"ko"):(b.end-a.end || a[0].localeCompare(b[0],"ko"))));
+
+// tiles
+document.getElementById("t-active").textContent=D.filter(d=>d.active).length;
+document.getElementById("t-free").textContent=D.filter(d=>!d.active&&!d.none).length;
+document.getElementById("t-to27").textContent=D.filter(d=>d.to27).length;
+document.getElementById("t-none").textContent=D.filter(d=>d.none).length;
+
+// years axis
+const ya=document.getElementById("years");
+for(let y=Y0;y<=Y1;y++){
+  const c=document.createElement("div");
+  c.dataset.y=y;
+  c.textContent=(y%2===0)?String(y).slice(2):"";
+  if(y===2026) c.className="mark", c.textContent="26";
+  ya.appendChild(c);
+}
+
+// rows
+const rows=document.getElementById("rows");
+let CELLS=[], BARS=[];
+function draw(filter){
+  rows.innerHTML=""; CELLS=[]; BARS=[];
+  D.filter(d=>{
+    if(filter==="all")return true;
+    if(filter==="free")return !d.active;
+    return d[1]===filter||d[1]==="nomrc_"+filter||(filter==="med"&&d[1]==="nomrc");
+  }).forEach(d=>{
+    const r=document.createElement("div");
+    r.className="row"+(d.active?" active":"")+(d.to27?" to27":"")+(d.none?" nomrc":"");
+    const nm=document.createElement("div");
+    nm.className="name"; nm.textContent=d[0];
+    const tr=document.createElement("div");
+    tr.className="track";
+    if(d.none){const t=document.createElement("span"); t.className="noneTag"; t.textContent="2014년 이후 MRC 이력 없음"; tr.appendChild(t);}
+    const cells=[];
+    for(let i=0;i<N;i++){const c=document.createElement("i"); tr.appendChild(c); cells.push(c);}
+    CELLS.push(cells);
+    d[2].forEach(s=>{
+      const b=document.createElement("div");
+      const left=(s-Y0)/N*100, w=7/N*100;
+      b.className="bar"+((s+7)>CYCLE?"":" past");
+      b.style.left=left+"%"; b.style.width=w+"%";
+      b.style.background=COL[d[1]];
+      b.title=d[0]+" · "+s+"~"+(s+7);
+      b.dataset.year=s; BARS.push(b);
+      tr.appendChild(b);
+    });
+    const nl=document.createElement("div");
+    nl.className="nowline"; nl.style.left=((NOW-Y0)/N*100)+"%";
+    tr.appendChild(nl);
+    r.appendChild(nm); r.appendChild(tr); rows.appendChild(r);
+  });
+}
+draw("all");
+
+let pinned=null;
+const yearOut=document.getElementById("yearOut");
+const KORF={med:"의",den:"치",kor:"한",pha:"약"};
+function focusYear(y){
+  const on=(y!==null);
+  CELLS.forEach(cs=>cs.forEach((c,i)=>c.classList.toggle("band", on&&(Y0+i)===y)));
+  BARS.forEach(b=>{const m=on&&(+b.dataset.year===y); b.classList.toggle("dim", on&&!m); b.classList.toggle("hit", m);});
+  [...ya.children].forEach(c=>c.classList.toggle("pin", on&&+c.dataset.y===y));
+  if(!on){yearOut.innerHTML="연도 눈금에 마우스를 올리면 그 해 선정분이 강조됩니다. 눌러서 고정할 수 있습니다."; return;}
+  const list=D.filter(d=>d[2].includes(y));
+  const by={}; list.forEach(d=>{const k=KORF[d[1]]||"의"; by[k]=(by[k]||0)+1;});
+  yearOut.innerHTML='<b>'+y+'년 선정 '+list.length+'건</b> <i>('+Object.keys(by).map(k=>k+" "+by[k]).join(", ")+')</i><br>'+
+    list.map(d=>d[0]).join(", ");
+}
+ya.addEventListener("mouseover",e=>{const c=e.target.closest("[data-y]"); if(c&&pinned===null) focusYear(+c.dataset.y);});
+ya.addEventListener("mouseleave",()=>{if(pinned===null) focusYear(null);});
+ya.addEventListener("click",e=>{const c=e.target.closest("[data-y]"); if(!c)return; const y=+c.dataset.y; pinned=(pinned===y)?null:y; focusYear(pinned);});
+focusYear(null);
+
+document.getElementById("filters").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  [...e.currentTarget.children].forEach(b=>b.classList.remove("on"));
+  e.target.classList.add("on");
+  draw(e.target.dataset.f);
+  focusYear(pinned);
+});
+
+
+// quadrant
+const qdef=[
+ {k:"med0", t:"의과대학 · 즉시 재도전", m:"직전 센터가 2027년 종료 · 2027년 기초·응용의학 3자리", hot:1, f:d=>d[1]==="med"&&d.gap===0},
+ {k:"oth0", t:"치·한·약 · 즉시 재도전", m:"직전 센터가 2027년 종료 · 2027년 치의학 1자리, 한·약 0자리", hot:1, f:d=>d[1]!=="med"&&d.gap===0},
+ {k:"med1", t:"의과대학 · 공백 있음", m:"연구진과 전용공간 재구성 부담", hot:0, f:d=>d[1]==="med"&&d.gap>0},
+ {k:"oth1", t:"치·한·약 · 공백 있음", m:"분야 배정 순환을 함께 기다리는 대기열", hot:0, f:d=>d[1]!=="med"&&d.gap>0},
+];
+const KORS={med:"의",den:"치",kor:"한",pha:"약"};
+const qel=document.getElementById("quad");
+qdef.forEach(q=>{
+  const list=D.filter(d=>!d.active&&!d.none&&q.f(d)).sort((a,b)=>a.gap-b.gap||a[0].localeCompare(b[0]));
+  const el=document.createElement("div");
+  el.className="q"+(q.hot?" hot":"");
+  el.innerHTML='<span class="cnt">'+list.length+'</span><h3>'+q.t+'</h3><div class="meta">'+q.m+'</div>'+
+    '<ul>'+list.map(d=>'<li'+(d.to27?' class="to27"':'')+'><b>'+d[0]+'</b> <s>'+d.gap+'년</s></li>').join('')+'</ul>';
+  qel.appendChild(el);
+});
+
+// hot-cold
+const hc=document.getElementById("hc");
+[[true,"수도권"],[false,"비수도권"]].forEach(([cap,label])=>{
+  const list=D.filter(d=>!d.active&&!d.none&&d.cap===cap).sort((a,b)=>a.gap-b.gap||a[0].localeCompare(b[0],"ko"));
+  const hd=document.createElement("div");
+  hd.className="hcHead";
+  hd.innerHTML=label+' <span>'+list.length+'곳 · 2027년 지원 가능 '+list.filter(d=>d.to27).length+'곳</span>';
+  hc.appendChild(hd);
+  const g=document.createElement("div"); g.className="hcGrid";
+  list.forEach(d=>{
+    const k=d.gap<=1?"h0":d.gap===2?"h1":d.gap<=4?"h2":"h3";
+    const el=document.createElement("div");
+    el.className="card "+k+(d.to27?" to27":"");
+    el.innerHTML='<div class="top"><span class="u">'+d[0]+'</span><span class="g">공백 '+d.gap+'년</span></div>'+
+                 '<div class="c">직전 센터 '+Math.max(...d[2])+'~'+d.end+' · 누적 '+d[2].length+'회</div>';
+    g.appendChild(el);
+  });
+  hc.appendChild(g);
+});
+
+// race table
+const race=document.getElementById("race");
+const medFree=D.filter(d=>!d.active&&d[1]==="med").sort((a,b)=>a.gap-b.gap);
+const medNone=D.filter(d=>d[1]==="nomrc");
+const denNone=D.filter(d=>d[1]==="nomrc_den");
+const korNone=D.filter(d=>d[1]==="nomrc_kor");
+const denFree=D.filter(d=>!d.active&&d[1]==="den").sort((a,b)=>a.gap-b.gap);
+const korFree=D.filter(d=>!d.active&&d[1]==="kor").sort((a,b)=>a.gap-b.gap);
+const phaFree=D.filter(d=>!d.active&&d[1]==="pha").sort((a,b)=>a.gap-b.gap);
+race.innerHTML="<tr><th>분야</th><th>2027 자리</th><th>신청 가능 단과대학</th><th>수</th></tr>"+
+ '<tr class="to27"><td><span class="pill p-med">기초·응용의학</span></td><td class="num">3</td><td>'+medFree.map(d=>d[0]).join(", ")+'</td><td class="num">'+medFree.length+'</td></tr>'+
+ '<tr class="to27"><td><span class="pill p-med">기초·응용의학</span><br><span style="font-size:11px;color:var(--faint)">MRC 이력 없는 의대</span></td><td class="num">–</td><td>'+medNone.map(d=>d[0]).join(", ")+'</td><td class="num">'+medNone.length+'</td></tr>'+
+ '<tr class="to27"><td><span class="pill p-den">치의학</span></td><td class="num">1</td><td>'+denFree.map(d=>d[0]).join(", ")+'</td><td class="num">'+denFree.length+'</td></tr>'+
+ '<tr><td><span class="pill p-kor">한의학</span></td><td class="num">0</td><td>'+korFree.map(d=>d[0]).join(", ")+'</td><td class="num">'+korFree.length+'</td></tr>'+
+ '<tr><td><span class="pill p-kor">한의학</span><br><span style="font-size:11px;color:var(--faint)">MRC 이력 없는 한의대</span></td><td class="num">0</td><td>'+korNone.map(d=>d[0]).join(", ")+'</td><td class="num">'+korNone.length+'</td></tr>'+'<tr><td><span class="pill p-pha">약학</span></td><td class="num">0</td><td>'+phaFree.map(d=>d[0]).join(", ")+'</td><td class="num">'+phaFree.length+'</td></tr>'+'<tr><td><span class="pill p-pha">약학</span><br><span style="font-size:11px;color:var(--faint)">MRC 이력 없는 약대</span></td><td class="num">0</td><td>'+D.filter(d=>d[1]==="nomrc_pha").map(d=>d[0]).join(", ")+'</td><td class="num">'+D.filter(d=>d[1]==="nomrc_pha").length+'</td></tr>';
+
+
+// verify
+const OFFICIAL={2014:4,2015:4,2016:4,2017:7,2018:10,2019:5,2020:4,2021:4,2022:5,2023:5,2024:4,2025:4,2026:4};
+let vrows="", tot=0, totO=0;
+Object.keys(OFFICIAL).forEach(y=>{
+  const n=D.reduce((a,d)=>a+d[2].filter(v=>v==+y).length,0);
+  tot+=n; totO+=OFFICIAL[y];
+  vrows+="<tr><td class='num'>"+y+"</td><td class='num'>"+n+"</td><td class='num'>"+OFFICIAL[y]+"</td><td>"+
+    (n===OFFICIAL[y]?"<span style='color:#5fd37a'>일치</span>":"<span style='color:#ff6b5a'>차이 "+(n-OFFICIAL[y])+"</span>")+"</td></tr>";
+});
+document.getElementById("verify").innerHTML=
+ "<tr><th>선정연도</th><th>보드</th><th>공고·보도</th><th>대조</th></tr>"+vrows+
+ "<tr><td><b>합계</b></td><td class='num'><b>"+tot+"</b></td><td class='num'><b>"+totO+"</b></td><td>"+
+ (tot===totO?"<span style='color:#5fd37a'>일치</span>":"<span style='color:#ff6b5a'>차이</span>")+"</td></tr>";
+
+// allocation table
+const A=[
+ ["2022","공고",3,0,1,1,5],
+ ["2023","선정",3,1,0,1,5],
+ ["2024","선정",3,1,0,0,4],
+ ["2025","선정",3,0,0,1,4],
+ ["2026","선정",3,0,1,0,4],
+ ["2027","공고",3,1,0,0,4],
+];
+document.getElementById("alloc").innerHTML=
+ "<tr><th>연도</th><th>구분</th><th>기초·응용의학</th><th>치의학</th><th>한의학</th><th>약학</th><th>계</th></tr>"+
+ A.map(r=>"<tr><td class='num'>"+r[0]+"</td><td>"+r[1]+"</td>"+
+   r.slice(2).map((v,i)=>"<td class='num'"+(i<4&&v===0?" style='color:#3c485c'":"")+">"+v+"</td>").join("")+"</tr>").join("");
+</script>
+</body>
+</html>
