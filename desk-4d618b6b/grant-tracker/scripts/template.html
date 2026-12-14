@@ -20,6 +20,15 @@ main{padding:18px 32px 70px;max-width:1460px}
 h2{font-size:15px;margin:30px 0 4px}
 .note2{color:var(--faint);font-size:12px;margin:0 0 12px}
 
+.alarm{background:var(--card);border:1px solid var(--line);border-top:3px solid #b33;border-radius:8px;padding:12px 16px;margin:14px 0 0}
+.alarm h3{margin:0 0 7px;font-size:13.5px;color:#b33}
+.alarm .grp{margin:0 0 7px}
+.alarm .grp:last-child{margin:0}
+.alarm .gl{font-size:11.5px;color:var(--faint);letter-spacing:.3px;margin-bottom:2px}
+.alarm ul{margin:0;padding-left:16px}
+.alarm li{margin:2px 0;font-size:13px}
+.alarm .ev{display:inline-block;border-radius:4px;padding:0 6px;font-size:11px;color:#fff;margin-right:5px}
+.ev.공고{background:var(--plan)}.ev.접수시작{background:var(--live)}.ev.접수마감{background:#b33}.ev.연구개시{background:#6a4c93}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin:14px 0 4px}
 .k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
 .k .n{font-size:24px;font-weight:650;letter-spacing:-1px;font-variant-numeric:tabular-nums}
@@ -77,6 +86,7 @@ footer{color:var(--faint);font-size:11.5px;margin-top:34px;border-top:1px solid 
 </header>
 <main>
 
+ <div id="alarm"></div>
  <div class="kpi" id="kpi"></div>
 
  <h2>지금 움직이는 것</h2>
@@ -147,6 +157,44 @@ const stTag=(l)=>`<span class="st ${l.s}">${l.s}</span>`+(l.d!=null&&l.d>=0&&l.s
 
 const ITEMS=DATA.items.map(i=>({...i,_live:live(i.apply_start,i.apply_end)}));
 const NTIS=(DATA.ntis||[]).map(r=>({...r,_live:live(r.open,r.close)}));
+
+// 알림 배너: 이번 달과 다음 달에 걸리는 날짜를 맨 위에 올린다
+(function(){
+ const ym=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+ const thisM=ym(TODAY), nextD=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1), nextM=ym(nextD);
+ const ev=[];
+ const push=(kind,when,item,exact)=>{
+  if(!when) return;
+  const ms=String(when).match(/20\d\d-\d\d/g)||[];
+  ms.forEach(m=>{
+   if(m!==thisM&&m!==nextM) return;
+   const dt=exact?parse(when):null, dd=dt?days(dt):null;
+   if(dd!=null&&dd<0) return;
+   ev.push({kind,m,dd,item,basis:item.expected_basis});
+  });
+ };
+ ITEMS.forEach(i=>{
+  push("공고",i.expected_2027,i,false);
+  push("접수시작",i.apply_start,i,String(i.apply_start||"").length>7);
+  push("접수마감",i.apply_end,i,String(i.apply_end||"").length>7);
+  push("연구개시",i.research_start,i,false);
+ });
+ NTIS.filter(r=>r._live.s==="접수중"||r._live.s==="마감임박").forEach(r=>{
+  const m=String(r.close).slice(0,7);
+  if(m===thisM||m===nextM) ev.push({kind:"접수마감",m,dd:r._live.d,item:{program:r.title,agency:r.ministry,ministry:r.ministry},basis:"확인",url:r.url});
+ });
+ const order={접수마감:0,접수시작:1,공고:2,연구개시:3};
+ ev.sort((a,b)=>(a.dd??99)-(b.dd??99)||order[a.kind]-order[b.kind]);
+ const grp=m=>ev.filter(e=>e.m===m);
+ const li=e=>`<li><span class="ev ${e.kind}">${e.kind}</span>`+
+  (e.url?`<a href="${E(e.url)}" target="_blank" rel="noopener">${E(e.item.program)}</a>`:E(e.item.program))+
+  ` <span class="small">${E(e.item.agency)}</span>`+
+  (e.dd!=null?` <span class="dday">D-${e.dd}</span>`:` <span class="small">${E(e.m)} 중</span>`)+
+  (e.basis&&e.basis!=="확인"?` <span class="b ${E(e.basis)}">${E(e.basis)}</span>`:"")+`</li>`;
+ const block=(m,label)=>grp(m).length?`<div class="grp"><div class="gl">${label} ${m}</div><ul>${grp(m).map(li).join("")}</ul></div>`:"";
+ const body=block(thisM,"이번 달")+block(nextM,"다음 달");
+ document.getElementById("alarm").innerHTML=body?`<div class="alarm"><h3>지금 챙길 날짜</h3>${body}</div>`:"";
+})();
 
 // KPI
 const openNow=[...ITEMS,...NTIS].filter(x=>x._live.s==="접수중"||x._live.s==="마감임박");

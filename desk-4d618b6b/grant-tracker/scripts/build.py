@@ -5,7 +5,7 @@ import csv, glob, html, json, os, re, datetime, yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = ["id","category","ministry","agency","program","summary","apply_unit","cycle","round","status","announce_date","apply_start","apply_end",
-          "scale","eligibility","tags","expected_2027","expected_basis","sources","last_checked","note","watch"]
+          "scale","eligibility","tags","expected_2027","expected_basis","research_start","sources","last_checked","note","watch"]
 REQUIRED = ["id","category","ministry","agency","program","summary","apply_unit","summary","apply_unit","cycle","status","expected_basis","last_checked"]
 
 def load():

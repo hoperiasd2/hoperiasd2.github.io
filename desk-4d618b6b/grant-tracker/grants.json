@@ -103,6 +103,7 @@
    ],
    "expected_2027": "2026-11 또는 1차 통합공고 편입",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://dailymedi.com/news/news_view.php?wr_id=930727"
    ],
@@ -135,6 +136,7 @@
    ],
    "expected_2027": "2026-11",
    "expected_basis": "확인",
+   "research_start": null,
    "sources": [
     "https://architecture.snu.ac.kr/wp-content/uploads/2025/11/20251126_014126.pdf",
     "https://research.uos.ac.kr/index%2Ephp/node/8237"
@@ -169,6 +171,7 @@
    ],
    "expected_2027": "2026-11~12 공고, 2027-01 접수",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.suhf.org/program/business.do",
     "https://www.ibric.org/bric/bioschedule/bio-schedule-notice.do?mode=view&articleNo=10012367",
@@ -205,6 +208,7 @@
    ],
    "expected_2027": "2026-10~11",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://hknu.ac.kr/bbs/sanhak/354/105610/download.do",
     "https://hknu.ac.kr/bbs/sanhak/354/105609/download.do"
@@ -239,6 +243,7 @@
    ],
    "expected_2027": "상반기 마감 2026-12 중순, 하반기 마감 2027-06 중순",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.bioin.or.kr/board.do?num=331567&cmd=view&bid=notice",
     "https://samsungstf.org/ssrfPr/newsroom/viewNewsletter.do?idx=879",
@@ -274,6 +279,7 @@
    ],
    "expected_2027": "2026-12",
    "expected_basis": "계획",
+   "research_start": null,
    "sources": [
     "https://grant-documents.thevc.kr/286453_1.+2026%EB%85%84%EB%8F%84+%EC%A0%9C1%EC%B0%A8+%EC%A7%88%EB%B3%91%EA%B4%80%EB%A6%AC%EC%B2%AD+%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%EC%82%AC%EC%97%85+%EC%8B%A0%EA%B7%9C%EC%A7%80%EC%9B%90+%EB%8C%80%EC%83%81%EA%B3%BC%EC%A0%9C+%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf",
     "https://www.medicalworldnews.co.kr/m/view.php?idx=1510972141",
@@ -307,6 +313,7 @@
    ],
    "expected_2027": "2026-12 말",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252662"
    ],
@@ -339,6 +346,7 @@
    ],
    "expected_2027": "2026-12 말",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.medicaltimes.com/Main/News/NewsView.html?ID=1166663",
     "https://dailypharm.com/user/news/334419",
@@ -375,6 +383,7 @@
    ],
    "expected_2027": "2027-01",
    "expected_basis": "계획",
+   "research_start": null,
    "sources": [
     "https://hknu.ac.kr/bbs/sanhak/354/90522/artclView.do",
     "https://www.korea.kr/multi/visualNewsView.do?newsId=148975285"
@@ -408,6 +417,7 @@
    ],
    "expected_2027": "2027-01",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://grant-documents.thevc.kr/286493_1.+2026%EB%85%84%EB%8F%84+%EC%A0%9C1%EC%B0%A8+%EA%B8%80%EB%A1%9C%EB%B2%8C%EC%97%B0%EA%B5%AC%ED%98%91%EB%A0%A5%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85+%EC%8B%A0%EA%B7%9C%EC%A7%80%EC%9B%90+%EB%8C%80%EC%83%81%EA%B3%BC%EC%A0%9C+%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf"
    ],
@@ -438,6 +448,7 @@
    ],
    "expected_2027": "2027-01",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://architecture.snu.ac.kr/wp-content/uploads/2026/01/20260123_075555.pdf"
    ],
@@ -469,6 +480,7 @@
    ],
    "expected_2027": "2027-01",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://architecture.snu.ac.kr/wp-content/uploads/2026/01/20260129_012429.pdf",
     "https://www.syu.ac.kr/rnd/?p=14894"
@@ -501,6 +513,7 @@
    ],
    "expected_2027": "2027-01",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://architecture.snu.ac.kr/wp-content/uploads/2026/01/20260129_010806.pdf"
    ],
@@ -531,6 +544,7 @@
    ],
    "expected_2027": "2027-02",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://dailypharm.com/user/news/335686",
     "https://research.uos.ac.kr/index%2Ephp/ntis?page=4"
@@ -563,6 +577,7 @@
    ],
    "expected_2027": "2027-01",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://grant-documents.thevc.kr/289795_2026%EB%85%84%EB%8F%84+%EC%A0%9C1%EC%B0%A8+%EC%8B%9D%EC%95%BD%EC%B2%98+%EC%B6%9C%EC%97%B0%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%EC%82%AC%EC%97%85+%EC%8B%A0%EA%B7%9C%EA%B3%BC%EC%A0%9C+%ED%86%B5%ED%95%A9+%EC%9E%AC%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf"
    ],
@@ -594,6 +609,7 @@
    ],
    "expected_2027": "2027-02",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://architecture.snu.ac.kr/wp-content/uploads/2026/02/20260223_015315.pdf"
    ],
@@ -625,6 +641,7 @@
    ],
    "expected_2027": "2027-03",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://iacf.cau.ac.kr/bbs/file/download/project/21165"
    ],
@@ -656,6 +673,7 @@
    ],
    "expected_2027": "2027-03, 2027-05",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/91e9c6ea794b7c9bc032eaf45cfb4e1b/13055e35ba7465cb478c5b4be490c5a8",
     "https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/d9d7749d0bfd98632317eeabab0635d4/13055e35ba7465cb478c5b4be490c5a8"
@@ -688,6 +706,7 @@
    ],
    "expected_2027": "2027-03",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.hknu.ac.kr/bbs/sanhak/354/95478/artclView.do",
     "https://newsroom.posco.com/kr/?p=133443"
@@ -721,6 +740,7 @@
    ],
    "expected_2027": "2027-01~07 수시",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.syu.ac.kr/rnd/14961-2/",
     "https://thevc.kr/grants/d2c748c6d294eff1c2acf286"
@@ -754,6 +774,7 @@
    ],
    "expected_2027": "2026-11",
    "expected_basis": "확인",
+   "research_start": null,
    "sources": [
     "https://www.mfds.go.kr/brd/m_74/view.do?seq=45153"
    ],
@@ -787,6 +808,7 @@
    ],
    "expected_2027": "2027-03",
    "expected_basis": "계획",
+   "research_start": null,
    "sources": [
     "https://www.syu.ac.kr/rnd/?p=15078",
     "https://research.uos.ac.kr/index%2ephp/node/8620",
@@ -822,6 +844,7 @@
    ],
    "expected_2027": "2027-04",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.mohw.go.kr/board.es?mid=a10501010100&bid=0003&act=view&list_no=1490016&tag=&nPage=1"
    ],
@@ -854,6 +877,7 @@
    ],
    "expected_2027": "2027-04",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://thevc.kr/grants/945f9860226a8b569fc79f9b"
    ],
@@ -884,6 +908,7 @@
    ],
    "expected_2027": "2027-05",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://dailymedi.com/news/news_view.php?wr_id=936144"
    ],
@@ -914,6 +939,7 @@
    ],
    "expected_2027": "2027-06",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.htdream.kr/main/pubAmt/addPubAmtView2.do?pbanId=8829",
     "https://www.syu.ac.kr/rnd/?p=15612"
@@ -946,6 +972,7 @@
    ],
    "expected_2027": "2027-06",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://mohw.go.kr/board.es?act=view&bid=0003&list_no=1490704&mid=a10501010100&nPage=1&tag="
    ],
@@ -976,6 +1003,7 @@
    ],
    "expected_2027": "2027-06",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://thevc.kr/grants/31575949237973318f1431fd"
    ],
@@ -1007,6 +1035,7 @@
    ],
    "expected_2027": "2027-06",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.mfds.go.kr/brd/m_74/view.do?seq=45189"
    ],
@@ -1038,6 +1067,7 @@
    ],
    "expected_2027": "2027-07",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.syu.ac.kr/rnd/?p=15778"
    ],
@@ -1068,6 +1098,7 @@
    ],
    "expected_2027": "2027-09",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.syu.ac.kr/rnd/?p=16346",
     "https://research.uos.ac.kr/index%2ephp/node/8876"
@@ -1100,6 +1131,7 @@
    ],
    "expected_2027": "2026-10",
    "expected_basis": "확인",
+   "research_start": null,
    "sources": [
     "https://dailymedi.com/news/news_view.php?wr_id=941947"
    ],
@@ -1131,6 +1163,7 @@
    ],
    "expected_2027": "2027-08~10",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [
     "https://www.syu.ac.kr/rnd/?p=16708",
     "https://www.medigatenews.com/news/2494382069"
@@ -1166,6 +1199,7 @@
    ],
    "expected_2027": "2026-11",
    "expected_basis": "확인",
+   "research_start": null,
    "sources": [
     "https://eiec.kdi.re.kr/policy/materialView.do?num=289133&topic=L",
     "https://www.syu.ac.kr/rnd/?p=16881",
@@ -1202,6 +1236,7 @@
    ],
    "expected_2027": "2026-11",
    "expected_basis": "확인",
+   "research_start": null,
    "sources": [
     "https://www.mfds.go.kr/brd/m_76/view.do?seq=16408"
    ],
@@ -1236,6 +1271,7 @@
    ],
    "expected_2027": "2026-12",
    "expected_basis": "계획",
+   "research_start": "2027-07, 2027-08",
    "sources": [
     "https://www.korea.kr/multi/visualNewsView.do?newsId=148975285",
     "https://www.hellodd.com/news/articleView.html?idxno=113771"
@@ -1270,6 +1306,7 @@
    ],
    "expected_2027": "2026-11",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [],
    "last_checked": "2026-12-14",
    "note": "웹 공개 공고 검색되지 않음. 11월을 기준으로 잡아 둔 값이며 교내 산학협력단 공지로 확인 후 수정",
@@ -1299,6 +1336,7 @@
    ],
    "expected_2027": "없음",
    "expected_basis": "확인",
+   "research_start": null,
    "sources": [
     "https://www.asiae.co.kr/en/article/2021090209033708363"
    ],
@@ -1329,6 +1367,7 @@
    ],
    "expected_2027": "2026-11",
    "expected_basis": "추정",
+   "research_start": null,
    "sources": [],
    "last_checked": "2026-12-14",
    "note": "웹 공개 공고 검색되지 않음. 11월을 기준으로 잡아 둔 값이며 교내 산학협력단 공지로 확인 후 수정",
