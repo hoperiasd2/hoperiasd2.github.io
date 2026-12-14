@@ -18,7 +18,7 @@ tags:
 - 기초연구
 - 신진
 - 중견
-expected_2027: 2026-11
+expected_2027: '2026-11 · 다음 회차 2027-11'
 expected_basis: 확인
 sources:
 - https://eiec.kdi.re.kr/policy/materialView.do?num=289133&topic=L

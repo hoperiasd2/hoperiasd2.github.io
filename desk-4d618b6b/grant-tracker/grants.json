@@ -101,7 +101,7 @@
    "tags": [
     "의사과학자"
    ],
-   "expected_2027": "2026-11 또는 1차 통합공고 편입",
+   "expected_2027": "2026-11 또는 1차 통합공고 편입 · 다음 회차 2027-11",
    "expected_basis": "추정",
    "research_start": null,
    "sources": [
@@ -169,7 +169,7 @@
     "생명과학",
     "기초연구"
    ],
-   "expected_2027": "2026-11~12 공고, 2027-01 접수",
+   "expected_2027": "2026-11~12 공고, 2027-01 접수 · 다음 회차 2027-11",
    "expected_basis": "추정",
    "research_start": null,
    "sources": [
@@ -242,7 +242,7 @@
     "기초연구",
     "생명과학"
    ],
-   "expected_2027": "상반기 마감 2026-12 중순, 하반기 마감 2027-06 중순",
+   "expected_2027": "상반기 마감 2026-12 중순, 하반기 마감 2027-06 중순 · 다음 회차 2027-12",
    "expected_basis": "추정",
    "research_start": null,
    "sources": [
@@ -278,7 +278,7 @@
     "만성질환",
     "정밀의료"
    ],
-   "expected_2027": "2026-12",
+   "expected_2027": "2026-12 · 다음 회차 2027-12",
    "expected_basis": "계획",
    "research_start": null,
    "sources": [
@@ -312,7 +312,7 @@
    "tags": [
     "임상근거"
    ],
-   "expected_2027": "2026-12 말",
+   "expected_2027": "2026-12 말 · 다음 회차 2027-12",
    "expected_basis": "추정",
    "research_start": null,
    "sources": [
@@ -345,7 +345,7 @@
     "의사과학자",
     "중개연구"
    ],
-   "expected_2027": "2026-12 말",
+   "expected_2027": "2026-12 말 · 다음 회차 2027-12",
    "expected_basis": "추정",
    "research_start": null,
    "sources": [
@@ -1130,7 +1130,7 @@
     "의사과학자",
     "인력양성"
    ],
-   "expected_2027": "2026-10",
+   "expected_2027": "2026-10 · 다음 회차 2027-10",
    "expected_basis": "확인",
    "research_start": null,
    "sources": [
@@ -1198,7 +1198,7 @@
     "신진",
     "중견"
    ],
-   "expected_2027": "2026-11",
+   "expected_2027": "2026-11 · 다음 회차 2027-11",
    "expected_basis": "확인",
    "research_start": null,
    "sources": [
@@ -1235,7 +1235,7 @@
     "규제과학",
     "용역"
    ],
-   "expected_2027": "2026-11",
+   "expected_2027": "2026-11 · 다음 회차 2027-11",
    "expected_basis": "확인",
    "research_start": null,
    "sources": [
@@ -1270,7 +1270,7 @@
     "미래연구센터",
     "NRL2.0"
    ],
-   "expected_2027": "2026-12",
+   "expected_2027": "2026-12 · 다음 회차 2027-12",
    "expected_basis": "계획",
    "research_start": "2027-07, 2027-08",
    "sources": [
@@ -1343,7 +1343,7 @@
    "tags": [
     "의과학"
    ],
-   "expected_2027": "2026-11",
+   "expected_2027": "2026-11 · 다음 회차 2027-11",
    "expected_basis": "추정",
    "research_start": null,
    "sources": [],
@@ -1404,7 +1404,7 @@
    "tags": [
     "의과학"
    ],
-   "expected_2027": "2026-11",
+   "expected_2027": "2026-11 · 다음 회차 2027-11",
    "expected_basis": "추정",
    "research_start": null,
    "sources": [],

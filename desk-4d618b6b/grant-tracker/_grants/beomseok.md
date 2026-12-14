@@ -16,7 +16,7 @@ scale: 미확인
 eligibility: 미확인
 tags:
 - 의과학
-expected_2027: 2026-11
+expected_2027: '2026-11 · 다음 회차 2027-11'
 expected_basis: 추정
 sources: []
 last_checked: '2026-12-14'

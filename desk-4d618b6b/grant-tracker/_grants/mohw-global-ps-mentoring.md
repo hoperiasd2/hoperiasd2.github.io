@@ -16,7 +16,7 @@ scale: 공고문 확인
 eligibility: 상급종합병원
 tags:
 - 의사과학자
-expected_2027: 2026-11 또는 1차 통합공고 편입
+expected_2027: '2026-11 또는 1차 통합공고 편입 · 다음 회차 2027-11'
 expected_basis: 추정
 sources:
 - https://dailymedi.com/news/news_view.php?wr_id=930727

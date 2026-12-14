@@ -18,7 +18,7 @@ tags:
 - 보건의료
 - 의사과학자
 - 중개연구
-expected_2027: 2026-12 말
+expected_2027: '2026-12 말 · 다음 회차 2027-12'
 expected_basis: 추정
 sources:
 - https://www.medicaltimes.com/Main/News/NewsView.html?ID=1166663

@@ -16,7 +16,7 @@ scale: 공고금액 4억 원. 과제당 연 1억 원 이내
 eligibility: RFP별
 tags:
 - 임상근거
-expected_2027: 2026-12 말
+expected_2027: '2026-12 말 · 다음 회차 2027-12'
 expected_basis: 추정
 sources:
 - https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252662

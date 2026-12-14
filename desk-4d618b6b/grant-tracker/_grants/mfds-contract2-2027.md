@@ -17,7 +17,7 @@ eligibility: 식약처 연구관리시스템
 tags:
 - 규제과학
 - 용역
-expected_2027: 2026-11
+expected_2027: '2026-11 · 다음 회차 2027-11'
 expected_basis: 확인
 sources:
 - https://www.mfds.go.kr/brd/m_76/view.do?seq=16408

@@ -17,7 +17,7 @@ eligibility: 상반기 접수 ~2025.12.12, 하반기 접수 ~2026.6.19(선정 10
 tags:
 - 기초연구
 - 생명과학
-expected_2027: 상반기 마감 2026-12 중순, 하반기 마감 2027-06 중순
+expected_2027: '상반기 마감 2026-12 중순, 하반기 마감 2027-06 중순 · 다음 회차 2027-12'
 expected_basis: 추정
 sources:
 - https://www.bioin.or.kr/board.do?num=331567&cmd=view&bid=notice

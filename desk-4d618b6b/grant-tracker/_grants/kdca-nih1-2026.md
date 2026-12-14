@@ -18,7 +18,7 @@ tags:
 - 감염병
 - 만성질환
 - 정밀의료
-expected_2027: 2026-12
+expected_2027: '2026-12 · 다음 회차 2027-12'
 expected_basis: 계획
 sources:
 - https://grant-documents.thevc.kr/286453_1.+2026%EB%85%84%EB%8F%84+%EC%A0%9C1%EC%B0%A8+%EC%A7%88%EB%B3%91%EA%B4%80%EB%A6%AC%EC%B2%AD+%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%EC%82%AC%EC%97%85+%EC%8B%A0%EA%B7%9C%EC%A7%80%EC%9B%90+%EB%8C%80%EC%83%81%EA%B3%BC%EC%A0%9C+%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf

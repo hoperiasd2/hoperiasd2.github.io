@@ -20,7 +20,7 @@ tags:
 - 기초연구실
 - 미래연구센터
 - NRL2.0
-expected_2027: 2026-12
+expected_2027: '2026-12 · 다음 회차 2027-12'
 expected_basis: 계획
 research_start: 2027-07, 2027-08
 sources:

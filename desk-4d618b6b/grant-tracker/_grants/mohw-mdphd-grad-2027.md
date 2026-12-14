@@ -17,7 +17,7 @@ eligibility: 의과대학 등 기관 단위
 tags:
 - 의사과학자
 - 인력양성
-expected_2027: 2026-10
+expected_2027: '2026-10 · 다음 회차 2027-10'
 expected_basis: 확인
 sources:
 - https://dailymedi.com/news/news_view.php?wr_id=941947
