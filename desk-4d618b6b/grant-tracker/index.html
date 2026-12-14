@@ -35,17 +35,13 @@ section{margin-top:46px}
 .sh .cnt{font-size:12px;color:var(--pale);font-variant-numeric:tabular-nums}
 .lead{color:var(--mid);font-size:12.5px;margin:-6px 0 16px}
 
-/* 알림 */
-.alarm{border:1px solid var(--line2);border-left:4px solid var(--alert);border-radius:4px;padding:16px 20px;margin-bottom:26px;background:var(--bg)}
-.alarm h3{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--alert)}
-.alarm .gl{font-size:11.5px;color:var(--pale);margin:14px 0 5px;font-weight:600;letter-spacing:.4px}
-.alarm .gl.first{margin-top:0}
-.alarm ul{margin:0;padding:0;list-style:none}
-.alarm li{display:grid;grid-template-columns:58px 70px 1fr;gap:12px;align-items:baseline;padding:4px 0;font-size:13.5px}
-.alarm li+li{border-top:1px solid var(--line)}
-.alarm .when{font-variant-numeric:tabular-nums;font-weight:700;color:var(--alert);font-size:13px}
-.alarm .when.far{color:var(--mid);font-weight:600}
-.alarm .org{color:var(--pale);font-size:12px}
+/* 이달·다음달 예상 */
+.sm2{margin-top:18px;border:1px solid var(--line);border-radius:4px;padding:14px 18px}
+.sm2 .gl{font-size:12px;color:var(--pale);font-weight:600;margin:14px 0 6px}
+.sm2 .gl:first-child{margin-top:0}
+.sm2 ul{margin:0;padding:0;list-style:none}
+.sm2 li{font-size:13.5px;padding:3px 0}
+.sm2 li .org{color:var(--pale);font-size:12px;margin-left:6px}
 
 /* 지표 */
 .kpi{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
@@ -133,6 +129,22 @@ td.d{color:var(--mid);font-size:12.5px}
 .note .sc{display:block;margin-top:7px;font-size:11.5px;color:var(--pale)}
 footer{color:var(--pale);font-size:12px;margin-top:56px;border-top:1px solid var(--line2);padding-top:18px}
 code{background:var(--sub);padding:1px 5px;border-radius:3px;font-size:11.5px}
+
+@media (max-width:760px){
+ .wrap{padding:22px 16px 60px}
+ h1{font-size:21px}
+ .k{flex:1 1 100%;border-left:0;border-top:1px solid var(--line);padding:11px 14px}
+ .k:first-child{border-top:0}
+ .k .n{font-size:22px}
+ .now .row{grid-template-columns:1fr;gap:4px;padding:12px 14px}
+ .now .meta{text-align:left}
+ .cards{grid-template-columns:1fr}
+ .cal{grid-template-columns:1fr}
+ .mon{border-left:0;min-height:0}
+ .notes{grid-template-columns:1fr}
+ .controls input[type=text]{min-width:0;flex:1 1 100%}
+ table{display:block;overflow-x:auto;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -143,13 +155,13 @@ code{background:var(--sub);padding:1px 5px;border-radius:3px;font-size:11.5px}
  <div class="sub" id="meta"></div>
 </header>
 
-<div id="alarm"></div>
 <div class="kpi" id="kpi"></div>
 
 <section>
- <div class="sh"><h2>지금 움직이는 것</h2><span class="cnt" id="livecnt"></span></div>
+ <div class="sh"><h2>지금 챙길 것</h2><span class="cnt" id="livecnt"></span></div>
  <p class="lead">상태와 D-day는 저장값이 아니라 페이지를 열 때 오늘 날짜로 계산합니다.</p>
  <div class="now" id="live"></div>
+ <div id="soonmon"></div>
 </section>
 
 <section>
@@ -218,48 +230,23 @@ const stTag=l=>`<span class="st ${l.s}">${l.s}</span>`+(l.d!=null&&l.d>=0&&l.s!=
 const ITEMS=DATA.items.map(i=>({...i,_live:live(i.apply_start,i.apply_end)}));
 const NTIS=(DATA.ntis||[]).map(r=>({...r,_live:live(r.open,r.close)}));
 
-/* 알림 */
-(function(){
+/* 이달·다음달 공고 예상 — 날짜가 확정된 건은 위 목록에 이미 있으므로 여기서 뺀다 */
+function monthBlock(){
  const ym=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
  const thisM=ym(TODAY), nextM=ym(new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1));
  const ev=[];
- const push=(kind,when,item,exact)=>{
-  if(!when) return;
-  (String(when).match(/20\d\d-\d\d/g)||[]).forEach(m=>{
-   if(m!==thisM&&m!==nextM) return;
-   const dt=exact?parse(when):null, dd=dt?days(dt):null;
-   if(dd!=null&&dd<0) return;
-   ev.push({kind,m,dd,item,basis:item.expected_basis});
-  });
- };
  ITEMS.forEach(i=>{
-  push("공고",i.expected_2027,i,false);
-  push("접수 시작",i.apply_start,i,String(i.apply_start||"").length>7);
-  push("접수 마감",i.apply_end,i,String(i.apply_end||"").length>7);
-  push("연구 개시",i.research_start,i,false);
+  if(i._live.s==="접수중"||i._live.s==="마감임박"||i._live.s==="예정") return;
+  (String(i.expected_2027||"").match(/20\d\d-\d\d/g)||[]).forEach(m=>{
+   if(m===thisM||m===nextM) ev.push({m,i});
+  });
  });
- NTIS.filter(r=>r._live.s==="접수중"||r._live.s==="마감임박").forEach(r=>{
-  const m=String(r.close).slice(0,7);
-  if(m===thisM||m===nextM) ev.push({kind:"접수 마감",m,dd:r._live.d,item:{program:r.title,agency:r.ministry},basis:"확인",url:r.url});
- });
- const order={"접수 마감":0,"접수 시작":1,"공고":2,"연구 개시":3};
- ev.sort((a,b)=>(a.dd??99)-(b.dd??99)||order[a.kind]-order[b.kind]);
- const CAP=6;
- const li=e=>`<li>
-  <span class="when${e.dd==null?" far":""}">${e.dd!=null?`D-${e.dd}`:e.m.slice(5)+"월"}</span>
-  <span class="small">${E(e.kind)}</span>
-  <span>${e.url?`<a href="${E(e.url)}" target="_blank" rel="noopener">${E(e.item.program)}</a>`:E(e.item.program)}
-   <span class="org">${E(e.item.agency)}</span>${e.basis&&e.basis!=="확인"?` <span class="b">${E(e.basis)}</span>`:""}</span></li>`;
- const blk=(m,label,first,filter)=>{
-  let g=ev.filter(e=>e.m===m); if(filter) g=g.filter(filter);
-  if(!g.length) return "";
-  const head=g.slice(0,CAP), rest=g.length-head.length;
-  return `<div class="gl${first?" first":""}">${label} ${m}</div><ul>${head.map(li).join("")}`+
-   (rest>0?`<li><span class="when far"></span><span></span><span class="small">외 ${rest}건은 아래 달력에</span></li>`:"")+`</ul>`;
- };
- const a=blk(thisM,"이번 달",true), b=blk(nextM,"다음 달",!a,e=>e.dd!=null||e.basis!=="추정");
- document.getElementById("alarm").innerHTML=(a+b)?`<div class="alarm"><h3>지금 챙길 날짜</h3>${a+b}</div>`:"";
-})();
+ const blk=(m,label)=>{const g=ev.filter(e=>e.m===m);return g.length?
+  `<div class="gl">${label} ${m.replace("-",".")} 공고 예상 ${g.length}건</div><ul>${
+   g.map(e=>`<li>${E(e.i.program)} <span class="b ${E(e.i.expected_basis)}">${E(e.i.expected_basis)}</span><span class="org">${E(e.i.agency)}</span></li>`).join("")}</ul>`:""};
+ const body=blk(thisM,"이번 달")+blk(nextM,"다음 달");
+ document.getElementById("soonmon").innerHTML=body?`<div class="sm2">${body}</div>`:"";
+}
 
 /* 지표 */
 const openNow=[...ITEMS,...NTIS].filter(x=>x._live.s==="접수중"||x._live.s==="마감임박");
@@ -351,7 +338,7 @@ function nrender(){
 }
 
 document.getElementById("notes").innerHTML=(DATA.notes||[]).map(n=>`<div class="note"><b>${E(n.topic)}</b>${E(n.text)}<span class="sc">${E(n.scope)} · ${E(n.basis)}</span></div>`).join("");
-render();nrender();
+monthBlock();render();nrender();
 </script>
 </body>
 </html>
