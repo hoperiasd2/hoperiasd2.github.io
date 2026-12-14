@@ -216,8 +216,17 @@ const NTIS=(DATA.ntis||[]).map(r=>({...r,_live:live(r.open,r.close)}));
   `</span><span class="small">${E(e.item.agency)}</span>`+
   (e.dd!=null?`<span class="dday">D-${e.dd}</span>`:`<span class="small">${E(e.m)} 중</span>`)+
   (e.basis&&e.basis!=="확인"?` <span class="b ${E(e.basis)}">${E(e.basis)}</span>`:"")+`</li>`;
- const blk=(m,label,first)=>{const g=ev.filter(e=>e.m===m);return g.length?`<div class="gl${first?" first":""}">${label} ${m}</div><ul>${g.map(li).join("")}</ul>`:""};
- const a=blk(thisM,"이번 달",true), b=blk(nextM,"다음 달",!a);
+ const CAP=6;
+ const blk=(m,label,first,filter)=>{
+  let g=ev.filter(e=>e.m===m);
+  if(filter) g=g.filter(filter);
+  if(!g.length) return "";
+  const head=g.slice(0,CAP), rest=g.length-head.length;
+  return `<div class="gl${first?" first":""}">${label} ${m}</div><ul>${head.map(li).join("")}`+
+   (rest>0?`<li class="small">외 ${rest}건은 아래 달력에</li>`:"")+`</ul>`;
+ };
+ // 다음 달은 날짜가 확정된 접수 일정과 근거가 확실한 것만 올린다. 나머지는 달력이 맡는다
+ const a=blk(thisM,"이번 달",true), b=blk(nextM,"다음 달",!a,e=>e.dd!=null||e.basis!=="추정");
  document.getElementById("alarm").innerHTML=(a+b)?`<div class="alarm"><h3>지금 챙길 날짜</h3>${a+b}</div>`:"";
 })();
 
