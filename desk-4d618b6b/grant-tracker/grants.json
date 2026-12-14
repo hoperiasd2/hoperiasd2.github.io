@@ -4,7 +4,8 @@
   "scope": "2025-11 ~ 2026-11 개시 공고, 2027 공고 시기 예상",
   "updated": "2026-12-14",
   "count": 39,
-  "schema_version": 2
+  "ntis_count": 83,
+  "schema_version": 3
  },
  "notes": [
   {
@@ -1328,6 +1329,1271 @@
     "사립재단은 공고 시기가 해마다 달라짐. 11월은 기준값이며 실제 공고일은 교내 공지로 확인",
     "교내 공지 날짜와 지원 자격을 확인해 입력"
    ]
+  }
+ ],
+ "ntis": [
+  {
+   "uid": "1284033",
+   "ministry": "과학기술정보통신부",
+   "title": "「K-문샷 BCI미션 신규사업 기획을 위한 영장류 기능 뇌지도 구축 기획 연구」 정책연구과제 재공고",
+   "open": "2026-11-26",
+   "close": "2026-11-30",
+   "dup": 2,
+   "kw": [
+    "뇌"
+   ],
+   "areas": [
+    "뇌"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1284033"
+  },
+  {
+   "uid": "1282957",
+   "ministry": "과학기술정보통신부",
+   "title": "「신약개발 AI-ready 학습과 벤치마크 데이터 구축사업 기획 연구」 정책연구과제 공고",
+   "open": "2026-11-13",
+   "close": "2026-11-23",
+   "dup": 1,
+   "kw": [
+    "신약"
+   ],
+   "areas": [
+    "신약"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1282957"
+  },
+  {
+   "uid": "1282393",
+   "ministry": "보건복지부",
+   "title": "바이오헬스 핵심인재 글로벌 브릿지 연수 프로그램(KHIDI-Stanford Biodesign) 연수생 모집",
+   "open": "2026-11-06",
+   "close": "2026-11-25",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1282393"
+  },
+  {
+   "uid": "1281944",
+   "ministry": "질병관리청",
+   "title": "[조달청 본공고](RFP1-1-2 ⑤) 국내 연구자주도 감염병 임상시험 기획 및 네트워크 구축(호흡기 바이러스 감염증 항바이러스제 임상시험)",
+   "open": "2026-11-03",
+   "close": "2026-12-15",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1281944"
+  },
+  {
+   "uid": "1281949",
+   "ministry": "질병관리청",
+   "title": "[조달청 본공고](RFP1-1-3 ③) 국내 감염 매개체 감염병 신규 치료전략 마련을 위한 연구자주도 감염병 임상시험",
+   "open": "2026-11-02",
+   "close": "2026-12-15",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1281949"
+  },
+  {
+   "uid": "1281946",
+   "ministry": "질병관리청",
+   "title": "[조달청 본공고](RFP1-1-3 ②) 항생제 내성균 치료를 위한 연구자주도 감염병 임상시험",
+   "open": "2026-11-02",
+   "close": "2026-12-15",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1281946"
+  },
+  {
+   "uid": "1281945",
+   "ministry": "질병관리청",
+   "title": "[조달청 본공고](RFP1-1-3 ①) 항생제 적정사용 근거 마련을 위한 연구자주도 감염병 임상시험",
+   "open": "2026-11-02",
+   "close": "2026-12-15",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1281945"
+  },
+  {
+   "uid": "1281943",
+   "ministry": "질병관리청",
+   "title": "[조달청 본공고](RFP1-1-2 ④) 국내 연구자주도 감염병 임상시험 기획 및 네트워크 구축(우선순위 바이러스 감염병 약물재창출 임상시험)",
+   "open": "2026-11-02",
+   "close": "2026-12-15",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1281943"
+  },
+  {
+   "uid": "1281125",
+   "ministry": "보건복지부",
+   "title": "2027년 융합형 의사과학자 양성 사업(대학원과정) 공고",
+   "open": "2026-10-22",
+   "close": "2026-11-18",
+   "dup": 1,
+   "kw": [
+    "의사과학자"
+   ],
+   "areas": [
+    "의사과학자"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1281125"
+  },
+  {
+   "uid": "1278131",
+   "ministry": "보건복지부",
+   "title": "2026년도 제4차 첨단재생의료 임상연구 활성화 지원 사업 신규과제 공고_2. [심화형] 첨단재생의료 임상연구 고도화 지원",
+   "open": "2026-09-15",
+   "close": "2026-10-14",
+   "dup": 1,
+   "kw": [
+    "보건의료",
+    "재생의료",
+    "임상"
+   ],
+   "areas": [
+    "임상",
+    "재생"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1278131"
+  },
+  {
+   "uid": "1278130",
+   "ministry": "보건복지부",
+   "title": "2026년도 제4차 첨단재생의료 임상연구 활성화 지원 사업 신규과제 공고_1. [일반형] 첨단재생의료 임상연구 지원",
+   "open": "2026-09-15",
+   "close": "2026-10-14",
+   "dup": 1,
+   "kw": [
+    "보건의료",
+    "재생의료",
+    "임상"
+   ],
+   "areas": [
+    "임상",
+    "재생"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1278130"
+  },
+  {
+   "uid": "1273371",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 백신실용화기술개발사업단 신규지원 대상과제 재공고",
+   "open": "2026-07-10",
+   "close": "2026-07-20",
+   "dup": 2,
+   "kw": [
+    "백신"
+   ],
+   "areas": [
+    "감염"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1273371"
+  },
+  {
+   "uid": "1274347",
+   "ministry": "보건복지부",
+   "title": "2026년도 글로벌연구협력지원사업(첨단바이오 전략거점센터) 공고",
+   "open": "2026-07-08",
+   "close": "2026-07-27",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1274347"
+  },
+  {
+   "uid": "1272698",
+   "ministry": "산업통상부",
+   "title": "2026년 제2차 범부처 첨단 의료기기 연구개발사업 재공고_[2내역] 의료기기 코어기술 및 제품 개발",
+   "open": "2026-07-03",
+   "close": "2026-07-10",
+   "dup": 1,
+   "kw": [
+    "의료기기"
+   ],
+   "areas": [
+    "의료기기"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1272698"
+  },
+  {
+   "uid": "1272999",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 범부처 첨단 의료기기 연구개발사업 신규지원 대상과제 재공고",
+   "open": "2026-07-01",
+   "close": "2026-07-09",
+   "dup": 1,
+   "kw": [
+    "보건의료",
+    "의료기기"
+   ],
+   "areas": [
+    "의료기기"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1272999"
+  },
+  {
+   "uid": "1268724",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 제2차 국가신약개발사업 신규지원 대상과제 통합공고_신약 임상개발",
+   "open": "2026-06-18",
+   "close": "2026-07-01",
+   "dup": 3,
+   "kw": [
+    "신약",
+    "임상"
+   ],
+   "areas": [
+    "신약",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1268724"
+  },
+  {
+   "uid": "1270450",
+   "ministry": "과학기술정보통신부",
+   "title": "바이오·의료기술개발 사업 신규과제 제5차 공모",
+   "open": "2026-06-12",
+   "close": "2026-07-13",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1270450"
+  },
+  {
+   "uid": "1270088",
+   "ministry": "보건복지부",
+   "title": "2026년도 제3차 첨단재생의료 임상연구 활성화 지원 사업 신규과제 공고_1. [일반형] 첨단재생의료 임상연구 지원",
+   "open": "2026-06-10",
+   "close": "2026-07-10",
+   "dup": 1,
+   "kw": [
+    "보건의료",
+    "재생의료",
+    "임상"
+   ],
+   "areas": [
+    "임상",
+    "재생"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1270088"
+  },
+  {
+   "uid": "1269892",
+   "ministry": "산업통상부",
+   "title": "2026년도 제2차 범부처 첨단 의료기기 연구개발사업 공고_[3내역] 의료현장 진입 역량 강화",
+   "open": "2026-06-09",
+   "close": "2026-06-30",
+   "dup": 3,
+   "kw": [
+    "의료기기"
+   ],
+   "areas": [
+    "의료기기"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1269892"
+  },
+  {
+   "uid": "1269599",
+   "ministry": "산업통상부",
+   "title": "2026년도 제2차 바이오헬스분야 연구개발사업 신규지원 대상과제 통합 공고",
+   "open": "2026-06-08",
+   "close": "2026-06-29",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1269599"
+  },
+  {
+   "uid": "1269671",
+   "ministry": "질병관리청",
+   "title": "팬데믹 대비 mRNA 백신 개발 지원사업 대상과제 공고",
+   "open": "2026-06-08",
+   "close": "2026-06-17",
+   "dup": 1,
+   "kw": [
+    "백신"
+   ],
+   "areas": [
+    "감염"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1269671"
+  },
+  {
+   "uid": "1269306",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 국가신약개발사업 신규지원 대상과제 통합공고",
+   "open": "2026-06-04",
+   "close": "2026-07-01",
+   "dup": 1,
+   "kw": [
+    "신약"
+   ],
+   "areas": [
+    "신약"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1269306"
+  },
+  {
+   "uid": "1268854",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 바이오·의료기술개발 사업 제4차 신규과제 재공모",
+   "open": "2026-06-01",
+   "close": "2026-06-10",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1268854"
+  },
+  {
+   "uid": "1268601",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 감염병 예방·치료기술개발사업 재공고_(RFP 1) 미해결 치료제 도전 기술개발",
+   "open": "2026-05-29",
+   "close": "2026-06-08",
+   "dup": 2,
+   "kw": [
+    "감염병"
+   ],
+   "areas": [
+    "감염"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1268601"
+  },
+  {
+   "uid": "1266208",
+   "ministry": "보건복지부",
+   "title": "2026년 바이오헬스 글로벌 석학 멘토십 프로그램 수행기관 모집",
+   "open": "2026-05-12",
+   "close": "2026-06-01",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1266208"
+  },
+  {
+   "uid": "1265967",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 감염병 예방·치료기술개발사업 개별공고_(RFP 1) 미해결 치료제 도전 기술개발",
+   "open": "2026-05-04",
+   "close": "2026-05-26",
+   "dup": 2,
+   "kw": [
+    "감염병"
+   ],
+   "areas": [
+    "감염"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1265967"
+  },
+  {
+   "uid": "1264885",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 RNA바이러스 감염병(Disease X) 대비 항바이러스 치료제 개발사업 공고",
+   "open": "2026-05-04",
+   "close": "2026-05-26",
+   "dup": 2,
+   "kw": [
+    "감염병",
+    "RNA"
+   ],
+   "areas": [
+    "감염",
+    "유전자"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1264885"
+  },
+  {
+   "uid": "1264383",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 바이오·의료기술개발 사업 신규과제 제4차 공모",
+   "open": "2026-04-29",
+   "close": "2026-05-29",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1264383"
+  },
+  {
+   "uid": "1264111",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 바이오·의료기술개발 사업 제1차 신규과제 3차 재공모",
+   "open": "2026-04-28",
+   "close": "2026-05-28",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1264111"
+  },
+  {
+   "uid": "1264112",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 치매의료기술연구개발사업 1차 신규과제 재공모",
+   "open": "2026-04-28",
+   "close": "2026-05-27",
+   "dup": 2,
+   "kw": [
+    "치매"
+   ],
+   "areas": [
+    "뇌"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1264112"
+  },
+  {
+   "uid": "1263843",
+   "ministry": "보건복지부",
+   "title": "2026년도 첨단바이오 융합인재 양성사업 신규지원 대상과제 공고",
+   "open": "2026-04-27",
+   "close": "2026-05-27",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1263843"
+  },
+  {
+   "uid": "1261648",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 보건의료기술 연구개발사업 통합공고_(1-1) 글로벌액셀러레이터기반스케일업지원사업",
+   "open": "2026-04-14",
+   "close": "2026-05-07",
+   "dup": 4,
+   "kw": [
+    "보건의료",
+    "임상"
+   ],
+   "areas": [
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1261648"
+  },
+  {
+   "uid": "1264971",
+   "ministry": "보건복지부",
+   "title": "2026년도 연합학습 기반 신약개발 가속화 프로젝트 사업 신규지원 대상과제 공고",
+   "open": "2026-04-14",
+   "close": "2026-05-14",
+   "dup": 1,
+   "kw": [
+    "신약"
+   ],
+   "areas": [
+    "신약"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1264971"
+  },
+  {
+   "uid": "1253202",
+   "ministry": "보건복지부",
+   "title": "2026년도 제1차 보건의료기술 연구개발사업 통합공고_(7-2) 의사과학자 박사 후 연구성장지원(심화)",
+   "open": "2026-04-13",
+   "close": "2026-04-30",
+   "dup": 38,
+   "kw": [
+    "보건의료",
+    "의사과학자",
+    "재생의료",
+    "노화",
+    "임상",
+    "질환",
+    "희귀",
+    "유전자",
+    "유전체",
+    "RNA",
+    "소아",
+    "신약",
+    "감염병"
+   ],
+   "areas": [
+    "감염",
+    "노화",
+    "소아",
+    "신약",
+    "유전자",
+    "의사과학자",
+    "임상",
+    "재생",
+    "희귀"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253202"
+  },
+  {
+   "uid": "1260357",
+   "ministry": "보건복지부",
+   "title": "2026년 「혁신 프리미어 1000」 바이오헬스분야 모집",
+   "open": "2026-04-03",
+   "close": "2026-05-04",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1260357"
+  },
+  {
+   "uid": "1258705",
+   "ministry": "산업통상부",
+   "title": "2026년도 제1차 바이오헬스분야 연구개발사업 신규지원 대상과제 통합 공고",
+   "open": "2026-03-30",
+   "close": "2026-04-20",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1258705"
+  },
+  {
+   "uid": "1259138",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 바이오·의료기술개발 사업 신규과제 제3차 공모",
+   "open": "2026-03-23",
+   "close": "2026-04-23",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1259138"
+  },
+  {
+   "uid": "1261628",
+   "ministry": "산업통상부",
+   "title": "2026년도 혁신신약 연구개발 가속화플랫폼 구축(R&D) 신규사업 공고",
+   "open": "2026-03-20",
+   "close": "2026-04-20",
+   "dup": 1,
+   "kw": [
+    "신약"
+   ],
+   "areas": [
+    "신약"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1261628"
+  },
+  {
+   "uid": "1258693",
+   "ministry": "산업통상부",
+   "title": "2026년도 바이오헬스분야 산업기술 R&D 제2차 기술수요조사 공고",
+   "open": "2026-03-18",
+   "close": "2026-04-06",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1258693"
+  },
+  {
+   "uid": "1258483",
+   "ministry": "산업통상부",
+   "title": "2026년도 제1차 범부처 첨단 의료기기 연구개발사업 재공고_[2내역] 의료기기 코어기술 및 제품 개발",
+   "open": "2026-03-13",
+   "close": "2026-03-24",
+   "dup": 4,
+   "kw": [
+    "의료기기"
+   ],
+   "areas": [
+    "의료기기"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1258483"
+  },
+  {
+   "uid": "1258228",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 바이오안전성평가관리사업 위탁연구과제 공모",
+   "open": "2026-03-10",
+   "close": "2026-03-20",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1258228"
+  },
+  {
+   "uid": "1258230",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 바이오의료기술개발사업(바이오혁신기반조성) 정책지정과제 공고",
+   "open": "2026-03-09",
+   "close": "2026-03-11",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1258230"
+  },
+  {
+   "uid": "1257449",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 바이오의료기술개발 사업 제1차 신규과제 2차 재공고",
+   "open": "2026-02-27",
+   "close": "2026-03-11",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1257449"
+  },
+  {
+   "uid": "1257420",
+   "ministry": "보건복지부",
+   "title": "2026년도 제2차 첨단재생의료 임상연구 활성화 지원 사업_2. 자가유래 줄기세포 활용 다기관 임상연구(중위험)",
+   "open": "2026-02-27",
+   "close": "2026-03-30",
+   "dup": 2,
+   "kw": [
+    "보건의료",
+    "세포",
+    "줄기세포",
+    "재생의료",
+    "임상",
+    "면역"
+   ],
+   "areas": [
+    "면역",
+    "세포",
+    "임상",
+    "재생"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1257420"
+  },
+  {
+   "uid": "1257201",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 바이오·의료기술개발 사업 신규과제 제2차 재공모",
+   "open": "2026-02-25",
+   "close": "2026-03-06",
+   "dup": 3,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1257201"
+  },
+  {
+   "uid": "1256407",
+   "ministry": "산업통상부",
+   "title": "2026년도 바이오 유래 고분자 시장 활성화를 위한 원료 생산 및 제품 고부가화 기술개발사업 공고",
+   "open": "2026-02-24",
+   "close": "2026-03-16",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256407"
+  },
+  {
+   "uid": "1256790",
+   "ministry": "보건복지부",
+   "title": "2026년도 제1차 세포기반인공혈액(적혈구 및 혈소판) 제조 및 실증 플랫폼 기술개발사업 통합재공고",
+   "open": "2026-02-20",
+   "close": "2026-03-02",
+   "dup": 2,
+   "kw": [
+    "세포"
+   ],
+   "areas": [
+    "세포"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256790"
+  },
+  {
+   "uid": "1256662",
+   "ministry": "보건복지부",
+   "title": "2026년도 제1차 범부처 첨단 의료기기 연구개발사업 신규지원 대상과제 공고",
+   "open": "2026-02-19",
+   "close": "2026-03-10",
+   "dup": 1,
+   "kw": [
+    "보건의료",
+    "의료기기"
+   ],
+   "areas": [
+    "의료기기"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256662"
+  },
+  {
+   "uid": "1256518",
+   "ministry": "과학기술정보통신부",
+   "title": "건강노화 한의치료 효용성 비임상연구 I",
+   "open": "2026-02-12",
+   "close": "2026-03-04",
+   "dup": 1,
+   "kw": [
+    "노화"
+   ],
+   "areas": [
+    "노화"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256518"
+  },
+  {
+   "uid": "1256300",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 바이오·의료기술개발 사업 제1차 신규과제 재공모",
+   "open": "2026-02-11",
+   "close": "2026-02-23",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256300"
+  },
+  {
+   "uid": "1256174",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 AI-네이티브 첨단바이오 자율실험실 사업 신규과제 재공모",
+   "open": "2026-02-11",
+   "close": "2026-02-24",
+   "dup": 2,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256174"
+  },
+  {
+   "uid": "1256167",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 바이오·의료기술개발 사업 신규과제 제1차 재공모",
+   "open": "2026-02-11",
+   "close": "2026-02-24",
+   "dup": 7,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256167"
+  },
+  {
+   "uid": "1256297",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 생체노화 리프로그래밍 원천기술 개발사업 신규과제 재공모",
+   "open": "2026-02-11",
+   "close": "2026-02-19",
+   "dup": 2,
+   "kw": [
+    "노화"
+   ],
+   "areas": [
+    "노화"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256297"
+  },
+  {
+   "uid": "1256224",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 생체노화 리프로그래밍 원천기술개발사업 신규과제 재공모",
+   "open": "2026-02-11",
+   "close": "2026-02-20",
+   "dup": 4,
+   "kw": [
+    "노화"
+   ],
+   "areas": [
+    "노화"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256224"
+  },
+  {
+   "uid": "1256104",
+   "ministry": "보건복지부",
+   "title": "2026년 첨단바이오 융합인재 양성(R&D) 사업 재공고",
+   "open": "2026-02-10",
+   "close": "2026-02-26",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256104"
+  },
+  {
+   "uid": "1256171",
+   "ministry": "보건복지부",
+   "title": "2026년도 제1차 첨단재생의료 임상연구 활성화 지원 사업_2. [심화형] 첨단재생의료 임상연구 고도화 지원",
+   "open": "2026-02-10",
+   "close": "2026-03-11",
+   "dup": 2,
+   "kw": [
+    "보건의료",
+    "재생의료",
+    "임상"
+   ],
+   "areas": [
+    "임상",
+    "재생"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256171"
+  },
+  {
+   "uid": "1256505",
+   "ministry": "보건복지부",
+   "title": "한국보건산업진흥원 첨단바이오 융합인재 양성(R&D) 사업",
+   "open": "2026-02-09",
+   "close": "2026-02-19",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1256505"
+  },
+  {
+   "uid": "1255845",
+   "ministry": "보건복지부",
+   "title": "2026년 제1차 보건의료기술 연구개발사업 신규지원 대상 과제 통합 재공고",
+   "open": "2026-02-09",
+   "close": "2026-02-19",
+   "dup": 1,
+   "kw": [
+    "보건의료"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1255845"
+  },
+  {
+   "uid": "1255216",
+   "ministry": "보건복지부",
+   "title": "2026년도 암정복추진연구개발사업 신규과제 재공모",
+   "open": "2026-02-03",
+   "close": "2026-02-12",
+   "dup": 4,
+   "kw": [
+    "암"
+   ],
+   "areas": [
+    "암"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1255216"
+  },
+  {
+   "uid": "1255893",
+   "ministry": "과학기술정보통신부",
+   "title": "오송첨단의료산업진흥재단 2026년도 바이오 혁신기술 규제지원 플랫폼 구축 사업 신규과제 공고",
+   "open": "2026-02-02",
+   "close": "2026-02-13",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1255893"
+  },
+  {
+   "uid": "1254817",
+   "ministry": "질병관리청",
+   "title": "2026년도 제1차 질병관리청 연구개발사업 재공고_(2-1) 백신개발 연구협력(국가 통합 백신 라이브러리 및 신속 대응 시스템 구축)",
+   "open": "2026-01-30",
+   "close": "2026-02-09",
+   "dup": 4,
+   "kw": [
+    "백신"
+   ],
+   "areas": [
+    "감염"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1254817"
+  },
+  {
+   "uid": "1254699",
+   "ministry": "보건복지부",
+   "title": "2026년도 제1차 백신실용화기술개발사업단 신규지원 대상과제 재공고_(2-2. 미래)",
+   "open": "2026-01-30",
+   "close": "2026-02-09",
+   "dup": 3,
+   "kw": [
+    "백신"
+   ],
+   "areas": [
+    "감염"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1254699"
+  },
+  {
+   "uid": "1254684",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 범부처 첨단 의료기기 연구개발사업 과제제안요구서(RFP) 사전공시",
+   "open": "2026-01-28",
+   "close": "2026-02-03",
+   "dup": 1,
+   "kw": [
+    "의료기기"
+   ],
+   "areas": [
+    "의료기기"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1254684"
+  },
+  {
+   "uid": "1254355",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 유전자·세포 선도화전략 설계 및 정책연구사업 신규과제 제1차 공모",
+   "open": "2026-01-23",
+   "close": "2026-02-23",
+   "dup": 2,
+   "kw": [
+    "세포",
+    "유전자"
+   ],
+   "areas": [
+    "세포",
+    "유전자"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1254355"
+  },
+  {
+   "uid": "1253896",
+   "ministry": "질병관리청",
+   "title": "[조달청 본공고][RFP1-1-1] 감염병 임상시험 활성화를 위한 감염병 임상시험 컨소시엄 및 지원체계 운영",
+   "open": "2026-01-19",
+   "close": "2026-03-04",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253896"
+  },
+  {
+   "uid": "1253519",
+   "ministry": "보건복지부",
+   "title": "2026년도 제1차 한의약혁신기술개발사업_한의의료기술 최적화 임상연구",
+   "open": "2026-01-13",
+   "close": "2026-02-11",
+   "dup": 1,
+   "kw": [
+    "임상"
+   ],
+   "areas": [
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253519"
+  },
+  {
+   "uid": "1253434",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 디지털 AI세포 구축사업 신규과제 공모",
+   "open": "2026-01-12",
+   "close": "2026-02-11",
+   "dup": 1,
+   "kw": [
+    "세포"
+   ],
+   "areas": [
+    "세포"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253434"
+  },
+  {
+   "uid": "1253420",
+   "ministry": "과학기술정보통신부",
+   "title": "디지털 AI세포 구축사업 신규과제 공모",
+   "open": "2026-01-12",
+   "close": "2026-02-12",
+   "dup": 1,
+   "kw": [
+    "세포"
+   ],
+   "areas": [
+    "세포"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253420"
+  },
+  {
+   "uid": "1253395",
+   "ministry": "보건복지부",
+   "title": "2026년도 제1차 치매극복연구개발사업 신규지원 대상과제 공고",
+   "open": "2026-01-12",
+   "close": "2026-02-02",
+   "dup": 3,
+   "kw": [
+    "치매"
+   ],
+   "areas": [
+    "뇌"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253395"
+  },
+  {
+   "uid": "1253337",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 AIx바이오 혁신연구거점 조성 시범사업 신규과제 공모",
+   "open": "2026-01-09",
+   "close": "2026-03-05",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253337"
+  },
+  {
+   "uid": "1253313",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 AI-네이티브 첨단바이오 자율실험실사업 신규과제 공모",
+   "open": "2026-01-09",
+   "close": "2026-02-10",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253313"
+  },
+  {
+   "uid": "1253309",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 AIx바이오 혁신연구거점 조성 시범사업 신규과제 공모",
+   "open": "2026-01-09",
+   "close": "2026-03-06",
+   "dup": 1,
+   "kw": [
+    "바이오"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253309"
+  },
+  {
+   "uid": "1253283",
+   "ministry": "보건복지부",
+   "title": "2026년도 면역세포유전자치료제 전주기 기술개발사업 연구지원과제 공고",
+   "open": "2026-01-09",
+   "close": "2026-02-09",
+   "dup": 1,
+   "kw": [
+    "세포",
+    "유전자",
+    "면역"
+   ],
+   "areas": [
+    "면역",
+    "세포",
+    "유전자"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253283"
+  },
+  {
+   "uid": "1253339",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 공공기관 임무중심 감염병연구 다부처협력사업 신규과제 공모",
+   "open": "2026-01-09",
+   "close": "2026-02-09",
+   "dup": 2,
+   "kw": [
+    "감염병"
+   ],
+   "areas": [
+    "감염"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253339"
+  },
+  {
+   "uid": "1253300",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년 첨단신약 타겟발굴·검증 및 기반기술개발 신규과제 1차 공고",
+   "open": "2026-01-09",
+   "close": "2026-02-10",
+   "dup": 3,
+   "kw": [
+    "신약"
+   ],
+   "areas": [
+    "신약"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1253300"
+  },
+  {
+   "uid": "1252905",
+   "ministry": "질병관리청",
+   "title": "[조달청 사전규격공개](RFP1-1-2) 국내 연구자주도 감염병 임상시험 기획 및 네트워크 구축(③우선순위 바이러스 감염병 치료전략 마련 등)",
+   "open": "2026-01-05",
+   "close": "2026-01-12",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252905"
+  },
+  {
+   "uid": "1252896",
+   "ministry": "질병관리청",
+   "title": "[조달청 사전규격공개](RFP1-1-2) 국내 연구자주도 감염병 임상시험 기획 및 네트워크 구축(②항생제 내성균 치료 관련)",
+   "open": "2026-01-05",
+   "close": "2026-01-12",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252896"
+  },
+  {
+   "uid": "1252895",
+   "ministry": "질병관리청",
+   "title": "[조달청 사전규격공개](RFP1-1-2) 국내 연구자주도 감염병 임상시험 기획 및 네트워크 구축(①항생제 사용량 감소 등 관련)",
+   "open": "2026-01-05",
+   "close": "2026-01-12",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252895"
+  },
+  {
+   "uid": "1252892",
+   "ministry": "질병관리청",
+   "title": "[조달청 사전규격공개](RFP1-1-1) 감염병 임상시험 활성화를 위한 감염병 임상시험 컨소시엄 및 지원체계 운영",
+   "open": "2026-01-05",
+   "close": "2026-01-12",
+   "dup": 1,
+   "kw": [
+    "감염병",
+    "임상"
+   ],
+   "areas": [
+    "감염",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252892"
+  },
+  {
+   "uid": "1251982",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 제1차 국가신약개발사업 신규지원 대상과제 통합공고_신약 임상개발",
+   "open": "2026-01-02",
+   "close": "2026-01-14",
+   "dup": 3,
+   "kw": [
+    "신약",
+    "임상"
+   ],
+   "areas": [
+    "신약",
+    "임상"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1251982"
+  },
+  {
+   "uid": "1252662",
+   "ministry": "보건복지부",
+   "title": "2026년도 환자중심 의료기술 최적화 연구사업 신규지원 대상과제 공고",
+   "open": "2025-12-30",
+   "close": "2026-01-30",
+   "dup": 5,
+   "kw": [
+    "보건의료"
+   ],
+   "areas": [],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252662"
+  },
+  {
+   "uid": "1252018",
+   "ministry": "보건복지부",
+   "title": "2026년도 범부처재생의료기술개발사업 신규지원 대상과제 공고",
+   "open": "2025-12-29",
+   "close": "2026-01-14",
+   "dup": 2,
+   "kw": [
+    "보건의료",
+    "재생의료"
+   ],
+   "areas": [
+    "재생"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252018"
+  },
+  {
+   "uid": "1252016",
+   "ministry": "과학기술정보통신부",
+   "title": "2026년도 범부처재생의료기술개발사업 신규지원 대상과제 공고",
+   "open": "2025-12-29",
+   "close": "2026-01-14",
+   "dup": 2,
+   "kw": [
+    "재생의료"
+   ],
+   "areas": [
+    "재생"
+   ],
+   "url": "https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=1252016"
   }
  ]
 }

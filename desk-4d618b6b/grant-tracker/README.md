@@ -2,7 +2,7 @@
 title: 학술연구 공고 트래커
 scope: 2025-11 ~ 2026-11 개시 공고 정리, 2027 공고 시기 예상
 updated: 2026-12-14
-schema_version: 2
+schema_version: 3
 ---
 
 # 학술연구 공고 트래커
@@ -13,7 +13,8 @@ schema_version: 2
 
 | 경로 | 내용 |
 |---|---|
-| `_grants/<id>.md` | 공고 1건. 데이터는 YAML front matter에만 둔다 |
+| `_grants/<id>.md` | 공고 1건. 데이터는 YAML front matter에만 둔다 (정밀 관리 층) |
+| `ntis/ntis.tsv` | NTIS 국가R&D통합공고에서 긁은 최근 1년치 바이오 계열 공고 (전수 층) |
 | `_notes/watch.md` | 모든 공고에 걸리는 공통 주의사항 (front matter의 `items`) |
 | `updates/YYYY-Www.md` | 주간 갱신 기록 (ISO 주차) |
 | `scripts/build.py` | `_grants`를 읽어 `index.html`, `grants.json`, `grants.csv` 생성 |
@@ -21,7 +22,7 @@ schema_version: 2
 | `scripts/seed.py` | 최초 데이터 생성용 (1회 실행 후 사용하지 않음) |
 | `.github/workflows/build.yml` | push 및 매주 월요일 자동 빌드 |
 
-## front matter 스키마 (schema_version 2)
+## front matter 스키마 (schema_version 3)
 
 | 키 | 형식 | 필수 | 설명 |
 |---|---|---|---|
@@ -67,3 +68,14 @@ schema_version: 2
 | 질병관리청 | nih.go.kr 공고/공시 |
 | 산업통상부 | motir.go.kr, keit.re.kr |
 | 사립재단 | suhf.org, samsungstf.org, postf.org, 대웅재단, 임성기재단, 한국의학연구소(KRIS), 석천나눔재단, 범석학술장학재단 |
+
+## 두 층 구조
+
+| 층 | 파일 | 범위 | 깊이 |
+|---|---|---|---|
+| 정밀 관리 | `_grants/*.md` | 사립재단·교육부 등 NTIS에 안 올라오는 건 포함 | 자격, 제한, 접수 방식, 출처까지 |
+| 전수 | `ntis/ntis.tsv` | NTIS 통합공고 중 바이오·뇌·세포·유전자 계열 최근 1년 | 공고명, 부처, 접수·마감, 상세 링크 |
+
+NTIS 층 컬럼은 `uid status ministry open close dup kw title` 이고, `dup`은 같은 사업의 내역·재공고를 묶은 개수다. 상세는 `https://www.ntis.go.kr/rndgate/eg/un/ra/view.do?roRndUid=<uid>` 로 열린다.
+
+NTIS 층 갱신은 ntis.go.kr 통합공고에서 키워드별로 목록을 받아 `ntis/ntis.tsv`를 교체하면 된다. 상태와 D-day는 저장하지 않고 페이지를 열 때 계산하므로 날짜만 맞으면 된다.

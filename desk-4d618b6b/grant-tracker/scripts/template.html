@@ -3,70 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>학술연구 공고 트래커</title>
 <style>
-:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--line:#e3e2dc;--acc:#1f4e79;--chip:#eef1f5;
- --ok:#2e7d32;--plan:#1565c0;--est:#8d6e00;--na:#9e9e9e}
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--faint:#9a9a93;--line:#e3e2dc;--acc:#1f4e79;
+ --live:#1b7f3b;--soon:#b45309;--past:#9e9e9e;--plan:#1565c0;--est:#8d6e00;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
-header{padding:28px 32px 12px;border-bottom:1px solid var(--line);background:#fff}
-h1{margin:0 0 4px;font-size:22px}
-.sub{color:var(--mut);font-size:13px}
-main{padding:20px 32px 60px;max-width:1500px}
-h2{font-size:16px;margin:28px 0 10px}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
-.controls input,.controls select{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit}
-.controls input{min-width:240px}
-.controls input[type=checkbox]{min-width:0}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+header{padding:22px 32px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{margin:0 0 3px;font-size:21px;letter-spacing:-.3px}
+.sub{color:var(--mut);font-size:12.5px}
+.back{font-size:12px;color:var(--faint)}
+main{padding:18px 32px 70px;max-width:1460px}
+h2{font-size:15px;margin:30px 0 4px}
+.note2{color:var(--faint);font-size:12px;margin:0 0 12px}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin:14px 0 4px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.k .n{font-size:24px;font-weight:650;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.k .l{color:var(--mut);font-size:11.5px;margin-top:1px}
+.k.live .n{color:var(--live)}.k.soon .n{color:var(--soon)}
+
+.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0 12px}
+.controls input,.controls select{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);font:inherit}
+.controls input[type=text]{min-width:230px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;cursor:pointer;font:inherit;font-size:12.5px;color:var(--mut)}
 .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line)}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:#f3f2ee;font-weight:600;font-size:13px;position:sticky;top:0;cursor:pointer;white-space:nowrap}
-td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+label.pc{display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--mut)}
+
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line)}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f2ee;font-weight:600;font-size:12px;position:sticky;top:0;cursor:pointer;white-space:nowrap;z-index:2}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--mut)}
+tr:hover td{background:#fbfaf7}
 .prog{font-weight:600}
-.small{font-size:12.5px;color:var(--mut)}
-.tag{display:inline-block;background:var(--chip);border-radius:4px;padding:0 6px;margin:2px 3px 0 0;font-size:11.5px}
-.b{display:inline-block;border-radius:4px;padding:0 6px;font-size:11.5px;color:#fff}
-.b.확인{background:var(--ok)}.b.계획{background:var(--plan)}.b.추정{background:var(--est)}.b.미확인{background:var(--na)}
-a{color:var(--acc)}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.mon{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.unit{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:0 6px;font-size:11.5px;margin-right:4px}
-.unit.개인{background:var(--acc);color:#fff}
-.sum{margin:3px 0 2px}
-ul.w{margin:4px 0 0;padding-left:16px;color:#8a3b12;font-size:12.5px}
-.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
-.note{background:#fff;border:1px solid var(--line);border-left:3px solid #8a3b12;border-radius:6px;padding:8px 12px;font-size:13px}
+.small{font-size:12px;color:var(--mut)}
+.tag{display:inline-block;background:#eef1f5;border-radius:4px;padding:0 6px;margin:2px 3px 0 0;font-size:11px;color:#3f556b}
+.b{display:inline-block;border-radius:4px;padding:0 6px;font-size:11px;color:#fff;white-space:nowrap}
+.b.확인{background:var(--live)}.b.계획{background:var(--plan)}.b.추정{background:var(--est)}.b.미확인{background:var(--past)}
+.st{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.st.접수중{background:#e4f4e9;color:var(--live)}
+.st.마감임박{background:#fdf0dd;color:var(--soon)}
+.st.예정{background:#e7eef7;color:var(--plan)}
+.st.마감{background:#f0efea;color:var(--past)}
+.st.미확인{background:#f0efea;color:var(--past)}
+.dday{font-variant-numeric:tabular-nums;font-weight:600}
+.unit{display:inline-block;border:1px solid var(--line);color:var(--mut);border-radius:4px;padding:0 6px;font-size:11px;margin-right:4px}
+.unit.개인{background:var(--acc);color:#fff;border-color:var(--acc)}
+ul.w{margin:4px 0 0;padding-left:15px;color:#8a3b12;font-size:12px}
+ul.w li{margin:1px 0}
+
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:9px}
+.mon{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.mon.now{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mon h3{margin:0 0 5px;font-size:13px;font-variant-numeric:tabular-nums}
+.mon ul{margin:0;padding-left:15px}
+.mon li{margin:3px 0;font-size:12px;color:var(--mut)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:9px}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid #8a3b12;border-radius:6px;padding:8px 11px;font-size:12.5px}
 .note b{display:block;margin-bottom:2px}
-label.pc{display:flex;gap:4px;align-items:center}
-.mon h3{margin:0 0 6px;font-size:14px}
-.mon li{margin:3px 0;font-size:12.5px}
-.mon ul{margin:0;padding-left:16px}
-footer{color:var(--mut);font-size:12px;margin-top:30px}
+details>summary{cursor:pointer;color:var(--mut);font-size:12.5px;margin:6px 0}
+footer{color:var(--faint);font-size:11.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
 <header>
+ <div class="back"><a href="../">← Desk</a></div>
  <h1>학술연구 공고 트래커</h1>
  <div class="sub" id="meta"></div>
 </header>
 <main>
- <div class="small" style="margin:-6px 0 14px"><a class="desk-back" href="../">← Desk</a></div>
- <h2>공통 주의사항</h2>
- <div class="notes" id="notes"></div>
- <h2>2027 공고 예상 달력</h2>
- <div class="small">근거 표시: <span class="b 확인">확인</span> 이미 공고됨 <span class="b 계획">계획</span> 부처 일정표 <span class="b 추정">추정</span> 2026 주기 반복 가정</div>
- <div class="cal" id="cal" style="margin-top:10px"></div>
 
- <h2>공고 목록</h2>
+ <div class="kpi" id="kpi"></div>
+
+ <h2>지금 움직이는 것</h2>
+ <p class="note2">접수중과 마감 임박을 마감일 순으로 모읍니다. 상태와 D-day는 저장값이 아니라 페이지를 열 때 오늘 날짜로 계산합니다.</p>
+ <table>
+  <thead><tr><th>상태</th><th>공고</th><th>부처</th><th>접수</th><th>마감</th></tr></thead>
+  <tbody id="live"></tbody>
+ </table>
+
+ <h2>2027 공고 예상 달력</h2>
+ <div class="note2">근거 표시 <span class="b 확인">확인</span> 이미 공고됨 <span class="b 계획">계획</span> 부처 일정표 <span class="b 추정">추정</span> 2026 주기 반복 가정</div>
+ <div class="cal" id="cal"></div>
+
+ <h2>정밀 관리 목록</h2>
+ <p class="note2">자격·제한·접수 방식까지 적어 둔 건입니다. 사립재단과 교육부처럼 NTIS에 올라오지 않는 공고가 여기 들어 있습니다.</p>
  <div class="controls">
-  <input id="q" placeholder="검색: 사업명, 기관, 태그">
+  <input type="text" id="q" placeholder="검색: 사업명, 기관, 태그">
   <select id="min"><option value="">전체 부처·기관</option></select>
   <span id="cats"></span>
-  <label class="pc"><input type="checkbox" id="pi"> 개인 지원 가능만</label>
+  <label class="pc"><input type="checkbox" id="pi"> 개인 신청 가능만</label>
  </div>
  <table>
   <thead><tr>
@@ -75,49 +104,132 @@ footer{color:var(--mut);font-size:12px;margin-top:30px}
   </tr></thead>
   <tbody id="tb"></tbody>
  </table>
- <footer>데이터: <a href="grants.json">grants.json</a> · <a href="grants.csv">grants.csv</a> · 원본 _grants/*.md (front matter)</footer>
+
+ <h2>NTIS 전수 목록</h2>
+ <p class="note2">국가R&amp;D통합공고에서 바이오·뇌·세포·유전자 계열 키워드로 긁은 최근 1년치입니다. 같은 사업의 내역·재공고는 하나로 묶었고 묶인 수를 표시합니다.</p>
+ <div class="controls">
+  <input type="text" id="nq" placeholder="검색: 공고명">
+  <span id="nareas"></span>
+  <select id="nmin"><option value="">전체 부처</option></select>
+ </div>
+ <table>
+  <thead><tr><th>상태</th><th>공고명</th><th>부처</th><th>접수</th><th>마감</th><th>분야</th></tr></thead>
+  <tbody id="nt"></tbody>
+ </table>
+
+ <h2>공통 주의사항</h2>
+ <div class="notes" id="notes"></div>
+
+ <footer>
+  데이터 <a href="grants.json">grants.json</a> · <a href="grants.csv">grants.csv</a> · 원본 <code>_grants/*.md</code>, <code>ntis/ntis.tsv</code><br>
+  NTIS 목록은 공고명 키워드 검색 결과라 제목에 해당 낱말이 없는 공고는 빠집니다. 정밀 관리 목록이 그 구멍을 메웁니다.
+ </footer>
 </main>
 <script>
 const DATA=/*__DATA__*/null;
 const E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const st={q:"",min:"",cat:"",pi:false,sort:"announce_date",dir:1};
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const iso=d=>d.toISOString().slice(0,10);
+const parse=s=>{if(!s)return null;const m=String(s).match(/(\d{4})[-.](\d{2})[-.](\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const days=d=>d?Math.round((d-TODAY)/864e5):null;
+
+function live(open,close){
+ const o=parse(open),c=parse(close),dc=days(c),dao=days(o);
+ if(c&&dc<0) return {s:"마감",d:dc};
+ if(o&&dao>0) return {s:"예정",d:dao};
+ if(c&&dc<=7) return {s:"마감임박",d:dc};
+ if(c) return {s:"접수중",d:dc};
+ return {s:"미확인",d:null};
+}
+const stTag=(l)=>`<span class="st ${l.s}">${l.s}</span>`+(l.d!=null&&l.d>=0&&l.s!=="마감"?` <span class="dday">D-${l.d}</span>`:"");
+
+const ITEMS=DATA.items.map(i=>({...i,_live:live(i.apply_start,i.apply_end)}));
+const NTIS=(DATA.ntis||[]).map(r=>({...r,_live:live(r.open,r.close)}));
+
+// KPI
+const openNow=[...ITEMS,...NTIS].filter(x=>x._live.s==="접수중"||x._live.s==="마감임박");
+const soon=openNow.filter(x=>x._live.d!=null&&x._live.d<=14);
+document.getElementById("kpi").innerHTML=
+ `<div class="k live"><div class="n">${openNow.length}</div><div class="l">접수중</div></div>`+
+ `<div class="k soon"><div class="n">${soon.length}</div><div class="l">14일 내 마감</div></div>`+
+ `<div class="k"><div class="n">${DATA.items.length}</div><div class="l">정밀 관리</div></div>`+
+ `<div class="k"><div class="n">${NTIS.length}</div><div class="l">NTIS 1년치</div></div>`+
+ `<div class="k"><div class="n">${iso(TODAY).slice(5)}</div><div class="l">오늘</div></div>`;
+document.getElementById("meta").textContent=`${DATA.meta.scope} · 정밀 ${DATA.meta.count}건, NTIS ${NTIS.length}건 · 최종 확인 ${DATA.meta.updated}`;
+
+// 지금 움직이는 것
+const rowsLive=[...ITEMS.map(i=>({l:i._live,t:i.program,sub:i.summary,m:i.ministry+" · "+i.agency,o:i.apply_start,c:i.apply_end,u:null,unit:i.apply_unit})),
+ ...NTIS.map(r=>({l:r._live,t:r.title,sub:"",m:r.ministry,o:r.open,c:r.close,u:r.url,unit:null}))]
+ .filter(r=>r.l.s==="접수중"||r.l.s==="마감임박"||r.l.s==="예정")
+ .sort((a,b)=>(a.l.d??999)-(b.l.d??999));
+document.getElementById("live").innerHTML=rowsLive.length?rowsLive.map(r=>`<tr>
+ <td>${stTag(r.l)}</td>
+ <td><div class="prog">${r.u?`<a href="${E(r.u)}" target="_blank" rel="noopener">${E(r.t)}</a>`:E(r.t)}</div>${r.sub?`<div class="small">${r.unit?`<span class="unit ${String(r.unit).startsWith("개인")?"개인":""}">${E(r.unit)}</span>`:""}${E(r.sub)}</div>`:""}</td>
+ <td class="small">${E(r.m)}</td><td class="d">${E(r.o||"-")}</td><td class="d">${E(r.c||"-")}</td></tr>`).join("")
+ :`<tr><td colspan="5" class="small">접수중이거나 예정인 건이 없습니다.</td></tr>`;
+
+// 달력
+(function(){
+ const months=[];for(let y=2026,m=10;!(y===2027&&m===13);m++){if(m===13){m=1;y++}months.push(`${y}-${String(m).padStart(2,"0")}`)}
+ const cur=iso(TODAY).slice(0,7);
+ const box=Object.fromEntries(months.map(m=>[m,[]]));
+ DATA.items.forEach(i=>{(String(i.expected_2027||"").match(/20\d\d-\d\d/g)||[]).forEach(k=>{if(box[k])box[k].push(i)})});
+ document.getElementById("cal").innerHTML=months.map(m=>`<div class="mon${m===cur?" now":""}"><h3>${m}${m===cur?" · 이번 달":""}</h3><ul>${
+  box[m].map(i=>`<li>${E(i.agency)} ${E(i.program)} <span class="b ${E(i.expected_basis)}">${E(i.expected_basis)}</span></li>`).join("")||'<li class="small">-</li>'}</ul></div>`).join("");
+})();
+
+// 정밀 관리
+const st={q:"",min:"",cat:"",pi:false,sort:"apply_end",dir:1};
 document.getElementById("pi").onchange=e=>{st.pi=e.target.checked;render()};
-document.getElementById("notes").innerHTML=(DATA.notes||[]).map(n=>`<div class="note"><b>${E(n.topic)}</b>${E(n.text)}<div class="small">${E(n.scope)} · ${E(n.basis)}</div></div>`).join("");
-document.getElementById("meta").textContent=`${DATA.meta.scope} · ${DATA.meta.count}건 · 최종 확인 ${DATA.meta.updated}`;
-const mins=[...new Set(DATA.items.map(i=>i.ministry))].sort();
 const sel=document.getElementById("min");
-mins.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;sel.appendChild(o)});
+[...new Set(ITEMS.map(i=>i.ministry))].sort().forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;sel.appendChild(o)});
 sel.onchange=e=>{st.min=e.target.value;render()};
 document.getElementById("q").oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
-const cats=["","정부","사립재단"];
 const cw=document.getElementById("cats");
-cats.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===""?" on":"");b.textContent=c||"전체";
+["","정부","사립재단"].forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===""?" on":"");b.textContent=c||"전체";
  b.onclick=()=>{st.cat=c;[...cw.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");render()};cw.appendChild(b)});
 document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;st.dir=st.sort===k?-st.dir:1;st.sort=k;render()});
-function rows(){
- return DATA.items.filter(i=>(!st.cat||i.category===st.cat)&&(!st.pi||String(i.apply_unit).startsWith("개인"))&&(!st.min||i.ministry===st.min)&&
+function render(){
+ const rows=ITEMS.filter(i=>(!st.cat||i.category===st.cat)&&(!st.pi||String(i.apply_unit).startsWith("개인"))&&(!st.min||i.ministry===st.min)&&
   (!st.q||[i.program,i.summary,(i.watch||[]).join(" "),i.agency,i.ministry,(i.tags||[]).join(" "),i.note].join(" ").toLowerCase().includes(st.q)))
   .sort((a,b)=>String(a[st.sort]??"9999").localeCompare(String(b[st.sort]??"9999"))*st.dir);
-}
-function render(){
- document.getElementById("tb").innerHTML=rows().map(i=>`<tr>
+ document.getElementById("tb").innerHTML=rows.map(i=>`<tr>
   <td>${E(i.ministry)}<div class="small">${E(i.agency)}</div></td>
-  <td><div class="prog">${E(i.program)}</div><div class="sum"><span class="unit ${String(i.apply_unit).startsWith("개인")?"개인":""}">${E(i.apply_unit)}</span>${E(i.summary)}</div><div class="small">${E(i.cycle)} · ${E(i.round)} · ${E(i.status)}</div>
-   ${(i.tags||[]).map(t=>`<span class="tag">${E(t)}</span>`).join("")}${(i.watch||[]).length?`<ul class="w">${i.watch.map(w=>`<li>${E(w)}</li>`).join("")}</ul>`:""}${i.note?`<div class="small">${E(i.note)}</div>`:""}</td>
+  <td><div class="prog">${E(i.program)}</div>
+   <div class="small"><span class="unit ${String(i.apply_unit).startsWith("개인")?"개인":""}">${E(i.apply_unit)}</span>${E(i.summary)}</div>
+   <div class="small">${E(i.cycle)} · ${E(i.round)} · ${stTag(i._live)}</div>
+   ${(i.tags||[]).map(t=>`<span class="tag">${E(t)}</span>`).join("")}
+   ${(i.watch||[]).length?`<details><summary>주의 ${i.watch.length}건</summary><ul class="w">${i.watch.map(w=>`<li>${E(w)}</li>`).join("")}</ul></details>`:""}
+   ${i.note?`<div class="small">${E(i.note)}</div>`:""}</td>
   <td class="d">${E(i.announce_date||"-")}</td>
-  <td class="d">${i.apply_start||i.apply_end?`${E(i.apply_start||"")} ~<br>${E(i.apply_end||"")}`:"-"}</td>
+  <td class="d">${i.apply_start||i.apply_end?`${E(i.apply_start||"")}<br>~ ${E(i.apply_end||"")}`:"-"}</td>
   <td>${E(i.scale)}<div class="small">${E(i.eligibility)}</div></td>
   <td>${E(i.expected_2027)}<br><span class="b ${E(i.expected_basis)}">${E(i.expected_basis)}</span></td>
   <td class="small">${(i.sources||[]).map((u,n)=>`<a href="${E(u)}" target="_blank" rel="noopener">[${n+1}]</a>`).join(" ")||"-"}</td></tr>`).join("");
 }
-function cal(){
- const months=[];for(let y=2026,m=10;!(y===2027&&m===13);m++){if(m===13){m=1;y++}months.push(`${y}-${String(m).padStart(2,"0")}`)}
- const box=Object.fromEntries(months.map(m=>[m,[]]));
- DATA.items.forEach(i=>{(String(i.expected_2027||"").match(/20\d\d-\d\d/g)||[]).forEach(k=>{if(box[k])box[k].push(i)})});
- document.getElementById("cal").innerHTML=months.map(m=>`<div class="mon"><h3>${m}</h3><ul>${
-  box[m].map(i=>`<li>${E(i.agency)} ${E(i.program)} <span class="b ${E(i.expected_basis)}">${E(i.expected_basis)}</span></li>`).join("")||'<li class="small">-</li>'}</ul></div>`).join("");
+
+// NTIS
+const ns={q:"",area:"",min:""};
+const nsel=document.getElementById("nmin");
+[...new Set(NTIS.map(r=>r.ministry))].sort().forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;nsel.appendChild(o)});
+nsel.onchange=e=>{ns.min=e.target.value;nrender()};
+document.getElementById("nq").oninput=e=>{ns.q=e.target.value.trim().toLowerCase();nrender()};
+const aw=document.getElementById("nareas");
+const areas=[...new Set(NTIS.flatMap(r=>r.areas))].sort();
+["",...areas].forEach(a=>{const b=document.createElement("button");b.className="chip"+(a===""?" on":"");b.textContent=a||"전체 분야";
+ b.onclick=()=>{ns.area=a;[...aw.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");nrender()};aw.appendChild(b)});
+function nrender(){
+ const rows=NTIS.filter(r=>(!ns.min||r.ministry===ns.min)&&(!ns.area||r.areas.includes(ns.area))&&(!ns.q||r.title.toLowerCase().includes(ns.q)));
+ document.getElementById("nt").innerHTML=rows.map(r=>`<tr>
+  <td>${stTag(r._live)}</td>
+  <td><a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.title)}</a>${r.dup>1?` <span class="tag">내역·재공고 ${r.dup}건</span>`:""}</td>
+  <td class="small">${E(r.ministry)}</td><td class="d">${E(r.open)}</td><td class="d">${E(r.close)}</td>
+  <td>${r.areas.map(a=>`<span class="tag">${E(a)}</span>`).join("")||'<span class="small">-</span>'}</td></tr>`).join("")
+  ||`<tr><td colspan="6" class="small">해당 없음</td></tr>`;
 }
-render();cal();
+
+document.getElementById("notes").innerHTML=(DATA.notes||[]).map(n=>`<div class="note"><b>${E(n.topic)}</b>${E(n.text)}<div class="small">${E(n.scope)} · ${E(n.basis)}</div></div>`).join("");
+render();nrender();
 </script>
 </body>
 </html>
