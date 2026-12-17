@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유전체·오믹스 가상 실습 결과 요약</title>
+<style>body{font:15px/1.65 -apple-system,"Noto Sans KR","WenQuanYi Zen Hei",sans-serif;max-width:980px;margin:0 auto;padding:24px 16px;color:#1c2733}
+h1{font-size:24px}h2{font-size:18px;border-left:5px solid #1d4e6f;padding-left:10px;margin-top:34px}img{max-width:100%;border:1px solid #d5dbe1;border-radius:6px}
+table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid #cfd6dd;padding:4px 10px;font-size:14px}th{background:#eef2f6}
+.note{background:#fff7e0;border:1px solid #e8d48b;padding:10px 14px;border-radius:6px;font-size:14px}code{background:#eef2f6;padding:0 4px}</style></head><body>
+<h1>유전체·오믹스 가상 실습 결과 요약</h1>
+<p>대장균 K-12 MG1655(NC_000913.3) 공개 참조 서열과 주석(NCBI RefSeq)을 사용해 직접 실행한 분석입니다. 실습 파일은 <code>lab-data/data</code>, 코드는 <code>lab-data/scripts</code>, 결과 파일은 <code>lab-data/results</code>에 있습니다.</p>
+<div class="note">시퀀싱 리드와 발현값은 <b>컴퓨터로 만든 가상 데이터</b>이며 심어 둔 정답이 있어 분석 성능을 채점할 수 있습니다. 실제 실험 결과가 아닙니다. 초안이므로 사용 전 검토가 필요합니다.</div>
+
+<h2>실습 1. 유전체 개요 (서열·주석 해석)</h2>
+<table><tr><th>항목</th><th>결과</th></tr>
+<tr><td>유전체 길이</td><td>4,641,652 bp</td></tr><tr><td>GC 함량</td><td>50.79 %</td></tr>
+<tr><td>CDS 수 / 코딩 비율</td><td>4,340개 / 86.8 %</td></tr><tr><td>평균 유전자 길이</td><td>928 bp</td></tr>
+<tr><td>GC 편향 누적곡선 기반 복제 기점 추정</td><td>약 3,926 kb (알려진 oriC 약 3,925 kb)</td></tr>
+<tr><td>복제 종결 추정</td><td>약 1,552 kb</td></tr><tr><td>선도 가닥에 있는 유전자</td><td>55.5 %</td></tr></table>
+<img src="results/genome_overview.png" alt="유전체 개요">
+
+<h2>실습 2. 변이 호출 (가상 리드 → 정렬 → 변이)</h2>
+<p>0–400 kb 구간에 SNV 250개, 삽입 15개, 결실 15개를 심고 2×150 bp 리드를 30× 깊이로 만들었습니다(오류율 0.3 %). 정렬은 minimap2(mappy), 호출은 단순 파일업 방식입니다.</p>
+<table><tr><th>구분</th><th>TP</th><th>FP</th><th>FN</th><th>정밀도</th><th>재현율</th></tr>
+<tr><td>SNV</td><td>247</td><td>0</td><td>3</td><td>1.00</td><td>0.988</td></tr><tr><td>삽입·결실</td><td>19</td><td>10</td><td>11</td><td>0.66</td><td>0.63</td></tr></table>
+<p>리드 80,000개, 정렬률 98.8 %, 평균 깊이 29.6×. 삽입·결실 성능이 낮은 것은 호출기가 단순하고 반복 구간의 표기 위치가 달라지기 때문입니다. 교육용으로 이 한계를 보여 주는 점이 오히려 유용합니다.</p>
+<img src="results/variant_calling.png" alt="변이 호출">
+
+<h2>실습 3. 가상 RNA-seq 차등발현 분석</h2>
+<p>대조 4 vs 처리 4 반복, 음이항 분포 계수로 생성. 영양이 풍부해진 상황을 가정해 리보솜(rpl·rps·rpm)·ATP 합성효소(atp)·NADH 탈수소효소(nuo) 유전자는 올리고, 편모·운동성(flg·fli·flh·mot·che) 유전자는 내렸으며, 임의 유전자 200개에도 변화를 심었습니다. 중앙값 비 정규화 → 유전자별 Welch t 검정 → BH 보정 순으로 처리했습니다.</p>
+<table><tr><th>심은 변화 유전자</th><th>유의(FDR&lt;0.05, |log2FC|≥0.58)</th><th>정답 일치(TP)</th><th>오검출(FP)</th><th>정밀도</th><th>재현율</th></tr>
+<tr><td>324</td><td>120</td><td>117</td><td>3</td><td>0.975</td><td>0.36</td></tr></table>
+<p>재현율이 낮은 이유는 반복이 4개뿐이고 변화 폭이 작거나 발현량이 낮은 유전자는 검정력이 모자라기 때문입니다. 반복 수와 검정력의 관계를 토론하기 좋은 지점입니다. 기능군 농축(피셔 정확 검정)에서는 rps(p=2e-13), fli(p=2e-11), rpm, che, atp, flg, rpl, nuo 순으로 심어 둔 이야기가 그대로 복원되었습니다.</p>
+<img src="results/rnaseq_de.png" alt="RNA-seq 차등발현">
+
+<h2>다른 실습에 필요한 데이터 (저장소에 넣지 않음)</h2>
+<ul><li>인간 참조 hg38(약 3 GB)과 dbSNP: 용량이 커서 저장소에 두지 않고 UCSC·NCBI 공개 주소에서 받아야 합니다.</li>
+<li>실제 시퀀싱 리드는 NCBI SRA·ENA에서 받을 수 있습니다.</li></ul>
+</body></html>

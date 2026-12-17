@@ -1,0 +1,79 @@
+{
+ "genes": 4340,
+ "tested": 4285,
+ "planted_DE": 324,
+ "significant": 120,
+ "TP": 117,
+ "FP": 3,
+ "FN": 205,
+ "precision": 0.975,
+ "recall": 0.363,
+ "size_factors": [
+  0.95,
+  1.08,
+  1.09,
+  0.96,
+  1.12,
+  0.95,
+  1.08,
+  0.91
+ ],
+ "top_enriched": [
+  {
+   "family": "rps",
+   "direction": "up",
+   "family_size": 21,
+   "hits": 10,
+   "p": 2.19e-13
+  },
+  {
+   "family": "fli",
+   "direction": "down",
+   "family_size": 20,
+   "hits": 8,
+   "p": 1.65e-11
+  },
+  {
+   "family": "rpm",
+   "direction": "up",
+   "family_size": 10,
+   "hits": 4,
+   "p": 1.28e-05
+  },
+  {
+   "family": "che",
+   "direction": "down",
+   "family_size": 7,
+   "hits": 3,
+   "p": 4.59e-05
+  },
+  {
+   "family": "atp",
+   "direction": "up",
+   "family_size": 9,
+   "hits": 3,
+   "p": 0.000329
+  },
+  {
+   "family": "flg",
+   "direction": "down",
+   "family_size": 14,
+   "hits": 3,
+   "p": 0.000451
+  },
+  {
+   "family": "rpl",
+   "direction": "up",
+   "family_size": 23,
+   "hits": 4,
+   "p": 0.00046
+  },
+  {
+   "family": "nuo",
+   "direction": "up",
+   "family_size": 13,
+   "hits": 3,
+   "p": 0.00107
+  }
+ ]
+}

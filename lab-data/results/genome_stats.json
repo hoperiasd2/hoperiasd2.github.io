@@ -1,0 +1,37 @@
+{
+ "length": 4641652,
+ "gc_pct": 50.79,
+ "cds": 4340,
+ "coding_pct": 86.8,
+ "mean_gene_len": 928,
+ "gc3_pct": 56.0,
+ "ori_est": 3926000,
+ "ter_est": 1552000,
+ "genes_leading_pct": 55.5,
+ "top_codons": [
+  [
+   "CTG",
+   71314
+  ],
+  [
+   "GAA",
+   53330
+  ],
+  [
+   "GCG",
+   45521
+  ],
+  [
+   "AAA",
+   45204
+  ],
+  [
+   "GAT",
+   43048
+  ]
+ ],
+ "rarest": [
+  "AGG",
+  "AGA"
+ ]
+}
