@@ -1,0 +1,30 @@
+name: grant-tracker build
+on:
+  push:
+    paths:
+      - "desk-4d618b6b/grant-tracker/_grants/**"
+      - "desk-4d618b6b/grant-tracker/_notes/**"
+      - "desk-4d618b6b/grant-tracker/scripts/**"
+  schedule:
+    - cron: "0 0 * * 1"   # 매주 월요일 09:00 KST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desk-4d618b6b/grant-tracker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - run: python scripts/build.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add index.html grants.json grants.csv
+          git diff --cached --quiet || git commit -m "grant-tracker build: $(date +%F)"
+          git push

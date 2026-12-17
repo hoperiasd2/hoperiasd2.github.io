@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학술연구 공고 트래커</title>
+<style>
+:root{
+ --bg:#ffffff; --sub:#f7f7f5; --line:#e4e3de; --line2:#cfcec8;
+ --ink:#17171a; --mid:#5d5d64; --pale:#8d8d94;
+ --acc:#1a4f8a; --alert:#b3261e; --ok:#1d6b3c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+ -webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 28px 90px}
+
+/* 머리 */
+.back{font-size:12px;color:var(--pale);margin-bottom:14px}
+.back a{color:var(--pale)}
+.back a:hover{color:var(--acc)}
+h1{margin:0;font-size:25px;letter-spacing:-.5px;font-weight:700}
+.sub{color:var(--mid);font-size:13px;margin-top:5px}
+header{padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+
+/* 구획 */
+section{margin-top:46px}
+.sh{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line2);padding-bottom:7px;margin-bottom:14px}
+.sh h2{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.3px}
+.sh .cnt{font-size:12px;color:var(--pale);font-variant-numeric:tabular-nums}
+.lead{color:var(--mid);font-size:12.5px;margin:-6px 0 16px}
+
+/* 이달·다음달 예상 */
+.sm2{margin-top:18px;border:1px solid var(--line);border-radius:4px;padding:14px 18px}
+.sm2 .gl{font-size:12px;color:var(--pale);font-weight:600;margin:14px 0 6px}
+.sm2 .gl:first-child{margin-top:0}
+.sm2 ul{margin:0;padding:0;list-style:none}
+.sm2 li{font-size:13.5px;padding:3px 0}
+.sm2 li .org{color:var(--pale);font-size:12px;margin-left:6px}
+
+/* 지표 */
+.kpi{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.k{flex:1 1 130px;padding:14px 18px;border-left:1px solid var(--line)}
+.k:first-child{border-left:0}
+.k .n{font-size:27px;font-weight:700;letter-spacing:-1.3px;font-variant-numeric:tabular-nums;line-height:1.15}
+.k .l{color:var(--pale);font-size:11.5px;margin-top:2px}
+.k.live .n{color:var(--ok)}
+.k.soon .n{color:var(--alert)}
+
+/* 조각 */
+.st{font-size:12px;font-weight:700}
+.st.접수중{color:var(--ok)}
+.st.마감임박{color:var(--alert)}
+.st.예정{color:var(--acc)}
+.st.마감,.st.미확인{color:var(--pale);font-weight:600}
+.dd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--alert);font-size:12.5px}
+.b{font-size:11px;color:var(--pale);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
+.b.확인{color:var(--ok);border-color:#b7d6c2}
+.b.계획{color:var(--acc);border-color:#bed2e6}
+.tag{font-size:11.5px;color:var(--mid);background:var(--sub);border-radius:3px;padding:1px 7px;margin:4px 4px 0 0;display:inline-block}
+.small{font-size:12.5px;color:var(--mid)}
+.d{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 지금 움직이는 것 */
+.now{border:1px solid var(--line);border-radius:4px}
+.now .row{display:grid;grid-template-columns:96px 1fr 180px;gap:16px;padding:13px 18px;align-items:baseline}
+.now .row+.row{border-top:1px solid var(--line)}
+.now .row:hover{background:var(--sub)}
+.now .t{font-weight:600;font-size:14px}
+.now .meta{text-align:right;font-size:12.5px;color:var(--pale)}
+
+/* 달력 */
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.mon{padding:13px 16px;border-left:1px solid var(--line);border-top:1px solid var(--line);min-height:112px}
+.mon h3{margin:0 0 8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mid)}
+.mon.cur{background:#f2f6fb}
+.mon.cur h3{color:var(--acc)}
+.mon.empty h3{color:var(--pale);font-weight:600}
+.mon ul{margin:0;padding:0;list-style:none}
+.mon li{margin:0 0 8px;font-size:12.5px;line-height:1.45}
+.mon .ag{color:var(--pale);font-size:11.5px;display:block}
+
+/* 조작 */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.controls input,.controls select{padding:7px 11px;border:1px solid var(--line2);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.controls input[type=text]{min-width:210px}
+.controls input:focus,.controls select:focus{outline:2px solid #bed2e6;outline-offset:-1px;border-color:var(--acc)}
+.chip{border:1px solid var(--line2);background:var(--bg);color:var(--mid);border-radius:4px;padding:6px 12px;cursor:pointer;font:inherit;font-size:12.5px}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+label.pc{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mid);cursor:pointer}
+
+/* 정밀 카드 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(398px,1fr));gap:16px;align-items:start}
+.c{border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.c:hover{border-color:var(--line2)}
+.c .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:6px}
+.c .ag{font-size:11.5px;color:var(--pale);letter-spacing:.2px}
+.c .pg{font-size:16px;font-weight:700;letter-spacing:-.3px;line-height:1.4;margin:0 0 7px}
+.c .sm{font-size:13px;color:var(--mid);margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.c dl{display:grid;grid-template-columns:46px 1fr;gap:7px 14px;margin:0;font-size:13px}
+.c dt{color:var(--pale);font-size:12px}
+.c dd{margin:0}
+.c .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;padding-top:11px;border-top:1px solid var(--line);font-size:11.5px;color:var(--pale)}
+details.w{margin-top:13px}
+details.w summary{cursor:pointer;color:var(--acc);font-size:12.5px;list-style:none;font-weight:600}
+details.w summary::-webkit-details-marker{display:none}
+details.w summary::before{content:"+ "}
+details.w[open] summary::before{content:"\2212  "}
+details.w ul{margin:8px 0 0;padding-left:17px;font-size:12.5px;color:var(--mid)}
+details.w li{margin:5px 0}
+
+/* 표 */
+table{border-collapse:collapse;width:100%;border:1px solid var(--line);border-radius:4px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top}
+td{border-top:1px solid var(--line)}
+th{background:var(--sub);border-bottom:1px solid var(--line2);font-weight:700;font-size:11.5px;color:var(--mid);position:sticky;top:0;white-space:nowrap;z-index:2}
+tr:hover td{background:var(--sub)}
+td.d{color:var(--mid);font-size:12.5px}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.note{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:4px;padding:13px 16px;font-size:13px;color:var(--mid)}
+.note b{display:block;color:var(--ink);margin-bottom:4px;font-size:13.5px}
+.note .sc{display:block;margin-top:7px;font-size:11.5px;color:var(--pale)}
+footer{color:var(--pale);font-size:12px;margin-top:56px;border-top:1px solid var(--line2);padding-top:18px}
+code{background:var(--sub);padding:1px 5px;border-radius:3px;font-size:11.5px}
+
+@media (max-width:760px){
+ .wrap{padding:22px 16px 60px}
+ h1{font-size:21px}
+ .k{flex:1 1 100%;border-left:0;border-top:1px solid var(--line);padding:11px 14px}
+ .k:first-child{border-top:0}
+ .k .n{font-size:22px}
+ .now .row{grid-template-columns:1fr;gap:4px;padding:12px 14px}
+ .now .meta{text-align:left}
+ .cards{grid-template-columns:1fr}
+ .cal{grid-template-columns:1fr}
+ .mon{border-left:0;min-height:0}
+ .notes{grid-template-columns:1fr}
+ .controls input[type=text]{min-width:0;flex:1 1 100%}
+ table{display:block;overflow-x:auto;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="back"><a href="../">← Desk</a> &nbsp;·&nbsp; <a href="../grants-2027/">2027 기초연구사업 보드</a> &nbsp;·&nbsp; <a href="../grants-2027/mrc.html">MRC 전광판</a></div>
+ <h1>학술연구 공고 트래커</h1>
+ <div class="sub" id="meta"></div>
+</header>
+
+<div class="kpi" id="kpi"></div>
+
+<section>
+ <div class="sh"><h2>지금 챙길 것</h2><span class="cnt" id="livecnt"></span></div>
+ <p class="lead">상태와 D-day는 저장값이 아니라 페이지를 열 때 오늘 날짜로 계산합니다.</p>
+ <div class="now" id="live"></div>
+ <div id="soonmon"></div>
+</section>
+
+<section>
+ <div class="sh"><h2>공고 예상 달력</h2><span class="cnt">2026.10 – 2027.12</span></div>
+ <p class="lead">근거 <span class="b 확인">확인</span> 이미 공고됨 &nbsp; <span class="b 계획">계획</span> 부처 일정표 &nbsp; <span class="b">추정</span> 전년도 주기 반복 가정. 2027년 10~12월은 다음 회차(2028년 과제)입니다.</p>
+ <div class="cal" id="cal"></div>
+</section>
+
+<section>
+ <div class="sh"><h2>정밀 관리 목록</h2><span class="cnt" id="pcnt"></span></div>
+ <p class="lead">자격·제한·접수 방식까지 적어 둔 건입니다. 사립재단과 교육부처럼 NTIS에 올라오지 않는 공고가 여기 들어 있습니다.</p>
+ <div class="controls">
+  <input type="text" id="q" placeholder="검색: 사업명, 기관, 태그">
+  <select id="min"><option value="">전체 부처·기관</option></select>
+  <select id="sort"><option value="apply_end">마감 순</option><option value="announce_date">공고일 순</option><option value="expected_2027">공고 예상 순</option><option value="program">가나다 순</option></select>
+  <span id="cats"></span>
+  <label class="pc"><input type="checkbox" id="pi"> 개인 신청 가능만</label>
+ </div>
+ <div class="cards" id="tb"></div>
+</section>
+
+<section>
+ <div class="sh"><h2>NTIS 전수 목록</h2><span class="cnt" id="ncnt"></span></div>
+ <p class="lead">국가R&amp;D통합공고에서 바이오·뇌·세포·유전자 계열 키워드로 긁은 최근 1년치입니다. 같은 사업의 내역·재공고는 하나로 묶었습니다.</p>
+ <div class="controls">
+  <input type="text" id="nq" placeholder="검색: 공고명">
+  <select id="nmin"><option value="">전체 부처</option></select>
+  <span id="nareas"></span>
+ </div>
+ <table>
+  <thead><tr><th>상태</th><th>공고명</th><th>부처</th><th>접수</th><th>마감</th><th>분야</th></tr></thead>
+  <tbody id="nt"></tbody>
+ </table>
+</section>
+
+<section>
+ <div class="sh"><h2>공통 주의사항</h2></div>
+ <div class="notes" id="notes"></div>
+</section>
+
+<footer>
+ 데이터 <a href="grants.json">grants.json</a> · <a href="grants.csv">grants.csv</a> · 원본 <code>_grants/*.md</code>, <code>ntis/ntis.tsv</code><br>
+ NTIS 목록은 공고명 키워드 검색 결과라 제목에 해당 낱말이 없는 공고는 빠집니다. 정밀 관리 목록이 그 구멍을 메웁니다.
+</footer>
+</div>
+
+<script>
+const DATA=/*__DATA__*/null;
+const E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{if(!s)return null;const m=String(s).match(/(\d{4})[-.](\d{2})[-.](\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const days=d=>d?Math.round((d-TODAY)/864e5):null;
+
+function live(open,close){
+ const o=parse(open),c=parse(close),dc=days(c),dao=days(o);
+ if(c&&dc<0) return {s:"마감",d:dc};
+ if(o&&dao>0) return {s:"예정",d:dao};
+ if(c&&dc<=7) return {s:"마감임박",d:dc};
+ if(c) return {s:"접수중",d:dc};
+ return {s:"미확인",d:null};
+}
+const stTag=l=>`<span class="st ${l.s}">${l.s}</span>`+(l.d!=null&&l.d>=0&&l.s!=="마감"?` <span class="dd">D-${l.d}</span>`:"");
+
+const ITEMS=DATA.items.map(i=>({...i,_live:live(i.apply_start,i.apply_end)}));
+const NTIS=(DATA.ntis||[]).map(r=>({...r,_live:live(r.open,r.close)}));
+
+/* 이달·다음달 공고 예상 — 날짜가 확정된 건은 위 목록에 이미 있으므로 여기서 뺀다 */
+function monthBlock(){
+ const ym=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+ const thisM=ym(TODAY), nextM=ym(new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1));
+ const ev=[];
+ ITEMS.forEach(i=>{
+  if(i._live.s==="접수중"||i._live.s==="마감임박"||i._live.s==="예정") return;
+  (String(i.expected_2027||"").match(/20\d\d-\d\d/g)||[]).forEach(m=>{
+   if(m===thisM||m===nextM) ev.push({m,i});
+  });
+ });
+ const blk=(m,label)=>{const g=ev.filter(e=>e.m===m);return g.length?
+  `<div class="gl">${label} ${m.replace("-",".")} 공고 예상 ${g.length}건</div><ul>${
+   g.map(e=>`<li>${E(e.i.program)} <span class="b ${E(e.i.expected_basis)}">${E(e.i.expected_basis)}</span><span class="org">${E(e.i.agency)}</span></li>`).join("")}</ul>`:""};
+ const body=blk(thisM,"이번 달")+blk(nextM,"다음 달");
+ document.getElementById("soonmon").innerHTML=body?`<div class="sm2">${body}</div>`:"";
+}
+
+/* 지표 */
+const openNow=[...ITEMS,...NTIS].filter(x=>x._live.s==="접수중"||x._live.s==="마감임박");
+const soon=openNow.filter(x=>x._live.d!=null&&x._live.d<=14);
+document.getElementById("kpi").innerHTML=
+ `<div class="k live"><div class="n">${openNow.length}</div><div class="l">접수중</div></div>`+
+ `<div class="k soon"><div class="n">${soon.length}</div><div class="l">14일 내 마감</div></div>`+
+ `<div class="k"><div class="n">${DATA.items.length}</div><div class="l">정밀 관리</div></div>`+
+ `<div class="k"><div class="n">${NTIS.length}</div><div class="l">NTIS 1년치</div></div>`+
+ `<div class="k"><div class="n">${iso(TODAY).slice(5).replace("-",".")}</div><div class="l">오늘</div></div>`;
+document.getElementById("meta").textContent=`${DATA.meta.scope} · 최종 확인 ${DATA.meta.updated}`;
+
+/* 지금 움직이는 것 */
+const rowsLive=[...ITEMS.map(i=>({l:i._live,t:i.program,m:i.agency,o:i.apply_start,c:i.apply_end,u:null})),
+ ...NTIS.map(r=>({l:r._live,t:r.title,m:r.ministry,o:r.open,c:r.close,u:r.url}))]
+ .filter(r=>["접수중","마감임박","예정"].includes(r.l.s))
+ .sort((a,b)=>(a.l.d??999)-(b.l.d??999));
+document.getElementById("livecnt").textContent=`${rowsLive.length}건`;
+document.getElementById("live").innerHTML=rowsLive.length?rowsLive.map(r=>`<div class="row">
+ <div>${stTag(r.l)}</div>
+ <div><div class="t">${r.u?`<a href="${E(r.u)}" target="_blank" rel="noopener">${E(r.t)}</a>`:E(r.t)}</div><div class="small">${E(r.m)}</div></div>
+ <div class="meta d">${E(r.o||"")} ~ ${E(r.c||"")}</div></div>`).join("")
+ :`<div class="row"><div class="small">—</div><div class="small">접수중이거나 예정인 건이 없습니다.</div><div></div></div>`;
+
+/* 달력 */
+(function(){
+ const months=[];for(let y=2026,m=10;!(y===2027&&m===13);m++){if(m===13){m=1;y++}months.push(`${y}-${pad(m)}`)}
+ const cur=iso(TODAY).slice(0,7);
+ const box=Object.fromEntries(months.map(m=>[m,[]]));
+ DATA.items.forEach(i=>{(String(i.expected_2027||"").match(/20\d\d-\d\d/g)||[]).forEach(k=>{if(box[k])box[k].push(i)})});
+ document.getElementById("cal").innerHTML=months.map(m=>`<div class="mon${m===cur?" cur":""}${box[m].length?"":" empty"}">
+  <h3>${m.replace("-",".")}${m===cur?" 이번 달":""}</h3><ul>${
+  box[m].map(i=>`<li>${E(i.program)} <span class="b ${E(i.expected_basis)}">${E(i.expected_basis)}</span><span class="ag">${E(i.agency)}</span></li>`).join("")||'<li class="small">—</li>'}</ul></div>`).join("");
+})();
+
+/* 정밀 카드 */
+const st={q:"",min:"",cat:"",pi:false,sort:"apply_end"};
+document.getElementById("pi").onchange=e=>{st.pi=e.target.checked;render()};
+const sel=document.getElementById("min");
+[...new Set(ITEMS.map(i=>i.ministry))].sort().forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;sel.appendChild(o)});
+sel.onchange=e=>{st.min=e.target.value;render()};
+document.getElementById("sort").onchange=e=>{st.sort=e.target.value;render()};
+document.getElementById("q").oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
+const cw=document.getElementById("cats");
+["","정부","사립재단"].forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===""?" on":"");b.textContent=c||"전체";
+ b.onclick=()=>{st.cat=c;[...cw.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");render()};cw.appendChild(b)});
+function render(){
+ const rows=ITEMS.filter(i=>(!st.cat||i.category===st.cat)&&(!st.pi||String(i.apply_unit).startsWith("개인"))&&(!st.min||i.ministry===st.min)&&
+  (!st.q||[i.program,i.summary,(i.watch||[]).join(" "),i.agency,i.ministry,(i.tags||[]).join(" "),i.note].join(" ").toLowerCase().includes(st.q)))
+  .sort((a,b)=>String(a[st.sort]??"힣9999").localeCompare(String(b[st.sort]??"힣9999"),"ko"));
+ document.getElementById("pcnt").textContent=`${rows.length}건`;
+ document.getElementById("tb").innerHTML=rows.map(i=>`<div class="c">
+  <div class="hd"><span class="ag">${E(i.ministry)} · ${E(i.agency)}</span>${stTag(i._live)}</div>
+  <div class="pg">${E(i.program)}</div>
+  <div class="sm">${E(i.summary)}</div>
+  <dl>
+   <dt>신청</dt><dd>${E(i.apply_unit)}</dd>
+   <dt>규모</dt><dd>${E(i.scale)}</dd>
+   <dt>자격</dt><dd>${E(i.eligibility)}</dd>
+   <dt>접수</dt><dd class="d">${i.apply_start||i.apply_end?`${E(i.apply_start||"?")} ~ ${E(i.apply_end||"?")}`:"공고문 확인"}</dd>
+   <dt>예상</dt><dd>${E(i.expected_2027)} <span class="b ${E(i.expected_basis)}">${E(i.expected_basis)}</span>${i.research_start?`<br>연구 개시 ${E(i.research_start)}`:""}</dd>
+  </dl>
+  ${i.note?`<div class="small" style="margin-top:12px">${E(i.note)}</div>`:""}
+  <div>${(i.tags||[]).map(t=>`<span class="tag">${E(t)}</span>`).join("")}</div>
+  ${(i.watch||[]).length?`<details class="w"><summary>주의 ${i.watch.length}건</summary><ul>${i.watch.map(w=>`<li>${E(w)}</li>`).join("")}</ul></details>`:""}
+  <div class="ft"><span>${E(i.cycle)} ${E(i.round)} · 공고 ${E(i.announce_date||"-")}</span>
+   <span>${(i.sources||[]).map((u,n)=>`<a href="${E(u)}" target="_blank" rel="noopener">[${n+1}]</a>`).join(" ")||""}</span></div>
+ </div>`).join("")||`<div class="c small">해당 없음</div>`;
+}
+
+/* NTIS */
+const ns={q:"",area:"",min:""};
+const nsel=document.getElementById("nmin");
+[...new Set(NTIS.map(r=>r.ministry))].sort().forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;nsel.appendChild(o)});
+nsel.onchange=e=>{ns.min=e.target.value;nrender()};
+document.getElementById("nq").oninput=e=>{ns.q=e.target.value.trim().toLowerCase();nrender()};
+const aw=document.getElementById("nareas");
+["",...new Set(NTIS.flatMap(r=>r.areas))].forEach(a=>{const b=document.createElement("button");b.className="chip"+(a===""?" on":"");b.textContent=a||"전체 분야";
+ b.onclick=()=>{ns.area=a;[...aw.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");nrender()};aw.appendChild(b)});
+function nrender(){
+ const rows=NTIS.filter(r=>(!ns.min||r.ministry===ns.min)&&(!ns.area||r.areas.includes(ns.area))&&(!ns.q||r.title.toLowerCase().includes(ns.q)));
+ document.getElementById("ncnt").textContent=`${rows.length}건`;
+ document.getElementById("nt").innerHTML=rows.map(r=>`<tr>
+  <td>${stTag(r._live)}</td>
+  <td><a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.title)}</a>${r.dup>1?` <span class="tag">내역·재공고 ${r.dup}</span>`:""}</td>
+  <td class="small">${E(r.ministry)}</td><td class="d">${E(r.open)}</td><td class="d">${E(r.close)}</td>
+  <td>${r.areas.map(a=>`<span class="tag">${E(a)}</span>`).join("")||'<span class="small">—</span>'}</td></tr>`).join("")
+  ||`<tr><td colspan="6" class="small">해당 없음</td></tr>`;
+}
+
+document.getElementById("notes").innerHTML=(DATA.notes||[]).map(n=>`<div class="note"><b>${E(n.topic)}</b>${E(n.text)}<span class="sc">${E(n.scope)} · ${E(n.basis)}</span></div>`).join("");
+monthBlock();render();nrender();
+</script>
+</body>
+</html>
