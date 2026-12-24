@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027-1 강의 시간표 · 김진태</title>
+<meta name="description" content="2027년 1학기(3~6월) 강의 시간표와 강의 구성. 구글 시트와 실시간 연동.">
+<style>
+:root{color-scheme:light dark;
+ --bg:#f6f7f9;--panel:#fff;--panel2:#f1f3f6;--ink:#14181d;--mut:#5c6570;--faint:#8b949e;--line:#dde1e6;--line2:#c9cfd6;
+ --acc:#003c71;--kim:#b4161b;--kim2:#fff1f1;--kimline:#e8a3a5;--gold:#c58a00;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;
+ --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);--r:10px}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#0e1116;--panel:#161b22;--panel2:#1c222b;--ink:#e6edf3;--mut:#9aa5b1;--faint:#6e7781;--line:#2a313b;--line2:#38414c;
+ --acc:#79b8ff;--kim:#ff6b6f;--kim2:#2a1517;--kimline:#7a2e31;--gold:#e3b341;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--acc)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .row1{display:flex;align-items:center;gap:14px;padding:12px 0 8px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-size:17px;letter-spacing:-.2px}.brand span{font-size:12px;color:var(--mut)}
+.brand a{color:var(--mut);text-decoration:none}.brand a:hover{text-decoration:underline}
+.spacer{flex:1}
+.sync{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 6px 4px 10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);box-shadow:0 0 0 3px color-mix(in srgb,var(--faint) 25%,transparent)}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);animation:pulse 2.4s infinite}
+.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 5%,transparent)}}
+.btn{border:1px solid var(--line2);background:var(--panel);border-radius:7px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--panel2)}.btn.sm{padding:2px 8px;font-size:12px}
+.btn.on{background:var(--acc);border-color:var(--acc);color:var(--panel)}
+.btn.kimbtn.on{background:var(--kim);border-color:var(--kim)}
+nav.views{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.views button{border:0;background:none;padding:9px 13px;border-bottom:2px solid transparent;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav.views button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+nav.views kbd{font-size:10px;color:var(--faint);margin-left:4px;font-family:ui-monospace,monospace}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:3px 10px 3px 8px;cursor:pointer;font-size:12.5px;user-select:none}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chip.off{opacity:.4;text-decoration:line-through}
+.chip small{color:var(--faint)}
+.search{border:1px solid var(--line2);background:var(--panel);border-radius:7px;padding:4px 10px;min-width:200px}
+.toggle{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);cursor:pointer}
+main{padding:4px 0 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.notice{padding:14px 16px;border-radius:var(--r);border:1px dashed var(--line2);color:var(--mut);background:var(--panel);margin:10px 0}
+.notice.err{border-color:var(--bad);color:var(--bad)}
+h2.sec{font-size:13px;color:var(--mut);font-weight:600;margin:20px 0 8px;letter-spacing:.2px}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{padding:14px 16px}.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.5px}.kpi .l{font-size:12px;color:var(--mut)}
+.kpi.kim{border-color:var(--kimline);background:linear-gradient(135deg,var(--kim2),var(--panel) 70%)}.kpi.kim .v{color:var(--kim)}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar>b{display:block;height:100%;background:var(--acc)}
+/* event pills */
+.ev{border-radius:7px;padding:6px 9px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;position:relative;overflow:hidden}
+.ev:hover{border-color:var(--line2)}
+.ev .t{font-weight:500}
+.ev .m{font-size:11.5px;color:var(--mut)}
+.ev.k{background:linear-gradient(120deg,var(--kim2),var(--panel) 85%);border:1.5px solid var(--kim);box-shadow:0 0 0 3px color-mix(in srgb,var(--kim) 10%,transparent)}
+.ev.k .t{font-weight:700;color:var(--ink)}
+.ev .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
+.ev.k .stripe{width:5px;background:var(--kim)!important}
+.star{color:var(--gold);font-weight:700}
+.badge{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:99px;border:1px solid var(--line2);color:var(--mut);vertical-align:1px}
+.badge.k{border-color:var(--kim);color:var(--kim);font-weight:700}
+.list .ev{margin:6px 0;padding-left:14px}
+/* week grid */
+.wkhead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wkhead .lab{font-weight:600}.wkhead .sub{color:var(--mut);font-size:12px}
+.wgrid{display:grid;grid-template-columns:52px repeat(6,1fr);position:relative}
+.wgrid .dh{padding:8px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:12px;text-align:center;color:var(--mut);position:sticky;top:0;background:var(--panel)}
+.wgrid .dh.today{color:var(--acc);font-weight:700}
+.wgrid .hours{position:relative}
+.wgrid .hl{position:absolute;right:6px;font-size:10.5px;color:var(--faint);transform:translateY(-7px)}
+.wgrid .col{position:relative;border-left:1px solid var(--line)}
+.wgrid .col .gl{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.wgrid .col .gl.half{border-top-style:dotted;opacity:.6}
+.wgrid .gev{position:absolute;left:3px;right:3px;font-size:11.5px;line-height:1.3;padding:4px 6px 4px 9px}
+.wgrid .gev .t{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nowline{position:absolute;left:0;right:0;border-top:2px solid var(--bad);z-index:3}
+/* month */
+.mhead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr)}
+.mgrid .wd{padding:6px;text-align:center;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+.mgrid .cell{min-height:118px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:3px}
+.mgrid .cell:nth-child(7n){border-right:0}
+.mgrid .cell.out{background:var(--panel2);opacity:.55}
+.mgrid .cell .dn{font-size:11.5px;color:var(--mut)}.mgrid .cell.today .dn{color:var(--panel);background:var(--acc);border-radius:99px;padding:0 6px;align-self:flex-start}
+.mgrid .mev{font-size:11px;line-height:1.3;padding:2px 5px 2px 7px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgrid .more{font-size:11px;color:var(--mut);cursor:pointer}
+/* agenda */
+.day{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.day .dl b{display:block;font-size:15px}.day .dl span{font-size:12px;color:var(--mut)}
+.day.past{opacity:.5}
+.arow{display:grid;grid-template-columns:105px 1fr;gap:10px;align-items:start;margin:4px 0}
+.arow .tm{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mut);padding-top:7px}
+/* structure */
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.course{padding:0;overflow:hidden}
+.course .ch{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.course .ch i{width:12px;height:12px;border-radius:4px}
+.course .ch b{font-size:15px}.course .ch .meta{margin-left:auto;font-size:12px;color:var(--mut);text-align:right}
+.wk{border-bottom:1px solid var(--line)}
+.wk:last-child{border-bottom:0}
+.wk summary{list-style:none;cursor:pointer;padding:8px 14px;display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center}
+.wk summary::-webkit-details-marker{display:none}
+.wk summary .n{font-family:ui-monospace,monospace;font-size:12px;color:var(--mut)}
+.wk.kimwk summary{background:var(--kim2)}
+.wk.kimwk summary .n{color:var(--kim);font-weight:700}
+.wk .body{padding:4px 14px 12px 74px}
+.wk .sess{margin:6px 0}
+.wk .sess .h{font-size:12px;color:var(--mut)}
+.outline{margin:6px 0 0;padding-left:18px;columns:2;column-gap:20px;font-size:12.5px}
+@media (max-width:700px){.outline{columns:1}}
+.outline li{break-inside:avoid;margin:1px 0}
+.obj{margin:6px 0 0;padding-left:18px;font-size:12.5px}
+/* spotlight */
+.spot{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.scard{padding:14px 16px;border:1.5px solid var(--kimline);position:relative}
+.scard .code{font-family:ui-monospace,monospace;font-size:12px;color:var(--kim);font-weight:700}
+.scard h3{margin:2px 0 6px;font-size:16px;letter-spacing:-.2px}
+.scard .when{font-size:12.5px;color:var(--mut)}
+.scard.past{opacity:.6}
+.scard details{margin-top:8px}.scard summary{cursor:pointer;font-size:12.5px;color:var(--acc)}
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:900px){.stats{grid-template-columns:1fr}}
+.stats .panel{padding:14px}
+.hbar{display:grid;grid-template-columns:130px 1fr 60px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.hbar .track{height:14px;background:var(--panel2);border-radius:4px;overflow:hidden;display:flex}
+.hbar .track b{display:block;height:100%}
+.heat{display:grid;gap:3px}
+.heat .hc{aspect-ratio:1;border-radius:3px;background:var(--panel2);position:relative}
+.heat .hc[data-v]:hover{outline:2px solid var(--acc)}
+.heat .lab{font-size:10.5px;color:var(--faint);display:flex;align-items:center}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:.15s}
+.scrim.on{opacity:1;pointer-events:auto}
+aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--panel);z-index:41;border-left:1px solid var(--line);transform:translateX(105%);transition:.2s;overflow:auto;padding:18px 20px 40px}
+aside.drawer.on{transform:none}
+aside.drawer h3{margin:6px 0 4px;font-size:19px;letter-spacing:-.3px}
+aside.drawer .x{position:absolute;right:12px;top:10px}
+aside.drawer dl{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;margin:12px 0;font-size:13px}
+aside.drawer dt{color:var(--mut)}
+.kimhero{margin:-18px -20px 12px;padding:18px 20px 14px;background:linear-gradient(135deg,var(--kim),color-mix(in srgb,var(--kim) 60%,#000));color:#fff}
+.kimhero .badge{border-color:rgba(255,255,255,.7);color:#fff}
+.kimhero h3{color:#fff}
+footer{color:var(--faint);font-size:12px;padding:20px 0 40px;border-top:1px solid var(--line);margin-top:30px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;z-index:60}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:2px}
+@media print{header.top,.filters,footer,.drawer,.scrim{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="row1">
+  <div class="brand"><b>2027-1 강의 시간표</b><span><a href="../index.html">의생명과학 교육과정</a> · 2027년 3월~6월 · <span class="star">★</span> 김진태 강의</span></div>
+  <div class="spacer"></div>
+  <div class="sync" title="구글 시트 공개 탭에서 읽어 옴"><span class="dot" id="dot"></span><span id="syncTxt">불러오는 중…</span>
+   <button class="btn sm" id="refresh" title="지금 다시 읽기 (R)">↻</button>
+   <label class="toggle" title="5분마다 자동으로 다시 읽기"><input type="checkbox" id="auto" checked> 자동</label></div>
+  <button class="btn sm" id="ics" title="지금 보이는 김진태 강의를 캘린더 파일로 받기">📅 .ics</button>
+ </div>
+ <nav class="views" role="tablist" id="views"></nav>
+</div></header>
+<div class="wrap">
+ <div class="filters" id="filters">
+  <div id="chips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  <div class="spacer"></div>
+  <button class="btn sm kimbtn" id="kimOnly" title="김진태 강의만 (K)">★ 김진태만</button>
+  <label class="toggle"><input type="checkbox" id="hidePast"> 지난 일정 숨김</label>
+  <input class="search" id="q" type="search" placeholder="강의 제목 검색 ( / )">
+ </div>
+ <main id="main"></main>
+ <footer>
+  <div>원본: 김진태의 구글 시트 '웹 공개' 탭. 시트를 고치면 몇 분 안에 이 페이지에 반영됩니다.</div>
+  <div>김진태 강의는 강의 구성까지, 그 밖의 강의는 제목과 시간만 보입니다. 단축키: 1~7 화면 전환 · ←/→ 이전/다음 · T 오늘 · K 김진태만 · / 검색 · R 새로 읽기</div>
+ </footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast"></div>
+
+<script id="catalog" type="application/json">[{"code":"B01A","course":"인칼 생화학","week":1,"slot":"A","title":"Introduction: 생체분자와 화학반응","syllabus":"","objectives":["생화학이 다루는 질문과 의생명과학에서의 위치를 설명할 수 있다.","물의 성질과 비공유 결합이 생체분자 구조에 미치는 영향을 설명할 수 있다.","pH와 완충계의 원리를 혈액 pH 유지와 연결할 수 있다.","4대 생체분자의 단위체, 결합, 기능을 구분할 수 있다.","자유에너지 변화와 활성화 에너지로 반응의 방향과 속도를 설명할 수 있다."],"outline":["생화학이란 무엇인가","생명체를 이루는 원소","물: 생명의 용매","비공유 결합","pH와 산·염기","완충계와 혈액 pH","생체분자의 네 가지 부류","작용기","아미노산과 단백질","탄수화물","지질","핵산과 뉴클레오타이드","축합과 가수분해","생화학 반응의 종류","자유에너지 변화(ΔG)","활성화 에너지와 반응 속도","에너지 짝지음과 ATP","정리 및 다음 시간 예고"]},{"code":"B01B","course":"인칼 생화학","week":1,"slot":"B","title":"효소와 생화학반응","syllabus":"효소와 생화학반응","objectives":["효소가 활성화 에너지를 낮추는 방식을 전이상태로 설명할 수 있다.","보조인자와 조효소, 효소의 7가지 분류(EC 번호)를 말할 수 있다.","미하엘리스-멘텐 식에서 Km, Vmax, kcat의 의미를 해석할 수 있다.","저해 유형별 Km·Vmax 변화를 이중역수도표와 약물 예로 설명할 수 있다.","알로스테릭 조절, 공유결합 변형, 효소원, 동위효소를 구분할 수 있다."],"outline":["효소란 무엇인가","전이상태와 유도적합","보조인자와 조효소","효소의 분류(EC 번호)","미하엘리스-멘텐 식","기질 농도와 반응 속도","Km의 의미와 예","Vmax, kcat과 촉매 효율","이중역수도표(라인위버-버크 도표)","가역적 저해의 세 유형","경쟁적 저해와 약물","불경쟁적 저해와 혼합 저해","비가역적 저해","자살 저해","알로스테릭 조절","공유결합 변형","효소원의 활성화","동위효소와 효소 양의 조절","정리 및 다음 시간 예고"]},{"code":"B02A","course":"인칼 생화학","week":2,"slot":"A","title":"대사회로와 생체에너지학","syllabus":"대사회로와 생체에너지학","objectives":["이화작용과 동화작용, 자유에너지와 ATP의 역할을 설명할 수 있다.","피루브산 탈수소효소 복합체의 조효소와 조절을 말할 수 있다.","TCA 회로 8단계의 효소와 생성물, 조절 지점을 설명할 수 있다.","전자전달계의 구성, 전자의 흐름, 억제제를 연결할 수 있다.","화학삼투 짝지음, 짝풀림, 포도당 1분자의 ATP 수지를 설명할 수 있다."],"outline":["대사란 무엇인가","자유에너지와 ATP","산화환원과 전자 운반체","피루브산 → 아세틸-CoA","아세틸-CoA의 기원과 행로","TCA 회로 (1): 탈카복실화 단계","TCA 회로 (2): 옥살로아세트산의 재생","TCA 회로의 조절","중간산물의 대체 경로와 보충반응","세포질 NADH를 미토콘드리아로: 셔틀","전자전달계의 구성","전자의 흐름","화학삼투와 ATP 합성효소","짝지음이 보여 주는 것","전자전달계 억제제","짝풀림 단백질과 열 생산","포도당 1분자의 ATP 수지","와버그 효과","정리 및 다음 시간 예고"]},{"code":"B02B","course":"인칼 생화학","week":2,"slot":"B","title":"탄수화물 대사","syllabus":"탄수화물 대사","objectives":["해당과정의 단계와 속도결정단계, 헥소키나아제와 글루코키나아제를 비교할 수 있다.","피루브산의 행로를 산소와 영양 상태에 따라 설명할 수 있다.","포도당신생합성의 기질과 우회 효소 4가지를 말할 수 있다.","글리코겐 합성·분해와 오탄당 인산 경로의 의의를 설명할 수 있다.","인슐린과 글루카곤이 표적 효소를 조절하는 방식을 설명할 수 있다."],"outline":["포도당 수송체(GLUT)","해당과정 개요","준비 단계","수확 단계","헥소키나아제와 글루코키나아제","PFK-1의 조절","피루브산의 행로","젖산과 코리 회로","포도당신생합성의 의의와 기질","포도당신생합성의 우회 효소","금식과 음주의 영향","글리코겐 합성","글리코겐 분해","글루쿠론산 경로","오탄당 인산 경로","인슐린과 글루카곤의 공통 기전","표적 효소별 조절","과당과 갈락토스 대사","정리 및 다음 시간 예고"]},{"code":"B03A","course":"인칼 생화학","week":3,"slot":"A","title":"지질대사: 지방산 산화와 합성","syllabus":"지질대사와 심혈관대사","objectives":["지방산의 구조와 표기법(Δ, ω)을 읽고 성질을 비교할 수 있다.","지방 분해, 카르니틴 셔틀, β 산화의 단계와 효소를 설명할 수 있다.","β 산화의 ATP 수지를 계산하고 산화의 조절을 설명할 수 있다.","케톤체의 합성과 이용, 당뇨병성 케톤산증을 설명할 수 있다.","지방산과 중성지방의 합성 과정과 조절을 설명할 수 있다."],"outline":["지방산의 구조","지방산 표기법","저장 지질과 지방 분해","글리세롤과 유리지방산의 행로","지방산의 활성화와 카르니틴 셔틀","β 산화의 네 단계","β 산화의 에너지 수지","MCAD 결핍증","불포화·홀수·초장사슬 지방산","α 산화와 레프섬병","지방산 산화의 조절","케톤체의 합성","케톤체의 이용과 케톤산증","지방산 합성의 원료","ACC와 지방산 합성효소","사슬 연장, 불포화화, 필수지방산","중성지방의 합성","합성과 산화의 상호 조절","정리 및 다음 시간 예고"]},{"code":"B03B","course":"인칼 생화학","week":3,"slot":"B","title":"지단백·콜레스테롤과 심혈관대사","syllabus":"지질대사와 심혈관대사","objectives":["글리세로인지질과 스핑고지질의 구조, 세포막 유동성의 요인을 설명할 수 있다.","지질의 소화와 지단백의 종류, 세 가지 수송 경로를 설명할 수 있다.","콜레스테롤의 합성과 HMG-CoA 환원효소의 조절을 설명할 수 있다.","스타틴, PCSK9, 담즙산 장간순환의 원리를 설명할 수 있다.","가족성 고콜레스테롤혈증과 죽상경화증의 생화학적 기전을 설명할 수 있다."],"outline":["글리세로인지질","스핑고지질과 당지질","세포막의 구성과 유동성","스핑고지질 축적증","지질의 소화와 흡수","지단백의 구조와 종류","외인성 경로: 킬로미크론","내인성 경로: VLDL → IDL → LDL","HDL과 역콜레스테롤 수송","콜레스테롤의 구조와 기능","콜레스테롤 생합성","HMG-CoA 환원효소의 조절","스타틴과 PCSK9","담즙산과 장간순환","이상지질혈증","가족성 고콜레스테롤혈증","죽상경화증의 형성","지질검사와 치료 표적","정리 및 다음 시간 예고"]},{"code":"B04A","course":"인칼 생화학","week":4,"slot":"A","title":"아미노산대사와 요소회로","syllabus":"아미노산대사와 선천성 대사질환","objectives":["아미노산 대사의 큰 그림과 세포 안 단백질 분해 경로를 설명할 수 있다.","아미노기 전이와 산화적 탈아미노반응으로 질소가 모이는 과정을 설명할 수 있다.","요소회로의 다섯 단계, 위치, 에너지 소모, 조절을 설명할 수 있다.","탄소 골격의 운명과 일탄소 대사, 히스티딘 대사를 설명할 수 있다.","아미노산 유래 생체물질과 고암모니아혈증을 설명할 수 있다."],"outline":["아미노산 대사의 큰 그림","세포 안 단백질의 분해","아미노기 전이반응","ALT와 AST","산화적 탈아미노반응과 두 갈래","암모니아의 운반: 글루타민과 알라닌","포도당–알라닌 회로","암모니아는 왜 위험한가","요소회로 개요","요소회로 1: 미토콘드리아 단계","요소회로 2: 세포질 단계","요소회로의 조절과 TCA 회로 연결","탄소 골격의 운명","일탄소 대사","히스티딘 대사","아미노산에서 만들어지는 생체물질","일산화질소(NO)","고암모니아혈증","정리 및 다음 시간 예고"]},{"code":"B04B","course":"인칼 생화학","week":4,"slot":"B","title":"선천성 대사질환의 유전과 분자기전","syllabus":"아미노산대사와 선천성 대사질환","objectives":["선천성 대사질환의 유전 양식과 열성 유전이 많은 이유를 설명할 수 있다.","돌연변이가 효소의 구조, 접힘, 보조인자 결합을 망가뜨리는 방식을 말할 수 있다.","효소 결손이 대사 흐름을 어떻게 바꾸는지 대표 질환으로 설명할 수 있다.","탠덤 질량분석과 유전체 분석으로 신생아를 선별하는 원리를 설명할 수 있다.","효소 대체, 기질 감소, 유전자 치료의 과학적 원리를 비교할 수 있다."],"outline":["유전자에서 대사로","유전 양식","왜 대부분 열성인가","돌연변이가 효소를 망가뜨리는 방식","단백질 접힘과 샤페론 치료","효소 하나가 빠지면: 대사 흐름의 변화","방향족 아미노산의 대사 경로","페닐케톤뇨증(PKU): 분자 기전","PKU는 왜 뇌를 다치게 하는가","PKU 치료의 과학","다른 질환도 '막힌 자리'로 이해한다","요소회로 이상과 질소 우회","암모니아는 왜 뇌에 독인가","리소좀 축적질환과 만노스-6-인산","신생아 선별검사의 출발","탠덤 질량분석(MS/MS)의 원리","유전체 시대의 진단","치료의 공학: 효소에서 유전자까지","정리 및 다음 주 예고"]},{"code":"B05A","course":"인칼 생화학","week":5,"slot":"A","title":"핵산대사","syllabus":"기타대사: 핵산대사, 간 빌리루빈대사, 헴대사","objectives":["뉴클레오타이드의 구성과 기능, DNA 이중나선과 Tm의 요인을 설명할 수 있다.","퓨린 신생 합성의 원자 기원, 주요 단계, 피드백 조절을 설명할 수 있다.","피리미딘 신생 합성과 dTMP 합성, RNR의 조절을 설명할 수 있다.","퓨린 분해와 통풍, 레시-니한 증후군, ADA 결핍을 연결할 수 있다.","핵산 대사를 표적으로 하는 약물의 작용 기전을 말할 수 있다."],"outline":["뉴클레오타이드의 구성","뉴클레오타이드의 여러 기능","DNA 이중나선","변성과 Tm","합성 경로 개관","퓨린 신생 합성 (1): 재료와 첫 단계","퓨린 신생 합성 (2): IMP에서 AMP·GMP로","퓨린 합성의 피드백 조절","퓨린 재활용과 레시-니한 증후군","피리미딘 신생 합성","UMP에서 CTP로, CPS I과 CPS II","리보뉴클레오타이드 환원효소(RNR)","티미딜산(dTMP) 합성","퓨린의 분해","통풍과 알로퓨리놀","ADA 결핍증","피리미딘의 분해","핵산 대사를 표적으로 하는 약물","정리 및 다음 시간 예고"]},{"code":"B05B","course":"인칼 생화학","week":5,"slot":"B","title":"간 빌리루빈대사와 헴대사","syllabus":"기타대사: 핵산대사, 간 빌리루빈대사, 헴대사","objectives":["헤모글로빈의 구조와 산소 해리곡선, 대표적인 변이를 설명할 수 있다.","헴 합성의 단계와 속도결정효소, 납중독과 포르피린증을 설명할 수 있다.","헴이 빌리루빈으로 분해되어 포합·배설되는 과정을 설명할 수 있다.","황달의 세 유형을 혈중 빌리루빈, 소변·대변 소견으로 구분할 수 있다.","유전성 고빌리루빈혈증과 신생아 황달을 설명할 수 있다."],"outline":["헤모글로빈의 구조","산소 해리곡선","헤모글로빈 변이","헴 합성 개관","ALA 합성효소: 속도조절 단계","세포질 단계와 미토콘드리아 단계","납중독과 헴 합성","포르피린증","피부형 포르피린증","적혈구의 파괴와 헴의 분해","비포합 빌리루빈과 알부민","간에서의 포합과 분비","장에서의 변화와 장간순환","빌리루빈 검사와 황달","황달의 세 가지 유형","유형별 소변과 대변 소견","유전성 고빌리루빈혈증","신생아 황달","정리 및 다음 시간 예고"]},{"code":"B06A","course":"인칼 생화학","week":6,"slot":"A","title":"중개대사와 대사통합","syllabus":"중개대사와 대사통합","objectives":["대사의 교차로가 되는 분자와 조절의 여러 수준을 설명할 수 있다.","인슐린, 글루카곤, 에피네프린이 켜고 끄는 효소를 정리할 수 있다.","뇌, 근육, 심장, 지방조직, 간, 적혈구의 에너지원을 비교할 수 있다.","간과 근육의 글리코겐 대사 차이를 효소 수준에서 설명할 수 있다.","금식이 길어질 때 혈중 연료가 어떻게 바뀌는지 설명할 수 있다."],"outline":["중개대사란 무엇인가","대사의 교차로","대사 조절의 여러 수준","인슐린과 글루카곤","식후: 지방생성 간","금식: 포도당생성 간","에피네프린: 투쟁-도피 반응","세포의 에너지 감지: AMPK와 mTOR","장기별 주 에너지원","포도당 수송체(GLUT)","간과 근육은 왜 다르게 반응하나","근육: 운동 유형과 에너지원","코리 회로와 포도당-알라닌 회로","뇌","금식 시기별 대사 (1): 식후와 초기 금식","금식 시기별 대사 (2): 장기 금식과 케톤증","금식 중 혈중 연료의 변화","장기 사이의 협력 한눈에 보기","정리 및 다음 시간 예고"]},{"code":"B06B","course":"인칼 생화학","week":6,"slot":"B","title":"비만과 당뇨","syllabus":"비만과 당뇨","objectives":["기초대사량과 체질량지수로 에너지 균형과 비만을 설명할 수 있다.","지방조직의 기능과 백색·갈색지방의 차이를 설명할 수 있다.","렙틴, 그렐린, 장 호르몬이 식욕을 조절하는 회로를 설명할 수 있다.","인슐린의 분비와 신호전달, 인슐린 저항성의 기전을 설명할 수 있다.","당뇨병의 측정 원리, 분류, 합병증, 치료 표적을 생화학으로 설명할 수 있다."],"outline":["에너지 균형과 기초대사량","비만의 평가: 체질량지수와 체성분","지방조직이 하는 일","백색지방과 갈색지방","내장지방과 만성 염증","식욕 조절의 중심: 시상하부 궁형핵","식욕 조절 호르몬","렙틴 저항성과 비만 치료","인슐린의 합성과 분비","인슐린 신호전달","인슐린 저항성","당뇨병의 진단: 무엇을 재는가","당뇨병의 분류와 제1형","제2형 당뇨병의 진행","고혈당의 대사적 원인","급성 합병증","만성 고혈당의 생화학과 합병증","치료의 생화학적 표적","정리 및 다음 주 예고"]},{"code":"B10A","course":"인칼 생화학","week":10,"slot":"A","title":"소화기생화학","syllabus":"소화기생화학과 신경내분비","objectives":["위산과 펩신이 분비되고 조절되는 과정을 설명할 수 있다.","췌장 효소가 자이모젠으로 분비되어 활성화되는 순서를 설명할 수 있다.","탄수화물, 단백질, 지질이 소화·흡수되는 경로를 구분할 수 있다.","담즙산의 합성, 미셀 형성, 장간순환을 설명할 수 있다.","유당불내증, 췌장염, 지방변 같은 소화기 질환을 생화학적으로 해석할 수 있다."],"outline":["소화계의 생화학적 역할","구강과 침","위산의 분비","위산 분비의 조절","펩신과 위 점막의 보호","췌장의 외분비","자이모젠의 활성화","탄수화물의 소화","단당류의 흡수","유당불내증","단백질의 소화와 흡수","지질의 소화","담즙산과 미셀","지질의 흡수와 킬로미크론","담즙산의 장간순환","철과 비타민 B12의 흡수","장 점막 장벽과 장내미생물","정리 및 다음 시간 예고"]},{"code":"B10B","course":"인칼 생화학","week":10,"slot":"B","title":"신경내분비","syllabus":"소화기생화학과 신경내분비","objectives":["호르몬을 화학 구조에 따라 분류하고 수용체와 신호전달 방식을 연결할 수 있다.","시상하부-뇌하수체 축과 음성 되먹임의 원리를 설명할 수 있다.","코티솔, 카테콜아민, 갑상샘 호르몬의 합성과 대사 작용을 설명할 수 있다.","위장관 호르몬과 인크레틴의 작용을 소화·대사와 연결할 수 있다.","식욕 조절과 장-뇌 축, 신경내분비 종양을 생화학적으로 해석할 수 있다."],"outline":["신경내분비계란 무엇인가","호르몬의 화학적 분류","호르몬 수용체와 신호전달","시상하부-뇌하수체 축","음성 되먹임","HPA 축과 코티솔","스테로이드 호르몬의 합성","부신수질과 카테콜아민","갑상샘 호르몬","바소프레신과 수분 균형","장내분비세포","위장관 호르몬","인크레틴: GIP와 GLP-1","식욕의 조절","장-뇌 축","신경내분비 종양","호르몬 검사의 생화학","정리 및 다음 시간 예고"]},{"code":"B13A","course":"인칼 생화학","week":13,"slot":"A","title":"혈액검사의 생화학적 원리","syllabus":"혈액검사와 질환진단","objectives":["혈청과 혈장의 차이와 채혈관을 고르는 원리를 설명할 수 있다.","검사 전 단계의 오류 요인이 결과를 바꾸는 이유를 설명할 수 있다.","측광법, 효소법, 면역측정법, 이온선택전극의 원리를 구분할 수 있다.","참고범위, 민감도, 특이도로 검사 결과의 의미를 해석할 수 있다.","정도관리가 검사 결과의 신뢰성을 지키는 방식을 설명할 수 있다."],"outline":["혈액검사는 무엇을 보는가","혈장과 혈청","채혈관과 항응고제","검사 전 단계의 변수","측광법: Beer–Lambert 법칙","종말점법과 반응속도법","효소로 기질 재기: 포도당","NAD(P)H와 340 nm: 효소 활성 재기","면역측정법의 원리","면역측정법의 간섭","전해질 측정: 이온선택전극","동맥혈가스와 산염기","혈청 단백질과 전기영동","참고범위의 의미","민감도, 특이도, 예측도","정도관리: 정확도와 정밀도","현장검사와 새로운 측정 기술","정리 및 다음 시간 예고"]},{"code":"B13B","course":"인칼 생화학","week":13,"slot":"B","title":"질환진단: 장기별 표지자","syllabus":"혈액검사와 질환진단","objectives":["좋은 진단 표지자의 조건과 패널로 해석하는 이유를 설명할 수 있다.","간세포 손상, 담즙정체, 간 합성기능을 나타내는 검사를 구분할 수 있다.","크레아티닌, eGFR, 알부민뇨로 콩팥 기능을 평가할 수 있다.","심근 손상과 심부전의 표지자를 시간 경과와 함께 설명할 수 있다.","췌장, 당뇨병, 갑상샘, 염증, 종양 표지자의 쓰임과 한계를 말할 수 있다."],"outline":["좋은 표지자의 조건","세포 손상과 효소 누출","간기능검사의 세 갈래","간세포 손상: ALT와 AST","담즙정체와 빌리루빈","간의 합성 기능","콩팥 기능: 크레아티닌과 BUN","eGFR, 시스타틴 C, 알부민뇨","콩팥 기능 저하와 전해질","심근 손상: 트로포닌","CK-MB와 심부전 표지자","췌장: 아밀레이스와 라이페이스","HbA1c의 생화학과 한계","갑상샘 기능검사","염증 표지자","종양표지자의 쓰임과 한계","새로운 표지자: 분자진단과 액체생검","정리 및 다음 주 예고"]},{"code":"L01A","course":"인칼 융합생명과학","week":1,"slot":"A","title":"세포의 구조와 세포막","syllabus":"세포의 구조와 세포소기관","objectives":["세포설의 내용과 모든 세포가 공유하는 특징을 설명할 수 있다.","원핵세포와 진핵세포의 구조적 차이를 비교할 수 있다.","지질 이중층과 유동 모자이크 모델로 세포막의 구조를 설명할 수 있다.","막단백질의 종류와 막의 비대칭성을 설명할 수 있다.","확산, 삼투, 촉진확산, 능동수송을 구분하고 예를 들 수 있다."],"outline":["세포설과 세포의 공통 특징","원핵세포와 진핵세포","세포의 크기와 관찰","세포를 이루는 분자","동물세포와 식물세포","세포막의 기능","인지질과 지질 이중층","막지질의 종류","막의 유동성","유동 모자이크 모델","막단백질의 종류","막의 비대칭성과 당질층","막 투과성과 단순확산","삼투와 세포의 부피","촉진확산: 운반체와 통로","능동수송: Na⁺/K⁺ 펌프","이차 능동수송과 ABC 수송체","정리 및 다음 시간 예고"]},{"code":"L01B","course":"인칼 융합생명과학","week":1,"slot":"B","title":"세포소기관","syllabus":"세포의 구조와 세포소기관","objectives":["막으로 나뉜 구획이 진핵세포에 주는 이점을 설명할 수 있다.","핵, 리보솜, 소포체, 골지체의 구조와 기능을 설명할 수 있다.","단백질이 합성되어 분비되기까지의 경로를 순서대로 말할 수 있다.","리소좀, 퍼옥시좀, 미토콘드리아, 엽록체의 기능을 비교할 수 있다.","세포골격의 세 가지 섬유와 소기관 이상이 일으키는 질환을 예로 들 수 있다."],"outline":["세포 내 구획화","핵: 핵막과 핵공","핵의 내부: 염색질과 인","리보솜","거친면 소포체","매끈면 소포체","골지체","분비 경로와 소포 수송","세포내섭취와 엔도솜","리소좀","자가포식","퍼옥시좀","미토콘드리아의 구조","미토콘드리아의 기능과 기원","엽록체와 액포","세포골격","세포소기관과 질환","정리 및 다음 시간 예고"]},{"code":"L04A","course":"인칼 융합생명과학","week":4,"slot":"A","title":"유전체의 구조와 분석","syllabus":"유전체와 유전체 편집","objectives":["유전체(genome)의 뜻과 생물마다 다른 유전체의 크기를 설명할 수 있다.","원핵생물과 진핵생물 유전체의 구성 차이를 비교할 수 있다.","사람 유전체를 이루는 유전자, 반복 서열, 전이인자를 설명할 수 있다.","생어 분석과 차세대·긴 읽기 염기서열 분석의 원리를 비교할 수 있다.","유전체 정보가 연구와 의학에 쓰이는 방식을 예로 들 수 있다."],"outline":["유전체란 무엇인가","유전체 크기와 유전자 수","C값 역설","원핵생물의 유전체","진핵생물 유전체와 염색질","사람 유전체의 구성","유전자의 구조","반복 서열과 전이인자","미토콘드리아와 엽록체 유전체","유전체 변이","인간 유전체 프로젝트","생어 염기서열 분석","차세대 염기서열 분석(NGS)","긴 읽기 염기서열 분석","유전체 조립과 주석","비교유전체학","유전체 정보의 활용","정리 및 다음 시간 예고"]},{"code":"L04B","course":"인칼 융합생명과학","week":4,"slot":"B","title":"유전체 편집(CRISPR)","syllabus":"유전체와 유전체 편집","objectives":["유전체 편집의 원리를 DNA 절단과 세포의 복구 과정으로 설명할 수 있다.","ZFN, TALEN, CRISPR-Cas9의 표적 인식 방식을 비교할 수 있다.","세균의 면역 체계인 CRISPR가 편집 도구가 된 과정을 설명할 수 있다.","염기 편집, 프라임 편집, dCas9 기술의 특징을 구분할 수 있다.","유전체 편집의 응용과 윤리적 쟁점을 예로 들어 논의할 수 있다."],"outline":["유전체 편집이란","DNA 이중가닥 절단과 복구","1세대 도구: ZFN과 TALEN","CRISPR의 발견: 세균의 적응 면역","CRISPR-Cas 면역의 세 단계","Cas9의 작동 원리","가이드 RNA 설계","유전자 녹아웃과 녹인","세포와 생체로의 전달","표적 이탈과 정확도","다양한 Cas 단백질: Cas12와 Cas13","염기 편집","프라임 편집","dCas9: 자르지 않는 CRISPR","연구 도구로서의 CRISPR","의료와 농업 응용","윤리와 사회적 쟁점","정리 및 다음 시간 예고"]},{"code":"L05A","course":"인칼 융합생명과학","week":5,"slot":"A","title":"전사와 RNA 가공","syllabus":"유전 정보의 흐름","objectives":["중심원리에 따라 유전 정보가 DNA에서 RNA, 단백질로 흐르는 과정을 설명할 수 있다.","세균에서 전사가 개시, 신장, 종결되는 과정을 설명할 수 있다.","진핵세포의 세 RNA 중합효소와 기본 전사인자의 역할을 설명할 수 있다.","5' 캡, 스플라이싱, 폴리(A) 꼬리가 붙는 RNA 가공 과정을 설명할 수 있다.","rRNA·tRNA 가공, RNA 편집, mRNA 수출과 분해를 이해한다."],"outline":["유전 정보의 흐름: 중심원리","RNA의 구조와 종류","전사의 기본 원리","세균의 RNA 중합효소","세균의 프로모터와 전사 개시","신장과 종결","진핵세포의 세 RNA 중합효소","중합효소 II의 프로모터와 기본 전사인자","CTD: 전사와 가공을 잇는 꼬리","5' 캡","3' 말단 가공과 전사 종결","인트론과 스플라이싱","대체 스플라이싱과 스플라이싱 이상","자가 스플라이싱과 리보자임","rRNA와 tRNA의 가공","RNA 편집","mRNA의 수출과 분해","정리 및 다음 시간 예고"]},{"code":"L05B","course":"인칼 융합생명과학","week":5,"slot":"B","title":"유전 암호와 번역","syllabus":"유전 정보의 흐름","objectives":["유전 암호의 특징과 예외를 설명할 수 있다.","tRNA와 아미노아실-tRNA 합성효소가 암호를 아미노산으로 바꾸는 원리를 이해한다.","리보솜에서 번역이 개시, 신장, 종결되는 과정을 설명할 수 있다.","돌연변이와 mRNA 품질 관리가 단백질에 미치는 영향을 설명할 수 있다.","단백질이 접히고 변형되어 완성되는 과정과 중심원리의 예외를 이해한다."],"outline":["유전 암호","유전 암호의 보편성과 예외","tRNA의 구조","아미노아실-tRNA 합성효소","흔들림 가설","리보솜: rRNA가 일하는 기계","세균의 번역 개시","진핵세포의 번역 개시","신장: 사슬이 자라는 과정","번역의 정확도와 비용","종결과 리보솜 재활용","번역을 겨냥한 항생제","돌연변이는 단백질을 어떻게 바꾸는가","mRNA 품질 관리: NMD","단백질 접힘과 샤페론","번역 후 변형과 단백질의 목적지","중심원리의 예외와 확장","정리 및 다음 시간 예고"]},{"code":"L10A","course":"인칼 융합생명과학","week":10,"slot":"A","title":"유전자치료","syllabus":"유전자치료","objectives":["유전자치료의 정의와 체세포·생식세포 유전자치료의 차이를 설명할 수 있다.","생체 내(in vivo)와 생체 외(ex vivo) 유전자치료를 비교할 수 있다.","주요 바이러스 벡터와 비바이러스 전달법의 장단점을 정리할 수 있다.","유전자치료의 역사에서 얻은 안전성의 교훈을 설명할 수 있다.","승인된 유전자치료의 사례와 남은 과제, 윤리적 쟁점을 논의할 수 있다."],"outline":["유전자치료란 무엇인가","치료 전략의 종류","생체 내와 생체 외 유전자치료","유전자 전달의 과제","바이러스 벡터의 원리","레트로바이러스와 렌티바이러스 벡터","아데노연관바이러스(AAV) 벡터","아데노바이러스 벡터","비바이러스 전달법","유전자치료의 역사와 교훈","삽입 돌연변이와 안전한 벡터 설계","승인 사례 1: 생체 내 AAV 치료","승인 사례 2: 생체 외 혈액질환 치료","CAR-T: 유전자를 넣은 면역세포","유전자를 바꾸지 않는 접근: 핵산 치료제","한계와 위험, 그리고 비용","윤리적 쟁점","정리 및 다음 시간 예고"]},{"code":"L10B","course":"인칼 융합생명과학","week":10,"slot":"B","title":"세포상호작용과 신호전달","syllabus":"세포상호작용과 신호전달","objectives":["세포 사이 신호전달의 방식과 세포 간 연결 구조를 구분할 수 있다.","신호 분자의 성질에 따라 세포표면 수용체와 세포내 수용체를 구분할 수 있다.","G 단백질 연결 수용체(GPCR)와 2차 전달자의 작동 원리를 설명할 수 있다.","수용체 티로신 인산화효소(RTK)에서 시작하는 Ras–MAPK, PI3K–Akt 경로를 설명할 수 있다.","신호전달의 이상이 질병과 표적치료로 이어지는 예를 들 수 있다."],"outline":["세포는 왜 소통하는가","신호전달의 방식","세포 간 연결 구조","세포외기질과 인테그린","신호 분자와 수용체의 종류","핵수용체: 전사인자가 된 수용체","G 단백질 연결 수용체(GPCR)","cAMP와 PKA 경로","Ca²⁺와 인지질 신호","신호의 증폭과 종결","수용체 티로신 인산화효소(RTK)","Ras–MAPK 경로","PI3K–Akt 경로","사이토카인 수용체와 JAK–STAT","발생과 조직 유지의 신호","신호 네트워크와 교차 조절","신호전달 이상과 표적치료","정리 및 다음 시간 예고"]},{"code":"L11A","course":"인칼 융합생명과학","week":11,"slot":"A","title":"세포주기","syllabus":"세포주기, 세포사멸, 종양","objectives":["세포주기의 단계와 각 단계에서 일어나는 일을 설명할 수 있다.","사이클린과 CDK가 세포주기를 움직이는 원리를 설명할 수 있다.","CDK 활성이 인산화, 억제단백질, 단백질 분해로 조절됨을 이해한다.","제한점과 DNA 손상 검문점이 작동하는 방식을 설명할 수 있다.","유사분열과 세포질분열의 과정을 단계별로 설명할 수 있다."],"outline":["세포주기의 개요","간기의 각 시기","세포주기를 연구한 실험들","MPF와 사이클린의 발견","사이클린과 CDK","시기별 사이클린-CDK 복합체","CDK 활성의 조절","단백질 분해에 의한 조절","세포주기 검문점","성장인자와 G1기 진행","제한점과 Rb-E2F","DNA 손상 검문점","DNA는 한 주기에 한 번만 복제된다","유사분열의 단계","유사분열 진입 시 일어나는 변화","자매염색분체의 분리","세포질분열","정리 및 다음 시간 예고"]},{"code":"L11B","course":"인칼 융합생명과학","week":11,"slot":"B","title":"세포사멸과 종양","syllabus":"세포주기, 세포사멸, 종양","objectives":["세포자멸사와 괴사의 차이를 설명할 수 있다.","카스페이스와 Bcl-2 계열 단백질의 역할을 설명할 수 있다.","세포자멸사의 내재 경로와 외재 경로를 비교할 수 있다.","암세포가 정상 세포와 어떻게 다른지 설명할 수 있다.","종양유전자와 종양억제유전자를 구분하고 예를 들 수 있다."],"outline":["세포 죽음의 두 가지 모습","세포자멸사의 특징과 역할","예쁜꼬마선충에서 찾은 유전자","카스페이스","Bcl-2 계열 단백질","내재 경로: 미토콘드리아","외재 경로: 죽음 수용체","생존 신호와 p53","그 밖의 조절된 세포 죽음","세포사멸의 이상과 질병","종양이란","암의 발생 과정","암세포의 성질","암의 특징(hallmarks)","종양유전자","종양억제유전자","세포주기·세포사멸 이상과 암","정리 및 다음 시간 예고"]},{"code":"MB01","course":"의학생화학","n":1,"title":"유전체의학 개론","parts":[{"name":"A. 의학생화학과 유전체의학","items":["중심원리에서 정밀의학까지: 의학생화학의 관점","Human Genome Project, T2T-CHM13, pangenome","인간 유전체의 구성: coding·noncoding, repeat, transposable element","미토콘드리아 유전체와 모계 유전"]},{"name":"B. 유전체 분석 기술","items":["Sanger sequencing의 원리와 역할","NGS(short read)의 원리와 플랫폼","Long read sequencing (PacBio HiFi, Oxford Nanopore)","WES와 WGS, coverage와 정확도","분석 파이프라인: alignment, variant calling"]}]},{"code":"MB02","course":"의학생화학","n":2,"title":"유전체 변이와 진단","parts":[{"name":"A. 변이의 종류와 해석","items":["SNV, indel, CNV, structural variant, repeat expansion","ACMG/AMP 5단계 분류와 VUS","gnomAD, ClinVar 등 데이터베이스 활용","희귀질환 진단 흐름과 trio sequencing"]},{"name":"B. 다인자 질환과 약물유전체학","items":["GWAS의 원리와 linkage disequilibrium","Polygenic risk score의 의미와 한계","Pharmacogenomics: CYP2C19, CYP2D6, TPMT·NUDT15","HLA 연관 약물 이상반응 (HLA-B*58:01 등)과 동반진단"]}]},{"code":"MB03","course":"의학생화학","n":3,"title":"선천대사질환 총론","parts":[{"name":"A. 선천대사질환의 개요","items":["Inborn errors of metabolism의 개념 (Garrod)","병태 원리: 기질 축적, 산물 결핍, 독성 대사물","분류: small molecule, energy metabolism, complex molecule·organelle","신생아 선별검사와 tandem mass spectrometry","대표 질환으로 보는 원리 (PKU, 요소회로 이상, 리소좀 축적병)"]},{"name":"B. 치료와 생명공학적 전략","items":["식이 제한과 보충","Cofactor 치료 (BH4, vitamin B6 등)","독성 대사물 제거 (nitrogen scavenger, 투석)","Enzyme replacement therapy와 substrate reduction therapy","Pharmacological chaperone","간·조혈모세포 이식에서 유전자·mRNA 치료로"]}]},{"code":"MB04","course":"의학생화학","n":4,"title":"유전자 교정과 치료","parts":[{"name":"A. 유전자 치료","items":["벡터: AAV, lentivirus, in vivo와 ex vivo","승인 사례: voretigene, onasemnogene","RNA 치료제: ASO (nusinersen), siRNA (patisiran), mRNA-LNP","CAR-T 세포 치료"]},{"name":"B. 유전자 교정","items":["CRISPR-Cas9 기전과 DNA 수선 (NHEJ, HDR)","Base editing과 prime editing","전달 기술과 off-target 문제","Exa-cel: 겸형적혈구병·β-thalassemia 치료","Germline 교정의 윤리"]}]},{"code":"MB05","course":"의학생화학","n":5,"title":"의료 생명공학","parts":[{"name":"A. 단백질·항체 의약품과 분자진단","items":["재조합 DNA와 발현 시스템 (E. coli, yeast, CHO), 인슐린 analog의 아미노산 설계","Glycosylation, PEGylation과 단백질 의약품의 안정성, biosimilar","단클론항체와 humanization, Fc engineering","Antibody-drug conjugate의 linker·payload 화학, bispecific antibody","PCR·qPCR·digital PCR의 화학, liquid biopsy와 cfDNA"]},{"name":"B. 나노의학의 화학","items":["Nanoparticle의 종류와 화학: liposome, lipid nanoparticle, polymer, 금·산화철 nanoparticle","LNP의 지질 구성: ionizable lipid의 pKa와 endosomal escape, PEG-lipid, cholesterol","mRNA 화학: N1-methylpseudouridine, 5′ cap, codon 최적화 (COVID-19 mRNA 백신 사례)","표적화와 체내 분포: protein corona, EPR 효과, ligand targeting","COVID-19 치료제의 화학: nirmatrelvir, ritonavir, remdesivir, molnupiravir"]}]},{"code":"MB06","course":"의학생화학","n":6,"title":"대사체와 단백질구조","parts":[{"name":"A. 대사체학과 다중오믹스","items":["대사체학의 원리: MS, NMR","Targeted와 untargeted 분석","대사체 바이오마커의 임상 활용","다중오믹스 통합과 정밀의학"]},{"name":"B. 구조생물학과 최신 도구","items":["X-ray crystallography와 cryo-EM","AlphaFold와 단백질 구조 예측, 신약 개발","Autophagy의 분자 기전과 질환","Optogenetics와 chemogenetics (DREADD)"]}]},{"code":"MB07","course":"의학생화학","n":7,"title":"소화기 생화학","parts":[{"name":"A. 위장관과 장뇌축","items":["영양소 소화·흡수와 장 상피 수송체의 요점","장 내분비세포 (GLP-1, PYY)","장내 미생물 대사산물: SCFA, 2차 담즙산, TMAO","Gut-brain axis: vagus 신경, tryptophan-serotonin 대사"]},{"name":"B. 간담췌 생화학","items":["간의 당·지질·단백질 대사와 zonation","담즙산 합성, 장간순환, FXR","빌리루빈 대사와 황달, 간기능 검사의 해석","알코올 대사 (ADH, ALDH2, CYP2E1)와 MASLD·MASH","약물대사 (phase I·II)와 acetaminophen 간독성","췌장 외분비 효소와 췌장염"]}]},{"code":"MB08","course":"의학생화학","n":8,"title":"내분비 생화학","parts":[{"name":"A. 시상하부-뇌하수체와 갑상샘","items":["호르몬 작용 기전과 수용체 유형","시상하부-뇌하수체 축과 되먹임, GH·IGF-1","갑상샘호르몬 합성: 요오드, TPO","Deiodinase와 갑상샘호르몬의 작용"]},{"name":"B. 부갑상샘과 부신","items":["PTH, vitamin D, calcitonin, FGF23와 칼슘·인 대사","스테로이드 생합성 경로, cortisol과 aldosterone","선천부신과형성 (21-hydroxylase 결핍)","성스테로이드 합성: aromatase, 5α-reductase"]}]},{"code":"MB09","course":"의학생화학","n":9,"title":"비만과 당뇨병","parts":[{"name":"A. 비만의 생화학","items":["식욕 조절 경로: leptin, ghrelin, POMC·AgRP, MC4R","백색·갈색·베이지 지방과 UCP1, 지방 분해 (ATGL, HSL)","Adipokine, 인슐린 저항성과 ectopic fat","GLP-1 수용체 작용제와 dual agonist"]},{"name":"B. 당뇨병의 생화학","items":["β세포의 glucose sensing: GLUT, glucokinase, KATP","인슐린 수용체 신호 (PI3K-AKT)와 MODY","고혈당 합병증 기전 (AGE, polyol, PKC, hexosamine)과 HbA1c","치료제 기전: metformin, SGLT2 억제제, DPP-4 억제제, GLP-1, insulin"]}]},{"code":"MB10","course":"의학생화학","n":10,"title":"심혈관 생화학","parts":[{"name":"A. 심근 대사와 손상","items":["심근의 연료 선택: 지방산 산화와 포도당, Randle cycle","Creatine phosphate shuttle, 심부전의 대사 재편","허혈·재관류 손상: 혐기성 해당, ROS, Ca 과부하, mPTP","심근 바이오마커: troponin (hs-cTn), CK-MB, BNP·NT-proBNP","심근병증의 분자 기전: sarcomere 변이와 mavacamten, TTN, TTR amyloidosis"]},{"name":"B. 지단백, 동맥경화, 지질 치료제","items":["아포지단백과 외인성·내인성 경로, HDL 역콜레스테롤 수송","LDL receptor, PCSK9, Lp(a), 가족성 고콜레스테롤혈증","동맥경화: 내피 NO, LDL 산화와 foam cell, NLRP3 inflammasome","Statin, ezetimibe, PCSK9 억제제 (항체, inclisiran), bempedoic acid, fibrate"]}]},{"code":"MB11","course":"의학생화학","n":11,"title":"기타 계통 생화학 I","parts":[{"name":"A. 근골격, 결합조직, 피부","items":["근육 에너지 체계와 근섬유 유형","근육 질환: dystrophin, McArdle병, 미토콘드리아 근병증","콜라겐 생합성과 질환 (osteogenesis imperfecta, Ehlers-Danlos), fibrillin과 Marfan 증후군","뼈 remodeling (RANKL·OPG)과 골다공증, 피부의 melanin과 keratin"]},{"name":"B. 호흡과 신비뇨","items":["Hemoglobin의 산소 결합, 2,3-BPG, Bohr 효과, CO 중독과 methemoglobin","폐 surfactant, α1-antitrypsin 결핍, CFTR과 modulator 치료","산염기 조절과 암모니아 생성, 신장 수송체와 이뇨제 기전","EPO와 vitamin D 활성화, 신장 결석의 생화학"]}]},{"code":"MB12","course":"의학생화학","n":12,"title":"기타 계통 생화학 II","parts":[{"name":"A. 생애주기 생화학","items":["태반의 영양 전달과 임신의 대사","태아·신생아 대사: 신생아 저혈당, 갈색지방, 신생아 황달","성장의 생화학: GH·IGF-1과 성장판","모유와 영아 영양"]},{"name":"B. 생체시계와 행동","items":["CLOCK·BMAL1과 PER·CRY 되먹임 회로, 시교차상핵과 말초 시계","생체시계와 대사, 교대근무","신경전달물질 합성 (dopamine, serotonin)과 보상·중독","스트레스와 HPA 축, 정신과 약물의 작용 기전"]}]},{"code":"MB13","course":"의학생화학","n":13,"title":"영양·독성 생화학","parts":[{"name":"A. 영양 생화학","items":["수용성 비타민: thiamine, niacin, B6, B12, folate의 조효소 기능과 결핍","지용성 비타민: A, D, E, K의 작용과 결핍·과잉","미량원소: 철, 아연, 구리, 셀레늄, 요오드","단백질-에너지 영양불량 (kwashiorkor, marasmus)과 refeeding syndrome"]},{"name":"B. 독성과 산화환원 생화학","items":["중독의 생화학: methanol·ethylene glycol, cyanide, CO, 중금속 (납, 비소, 수은)","해독제의 작용 기전 (fomepizole, hydroxocobalamin, chelator, N-acetylcysteine)","ROS 생성과 항산화 체계 (glutathione, SOD, catalase, NADPH)","Redox 신호, G6PD 결핍과 산화 스트레스, ferroptosis"]}]},{"code":"MB14","course":"의학생화학","n":14,"title":"헴·퓨린 대사 질환","parts":[{"name":"A. 헴과 철 대사","items":["헴 생합성 경로와 ALA synthase 조절","포르피린증 (acute intermittent porphyria, porphyria cutanea tarda)과 납 중독","철의 흡수·운반·저장: DMT1, ferroportin, transferrin, ferritin","Hepcidin 조절과 철 결핍·hemochromatosis"]},{"name":"B. 뉴클레오티드 대사와 질환","items":["퓨린·피리미딘 de novo 합성과 salvage 경로","요산 대사와 통풍, Lesch-Nyhan 증후군","ADA 결핍과 SCID, orotic aciduria","항대사물 약물: methotrexate, 5-FU, hydroxyurea, allopurinol·febuxostat"]}]}]</script>
+<script id="preview" type="text/csv"></script>
+<script>
+(function(){
+"use strict";
+// ───── 설정 ─────
+var CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS5BcRF8eV-1cAA9BmLHEc1up1fMqofphZD8uXH-a24m_qgd6hBTIH0qzujhGGbFcOPyydZRPc5ypiq/pub?gid=1721113082&single=true&output=csv";             // '웹 공개' 탭의 '웹에 게시' CSV 주소
+var REFRESH_MS = 5*60*1000;
+var MED_W1 = new Date(2027,2,1), INKAL_W1 = new Date(2027,2,8); // 의대 1주=3/1 주, 인칼 1주=3/8
+var TERM_START = new Date(2027,2,1), TERM_END = new Date(2027,6,3);
+var CACHE_KEY = "jtk-timetable-2027-1";
+var COURSE_COLOR = {"의학생화학":"#d1495b","인칼 생화학":"#2e8b57","인칼 융합생명과학":"#2f6fdf","일반생물학":"#d4a017","커리어개발":"#3d8f99","대학원":"#7b5fc7","랩미팅":"#c2185b","내 강의":"#e07b39","기타":"#8a8f98"};
+var COURSE_ORDER = ["의학생화학","인칼 생화학","인칼 융합생명과학","일반생물학","커리어개발","대학원","랩미팅","내 강의","기타"];
+var VIEWS = [["dash","대시보드"],["week","주간"],["month","월간"],["agenda","목록"],["struct","과목 구조"],["kim","김진태 강의"],["stats","통계"]];
+var WD = "일월화수목금토";
+var NAMES = /\s*\((?:[가-힣]{2,4}(?:\s*(?:,|또는|및|\/)\s*[가-힣]{2,4})*)\)/g; // 다른 강사 이름 괄호는 한 번 더 지움
+var CATALOG = []; try{ CATALOG = JSON.parse(document.getElementById("catalog").textContent); }catch(e){}
+
+// ───── 상태 ─────
+var S = {view:"dash", week:null, month:null, off:{}, kim:false, past:false, q:"", open:null};
+var EVENTS = [], COURSES = [], lastSync = null, srcMode = "";
+
+// ───── 도구 ─────
+function $(s,r){return (r||document).querySelector(s);}
+function h(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hl(s){s=esc(s);if(!S.q)return s;var q=esc(S.q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return s.replace(new RegExp(q,"gi"),function(m){return "<mark>"+m+"</mark>";});}
+function pad(n){return (n<10?"0":"")+n;}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function parseDate(s){var m=/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/.exec(String(s).trim());return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function parseTime(s){var m=/(\d{1,2}):(\d{2})/.exec(String(s||""));return m?(+m[1])*60+(+m[2]):null;}
+function fmtT(m){return m==null?"시간 미정":pad(Math.floor(m/60))+":"+pad(m%60);}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var w=(x.getDay()+6)%7;return addDays(x,-w);}
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function wkNo(d,base){var n=Math.floor((monday(d)-monday(base))/(7*864e5))+1;return n;}
+function md(d){return (d.getMonth()+1)+"/"+d.getDate();}
+function dlabel(d){return md(d)+" ("+WD[d.getDay()]+")";}
+function color(c){if(COURSE_COLOR[c])return COURSE_COLOR[c];var x=0;for(var i=0;i<c.length;i++)x=(x*31+c.charCodeAt(i))>>>0;return "hsl("+(x%360)+",55%,48%)";}
+function norm(s){return String(s||"").replace(/^[BL]\d\d[AB]\s+/,"").replace(/^제\s*\d+\s*강\s*/,"").replace(/[\s·:,()\-–—]/g,"").toLowerCase();}
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on");},1800);}
+function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function nowMin(){var n=new Date();return n.getHours()*60+n.getMinutes();}
+function isPast(e){var t=today();return e.date<t||(sameDay(e.date,t)&&e.e!=null&&e.e<nowMin());}
+
+// ───── CSV ─────
+function parseCSV(txt){
+ var rows=[],row=[],f="",q=false,i=0,c;txt=String(txt).replace(/^\uFEFF/,"");
+ for(;i<txt.length;i++){c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+  else if(c==='"')q=true; else if(c===","){row.push(f);f="";}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f="";}
+  else f+=c;}
+ if(f!==""||row.length){row.push(f);rows.push(row);}
+ return rows;}
+function toEvents(txt){
+ var rows=parseCSV(txt);if(!rows.length)return [];
+ var hd=rows[0].map(function(x){return x.trim().toLowerCase();});
+ function ix(names){for(var i=0;i<names.length;i++){var j=hd.indexOf(names[i]);if(j>=0)return j;}return -1;}
+ var I={d:ix(["date","날짜"]),s:ix(["start","시작"]),e:ix(["end","끝"]),c:ix(["course","강의명"]),t:ix(["title","강의 제목","제목"]),k:ix(["kim","김진태"])};
+ if(I.d<0||I.t<0)throw new Error("시트 머리줄을 읽지 못했습니다");
+ var out=[];
+ for(var r=1;r<rows.length;r++){var x=rows[r];var d=parseDate(x[I.d]);var t=(x[I.t]||"").trim();
+  if(!d||!t||t==="강의없음")continue;
+  var ev={date:d,s:parseTime(x[I.s]),e:parseTime(x[I.e]),course:(x[I.c]||"기타").trim()||"기타",title:t,
+   kim:/^(1|true|y|yes|o|김진태)$/i.test((x[I.k]||"").trim())};
+  var dash=ev.title.indexOf(" — ");if(dash>0){ev.sub=ev.kim?ev.title.slice(dash+3).trim():"";ev.title=ev.title.slice(0,dash).trim();}
+  if(!ev.kim)ev.title=ev.title.replace(NAMES,"").trim();
+  ev.id=ymd(d)+"-"+(ev.s==null?"x":ev.s)+"-"+r;
+  ev.wMed=wkNo(d,MED_W1);ev.wInkal=wkNo(d,INKAL_W1);
+  ev.cat=ev.kim?match(ev):null;
+  out.push(ev);}
+ out.sort(function(a,b){return a.date-b.date||(a.s||0)-(b.s||0)||a.course.localeCompare(b.course);});
+ return out;}
+// 김진태 강의의 강의 구성 찾기: 제목 → (과목, 주차, A/B)
+function match(ev){
+ var n=norm(ev.title),i,c;
+ for(i=0;i<CATALOG.length;i++){c=CATALOG[i];if(c.course===ev.course&&norm(c.title)===n)return c;}
+ for(i=0;i<CATALOG.length;i++){c=CATALOG[i];if(norm(c.title)===n)return c;}
+ if(ev.course==="의학생화학"){var m=/제\s*(\d+)\s*강/.exec(ev.title);if(m)for(i=0;i<CATALOG.length;i++){c=CATALOG[i];if(c.course==="의학생화학"&&c.n===+m[1])return c;}}
+ if(/^인칼/.test(ev.course)&&ev.s!=null){var base=ev.course==="인칼 생화학"?13*60:15*60;var slot=ev.s<=base?"A":"B";
+  for(i=0;i<CATALOG.length;i++){c=CATALOG[i];if(c.course===ev.course&&c.week===ev.wInkal&&c.slot===slot&&n.length>3&&(norm(c.title).indexOf(n)>=0||n.indexOf(norm(c.title))>=0))return c;}}
+ return null;}
+
+// ───── 불러오기 ─────
+function setSync(state,txt){$("#dot").className="dot "+state;$("#syncTxt").textContent=txt;}
+function apply(txt,mode){EVENTS=toEvents(txt);srcMode=mode;
+ var seen={};EVENTS.forEach(function(e){seen[e.course]=1;});
+ COURSES=Object.keys(seen).sort(function(a,b){var x=COURSE_ORDER.indexOf(a),y=COURSE_ORDER.indexOf(b);return (x<0?99:x)-(y<0?99:y)||a.localeCompare(b);});
+ render();}
+function load(manual){
+ var pv=document.getElementById("preview").textContent;
+ if(!/^https:\/\//.test(CSV_URL)){
+  if(pv&&pv.trim()&&pv.trim().slice(0,4)==="date"){apply(pv.trim(),"preview");lastSync=new Date();setSync("warn","미리보기 자료 (시트 연결 전)");}
+  else setSync("bad","시트 주소가 설정되지 않았습니다");
+  return;}
+ setSync(EVENTS.length?"ok":"","읽는 중…");
+ var url=CSV_URL+(CSV_URL.indexOf("?")<0?"?":"&")+"_="+Date.now();
+ fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
+ .then(function(t){if(/^\s*</.test(t))throw new Error("CSV가 아닌 응답");apply(t,"live");lastSync=new Date();
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:t,at:lastSync.getTime()}));}catch(e){}
+  setSync("ok","실시간 · "+fmtClock(lastSync));if(manual)toast("시트에서 새로 읽었습니다 · "+EVENTS.length+"건");})
+ .catch(function(err){var c=null;try{c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");}catch(e){}
+  if(c&&!EVENTS.length){apply(c.t,"cache");setSync("warn","연결 실패, 저장본 표시 ("+fmtClock(new Date(c.at))+")");}
+  else if(EVENTS.length)setSync("warn","연결 실패, 마지막 읽기 "+fmtClock(lastSync));
+  else{setSync("bad","시트를 읽지 못했습니다");$("#main").innerHTML='<div class="notice err">시트를 읽지 못했습니다 ('+esc(err.message)+'). 잠시 후 ↻를 눌러 주세요.</div>';}});}
+function fmtClock(d){return pad(d.getHours())+":"+pad(d.getMinutes());}
+var timer=null;function arm(){clearInterval(timer);if($("#auto").checked)timer=setInterval(function(){if(!document.hidden)load(false);},REFRESH_MS);}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&$("#auto").checked&&lastSync&&Date.now()-lastSync>60000)load(false);});
+
+// ───── 걸러내기 ─────
+function visible(){var q=S.q.toLowerCase();return EVENTS.filter(function(e){
+ if(S.off[e.course])return false;if(S.kim&&!e.kim)return false;if(S.past&&isPast(e))return false;
+ if(q){var hay=(e.title+" "+(e.sub||"")+" "+e.course+(e.cat?" "+(e.cat.code||"")+" "+(e.cat.outline||[]).join(" "):"")).toLowerCase();if(hay.indexOf(q)<0)return false;}
+ return true;});}
+function hours(list){return list.reduce(function(a,e){return a+((e.s!=null&&e.e!=null&&e.e>e.s)?(e.e-e.s)/60:0);},0);}
+function fmtH(x){return (Math.round(x*10)/10)+"시간";}
+
+// ───── 공통 조각 ─────
+function evMeta(e){var a=[fmtT(e.s)+(e.e!=null?"–"+fmtT(e.e):""),e.course];if(e.kim&&e.cat&&e.cat.code&&!/^MB/.test(e.cat.code))a.push(e.cat.code);return a.join(" · ");}
+function evPill(e,cls){var d=h("div",{class:"ev "+(e.kim?"k ":"")+(cls||""),tabindex:"0","data-id":e.id,title:e.title});
+ d.innerHTML='<span class="stripe" style="background:'+color(e.course)+'"></span>'+'<div class="t">'+(e.kim?'<span class="star">★</span> ':'')+hl(e.title)+'</div><div class="m">'+esc(evMeta(e))+'</div>';
+ d.addEventListener("click",function(){openDrawer(e);});d.addEventListener("keydown",function(k){if(k.key==="Enter")openDrawer(e);});return d;}
+function weekLabel(mon){var w=wkNo(mon,MED_W1),v=wkNo(mon,INKAL_W1);var a=[];if(w>=1&&w<=16)a.push("의대 "+w+"주");if(v>=1&&v<=16)a.push("인칼 "+v+"주");return a.join(" · ");}
+
+// ───── 화면: 대시보드 ─────
+function vDash(root,list){
+ var t=today(),all=EVENTS,kimAll=all.filter(function(e){return e.kim;});
+ var up=list.filter(function(e){return !isPast(e);});var nextK=kimAll.filter(function(e){return !isPast(e);})[0];
+ var k=h("div",{class:"kpis"});
+ function kpi(v,l,cls){k.appendChild(h("div",{class:"panel kpi "+(cls||"")},'<div class="v">'+v+'</div><div class="l">'+l+'</div>'));}
+ kpi(kimAll.length+"회","김진태 강의 · "+fmtH(hours(kimAll)),"kim");
+ kpi(all.length?Math.round(100*hours(kimAll)/Math.max(1,hours(all)))+"%":"–","전체 강의 시간 중 김진태 강의 비율","kim");
+ kpi(all.length+"회","전체 일정 · "+fmtH(hours(all)));
+ kpi(COURSES.length+"개","과목");
+ if(nextK){var dd=Math.round((nextK.date-t)/864e5);kpi(dd<=0?"오늘":"D-"+dd,"다음 김진태 강의 · "+dlabel(nextK.date)+" "+fmtT(nextK.s),"kim");}
+ root.appendChild(k);
+ var prog=Math.max(0,Math.min(1,(t-TERM_START)/(TERM_END-TERM_START)));
+ var pr=h("div",{class:"panel",style:"padding:12px 16px;margin-top:10px"},'<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>학기 진행 (3/1 ~ 7/3)</span><span>'+Math.round(prog*100)+'%</span></div><div class="bar" style="margin-top:6px"><b style="width:'+(prog*100)+'%"></b></div>');
+ root.appendChild(pr);
+ var g=h("div",{class:"grid2"});
+ var a=h("div");a.appendChild(h("h2",{class:"sec"},"다가오는 김진태 강의"));
+ var la=h("div",{class:"list"});up.filter(function(e){return e.kim;}).slice(0,6).forEach(function(e){var r=h("div",{class:"arow"},'<div class="tm">'+dlabel(e.date)+'</div>');r.appendChild(evPill(e));la.appendChild(r);});
+ if(!la.children.length)la.innerHTML='<div class="empty">남은 김진태 강의가 없습니다</div>';a.appendChild(la);
+ var b=h("div");b.appendChild(h("h2",{class:"sec"},"과목별 시간 (★ 김진태 / 그 밖)"));
+ var p=h("div",{class:"panel",style:"padding:12px 14px"});var max=0,rows=COURSES.map(function(c){var x=all.filter(function(e){return e.course===c;});var kk=hours(x.filter(function(e){return e.kim;})),oo=hours(x)-kk;max=Math.max(max,kk+oo);return [c,kk,oo];});
+ rows.forEach(function(r){p.appendChild(h("div",{class:"hbar"},'<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+color(r[0])+';margin-right:5px"></i>'+esc(r[0])+'</span><div class="track"><b style="width:'+(100*r[1]/max)+'%;background:var(--kim)"></b><b style="width:'+(100*r[2]/max)+'%;background:var(--line2)"></b></div><span style="text-align:right;color:var(--mut)">'+fmtH(r[1]+r[2])+'</span>'));});
+ p.appendChild(donut(all));b.appendChild(p);
+ g.appendChild(a);g.appendChild(b);root.appendChild(g);
+ var wk=monday(t<TERM_START?TERM_START:t);var thisW=list.filter(function(e){return e.date>=wk&&e.date<addDays(wk,7);});
+ root.appendChild(h("h2",{class:"sec"},(t<TERM_START?"첫 주":"이번 주")+" · "+md(wk)+"–"+md(addDays(wk,5))+" · "+weekLabel(wk)));
+ var lw=h("div",{class:"list"});thisW.forEach(function(e){var r=h("div",{class:"arow"},'<div class="tm">'+dlabel(e.date)+'</div>');r.appendChild(evPill(e));lw.appendChild(r);});
+ if(!thisW.length)lw.innerHTML='<div class="empty">이 주에는 일정이 없습니다</div>';root.appendChild(lw);}
+function donut(all){var kk=hours(all.filter(function(e){return e.kim;})),tt=Math.max(1e-9,hours(all));var f=kk/tt,R=38,C=2*Math.PI*R;
+ var w=h("div",{style:"display:flex;align-items:center;gap:14px;margin-top:12px"});
+ w.innerHTML='<svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="김진태 강의 비율"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="var(--kim)" stroke-width="12" stroke-dasharray="'+(C*f)+' '+C+'" transform="rotate(-90 48 48)" stroke-linecap="round"/><text x="48" y="53" text-anchor="middle" font-size="16" font-weight="700" fill="var(--kim)">'+Math.round(f*100)+'%</text></svg><div style="font-size:12.5px;color:var(--mut)"><b style="color:var(--kim)">★ 김진태</b> '+fmtH(kk)+'<br>그 밖 '+fmtH(tt-kk)+'</div>';return w;}
+
+// ───── 화면: 주간 ─────
+function vWeek(root,list){
+ var mon=S.week||monday(today()<TERM_START?TERM_START:today());S.week=mon;
+ var p=h("div",{class:"panel"});var hd=h("div",{class:"wkhead"});
+ hd.appendChild(h("button",{class:"btn sm",onclick:function(){S.week=addDays(mon,-7);render();}},"←"));
+ hd.appendChild(h("button",{class:"btn sm",onclick:function(){S.week=monday(today());render();}},"오늘"));
+ hd.appendChild(h("button",{class:"btn sm",onclick:function(){S.week=addDays(mon,7);render();}},"→"));
+ hd.appendChild(h("span",{class:"lab"},md(mon)+" – "+md(addDays(mon,5))));
+ hd.appendChild(h("span",{class:"sub"},weekLabel(mon)));
+ var sel=h("select",{class:"btn sm",style:"margin-left:auto"});for(var i=0;i<18;i++){var m=addDays(MED_W1,7*i);var o=h("option",{value:ymd(m)},md(m)+" 주 · "+(weekLabel(m)||"종강 후"));if(sameDay(m,mon))o.selected=true;sel.appendChild(o);}
+ sel.addEventListener("change",function(){S.week=parseDate(sel.value);render();});hd.appendChild(sel);
+ p.appendChild(hd);
+ var evs=list.filter(function(e){return e.date>=mon&&e.date<addDays(mon,6);});
+ var lo=8*60,hi=21*60;evs.forEach(function(e){if(e.s!=null)lo=Math.min(lo,Math.floor(e.s/60)*60);if(e.e!=null)hi=Math.max(hi,Math.ceil(e.e/60)*60);});
+ var PX=46,H=(hi-lo)/60*PX;
+ var g=h("div",{class:"wgrid"});g.appendChild(h("div",{class:"dh"},""));
+ for(var d=0;d<6;d++){var dd=addDays(mon,d);g.appendChild(h("div",{class:"dh"+(sameDay(dd,today())?" today":"")},WD[dd.getDay()]+" "+md(dd)));}
+ var hc=h("div",{class:"hours",style:"height:"+H+"px"});for(var t=lo;t<=hi;t+=60)hc.appendChild(h("div",{class:"hl",style:"top:"+((t-lo)/60*PX)+"px"},pad(t/60)+":00"));g.appendChild(hc);
+ for(d=0;d<6;d++){var day=addDays(mon,d);var col=h("div",{class:"col",style:"height:"+H+"px"});
+  for(t=lo;t<hi;t+=30)col.appendChild(h("div",{class:"gl"+(t%60?" half":""),style:"top:"+((t-lo)/60*PX)+"px"}));
+  var de=evs.filter(function(e){return sameDay(e.date,day);});
+  // 겹침 배치
+  var lanes=[];de.forEach(function(e){var s=e.s==null?lo:e.s,en=e.e==null||e.e<=s?s+60:e.e;e._s=s;e._e=en;var L=0;while(lanes[L]&&lanes[L]>s)L++;lanes[L]=en;e._L=L;});
+  var nL=Math.max(1,lanes.length);
+  de.forEach(function(e){var x=evPill(e,"gev");x.style.top=((e._s-lo)/60*PX+1)+"px";x.style.height=((e._e-e._s)/60*PX-3)+"px";
+   if(nL>1){x.style.left="calc("+(100*e._L/nL)+"% + 3px)";x.style.right="auto";x.style.width="calc("+(100/nL)+"% - 6px)";}col.appendChild(x);});
+  if(sameDay(day,today())){var nm=nowMin();if(nm>lo&&nm<hi)col.appendChild(h("div",{class:"nowline",style:"top:"+((nm-lo)/60*PX)+"px"}));}
+  g.appendChild(col);}
+ p.appendChild(g);root.appendChild(p);
+ if(!evs.length)root.appendChild(h("div",{class:"notice"},"이 주에는 보이는 일정이 없습니다. 위쪽 ← → 로 다른 주를 보세요."));}
+
+// ───── 화면: 월간 ─────
+function vMonth(root,list){
+ var base=S.month||new Date(Math.max(TERM_START,today()<TERM_END?today():TERM_START));base=new Date(base.getFullYear(),base.getMonth(),1);S.month=base;
+ var p=h("div",{class:"panel"});var hd=h("div",{class:"mhead"});
+ hd.appendChild(h("button",{class:"btn sm",onclick:function(){S.month=new Date(base.getFullYear(),base.getMonth()-1,1);render();}},"←"));
+ hd.appendChild(h("b",{style:"min-width:110px;text-align:center"},base.getFullYear()+"년 "+(base.getMonth()+1)+"월"));
+ hd.appendChild(h("button",{class:"btn sm",onclick:function(){S.month=new Date(base.getFullYear(),base.getMonth()+1,1);render();}},"→"));
+ [3,4,5,6].forEach(function(m){hd.appendChild(h("button",{class:"btn sm"+(base.getMonth()===m-1?" on":""),onclick:function(){S.month=new Date(2027,m-1,1);render();}},m+"월"));});
+ var mc=list.filter(function(e){return e.date.getMonth()===base.getMonth()&&e.date.getFullYear()===base.getFullYear();});
+ hd.appendChild(h("span",{style:"margin-left:auto;font-size:12px;color:var(--mut)"},mc.length+"건 · ★ "+mc.filter(function(e){return e.kim;}).length+"건"));
+ p.appendChild(hd);var g=h("div",{class:"mgrid"});
+ "월화수목금토일".split("").forEach(function(x){g.appendChild(h("div",{class:"wd"},x));});
+ var start=monday(base);for(var i=0;i<42;i++){var d=addDays(start,i);if(i>=35&&d.getMonth()!==base.getMonth())break;
+  var c=h("div",{class:"cell"+(d.getMonth()!==base.getMonth()?" out":"")+(sameDay(d,today())?" today":"")});c.appendChild(h("span",{class:"dn"},d.getDate()));
+  var de=list.filter(function(e){return sameDay(e.date,d);});
+  de.slice(0,4).forEach(function(e){var x=h("div",{class:"mev ev"+(e.kim?" k":""),title:e.title});x.innerHTML='<span class="stripe" style="background:'+color(e.course)+'"></span>'+(e.kim?'<span class="star">★</span>':'')+fmtT(e.s)+" "+hl(e.title);x.addEventListener("click",function(){openDrawer(e);});c.appendChild(x);});
+  if(de.length>4){(function(d){var m=h("span",{class:"more"},"+"+(de.length-4)+"건 더");m.addEventListener("click",function(){S.view="week";S.week=monday(d);render();});c.appendChild(m);})(d);}
+  g.appendChild(c);}
+ p.appendChild(g);root.appendChild(p);}
+
+// ───── 화면: 목록 ─────
+function vAgenda(root,list){
+ if(!list.length){root.appendChild(h("div",{class:"empty"},"보이는 일정이 없습니다"));return;}
+ var p=h("div",{class:"panel"});var cur=null,box=null,lastM=-1;
+ list.forEach(function(e){if(e.date.getMonth()!==lastM){lastM=e.date.getMonth();p.appendChild(h("div",{style:"padding:8px 14px;background:var(--panel2);font-weight:600;font-size:13px;border-bottom:1px solid var(--line)"},e.date.getFullYear()+"년 "+(lastM+1)+"월"));}
+  if(!cur||!sameDay(cur,e.date)){cur=e.date;var row=h("div",{class:"day"+(isPast(e)?" past":"")});row.appendChild(h("div",{class:"dl"},"<b>"+dlabel(e.date)+"</b><span>"+esc(weekLabel(e.date))+"</span>"));box=h("div");row.appendChild(box);p.appendChild(row);}
+  var r=h("div",{class:"arow"},'<div class="tm">'+fmtT(e.s)+(e.e!=null?"–"+fmtT(e.e):"")+'</div>');r.appendChild(evPill(e));box.appendChild(r);});
+ root.appendChild(p);}
+
+// ───── 화면: 과목 구조 ─────
+function vStruct(root,list){
+ var wrap=h("div",{class:"courses"});
+ COURSES.filter(function(c){return !S.off[c];}).forEach(function(c){
+  var ev=list.filter(function(e){return e.course===c;});if(!ev.length)return;
+  var kimN=ev.filter(function(e){return e.kim;}).length,past=ev.filter(isPast).length;
+  var card=h("div",{class:"panel course"});
+  card.appendChild(h("div",{class:"ch"},'<i style="background:'+color(c)+'"></i><b>'+esc(c)+'</b><div class="meta">'+ev.length+'회 · '+fmtH(hours(ev))+'<br><span style="color:var(--kim);font-weight:600">★ '+kimN+'회</span></div>'));
+  card.appendChild(h("div",{style:"padding:0 14px 8px"},'<div class="bar" style="margin-top:8px"><b style="width:'+(100*past/ev.length)+'%;background:'+color(c)+'"></b></div><div style="font-size:11px;color:var(--faint);margin-top:2px">진행 '+past+'/'+ev.length+'</div>'));
+  var useInkal=/^인칼/.test(c);var groups={},keys=[];
+  ev.forEach(function(e){var w=useInkal?e.wInkal:e.wMed;var key=w>=1?w+"주":dlabel(e.date);if(!groups[key]){groups[key]=[];keys.push(key);}groups[key].push(e);});
+  keys.forEach(function(key){var g=groups[key];var hasK=g.some(function(e){return e.kim;});
+   var dt=h("details",{class:"wk"+(hasK?" kimwk":"")});if(hasK&&(S.q||S.kim))dt.open=true;
+   var sm=h("summary",null,'<span class="n">'+esc(key)+'</span><span>'+g.map(function(e){return (e.kim?'<span class="star">★</span> <b>':'')+hl(e.title)+(e.kim?'</b>':'');}).join('<br>')+'</span><span style="font-size:11.5px;color:var(--mut)">'+md(g[0].date)+'</span>');
+   dt.appendChild(sm);var body=h("div",{class:"body"});
+   g.forEach(function(e){var s=h("div",{class:"sess"});s.innerHTML='<div class="h">'+dlabel(e.date)+' '+fmtT(e.s)+(e.e!=null?'–'+fmtT(e.e):'')+(e.kim?' · <span class="badge k">★ 김진태</span>':'')+(e.kim&&e.cat&&e.cat.code&&!/^MB/.test(e.cat.code)?' <span class="badge">'+esc(e.cat.code)+'</span>':'')+'</div>';
+    if(e.kim)s.appendChild(detailBlock(e,true));s.addEventListener("dblclick",function(){openDrawer(e);});body.appendChild(s);});
+   dt.appendChild(body);card.appendChild(dt);});
+  wrap.appendChild(card);});
+ if(!wrap.children.length)wrap.innerHTML='<div class="empty">보이는 과목이 없습니다</div>';
+ root.appendChild(wrap);}
+function detailBlock(e,compact){var c=e.cat,d=h("div");
+ if(!c){if(e.sub)d.innerHTML='<ul class="obj">'+e.sub.split(/\s+\/\s+/).map(function(o){return "<li>"+hl(o)+"</li>";}).join("")+'</ul>';return d;}var x="";
+ if(c.syllabus&&c.syllabus!==c.title)x+='<div style="font-size:12.5px;color:var(--mut)">실라부스 주제: '+esc(c.syllabus)+'</div>';
+ if(c.objectives&&c.objectives.length)x+=(compact?'<details><summary style="cursor:pointer;font-size:12.5px;color:var(--acc)">학습 목표 '+c.objectives.length+'개</summary>':'<h4 style="margin:12px 0 2px;font-size:13px">학습 목표</h4>')+'<ul class="obj">'+c.objectives.map(function(o){return "<li>"+hl(o)+"</li>";}).join("")+'</ul>'+(compact?'</details>':'');
+ if(c.outline&&c.outline.length)x+=(compact?'<details><summary style="cursor:pointer;font-size:12.5px;color:var(--acc)">강의 구성 '+c.outline.length+'장</summary>':'<h4 style="margin:12px 0 2px;font-size:13px">강의 구성 ('+c.outline.length+'장)</h4>')+'<ol class="outline">'+c.outline.map(function(o){return "<li>"+hl(o)+"</li>";}).join("")+'</ol>'+(compact?'</details>':'');
+ if(c.parts)x+=c.parts.map(function(p){return '<div style="margin-top:8px"><b style="font-size:12.5px">'+esc(p.name)+'</b><ul class="obj">'+p.items.map(function(i){return "<li>"+hl(i)+"</li>";}).join("")+'</ul></div>';}).join("");
+ d.innerHTML=x;return d;}
+
+// ───── 화면: 김진태 강의 ─────
+function vKim(root,list){
+ var kl=list.filter(function(e){return e.kim;});
+ var by={};kl.forEach(function(e){(by[e.course]=by[e.course]||[]).push(e);});
+ var bar=h("div",{class:"panel",style:"padding:14px 16px;margin-bottom:12px;border:1.5px solid var(--kimline);background:linear-gradient(135deg,var(--kim2),var(--panel) 60%)"});
+ bar.innerHTML='<div style="font-size:12px;color:var(--kim);font-weight:700;letter-spacing:.5px">★ 김진태 강의</div><div style="font-size:20px;font-weight:700;margin:2px 0">'+kl.length+'회 · '+fmtH(hours(kl))+'</div><div style="font-size:12.5px;color:var(--mut)">'+Object.keys(by).map(function(c){return esc(c)+' '+by[c].length+'회';}).join(' · ')+'</div>';
+ root.appendChild(bar);
+ if(!kl.length){root.appendChild(h("div",{class:"empty"},"보이는 김진태 강의가 없습니다"));return;}
+ COURSES.forEach(function(c){if(!by[c])return;root.appendChild(h("h2",{class:"sec"},'<i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+color(c)+';margin-right:6px"></i>'+esc(c)+' · '+by[c].length+'회'));
+  var g=h("div",{class:"spot"});by[c].forEach(function(e){var cd=h("div",{class:"panel scard"+(isPast(e)?" past":"")});
+   var code=e.cat&&e.cat.code&&!/^MB/.test(e.cat.code)?e.cat.code:(e.course==="의학생화학"&&e.cat?"제"+e.cat.n+"강":"");
+   cd.innerHTML='<div class="code">'+esc(code||"★")+'</div><h3>'+hl(e.title)+'</h3><div class="when">'+dlabel(e.date)+' '+fmtT(e.s)+(e.e!=null?'–'+fmtT(e.e):'')+' · '+esc(weekLabel(e.date))+'</div>';
+   cd.appendChild(detailBlock(e,true));cd.addEventListener("dblclick",function(){openDrawer(e);});
+   var more=h("button",{class:"btn sm",style:"position:absolute;right:10px;top:10px"},"자세히");more.addEventListener("click",function(){openDrawer(e);});cd.appendChild(more);g.appendChild(cd);});
+  root.appendChild(g);});}
+
+// ───── 화면: 통계 ─────
+function vStats(root,list){
+ var w=h("div",{class:"stats"});
+ // 주차 × 요일 열지도
+ var p1=h("div",{class:"panel"});p1.appendChild(h("div",{style:"font-weight:600;margin-bottom:8px"},"주차 × 요일 강의 시간 (의대 주차 기준)"));
+ var hm=h("div",{class:"heat",style:"grid-template-columns:52px repeat(6,1fr)"});hm.appendChild(h("div"));"월화수목금토".split("").forEach(function(x){hm.appendChild(h("div",{class:"lab",style:"justify-content:center"},x));});
+ var mx=0,cells=[];for(var i=0;i<18;i++){for(var d=0;d<6;d++){var day=addDays(MED_W1,7*i+d);var de=list.filter(function(e){return sameDay(e.date,day);});var hh=hours(de),kh=hours(de.filter(function(e){return e.kim;}));mx=Math.max(mx,hh);cells.push([i,d,day,hh,kh]);}}
+ for(i=0;i<18;i++){hm.appendChild(h("div",{class:"lab"},(i+1)+"주"));for(d=0;d<6;d++){var c=cells[i*6+d];var a=mx?c[3]/mx:0;var cc=h("div",{class:"hc","data-v":c[3],title:dlabel(c[2])+" · "+fmtH(c[3])+(c[4]?" (★ "+fmtH(c[4])+")":"")});
+  if(c[3])cc.style.background="color-mix(in srgb,"+(c[4]>=c[3]/2?"var(--kim)":"var(--acc)")+" "+Math.round(15+75*a)+"%,transparent)";
+  (function(day){cc.addEventListener("click",function(){S.view="week";S.week=monday(day);render();});})(c[2]);hm.appendChild(cc);}}
+ p1.appendChild(hm);p1.appendChild(h("div",{class:"legend"},'<span><i style="background:var(--kim)"></i>김진태 강의가 절반 이상</span><span><i style="background:var(--acc)"></i>그 밖</span><span>진할수록 시간이 많음 · 칸을 누르면 그 주로 이동</span>'));
+ // 월별
+ var p2=h("div",{class:"panel"});p2.appendChild(h("div",{style:"font-weight:600;margin-bottom:8px"},"월별 강의 시간"));
+ var months=[2,3,4,5],mm=0,mv=months.map(function(m){var x=list.filter(function(e){return e.date.getMonth()===m;});var k=hours(x.filter(function(e){return e.kim;}));mm=Math.max(mm,hours(x));return [m,k,hours(x)-k];});
+ mv.forEach(function(r){p2.appendChild(h("div",{class:"hbar"},'<span>'+(r[0]+1)+'월</span><div class="track"><b style="width:'+(100*r[1]/Math.max(1,mm))+'%;background:var(--kim)"></b><b style="width:'+(100*r[2]/Math.max(1,mm))+'%;background:var(--line2)"></b></div><span style="text-align:right;color:var(--mut)">'+fmtH(r[1]+r[2])+'</span>'));});
+ // 시간대
+ p2.appendChild(h("div",{style:"font-weight:600;margin:16px 0 8px"},"시간대별 분포"));
+ var hrs={},hm2=0;for(var t=8;t<=21;t++)hrs[t]=[0,0];list.forEach(function(e){if(e.s==null||e.e==null)return;for(var x=Math.floor(e.s/60);x<Math.ceil(e.e/60);x++){if(!hrs[x])hrs[x]=[0,0];hrs[x][e.kim?0:1]++;}});
+ Object.keys(hrs).forEach(function(k){hm2=Math.max(hm2,hrs[k][0]+hrs[k][1]);});
+ var svgW=440,svgH=120,keys=Object.keys(hrs).map(Number).sort(function(a,b){return a-b;}),bw=svgW/keys.length;
+ var svg='<svg viewBox="0 0 '+svgW+' '+(svgH+18)+'" width="100%" role="img" aria-label="시간대별 분포">';
+ keys.forEach(function(k,i){var a=hrs[k][0],b=hrs[k][1],ha=svgH*a/Math.max(1,hm2),hb=svgH*b/Math.max(1,hm2);
+  svg+='<rect x="'+(i*bw+2)+'" y="'+(svgH-ha-hb)+'" width="'+(bw-4)+'" height="'+hb+'" fill="var(--line2)" rx="2"><title>'+k+'시 · 그 밖 '+b+'</title></rect><rect x="'+(i*bw+2)+'" y="'+(svgH-ha)+'" width="'+(bw-4)+'" height="'+ha+'" fill="var(--kim)" rx="2"><title>'+k+'시 · 김진태 '+a+'</title></rect><text x="'+(i*bw+bw/2)+'" y="'+(svgH+13)+'" font-size="10" text-anchor="middle" fill="var(--faint)">'+k+'</text>';});
+ p2.innerHTML+=svg+'</svg>';
+ w.appendChild(p1);w.appendChild(p2);root.appendChild(w);
+ // 과목 표
+ var p3=h("div",{class:"panel",style:"padding:14px;margin-top:12px;overflow:auto"});var tb='<table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr style="text-align:left;color:var(--mut)"><th style="padding:6px">과목</th><th>회</th><th>시간</th><th>★ 회</th><th>★ 시간</th><th>첫 수업</th><th>마지막 수업</th></tr></thead><tbody>';
+ COURSES.forEach(function(c){var x=list.filter(function(e){return e.course===c;});if(!x.length)return;var k=x.filter(function(e){return e.kim;});
+  tb+='<tr style="border-top:1px solid var(--line)"><td style="padding:6px"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+color(c)+';margin-right:5px"></i>'+esc(c)+'</td><td>'+x.length+'</td><td>'+fmtH(hours(x))+'</td><td style="color:var(--kim);font-weight:600">'+k.length+'</td><td style="color:var(--kim)">'+fmtH(hours(k))+'</td><td>'+dlabel(x[0].date)+'</td><td>'+dlabel(x[x.length-1].date)+'</td></tr>';});
+ p3.innerHTML=tb+'</tbody></table>';root.appendChild(p3);}
+
+// ───── 상세 창 ─────
+function openDrawer(e){S.open=e.id;var d=$("#drawer");d.innerHTML="";
+ d.appendChild(h("button",{class:"btn sm x",onclick:closeDrawer},"닫기 ✕"));
+ if(e.kim){var hero=h("div",{class:"kimhero"});var code=e.cat&&e.cat.code&&!/^MB/.test(e.cat.code)?e.cat.code:(e.cat&&e.cat.n?"제"+e.cat.n+"강":"");
+  hero.innerHTML='<span class="badge">★ 김진태 강의</span> '+(code?'<span class="badge">'+esc(code)+'</span>':'')+'<h3>'+esc(e.title)+'</h3>';d.appendChild(hero);}
+ else d.appendChild(h("h3",{style:"margin-top:28px"},esc(e.title)));
+ var dl=h("dl");dl.innerHTML='<dt>날짜</dt><dd>'+e.date.getFullYear()+'년 '+dlabel(e.date)+'</dd><dt>시간</dt><dd>'+fmtT(e.s)+(e.e!=null?' – '+fmtT(e.e):'')+(e.s!=null&&e.e!=null?' ('+fmtH((e.e-e.s)/60)+')':'')+'</dd><dt>과목</dt><dd><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+color(e.course)+';margin-right:5px"></i>'+esc(e.course)+'</dd><dt>주차</dt><dd>'+esc(weekLabel(e.date)||"–")+'</dd>';
+ d.appendChild(dl);
+ if(e.kim){d.appendChild(detailBlock(e,false));
+  var same=EVENTS.filter(function(x){return x.kim&&x.course===e.course;});var i=same.indexOf(e);
+  var nav=h("div",{style:"display:flex;gap:8px;margin-top:16px"});
+  if(i>0)nav.appendChild(h("button",{class:"btn sm",onclick:function(){openDrawer(same[i-1]);}},"← "+esc(same[i-1].title.slice(0,18))));
+  if(i<same.length-1)nav.appendChild(h("button",{class:"btn sm",style:"margin-left:auto",onclick:function(){openDrawer(same[i+1]);}},esc(same[i+1].title.slice(0,18))+" →"));
+  d.appendChild(nav);
+  var ic=h("button",{class:"btn sm",style:"margin-top:14px"},"📅 이 강의를 캘린더에 추가 (.ics)");ic.addEventListener("click",function(){downloadICS([e],"lecture");});d.appendChild(ic);}
+ $("#scrim").classList.add("on");d.classList.add("on");d.setAttribute("aria-hidden","false");}
+function closeDrawer(){S.open=null;$("#scrim").classList.remove("on");$("#drawer").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true");}
+$("#scrim").addEventListener("click",closeDrawer);
+
+// ───── ICS ─────
+function downloadICS(list,name){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//timetable-2027-1//KO","CALSCALE:GREGORIAN","X-WR-TIMEZONE:Asia/Seoul"];
+ function dt(d,m){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(Math.floor(m/60))+pad(m%60)+"00";}
+ function ie(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");}
+ list.forEach(function(e,i){if(e.s==null)return;L.push("BEGIN:VEVENT","UID:"+e.id+"-"+i+"@timetable-2027-1","DTSTAMP:"+dt(new Date(),nowMin()),"DTSTART;TZID=Asia/Seoul:"+dt(e.date,e.s),"DTEND;TZID=Asia/Seoul:"+dt(e.date,e.e!=null&&e.e>e.s?e.e:e.s+60),"SUMMARY:"+ie((e.kim?"★ ":"")+e.title),"DESCRIPTION:"+ie(e.course+(e.cat&&e.cat.code?" · "+e.cat.code:"")),"END:VEVENT");});
+ L.push("END:VCALENDAR");var b=new Blob([L.join("\r\n")],{type:"text/calendar"});var a=h("a",{href:URL.createObjectURL(b),download:"2027-1-"+name+".ics"});document.body.appendChild(a);a.click();a.remove();toast("캘린더 파일을 만들었습니다");}
+$("#ics").addEventListener("click",function(){var l=visible().filter(function(e){return e.kim;});if(!l.length){toast("보이는 김진태 강의가 없습니다");return;}downloadICS(l,"김진태");});
+
+// ───── 그리기 ─────
+function chips(){var box=$("#chips");box.innerHTML="";COURSES.forEach(function(c){var n=EVENTS.filter(function(e){return e.course===c;}).length;
+ var x=h("span",{class:"chip"+(S.off[c]?" off":""),title:"눌러서 켜고 끄기 · 길게 누르면(또는 Shift) 이것만 보기"},'<i style="background:'+color(c)+'"></i>'+esc(c)+' <small>'+n+'</small>');
+ x.addEventListener("click",function(ev){if(ev.shiftKey||ev.altKey){var only=!COURSES.every(function(o){return o===c?!S.off[o]:S.off[o];});S.off={};if(only)COURSES.forEach(function(o){if(o!==c)S.off[o]=true;});}else S.off[c]=!S.off[c];render();});
+ var tm;x.addEventListener("touchstart",function(){tm=setTimeout(function(){S.off={};COURSES.forEach(function(o){if(o!==c)S.off[o]=true;});render();toast(c+"만 보기");},600);},{passive:true});x.addEventListener("touchend",function(){clearTimeout(tm);});
+ box.appendChild(x);});}
+function tabs(){var n=$("#views");n.innerHTML="";VIEWS.forEach(function(v,i){var b=h("button",{role:"tab","aria-selected":String(S.view===v[0])},esc(v[1])+"<kbd>"+(i+1)+"</kbd>");b.addEventListener("click",function(){S.view=v[0];render();});n.appendChild(b);});}
+function render(){tabs();chips();$("#kimOnly").classList.toggle("on",S.kim);$("#hidePast").checked=S.past;if($("#q").value!==S.q)$("#q").value=S.q;
+ var m=$("#main");m.innerHTML="";if(!EVENTS.length&&srcMode){m.innerHTML='<div class="notice">시트에 보일 일정이 아직 없습니다.</div>';return;}
+ if(srcMode==="preview")m.appendChild(h("div",{class:"notice"},"미리보기: 로컬 자료로 만든 견본입니다. 시트와 연결하면 실제 내용으로 바뀝니다."));
+ var list=visible();({dash:vDash,week:vWeek,month:vMonth,agenda:vAgenda,struct:vStruct,kim:vKim,stats:vStats})[S.view](m,list);saveHash();}
+
+// ───── 주소(#)에 상태 저장 ─────
+function saveHash(){var p=["v="+S.view];if(S.kim)p.push("k=1");if(S.past)p.push("p=1");if(S.q)p.push("q="+encodeURIComponent(S.q));
+ var off=Object.keys(S.off).filter(function(k){return S.off[k];});if(off.length)p.push("off="+off.map(encodeURIComponent).join("|"));
+ if(S.view==="week"&&S.week)p.push("w="+ymd(S.week));if(S.view==="month"&&S.month)p.push("m="+(S.month.getMonth()+1));
+ try{history.replaceState(null,"","#"+p.join("&"));}catch(e){}}
+function readHash(){var q={};(location.hash||"").slice(1).split("&").forEach(function(kv){var i=kv.indexOf("=");if(i>0)q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+ if(q.v&&VIEWS.some(function(v){return v[0]===q.v;}))S.view=q.v;S.kim=q.k==="1";S.past=q.p==="1";S.q=q.q||"";S.off={};
+ if(q.off)q.off.split("|").forEach(function(c){S.off[decodeURIComponent(c)]=true;});if(q.w)S.week=monday(parseDate(q.w)||today());if(q.m)S.month=new Date(2027,+q.m-1,1);}
+
+// ───── 입력 ─────
+$("#kimOnly").addEventListener("click",function(){S.kim=!S.kim;render();});
+$("#hidePast").addEventListener("change",function(){S.past=this.checked;render();});
+var qt;$("#q").addEventListener("input",function(){var v=this.value;clearTimeout(qt);qt=setTimeout(function(){S.q=v.trim();render();$("#q").focus();},180);});
+$("#refresh").addEventListener("click",function(){load(true);});
+$("#auto").addEventListener("change",arm);
+document.addEventListener("keydown",function(k){if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){if(k.key==="Escape")document.activeElement.blur();return;}
+ if(k.metaKey||k.ctrlKey||k.altKey)return;
+ if(k.key==="Escape"){closeDrawer();return;}
+ if(/^[1-7]$/.test(k.key)){S.view=VIEWS[+k.key-1][0];render();return;}
+ if(k.key==="/"){k.preventDefault();$("#q").focus();return;}
+ if(k.key==="k"||k.key==="K"){S.kim=!S.kim;render();return;}
+ if(k.key==="r"||k.key==="R"){load(true);return;}
+ if(k.key==="t"||k.key==="T"){S.week=monday(today());S.month=new Date(today().getFullYear(),today().getMonth(),1);render();return;}
+ if(k.key==="ArrowLeft"||k.key==="ArrowRight"){var dir=k.key==="ArrowLeft"?-1:1;
+  if(S.view==="week"){S.week=addDays(S.week||monday(today()),7*dir);render();}else if(S.view==="month"){var b=S.month||today();S.month=new Date(b.getFullYear(),b.getMonth()+dir,1);render();}}});
+window.addEventListener("hashchange",function(){readHash();render();});
+readHash();load(false);arm();
+})();
+</script>
+</body>
+</html>
